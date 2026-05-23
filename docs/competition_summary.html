@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROGII - Wellbore Geology Prediction 攻略まとめ</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --border:#2a3441;
+    --text:#e6edf3; --muted:#9aa7b4; --accent:#f0883e; --accent2:#58a6ff;
+    --green:#3fb950; --rock1:#c9a36b; --rock2:#a8763e; --rock3:#7d5328;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.7;padding:0 0 80px}
+  .hero{background:linear-gradient(135deg,#1a2740,#0d1117 70%);
+    border-bottom:1px solid var(--border);padding:48px 24px 40px;text-align:center;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(180deg,transparent 0 38px,rgba(240,136,62,.04) 38px 40px);pointer-events:none}
+  .hero h1{font-size:2.1rem;font-weight:800;letter-spacing:.5px;background:linear-gradient(90deg,#f0883e,#ffd07a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);margin-top:10px;font-size:1.05rem}
+  .badges{margin-top:18px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .badge{background:var(--panel2);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:.82rem;color:var(--accent2)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  section{margin-top:40px}
+  h2{font-size:1.4rem;margin-bottom:16px;padding-left:14px;border-left:4px solid var(--accent);display:flex;align-items:center;gap:10px}
+  h2 .n{background:var(--accent);color:#0d1117;border-radius:8px;font-size:.85rem;font-weight:800;padding:2px 9px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:16px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .stat{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
+  .stat .v{font-size:1.8rem;font-weight:800;color:var(--accent)}
+  .stat .l{color:var(--muted);font-size:.85rem;margin-top:4px}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;overflow:hidden;border-radius:10px}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--border)}
+  th{background:var(--panel2);color:var(--accent2);font-weight:700}
+  tr:hover td{background:rgba(88,166,255,.05)}
+  code{background:#0a0e14;border:1px solid var(--border);border-radius:5px;padding:1px 6px;color:#ffd07a;font-size:.85em}
+  pre{background:#0a0e14;border:1px solid var(--border);border-radius:10px;padding:16px;overflow:auto;font-size:.83rem;color:#c9d4e0}
+  .yes{color:var(--green);font-weight:700}.no{color:#f85149;font-weight:700}
+  .pill{display:inline-block;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:2px 9px;margin:3px;font-size:.82rem}
+  .key{background:linear-gradient(135deg,#2a1d10,#161b22);border:1px solid var(--accent);border-radius:14px;padding:22px;margin-bottom:16px}
+  .key h3{color:var(--accent);margin-bottom:6px}
+  .muted{color:var(--muted)}
+  ul{margin-left:20px}li{margin:5px 0}
+  .timeline{position:relative;padding-left:28px}
+  .timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--border)}
+  .tl{position:relative;margin-bottom:14px}
+  .tl::before{content:"";position:absolute;left:-24px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--bg)}
+  .tl .d{color:var(--accent2);font-weight:700;font-size:.9rem}
+  /* well diagram */
+  .well-svg{width:100%;height:auto;background:#0a0e14;border-radius:10px;border:1px solid var(--border)}
+  .footer{text-align:center;color:var(--muted);margin-top:50px;font-size:.85rem}
+  .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+  .flow .box{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;font-size:.88rem}
+  .flow .arrow{color:var(--accent);font-size:1.4rem}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>⛏️ ROGII — Wellbore Geology Prediction</h1>
+  <p>水平坑井に沿った地質（TVT）を機械学習で予測する Kaggle コンペ攻略まとめ</p>
+  <div class="badges">
+    <span class="badge">🏆 賞金総額 $50,000</span>
+    <span class="badge">📅 2026/05/05 – 08/05</span>
+    <span class="badge">📊 評価指標: RMSE</span>
+    <span class="badge">🧩 Multimodal / Geology</span>
+    <span class="badge">💻 Notebook提出</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 1. 概要 -->
+  <section>
+    <h2><span class="n">1</span>コンペの概要</h2>
+    <div class="card">
+      <p>水平坑井の掘削は <b>「地図のない地下を進む」</b> ようなもの。本コンペの目的は、掘削データから水平坑井に沿った地質を機械学習で予測し、石油・ガス産業の掘削オペレーションを自動化・高度化すること。</p>
+      <ul>
+        <li>世界で年間 <b>約1万本</b> の水平坑井が掘削されるが、多くは専門家の手作業解釈に依存。</li>
+        <li>目標ゾーンからのわずかなズレ → 資源の無駄・回収効率低下・環境負荷増。</li>
+        <li>地震・検層・坑井データは地下の一部しか捉えられず、断層で地層が曲がるとビット位置の特定が困難。</li>
+      </ul>
+    </div>
+    <div class="key">
+      <h3>🎯 解くべきタスク</h3>
+      <p><b>Prediction Start (PS) 点より先の評価ゾーン</b>について、水平坑井の各 1ft 地点の
+      <code>TVT</code>（True Vertical Thickness ＝ 地質的な縦方向位置）を予測する。</p>
+      <p class="muted" style="margin-top:8px">手がかり: 水平坑井の <code>X,Y,Z</code>・<code>GR</code>（PS前後すべて）／ PS点までの既知 <code>TVT_input</code> ／ 割当てられた Typewell（垂直参照井）の <code>TVT</code> と <code>GR</code>。</p>
+    </div>
+  </section>
+
+  <!-- 図解: 坑井 -->
+  <section>
+    <h2><span class="n">★</span>イメージ図：水平坑井と Typewell</h2>
+    <div class="card">
+      <svg class="well-svg" viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg">
+        <!-- rock layers -->
+        <rect x="0" y="40"  width="760" height="55" fill="#c9a36b" opacity=".85"/>
+        <rect x="0" y="95"  width="760" height="55" fill="#a8763e" opacity=".85"/>
+        <rect x="0" y="150" width="760" height="55" fill="#7d5328" opacity=".9"/>
+        <rect x="0" y="205" width="760" height="55" fill="#5e3f1f" opacity=".9"/>
+        <rect x="0" y="260" width="760" height="40" fill="#43301c" opacity=".9"/>
+        <text x="12" y="62" fill="#1a1206" font-size="11" font-weight="700">ANCC</text>
+        <text x="12" y="117" fill="#1a1206" font-size="11" font-weight="700">EGFDL</text>
+        <text x="12" y="172" fill="#f0e6d2" font-size="11" font-weight="700">ASTNL</text>
+        <text x="12" y="227" fill="#f0e6d2" font-size="11" font-weight="700">BUDA</text>
+        <!-- typewell vertical -->
+        <line x1="120" y1="30" x2="120" y2="300" stroke="#58a6ff" stroke-width="4"/>
+        <text x="92" y="22" fill="#58a6ff" font-size="12" font-weight="700">Typewell (垂直)</text>
+        <circle cx="120" cy="30" r="6" fill="#58a6ff"/>
+        <!-- horizontal well path -->
+        <path d="M120,30 Q230,30 300,110 T520,175 T740,150" fill="none" stroke="#3fb950" stroke-width="4"/>
+        <!-- PS point -->
+        <circle cx="430" cy="158" r="7" fill="#f0883e"/>
+        <text x="395" y="145" fill="#f0883e" font-size="12" font-weight="700">PS点</text>
+        <!-- known / predict labels -->
+        <text x="200" y="80" fill="#3fb950" font-size="11" font-weight="700">既知 (TVT_input)</text>
+        <text x="560" y="135" fill="#ffd07a" font-size="12" font-weight="800">← 予測対象 (評価ゾーン)</text>
+        <text x="540" y="300" fill="#9aa7b4" font-size="10">水平掘削方向 →</text>
+      </svg>
+      <p class="muted" style="margin-top:10px;text-align:center">緑＝水平坑井の経路。オレンジの PS 点より先（黄色）の TVT を予測する。Typewell（青）は正解の地層構造テンプレートとして常に既知。</p>
+    </div>
+  </section>
+
+  <!-- 2. データ -->
+  <section>
+    <h2><span class="n">2</span>データセット概要</h2>
+    <div class="grid g4">
+      <div class="stat"><div class="v">773</div><div class="l">訓練坑井数</div></div>
+      <div class="stat"><div class="v">~200</div><div class="l">テスト坑井数(本番)</div></div>
+      <div class="stat"><div class="v">1 ft</div><div class="l">データステップ</div></div>
+      <div class="stat"><div class="v">RMSE</div><div class="l">評価指標</div></div>
+    </div>
+
+    <div class="card">
+      <pre>input/
+├── train/   … 773本（各3ファイル: __horizontal_well.csv / __typewell.csv / .png）
+├── test/    … 約200本（各2ファイル csv）※公開はサンプル数本のみ。再実行で隠しテストに差替
+├── sample_submission.csv
+└── AI_wellbore_geology_prediction_task_en.pptx</pre>
+      <p class="muted">各坑井は8文字ハッシュ（例 <code>015fe0d2</code>）で識別。</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:10px">① <code>{WELL}__horizontal_well.csv</code>（水平坑井データ）</h3>
+      <table>
+        <tr><th>列</th><th>意味</th><th>訓練</th><th>テスト</th></tr>
+        <tr><td><code>MD</code></td><td>Measured Depth（坑井の総延長, ft）</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td><code>X / Y / Z</code></td><td>東西 / 南北 / 鉛直深度の座標 (ft)</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td><code>ANCC…BUDA</code></td><td>各地層トップの予測深度（6列）</td><td class="yes">✓</td><td class="no">✗</td></tr>
+        <tr><td><code>TVT</code></td><td><b>目的変数</b>: 各1ftの地質位置</td><td class="yes">✓</td><td class="no">✗(隠匿)</td></tr>
+        <tr><td><code>GR</code></td><td>Gamma Ray（API）。一部 NaN</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td><code>TVT_input</code></td><td>TVTのコピー（特徴量）。<b>評価ゾーンはNaN</b></td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      </table>
+      <p class="muted" style="margin-top:8px"><b>評価ゾーン = <code>TVT_input</code> が NaN の行</b>。例 <code>000d7d20</code>: 全5,278行のうち行1442〜5277の3,836点が予測対象。テストの列は <code>MD,X,Y,Z,GR,TVT_input</code> のみ。</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3 style="margin-bottom:10px">② <code>{WELL}__typewell.csv</code></h3>
+        <table>
+          <tr><th>列</th><th>意味</th></tr>
+          <tr><td><code>TVT</code></td><td>垂直井の深度インデックス（常に既知）</td></tr>
+          <tr><td><code>GR</code></td><td>垂直井のGRシグネチャ（相関に使用）</td></tr>
+          <tr><td><code>Geology</code></td><td>地層ラベル（空欄行も多い）</td></tr>
+        </table>
+        <p class="muted" style="margin-top:8px">「正解の地層構造テンプレート」として機能。</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px">③ <code>{WELL}.png</code>（訓練のみ）</h3>
+        <p>坑井経路と地質断面の可視化画像。EDA・直感の獲得に有用。</p>
+        <h3 style="margin:14px 0 6px">主要地層</h3>
+        <div>
+          <span class="pill">ANCC</span><span class="pill">EGFDL</span><span class="pill">ASTNL</span>
+          <span class="pill">BUDA</span><span class="pill">ASTNU</span><span class="pill">EGFDU</span>
+        </div>
+        <p class="muted" style="margin-top:8px">他に OLMOS / MNSS / LBHL 等の希少ラベルも存在。単位はすべて feet（GRはAPI）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 核となる考え方 -->
+  <section>
+    <h2><span class="n">3</span>予測の核となる考え方（ドメイン知識）</h2>
+    <div class="grid g2">
+      <div class="card"><h3 style="color:var(--accent2)">📈 GRシグネチャのマッチング</h3>
+        <p>水平坑井のGRをTVT軸に投影し、その波形をTypewellのGR波形と照合。一致する位置が地質位置(TVT)を示す。<br>
+        <span class="muted">GR増加→TVT増加 / GR減少→TVT減少 / GR一定→TVT一定。</span></p></div>
+      <div class="card"><h3 style="color:var(--accent2)">🧭 地層の傾斜(dip)と方位(azimuth)</h3>
+        <p>地質はほぼ水平な所も傾斜する所もある。水平掘削の方位が、期待される地層の傾きに影響する。</p></div>
+      <div class="card"><h3 style="color:var(--accent2)">🗺️ オフセット井(隣接井)の活用</h3>
+        <p>近隣坑井の地質は似た傾斜挙動を示す。XY座標で近い訓練井の地質が予測の事前情報になる。</p></div>
+      <div class="card"><h3 style="color:var(--accent2)">🔬 水平GRは高解像度</h3>
+        <p>PS点より前の水平坑井GR（高解像度）と深部TVTを組み合わせるとラテラル部分の相関精度が上がりうる。</p></div>
+    </div>
+  </section>
+
+  <!-- 4. 評価と提出 -->
+  <section>
+    <h2><span class="n">4</span>評価指標と提出フォーマット</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3>📐 RMSE</h3>
+        <p><code>dTVT = manualTVT − predictedTVT</code> を予測対象の全点で計算し、その二乗平均平方根誤差で評価。</p>
+      </div>
+      <div class="card">
+        <h3>📄 submission.csv</h3>
+        <pre>id,tvt
+000d7d20_1442,0.0
+000d7d20_1443,0.0
+...</pre>
+        <p class="muted"><code>id = {WELL}_{row_index}</code>（0始まりの行番号＝評価ゾーン行）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 進め方 -->
+  <section>
+    <h2><span class="n">5</span>コンペの進め方・ルール</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3 style="margin-bottom:14px">⏱️ タイムライン (23:59 UTC)</h3>
+        <div class="timeline">
+          <div class="tl"><div class="d">2026-05-05</div>開始</div>
+          <div class="tl"><div class="d">2026-07-29</div>参加締切（ルール承諾）/ チームマージ締切</div>
+          <div class="tl"><div class="d">2026-08-05</div>最終提出締切</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px">🏆 賞金（総額 $50,000）</h3>
+        <table>
+          <tr><th>順位</th><th>賞金</th></tr>
+          <tr><td>🥇 1位</td><td><b>$25,000</b></td></tr>
+          <tr><td>🥈 2位</td><td>$13,000</td></tr>
+          <tr><td>🥉 3位</td><td>$7,000</td></tr>
+          <tr><td>4位</td><td>$5,000</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:10px">💻 コード要件（Notebook提出）</h3>
+      <ul>
+        <li>提出は <b>Notebook 経由のみ</b>（Code Competition）。</li>
+        <li>CPU / GPU いずれも <b>実行時間 ≤ 9時間</b>。</li>
+        <li><b>インターネットアクセス無効</b>。</li>
+        <li>無料・公開の外部データ / 事前学習モデルは使用可。</li>
+        <li>提出ファイル名は <b><code>submission.csv</code></b> 必須。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. アプローチ -->
+  <section>
+    <h2><span class="n">6</span>アプローチの方針</h2>
+    <div class="card">
+      <div class="flow">
+        <div class="box">①ベースライン<br><span class="muted">PS点のTVT傾きを外挿</span></div>
+        <span class="arrow">→</span>
+        <div class="box">②GR相関<br><span class="muted">DTW/相互相関で<br>Typewellとアライメント</span></div>
+        <span class="arrow">→</span>
+        <div class="box">③ML系列回帰<br><span class="muted">GBDT / 1D-CNN / RNN<br>/ Transformer</span></div>
+        <span class="arrow">→</span>
+        <div class="box">④空間近傍<br><span class="muted">XY近傍のオフセット井<br>を事前情報に</span></div>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3 style="color:var(--green)">💡 特徴量のヒント</h3>
+        <ul>
+          <li>MD微分による井の方位・傾斜</li>
+          <li>GRの移動統計（平均・分散・勾配）</li>
+          <li>Typewell GR とのマッチスコア</li>
+          <li>PS点までのTVTトレンド・外挿値</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="color:#f85149">⚠️ 落とし穴</h3>
+        <ul>
+          <li>GRにNaNが多数 → 補間/欠損フラグが必要</li>
+          <li>訓練とテストで列が異なる（地層6列・生TVTはテスト無し）</li>
+          <li>絶対TVTより ΔTVT（TVT_input基準の相対変化）で解く方が安定しうる</li>
+          <li>評価ゾーンが長く誤差が累積 → 連続性・平滑性の制約が有効</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    出典: docs/overview.md, docs/data.md, AI_wellbore_geology_prediction_task_en.pptx および実データ調査<br>
+    Citation: Igor Kuvaev, Rafael Aguilar, John Granmayeh, Ryan Holbrook, María Cruz, Ashley Oldacre. ROGII - Wellbore Geology Prediction. Kaggle, 2026.
+  </div>
+
+</div>
+</body>
+</html>
