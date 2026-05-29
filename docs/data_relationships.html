@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROGII Wellbore Geology Prediction — データ関係 図解</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --ink:#e8eaed; --muted:#9aa3b2;
+    --line:#2b313c; --accent:#4dabf7;
+    --known:#2f9e44; --eval:#e8590c; --ps:#fa5252; --tw:#4dabf7; --hz:#ced4da;
+    --ancc:#e64980; --astnu:#c2410c; --astnl:#d4a017; --egfdu:#37b24d; --egfdl:#22b8cf; --buda:#9775fa;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.75;font-size:15.5px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px 120px}
+  header.hero{padding:54px 22px 34px;text-align:center;
+    background:radial-gradient(1200px 380px at 50% -120px,#1d2433 0%,#0f1115 70%);
+    border-bottom:1px solid var(--line)}
+  header.hero h1{font-size:30px;margin:0 0 8px;letter-spacing:.3px}
+  header.hero .sub{color:var(--muted);font-size:15px;margin:0 auto;max-width:760px}
+  .pill{display:inline-block;font-size:12px;color:#cfe3ff;background:#16314f;border:1px solid #1f4d7a;
+    border-radius:999px;padding:3px 12px;margin-bottom:16px;letter-spacing:.5px}
+  .tldr{background:linear-gradient(180deg,#15233a,#13203400);border:1px solid #244468;border-radius:14px;
+    padding:18px 22px;margin:26px 0 6px}
+  .tldr b{color:#fff}
+  h2{font-size:22px;margin:52px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
+  h2 .n{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:10px}
+  h3{font-size:17px;margin:26px 0 4px;color:#dbe4f0}
+  p{margin:10px 0}
+  .lead{color:var(--muted);margin-top:2px}
+  figure{margin:22px 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:14px 14px 6px;overflow:hidden}
+  figure svg, figure img{display:block;width:100%;height:auto}
+  figure img{border-radius:8px}
+  figcaption{color:var(--muted);font-size:13px;padding:10px 6px 8px;border-top:1px dashed var(--line);margin-top:8px}
+  figcaption b{color:#cdd6e3}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:#dbe4f0;font-weight:600}
+  td code,p code,li code{background:#0b0d11;color:#9cdcfe;border:1px solid var(--line);
+    border-radius:5px;padding:1px 6px;font-size:12.5px}
+  .tag{font-size:11px;border-radius:5px;padding:1px 7px;white-space:nowrap;border:1px solid}
+  .t-known{color:#8ce0a3;border-color:#2f6e43;background:#13301f}
+  .t-eval{color:#ffc299;border-color:#8a4a1f;background:#33200f}
+  .t-train{color:#cdb4ff;border-color:#5a4290;background:#241a3a}
+  .t-both{color:#9cd7ff;border-color:#2a5e8a;background:#0f2438}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:8px 2px 2px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid #0006}
+  .callout{border-left:3px solid var(--accent);background:#12161d;padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+  .callout.warn{border-left-color:var(--eval);background:#1c150f}
+  .callout.key{border-left-color:var(--known);background:#0f1c14}
+  .num{font-variant-numeric:tabular-nums;color:#fff;font-weight:600}
+  ul.clean{margin:10px 0;padding-left:22px}
+  ul.clean li{margin:5px 0}
+  .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:22px 0 6px}
+  .toc a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:11px 14px;color:#cdd6e3;text-decoration:none;font-size:14px;transition:.15s}
+  .toc a:hover{border-color:var(--accent);background:#1a2230}
+  .toc a b{display:block;color:#fff;font-size:14.5px;margin-bottom:1px}
+  .toc a span{color:var(--muted);font-size:12px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .small{font-size:12.5px;color:var(--muted)}
+  .chip{display:inline-block;font-size:11px;border-radius:4px;padding:1px 6px;margin:0 2px;font-weight:600}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:60px;padding-top:20px;border-top:1px solid var(--line)}
+  svg text{font-family:"Hiragino Sans",system-ui,sans-serif}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="pill">ROGII · WELLBORE GEOLOGY PREDICTION</div>
+  <h1>データの意味と関係性 — 図解ガイド</h1>
+  <p class="sub">水平坑井（horizontal well）に沿った地質を予測するコンペ。<code>input/</code> の各ファイル・各列が
+  「実際の石油坑井のどこ・何を表すのか」、そして変数どうしがどうつながって予測に使えるのかを、
+  実データの数値を添えて図で解きほぐします。</p>
+</header>
+
+<div class="wrap">
+
+  <div class="tldr">
+    <b>一言でいうと：</b> 坑井の <code>GR</code>（岩石の指紋）を手がかりに、自分が地層のどこにいるか＝
+    <b>TVT</b>（地質的な縦位置）を当てるゲーム。<code>Typewell</code> という「正解の地層テンプレート」と
+    照合し、まだ正解（<code>TVT_input</code>）が伏せられた<b>評価ゾーン</b>の <code>TVT</code> を 1ft ごとに予測します。
+  </div>
+
+  <div class="toc">
+    <a href="#big"><b>0 · 全体像</b><span>3ファイルと変数の関係マップ</span></a>
+    <a href="#geom"><b>1 · 坑井の幾何</b><span>MD / X / Y / Z は坑井のどこ？</span></a>
+    <a href="#tvt"><b>2 · 地層と TVT</b><span>最重要：縦位置 ≠ 深さ Z</span></a>
+    <a href="#gr"><b>3 · GR ガンマ線</b><span>岩石の「指紋」</span></a>
+    <a href="#typewell"><b>4 · Typewell とマッチング</b><span>正解テンプレートで TVT を当てる</span></a>
+    <a href="#task"><b>5 · 予測タスク</b><span>PS点・評価ゾーン・提出形式</span></a>
+    <a href="#official"><b>6 · 公式図の読み方</b><span>実データ断面図を解剖</span></a>
+    <a href="#table"><b>7 · 全変数 早見表</b><span>列 → 図のどこ</span></a>
+  </div>
+
+  <!-- ================= 0 全体像 ================= -->
+  <h2 id="big"><span class="n">0</span>全体像 — 3つのファイルと変数の関係</h2>
+  <p class="lead">各坑井（8文字ハッシュ、例 <code>f021b650</code>）には最大3ファイル。
+  <b>水平坑井</b>が予測対象、<b>Typewell</b>が参照テンプレート、<b>PNG</b>は人間用の可視化です。</p>
+
+  <figure>
+    <svg viewBox="0 0 1000 520" role="img" aria-label="ファイルと変数の関係マップ">
+      <defs>
+        <marker id="ar" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 Z" fill="#7aa2c8"/>
+        </marker>
+        <marker id="arG" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 Z" fill="#37b24d"/>
+        </marker>
+      </defs>
+      <!-- horizontal_well box -->
+      <rect x="30" y="40" width="430" height="300" rx="12" fill="#161b24" stroke="#2a5e8a"/>
+      <text x="48" y="68" fill="#9cd7ff" font-size="15" font-weight="700">① {WELL}__horizontal_well.csv</text>
+      <text x="48" y="88" fill="#8a93a3" font-size="11.5">予測対象の水平坑井。1ft ごと・数千行。</text>
+      <!-- columns list -->
+      <g font-size="13" fill="#dbe4f0">
+        <rect x="48" y="100" width="180" height="26" rx="6" fill="#0e1722" stroke="#234"/>
+        <text x="58" y="118"><tspan fill="#9cdcfe" font-weight="700">MD,X,Y,Z</tspan>  坑井の通った位置</text>
+        <rect x="48" y="132" width="180" height="26" rx="6" fill="#0e1722" stroke="#234"/>
+        <text x="58" y="150"><tspan fill="#9cdcfe" font-weight="700">GR</tspan>  ガンマ線（岩石の指紋）</text>
+        <rect x="48" y="164" width="265" height="26" rx="6" fill="#0e1722" stroke="#234"/>
+        <text x="58" y="182"><tspan fill="#cdb4ff" font-weight="700">ANCC…BUDA</tspan>  地層トップ深度<tspan fill="#caa" font-size="10"> 訓練のみ</tspan></text>
+        <rect x="48" y="196" width="265" height="26" rx="6" fill="#101e14" stroke="#2f6e43"/>
+        <text x="58" y="214"><tspan fill="#8ce0a3" font-weight="700">TVT_input</tspan>  既知の縦位置（評価ゾーンはNaN）</text>
+        <rect x="48" y="228" width="265" height="26" rx="6" fill="#241310" stroke="#8a4a1f"/>
+        <text x="58" y="246"><tspan fill="#ffc299" font-weight="700">TVT</tspan>  ★目的変数＝地質的な縦位置<tspan fill="#caa" font-size="10"> 訓練のみ</tspan></text>
+      </g>
+      <text x="48" y="286" fill="#8a93a3" font-size="11.5">★ テストでは TVT を伏せ、評価ゾーンの TVT を予測する</text>
+      <text x="48" y="306" fill="#8a93a3" font-size="11.5">　 → これが提出する値</text>
+
+      <!-- typewell box -->
+      <rect x="540" y="40" width="430" height="180" rx="12" fill="#161b24" stroke="#244468"/>
+      <text x="558" y="68" fill="#9cd7ff" font-size="15" font-weight="700">② {WELL}__typewell.csv</text>
+      <text x="558" y="88" fill="#8a93a3" font-size="11.5">縦の参照井＝「正解の地層テンプレート」。常に既知。</text>
+      <g font-size="13" fill="#dbe4f0">
+        <rect x="558" y="100" width="240" height="26" rx="6" fill="#0e1722" stroke="#234"/>
+        <text x="568" y="118"><tspan fill="#9cdcfe" font-weight="700">TVT</tspan>  縦位置インデックス（基準軸）</text>
+        <rect x="558" y="132" width="240" height="26" rx="6" fill="#0e1722" stroke="#234"/>
+        <text x="568" y="150"><tspan fill="#9cdcfe" font-weight="700">GR</tspan>  各TVTでのガンマ線波形</text>
+        <rect x="558" y="164" width="240" height="26" rx="6" fill="#0e1722" stroke="#234"/>
+        <text x="568" y="182"><tspan fill="#cdb4ff" font-weight="700">Geology</tspan>  各TVTの地層ラベル</text>
+      </g>
+
+      <!-- png box -->
+      <rect x="540" y="248" width="430" height="92" rx="12" fill="#161b24" stroke="#3a3340"/>
+      <text x="558" y="276" fill="#d6c1ff" font-size="15" font-weight="700">③ {WELL}.png <tspan font-size="11" fill="#8a93a3">訓練のみ</tspan></text>
+      <text x="558" y="298" fill="#8a93a3" font-size="11.5">坑井経路＋地質断面の可視化画像。</text>
+      <text x="558" y="316" fill="#8a93a3" font-size="11.5">直感づくり用（モデル入力ではない）。</text>
+
+      <!-- relationship arrows -->
+      <path d="M462,180 C500,180 510,150 538,140" fill="none" stroke="#37b24d" stroke-width="2" marker-end="url(#arG)"/>
+      <text x="470" y="150" fill="#8ce0a3" font-size="12" font-weight="700">GR 波形を照合</text>
+      <text x="470" y="166" fill="#6fae84" font-size="10.5">同じ TVT 軸で比べる</text>
+
+      <!-- bottom: the inference chain -->
+      <rect x="30" y="372" width="940" height="120" rx="12" fill="#10141b" stroke="#2b313c"/>
+      <text x="50" y="398" fill="#cdd6e3" font-size="14" font-weight="700">予測の連鎖（これが解き方の本質）</text>
+      <g font-size="13">
+        <rect x="50" y="414" width="150" height="44" rx="8" fill="#11202c" stroke="#2a5e8a"/>
+        <text x="125" y="432" text-anchor="middle" fill="#9cd7ff" font-weight="700">水平坑井 GR</text>
+        <text x="125" y="449" text-anchor="middle" fill="#8a93a3" font-size="11">測れる（評価ゾーンも）</text>
+
+        <rect x="280" y="414" width="170" height="44" rx="8" fill="#11202c" stroke="#2a5e8a"/>
+        <text x="365" y="432" text-anchor="middle" fill="#9cd7ff" font-weight="700">Typewell とマッチ</text>
+        <text x="365" y="449" text-anchor="middle" fill="#8a93a3" font-size="11">波形が一致する位置を探す</text>
+
+        <rect x="530" y="414" width="150" height="44" rx="8" fill="#241310" stroke="#8a4a1f"/>
+        <text x="605" y="432" text-anchor="middle" fill="#ffc299" font-weight="700">TVT が判る</text>
+        <text x="605" y="449" text-anchor="middle" fill="#caa07a" font-size="11">＝提出する値</text>
+
+        <rect x="760" y="414" width="180" height="44" rx="8" fill="#1a1430" stroke="#5a4290"/>
+        <text x="850" y="432" text-anchor="middle" fill="#cdb4ff" font-weight="700">地層・配置が判る</text>
+        <text x="850" y="449" text-anchor="middle" fill="#9c8acb" font-size="11">掘削の意思決定へ</text>
+
+        <path d="M200,436 L278,436" stroke="#7aa2c8" stroke-width="2" marker-end="url(#ar)"/>
+        <path d="M450,436 L528,436" stroke="#7aa2c8" stroke-width="2" marker-end="url(#ar)"/>
+        <path d="M680,436 L758,436" stroke="#7aa2c8" stroke-width="2" marker-end="url(#ar)"/>
+      </g>
+    </svg>
+    <figcaption><b>読み方：</b> ①の <code>GR</code> と ②の <code>GR</code> を同じ <b>TVT 軸</b>で重ねて、波形が合う位置を探す。
+    合った TVT が①の答え。①の <code>TVT_input</code> は「PS点まで答えを先に渡してある」部分で、評価ゾーンだけ NaN（伏せ）になっています。</figcaption>
+  </figure>
+
+  <!-- ================= 1 幾何 ================= -->
+  <h2 id="geom"><span class="n">1</span>坑井の幾何 — <code>MD / X / Y / Z</code> は坑井のどこ？</h2>
+  <p class="lead">水平坑井は「地表からまっすぐ下 → 曲げる（ビルド）→ 横に長く（ラテラル）」という形。
+  4つの座標列は、この坑井の「通った道」を表します。</p>
+
+  <figure>
+    <svg viewBox="0 0 1000 560" role="img" aria-label="坑井の幾何と座標">
+      <defs>
+        <marker id="a2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#cbd3e0"/></marker>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2230"/><stop offset="1" stop-color="#11151c"/></linearGradient>
+      </defs>
+      <rect x="0" y="0" width="1000" height="560" fill="url(#sky)"/>
+
+      <!-- depth axis Z -->
+      <line x1="70" y1="70" x2="70" y2="500" stroke="#3a4150" stroke-width="1.5"/>
+      <text x="40" y="64" fill="#cbd3e0" font-size="12" font-weight="700">浅い</text>
+      <text x="40" y="512" fill="#cbd3e0" font-size="12" font-weight="700">深い</text>
+      <text x="22" y="290" fill="#8a93a3" font-size="12" transform="rotate(-90 22 290)" text-anchor="middle">Z = TVD（海面下の鉛直深度, ft）</text>
+      <line x1="64" y1="500" x2="76" y2="500" stroke="#3a4150"/>
+      <text x="80" y="504" fill="#8a93a3" font-size="10.5">深部</text>
+
+      <!-- ground surface -->
+      <line x1="70" y1="92" x2="940" y2="92" stroke="#5a6472" stroke-width="2"/>
+      <text x="84" y="86" fill="#9aa3b2" font-size="12">地表（リグ）</text>
+      <!-- derrick -->
+      <g stroke="#7c8696" stroke-width="2" fill="none">
+        <path d="M150,92 L160,52 L170,92 M153,80 L167,80 M155,68 L165,68"/>
+      </g>
+
+      <!-- geological layers (dipping bands, rising to the right) -->
+      <!-- each band drawn as a filled path between two parallel dipping lines -->
+      <g opacity="0.92">
+        <path d="M70,300 L940,235 L940,255 L70,320 Z" fill="#e6498022"/>
+        <path d="M70,320 L940,255 L940,278 L70,343 Z" fill="#c2410c26"/>
+        <path d="M70,343 L940,278 L940,300 L70,365 Z" fill="#d4a01726"/>
+        <path d="M70,365 L940,300 L940,325 L70,390 Z" fill="#37b24d2e"/>
+        <path d="M70,390 L940,325 L940,360 L70,425 Z" fill="#22b8cf2e"/>
+        <path d="M70,425 L940,360 L940,395 L70,460 Z" fill="#9775fa2e"/>
+      </g>
+      <!-- formation top lines -->
+      <g stroke-width="1.6" fill="none" opacity="0.95">
+        <line x1="70" y1="300" x2="940" y2="235" stroke="#e64980"/>
+        <line x1="70" y1="320" x2="940" y2="255" stroke="#c2410c"/>
+        <line x1="70" y1="343" x2="940" y2="278" stroke="#d4a017"/>
+        <line x1="70" y1="365" x2="940" y2="300" stroke="#37b24d"/>
+        <line x1="70" y1="390" x2="940" y2="325" stroke="#22b8cf"/>
+        <line x1="70" y1="425" x2="940" y2="360" stroke="#9775fa"/>
+      </g>
+      <g font-size="10.5" font-weight="700">
+        <text x="946" y="238" fill="#e64980">ANCC</text>
+        <text x="946" y="258" fill="#c2410c">ASTNU</text>
+        <text x="946" y="281" fill="#d4a017">ASTNL</text>
+        <text x="946" y="303" fill="#37b24d">EGFDU</text>
+        <text x="946" y="328" fill="#22b8cf">EGFDL</text>
+        <text x="946" y="363" fill="#9775fa">BUDA</text>
+      </g>
+      <text x="700" y="412" fill="#7d8694" font-size="11" font-style="italic">地層は「層ケーキ」状に重なり、ゆるく傾く（dip）</text>
+
+      <!-- the well path: vertical -> build -> lateral, landing in EGFDL band, rising slightly to right -->
+      <!-- known part (green) -->
+      <path id="wellK" d="M160,92 L160,250 C160,330 220,378 300,375" fill="none" stroke="#2f9e44" stroke-width="4.5"/>
+      <!-- lateral known up to PS -->
+      <path d="M300,375 L470,368" fill="none" stroke="#2f9e44" stroke-width="4.5"/>
+      <!-- eval part (orange) -->
+      <path d="M470,368 L900,340" fill="none" stroke="#e8590c" stroke-width="4.5"/>
+
+      <!-- labels for sections -->
+      <text x="172" y="180" fill="#9ad0a8" font-size="11.5">垂直部</text>
+      <text x="225" y="345" fill="#9ad0a8" font-size="11.5">ビルド部（曲げ）</text>
+      <text x="600" y="372" fill="#ffb088" font-size="12" font-weight="700">ラテラル部（横引き）</text>
+
+      <!-- PS point -->
+      <circle cx="470" cy="368" r="7" fill="#fa5252" stroke="#fff" stroke-width="1.5"/>
+      <text x="470" y="345" text-anchor="middle" fill="#ff8787" font-size="12" font-weight="700">PS点</text>
+      <text x="470" y="330" text-anchor="middle" fill="#cf7a7a" font-size="10">（Prediction Start）</text>
+
+      <!-- MD arrow along path -->
+      <path d="M160,118 C150,330 250,398 300,396 L880,360" fill="none" stroke="#cbd3e0" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a2)" opacity=".8"/>
+      <text x="540" y="402" fill="#cbd3e0" font-size="12" font-weight="700">MD = 坑口からの道のり（坑井長, ft）</text>
+
+      <!-- known/eval brackets -->
+      <text x="250" y="470" fill="#8ce0a3" font-size="12">◀ 既知ゾーン（TVT_input あり）</text>
+      <text x="640" y="470" fill="#ffc299" font-size="12">評価ゾーン（TVT_input = NaN, 予測対象）▶</text>
+
+      <!-- XY plan-view inset -->
+      <g>
+        <rect x="700" y="96" width="232" height="120" rx="10" fill="#0d1219" stroke="#2b313c"/>
+        <text x="712" y="114" fill="#9aa3b2" font-size="11" font-weight="700">平面図（真上から見たX–Y）</text>
+        <line x1="720" y1="200" x2="720" y2="124" stroke="#3a4150" marker-end="url(#a2)"/>
+        <line x1="720" y1="200" x2="912" y2="200" stroke="#3a4150" marker-end="url(#a2)"/>
+        <text x="706" y="128" fill="#8a93a3" font-size="9">Y(北)</text>
+        <text x="888" y="213" fill="#8a93a3" font-size="9">X(東)</text>
+        <circle cx="760" cy="188" r="4" fill="#2f9e44"/>
+        <text x="744" y="182" fill="#8ce0a3" font-size="9">坑口</text>
+        <path d="M760,188 L860,150" stroke="#e8590c" stroke-width="3"/>
+        <text x="820" y="178" fill="#ffb088" font-size="9">坑井の進む方位(azimuth)</text>
+      </g>
+    </svg>
+    <div class="legend">
+      <span><i class="sw" style="background:#2f9e44"></i>既知ゾーン（TVT_input あり）</span>
+      <span><i class="sw" style="background:#e8590c"></i>評価ゾーン（予測対象）</span>
+      <span><i class="sw" style="background:#fa5252"></i>PS点（Prediction Start）</span>
+      <span><i class="sw" style="background:#22b8cf"></i>地層トップ（ANCC…BUDA）</span>
+    </div>
+    <figcaption>
+      <b>MD</b>＝坑口から測った道のり（坑井に沿った長さ）。 <b>X, Y</b>＝真上から見た平面位置（東/北, 平面図の通り）。
+      <b>Z</b>＝海面下の鉛直深度（マイナス値, 深いほど小さい）。同じ坑井でも MD は伸び続けるが、ラテラルでは Z はほぼ一定になります。
+    </figcaption>
+  </figure>
+
+  <div class="callout">
+    <b>実データ例（well <span class="mono">f021b650</span>）：</b> 全 5,610 行・1ft ステップ。MD は <span class="num">11,548 → 17,157 ft</span>（坑井長 5,609ft）。
+    X は <span class="num">1,783 ft</span>・Y は <span class="num">4,692 ft</span> 横移動し、Z は <span class="num">−9,407 → −10,264 ft</span>。
+    垂直部は約 685 行、ラテラル部は約 4,543 行。
+  </div>
+
+  <!-- ================= 2 TVT ================= -->
+  <h2 id="tvt"><span class="n">2</span>地層と <code>TVT</code> — <em>これが一番の肝</em></h2>
+  <p class="lead">岩石は「層ケーキ」のように積み重なっています。<b>TVT（True Vertical Thickness）</b>は、その層の中で
+  「上から数えてどの縦位置にいるか」を表す<b>地質的な縦座標</b>。物理的な深さ <code>Z</code> とは別物です。</p>
+
+  <div class="callout key">
+    <b>キモ：</b> <code>TVT</code> は「<b>地層基準</b>の縦位置」、<code>Z</code> は「<b>海面基準</b>の縦位置」。
+    地層が傾いている（dip）と、同じ地層（同じ TVT）でも場所によって Z が違う。
+    だから <b>Z をそのまま使っても TVT は出ない</b> — そこを当てるのがこのコンペです。
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 1000 470" role="img" aria-label="TVTとZの違い">
+      <!-- LEFT: real depth (Z) view -->
+      <text x="40" y="34" fill="#cdd6e3" font-size="14" font-weight="700">A. 物理的な深さ Z（海面基準）で見る</text>
+      <rect x="40" y="46" width="420" height="380" rx="10" fill="#0e1219" stroke="#2b313c"/>
+      <!-- depth ticks -->
+      <g stroke="#222a36"><line x1="100" y1="70" x2="100" y2="410"/></g>
+      <text x="58" y="78" fill="#8a93a3" font-size="10">浅</text>
+      <text x="58" y="408" fill="#8a93a3" font-size="10">深</text>
+      <!-- dipping layers rising to the right -->
+      <g opacity=".9">
+        <path d="M100,250 L440,180 L440,205 L100,275 Z" fill="#37b24d33"/>
+        <path d="M100,275 L440,205 L440,235 L100,305 Z" fill="#22b8cf40"/>
+        <path d="M100,305 L440,235 L440,265 L100,335 Z" fill="#9775fa33"/>
+      </g>
+      <g stroke-width="1.4" fill="none">
+        <line x1="100" y1="275" x2="440" y2="205" stroke="#37b24d"/>
+        <line x1="100" y1="305" x2="440" y2="235" stroke="#22b8cf"/>
+        <line x1="100" y1="335" x2="440" y2="265" stroke="#9775fa"/>
+      </g>
+      <text x="360" y="226" fill="#8fd6e0" font-size="11" font-weight="700">EGFDL層</text>
+      <!-- well rising within the layer -->
+      <path d="M120,300 L430,232" fill="none" stroke="#e8590c" stroke-width="4"/>
+      <circle cx="120" cy="300" r="4" fill="#fff"/>
+      <circle cx="430" cy="232" r="4" fill="#fff"/>
+      <!-- Z annotations -->
+      <line x1="120" y1="300" x2="120" y2="395" stroke="#5a6472" stroke-dasharray="3 3"/>
+      <line x1="430" y1="232" x2="430" y2="395" stroke="#5a6472" stroke-dasharray="3 3"/>
+      <text x="108" y="412" fill="#ffb088" font-size="10">Z=−10238</text>
+      <text x="402" y="412" fill="#ffb088" font-size="10">Z=−10052</text>
+      <text x="150" y="350" fill="#ff8787" font-size="11.5" font-weight="700">ビットは 186 ft も上昇！</text>
+      <text x="150" y="368" fill="#cf7a7a" font-size="10.5">（鉛直に登っている）</text>
+
+      <!-- RIGHT: flattened stratigraphic (TVT) view -->
+      <text x="540" y="34" fill="#cdd6e3" font-size="14" font-weight="700">B. 地層基準 TVT（層を平らに戻して見る）</text>
+      <rect x="540" y="46" width="420" height="380" rx="10" fill="#0e1219" stroke="#2b313c"/>
+      <!-- flattened horizontal layers -->
+      <g opacity=".9">
+        <rect x="600" y="180" width="340" height="55" fill="#37b24d33"/>
+        <rect x="600" y="235" width="340" height="60" fill="#22b8cf40"/>
+        <rect x="600" y="295" width="340" height="55" fill="#9775fa33"/>
+      </g>
+      <line x1="600" y1="235" x2="940" y2="235" stroke="#37b24d" stroke-width="1.4"/>
+      <line x1="600" y1="295" x2="940" y2="295" stroke="#22b8cf" stroke-width="1.4"/>
+      <text x="860" y="230" fill="#8fd6e0" font-size="11" font-weight="700">EGFDL層</text>
+      <!-- well stays flat within layer -->
+      <path d="M620,266 L930,262" fill="none" stroke="#e8590c" stroke-width="4"/>
+      <circle cx="620" cy="266" r="4" fill="#fff"/>
+      <circle cx="930" cy="262" r="4" fill="#fff"/>
+      <text x="600" y="153" fill="#8a93a3" font-size="10.5">TVT 軸 →</text>
+      <line x1="560" y1="180" x2="560" y2="350" stroke="#3a4150" stroke-width="1.5"/>
+      <text x="548" y="178" fill="#8a93a3" font-size="10" transform="rotate(-90 548 178)" text-anchor="end"> </text>
+      <text x="700" y="288" fill="#ffb088" font-size="10">TVT=12123</text>
+      <text x="855" y="284" fill="#ffb088" font-size="10">TVT=12135</text>
+      <text x="650" y="385" fill="#9ad0a8" font-size="11.5" font-weight="700">TVT は 12 ft しか動かない</text>
+      <text x="650" y="402" fill="#7fae8b" font-size="10.5">＝同じ地層に沿って進んでいる証拠</text>
+
+      <!-- center arrow -->
+      <text x="500" y="240" fill="#9aa3b2" font-size="22" text-anchor="middle">≈</text>
+    </svg>
+    <figcaption>
+      <b>同じ区間を2通りに見たもの（実データ well <span class="mono">f021b650</span> の評価ゾーン）。</b>
+      左：海面基準 Z で見るとビットは <span class="num">186 ft</span> も上昇している。右：地層を平らに戻すと TVT は
+      <span class="num">約12 ft</span>しか動かない。<b>坑井が地層に沿って掘られている</b>ため、地質的な縦位置 TVT はほぼ一定。
+      これが「ラテラルでは TVT がほぼ横ばい → 直前値を引き延ばす persistence が強い」理由です。
+    </figcaption>
+  </figure>
+
+  <h3>TVT と Z の関係（実測）</h3>
+  <p>垂直部では <code>TVT + Z ≈ 1818</code>（ほぼ一定）＝ <b>TVT ≈ −Z + 一定</b>。地層が傾いていない基準の場所では深さと縦位置が一致します。
+  ところがラテラルに入ると <code>TVT + Z ≈ 1989</code> に<b>ずれ、ばらつきも増える</b>（std 7→56 ft）。この「ズレ」こそが地層の傾斜・構造の効果で、
+  まさに予測の難しさの源です。</p>
+
+  <table>
+    <tr><th>区間</th><th><code>TVT + Z</code> の平均</th><th>ばらつき(std)</th><th>意味</th></tr>
+    <tr><td>垂直部</td><td class="num">1818 ft</td><td>7 ft</td><td>基準的。Z と TVT がきれいに連動</td></tr>
+    <tr><td>ラテラル部（評価ゾーン）</td><td class="num">1989 ft</td><td>56 ft</td><td>傾斜・構造で datum がずれる＝難所</td></tr>
+  </table>
+
+  <h3>地層トップ <code>ANCC, ASTNU, ASTNL, EGFDU, EGFDL, BUDA</code></h3>
+  <p>これは各地層の「<b>てっぺんの深度</b>」を MD ごとに記録した列（浅い順）。図1の色付き境界線そのものです。
+  傾斜しているので坑井に沿って値が変化します。<span class="t-train" style="padding:1px 7px;border-radius:5px">訓練のみ</span>提供 ── テストには無いので、
+  本番では使えない「答え合わせ用の補助情報」です。</p>
+
+  <!-- ================= 3 GR ================= -->
+  <h2 id="gr"><span class="n">3</span><code>GR</code>（ガンマ線）— 岩石の「指紋」</h2>
+  <p class="lead">GR は岩石が出す自然放射能（単位 API）。岩種ごとに値が違うので、深さに沿った GR の波形が
+  「<b>どの地層にいるか</b>」を示す指紋になります。</p>
+
+  <figure>
+    <svg viewBox="0 0 1000 300" role="img" aria-label="GRと岩種">
+      <rect x="0" y="0" width="1000" height="300" fill="#0e1219"/>
+      <!-- axis -->
+      <line x1="120" y1="40" x2="120" y2="250" stroke="#3a4150"/>
+      <line x1="120" y1="250" x2="900" y2="250" stroke="#3a4150"/>
+      <text x="500" y="282" fill="#8a93a3" font-size="12" text-anchor="middle">深さ / TVT に沿って →</text>
+      <text x="70" y="50" fill="#8a93a3" font-size="11">GR高</text>
+      <text x="70" y="248" fill="#8a93a3" font-size="11">GR低</text>
+      <text x="40" y="150" fill="#8a93a3" font-size="12" transform="rotate(-90 40 150)" text-anchor="middle">GR (API)</text>
+      <!-- GR curve (jagged) -->
+      <polyline fill="none" stroke="#ced4da" stroke-width="1.8" points="120,150 150,110 175,180 200,90 230,70 255,140 285,200 310,210 340,150 370,80 400,60 430,120 460,190 490,205 520,160 550,100 580,75 610,140 640,200 670,215 700,170 730,120 760,95 790,150 820,200 850,185 880,150"/>
+      <!-- shale (high GR) band -->
+      <rect x="175" y="40" width="120" height="210" fill="#9775fa12"/>
+      <rect x="430" y="40" width="120" height="210" fill="#9775fa12"/>
+      <rect x="610" y="40" width="120" height="210" fill="#9775fa12"/>
+      <text x="235" y="60" fill="#b9a3f0" font-size="11" text-anchor="middle" font-weight="700">高GR=泥岩/頁岩</text>
+      <text x="370" y="60" fill="#9ad0a8" font-size="11" text-anchor="middle" font-weight="700">低GR=砂岩/石灰岩</text>
+      <text x="670" y="60" fill="#b9a3f0" font-size="11" text-anchor="middle" font-weight="700">高GR=泥岩</text>
+    </svg>
+    <figcaption>
+      高 GR は泥岩・頁岩（放射性の粘土鉱物が多い）、低 GR は砂岩・石灰岩。坑井が地層を上下すると GR の波形が
+      上下し、その<b>パターンの形</b>が「いま地層のどこか」を指し示します。<b>注意：</b>水平坑井の GR は欠損(NaN)が多く、
+      well によっては 3〜4 割が欠けています（補間・欠損フラグが必要）。
+    </figcaption>
+  </figure>
+
+  <!-- ================= 4 Typewell ================= -->
+  <h2 id="typewell"><span class="n">4</span><code>Typewell</code> と GR マッチング — 正解テンプレートで TVT を当てる</h2>
+  <p class="lead">Typewell は近くで掘られた<b>縦の参照井</b>。地層を縦に貫いているので、
+  「<b>各 TVT で GR がどんな波形か / どの地層か</b>」という完全な対応表（テンプレート）を持っています。
+  しかもこれは評価ゾーンでも<b>常に既知</b>。</p>
+
+  <figure>
+    <svg viewBox="0 0 1000 480" role="img" aria-label="Typewellマッチング">
+      <!-- LEFT: typewell column GR(TVT) + geology -->
+      <text x="40" y="32" fill="#9cd7ff" font-size="14" font-weight="700">Typewell（縦の参照井）＝正解テンプレート</text>
+      <rect x="40" y="44" width="300" height="410" rx="10" fill="#0e1219" stroke="#244468"/>
+      <!-- geology color bands along TVT (vertical axis) -->
+      <g>
+        <rect x="60" y="64" width="40" height="55" fill="#e6498033"/><text x="105" y="96" fill="#e64980" font-size="10" font-weight="700">ANCC</text>
+        <rect x="60" y="119" width="40" height="55" fill="#c2410c33"/><text x="105" y="151" fill="#c2410c" font-size="10" font-weight="700">ASTNU</text>
+        <rect x="60" y="174" width="40" height="55" fill="#d4a01733"/><text x="105" y="206" fill="#d4a017" font-size="10" font-weight="700">ASTNL</text>
+        <rect x="60" y="229" width="40" height="55" fill="#37b24d33"/><text x="105" y="261" fill="#37b24d" font-size="10" font-weight="700">EGFDU</text>
+        <rect x="60" y="284" width="40" height="80" fill="#22b8cf44"/><text x="105" y="328" fill="#22b8cf" font-size="10" font-weight="700">EGFDL</text>
+        <rect x="60" y="364" width="40" height="70" fill="#9775fa33"/><text x="105" y="402" fill="#9775fa" font-size="10" font-weight="700">BUDA</text>
+      </g>
+      <!-- TVT axis labels -->
+      <text x="32" y="70" fill="#8a93a3" font-size="9" text-anchor="end">11788</text>
+      <text x="32" y="290" fill="#8a93a3" font-size="9" text-anchor="end">12083</text>
+      <text x="32" y="368" fill="#8a93a3" font-size="9" text-anchor="end">12227</text>
+      <text x="20" y="250" fill="#8a93a3" font-size="11" transform="rotate(-90 20 250)" text-anchor="middle">TVT (ft) ↓</text>
+      <!-- typewell GR curve along TVT -->
+      <polyline fill="none" stroke="#4dabf7" stroke-width="2"
+        points="200,70 230,95 215,120 250,150 235,180 270,205 240,235 280,265 255,295 295,310 270,335 300,360 265,385 290,410 250,430"/>
+      <text x="160" y="458" fill="#7fb6e6" font-size="11">GR波形（Typewell）</text>
+
+      <!-- arrow -->
+      <defs><marker id="arG2" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#37b24d"/></marker></defs>
+      <g>
+        <path d="M348,250 L430,250" stroke="#37b24d" stroke-width="3" marker-end="url(#arG2)"/>
+        <text x="389" y="240" fill="#8ce0a3" font-size="12" text-anchor="middle" font-weight="700">波形が</text>
+        <text x="389" y="270" fill="#8ce0a3" font-size="12" text-anchor="middle" font-weight="700">合う位置を探す</text>
+      </g>
+
+      <!-- RIGHT: horizontal well GR (unknown TVT) -->
+      <text x="450" y="32" fill="#ffb088" font-size="14" font-weight="700">水平坑井（評価ゾーン）＝TVT が未知</text>
+      <rect x="450" y="44" width="510" height="410" rx="10" fill="#0e1219" stroke="#8a4a1f"/>
+      <line x1="490" y1="70" x2="490" y2="430" stroke="#3a4150"/>
+      <line x1="490" y1="430" x2="930" y2="430" stroke="#3a4150"/>
+      <text x="700" y="458" fill="#8a93a3" font-size="11" text-anchor="middle">MD（坑井に沿って）→</text>
+      <text x="468" y="250" fill="#8a93a3" font-size="11" transform="rotate(-90 468 250)" text-anchor="middle">GR (API)</text>
+      <!-- horizontal GR curve (same wiggle, stretched) -->
+      <polyline fill="none" stroke="#ced4da" stroke-width="1.8"
+        points="490,260 540,250 575,300 610,180 650,330 700,150 745,300 790,200 835,250 880,170 925,260"/>
+      <!-- a matched feature box -->
+      <rect x="630" y="140" width="90" height="200" fill="#e8590c14" stroke="#e8590c55" stroke-dasharray="4 3"/>
+      <text x="675" y="135" fill="#ffb088" font-size="10" text-anchor="middle">この特徴的な谷→山</text>
+      <!-- connector showing it maps to a TVT -->
+      <path d="M300,330 C360,360 560,360 660,340" fill="none" stroke="#e8590c" stroke-width="1.4" stroke-dasharray="4 4" opacity=".8"/>
+      <text x="700" y="380" fill="#ffc299" font-size="12" font-weight="700">→ Typewell の同じ形は TVT≈12100（EGFDL）</text>
+      <text x="700" y="400" fill="#caa07a" font-size="11">＝この地点の TVT が決まる（＝提出値）</text>
+    </svg>
+    <figcaption>
+      <b>核心の方法：</b> 水平坑井の GR 波形を、Typewell の GR(TVT) テンプレートに重ねて「同じ形」が出る TVT を探す。
+      合った TVT がその地点の答え。well <span class="mono">f021b650</span> の Typewell は TVT
+      <span class="num">11,783–12,285</span> をカバーし、<code>Geology</code> ラベルが
+      ANCC→ASTNU→ASTNL→EGFDU→EGFDL→BUDA と TVT の深い順に並びます（＝地層の正解順序）。
+      評価ゾーンの坑井はこのうち <b>EGFDL 層</b>（TVT≈12,123–12,135）に着地しています。
+    </figcaption>
+  </figure>
+
+  <div class="callout warn">
+    <b>現実は甘くない：</b> 既知ゾーンで測った GR 相関の中央値は well 全体で見ると高くない（GR欠損も多い）。
+    GR が大きく動く<b>ビルド区間</b>では相関が出やすい一方、TVT がほぼ一定な<b>ラテラル</b>では波形の手がかりが乏しく、
+    純粋な GR マッチングだけでは精度が頭打ちになりやすい — というのが EDA で得られている知見です。
+  </div>
+
+  <!-- ================= 5 task ================= -->
+  <h2 id="task"><span class="n">5</span>予測タスク — PS点・評価ゾーン・<code>TVT_input</code>・提出</h2>
+  <p class="lead">各坑井には <b>PS点（Prediction Start）</b>があり、そこから先が予測対象（評価ゾーン）。
+  <code>TVT_input</code> は「PS点まで正解を渡し、その先は NaN で伏せた」列です。</p>
+
+  <figure>
+    <svg viewBox="0 0 1000 280" role="img" aria-label="予測タスクの構造">
+      <!-- MD axis as a long bar -->
+      <text x="40" y="40" fill="#cdd6e3" font-size="14" font-weight="700">1本の坑井（行 = MD 1ft刻み, 0始まり index）</text>
+      <!-- known segment -->
+      <rect x="60" y="60" width="340" height="56" rx="8" fill="#13301f" stroke="#2f6e43"/>
+      <text x="230" y="84" text-anchor="middle" fill="#8ce0a3" font-size="13" font-weight="700">既知ゾーン</text>
+      <text x="230" y="104" text-anchor="middle" fill="#6fae84" font-size="11">TVT_input に正解が入っている</text>
+      <!-- eval segment -->
+      <rect x="400" y="60" width="540" height="56" rx="8" fill="#33200f" stroke="#8a4a1f"/>
+      <text x="670" y="84" text-anchor="middle" fill="#ffc299" font-size="13" font-weight="700">評価ゾーン（予測対象）</text>
+      <text x="670" y="104" text-anchor="middle" fill="#caa07a" font-size="11">TVT_input = NaN。ここの TVT を当てて提出</text>
+      <!-- PS marker -->
+      <line x1="400" y1="48" x2="400" y2="128" stroke="#fa5252" stroke-width="2.5"/>
+      <circle cx="400" cy="48" r="6" fill="#fa5252"/>
+      <text x="400" y="146" text-anchor="middle" fill="#ff8787" font-size="12" font-weight="700">PS点</text>
+
+      <!-- always-known features -->
+      <rect x="60" y="170" width="880" height="40" rx="8" fill="#11202c" stroke="#2a5e8a"/>
+      <text x="500" y="194" text-anchor="middle" fill="#9cd7ff" font-size="12.5">
+        <tspan font-weight="700">MD, X, Y, Z, GR</tspan> は全区間で利用可（評価ゾーンも測れる）　＋　Typewell は丸ごと既知
+      </text>
+      <text x="500" y="246" text-anchor="middle" fill="#8a93a3" font-size="12">
+        提出 id = <tspan class="mono" fill="#cdd6e3">{WELL}_{行index}</tspan>　例 <tspan class="mono" fill="#cdd6e3">000d7d20_1442</tspan>　／　評価指標 = 全予測点プールの RMSE
+      </text>
+    </svg>
+    <figcaption>
+      <b>well <span class="mono">f021b650</span> の例：</b> PS点は行 index <span class="num">1,871</span>（MD≈13,419ft）。
+      行 1,871〜5,609 の <span class="num">3,739 点</span>が評価ゾーン。<code>sample_submission.csv</code> の id 集合がそのまま予測対象です。
+    </figcaption>
+  </figure>
+
+  <h3>提出フォーマット</h3>
+  <table>
+    <tr><th>id</th><th>tvt</th></tr>
+    <tr><td class="mono">000d7d20_1442</td><td class="mono">12128.9</td></tr>
+    <tr><td class="mono">000d7d20_1443</td><td class="mono">12129.1</td></tr>
+    <tr><td class="mono">…</td><td class="mono">…</td></tr>
+  </table>
+  <p class="small">RMSE は <code>dTVT = 真のTVT − 予測TVT</code> を全テスト坑井の評価ゾーン全点でプールして計算。
+  評価ゾーンは数千点と長いため誤差が累積しやすく、<b>連続性・平滑性</b>を効かせると有利です。</p>
+
+  <!-- ================= 6 official viz ================= -->
+  <h2 id="official"><span class="n">6</span>公式可視化（実データ <code>.png</code>）の読み方</h2>
+  <p class="lead">訓練データに付属する PNG（例：<code>f021b650.png</code> ＝ 表示名 Well10050 / Typewell20020 / 方位 −247.9°）。
+  ここまでの図解が、この1枚にすべて詰まっています。</p>
+
+  <figure>
+    <img src="assets/official_viz_f021b650.jpg" alt="公式可視化 f021b650">
+    <figcaption>
+      <b>4つのパネル：</b>
+      <span class="chip" style="background:#1f3a22;color:#9ad0a8">左上</span> <b>Gamma Ray Log</b>＝GR vs 坑井長（§3 の指紋）。
+      <span class="chip" style="background:#11202c;color:#9cd7ff">左下</span> <b>Well Path</b>＝鉛直断面の坑井経路（青）と地層トップ6本（§1・§2）。赤丸が PS点。
+      <span class="chip" style="background:#241310;color:#ffc299">中央</span> <b>TVT plot</b>＝GR を TVT 軸に並べ、黒（水平坑井）と赤（Typewell）を重ねたマッチング（§4）。
+      <span class="chip" style="background:#241310;color:#ffc299">右</span> その<b>評価ゾーン拡大（last 200ft）</b>。横の破線が地層境界の TVT です。
+    </figcaption>
+  </figure>
+
+  <!-- ================= 7 table ================= -->
+  <h2 id="table"><span class="n">7</span>全変数 早見表 — どの列が図のどこか</h2>
+
+  <h3>① <code>{WELL}__horizontal_well.csv</code></h3>
+  <table>
+    <tr><th>列</th><th>意味</th><th>図のどこ</th><th>提供範囲</th></tr>
+    <tr><td><code>MD</code></td><td>Measured Depth＝坑口からの道のり（坑井長, ft）</td><td>§1 経路に沿った距離・行の順序</td><td><span class="tag t-both">訓練+テスト</span></td></tr>
+    <tr><td><code>X</code></td><td>Easting（東西の平面座標, ft）</td><td>§1 平面図の横位置</td><td><span class="tag t-both">訓練+テスト</span></td></tr>
+    <tr><td><code>Y</code></td><td>Northing（南北の平面座標, ft）</td><td>§1 平面図の縦位置</td><td><span class="tag t-both">訓練+テスト</span></td></tr>
+    <tr><td><code>Z</code></td><td>True Vertical Depth＝海面下の鉛直深度（負値, ft）</td><td>§1 左の深度軸／§2-A</td><td><span class="tag t-both">訓練+テスト</span></td></tr>
+    <tr><td><code>GR</code></td><td>Gamma Ray（自然放射能, API）。岩石の指紋。NaN 多い</td><td>§3 の波形／公式図 左上</td><td><span class="tag t-both">訓練+テスト</span></td></tr>
+    <tr><td><code>ANCC, ASTNU, ASTNL,<br>EGFDU, EGFDL, BUDA</code></td><td>各地層トップの深度（MDごと, 浅い順）</td><td>§1 の色付き境界線</td><td><span class="tag t-train">訓練のみ</span></td></tr>
+    <tr><td><code>TVT_input</code></td><td>TVT のコピー（特徴量）。<b>評価ゾーンは NaN</b></td><td>§5 緑＝既知 / 橙＝NaN</td><td><span class="tag t-both">訓練+テスト</span></td></tr>
+    <tr><td><code>TVT</code> ★</td><td><b>目的変数</b>＝地質的な縦位置（True Vertical Thickness, ft）</td><td>§2 の TVT 軸／§4 で当てる値</td><td><span class="tag t-train">訓練のみ（テストは伏せ）</span></td></tr>
+  </table>
+  <p class="small">※ テストの horizontal_well.csv は列が少なく、<code>MD, X, Y, Z, GR, TVT_input</code> のみ。地層トップ6列と生 <code>TVT</code> はありません。</p>
+
+  <h3>② <code>{WELL}__typewell.csv</code>（常に全区間既知）</h3>
+  <table>
+    <tr><th>列</th><th>意味</th><th>図のどこ</th></tr>
+    <tr><td><code>TVT</code></td><td>縦位置インデックス（水平坑井の TVT と同じ基準軸）</td><td>§4 左の縦軸</td></tr>
+    <tr><td><code>GR</code></td><td>各 TVT での GR 波形（マッチングの照合先）</td><td>§4 左の青い曲線</td></tr>
+    <tr><td><code>Geology</code></td><td>地層ラベル（ANCC, BUDA 等。空欄行も多い）</td><td>§4 左の色帯</td></tr>
+  </table>
+
+  <h3>③ <code>{WELL}.png</code></h3>
+  <p>坑井経路＋地質断面＋GRマッチングの可視化画像（§6）。<b>訓練のみ</b>・直感づくり用で、モデルの入力ではありません。</p>
+
+  <div class="callout key" style="margin-top:30px">
+    <b>まとめ（関係性の鎖）：</b>
+    測れる <code>GR</code>（水平坑井） → Typewell の <code>GR(TVT)</code> と照合 → その地点の <code>TVT</code> が決まる →
+    Typewell の <code>Geology(TVT)</code> から地層が判る。
+    <code>TVT_input</code> は PS点まで <code>TVT</code> を先渡ししたもので、評価ゾーン（NaN）の <code>TVT</code> を予測して提出します。
+    地層が傾くため <code>TVT ≠ −Z</code> がコンペの難しさの核心、ラテラルでは <code>TVT</code> がほぼ一定なので
+    直前値の引き延ばし（persistence）が強いベースラインになります。
+  </div>
+
+  <footer>
+    ROGII – Wellbore Geology Prediction ｜ データ関係 図解（<span class="mono">docs/data_relationships.html</span>）<br>
+    出典: <span class="mono">docs/data.md, overview.md, competition_summary.md</span> ＋ 実データ(<span class="mono">input/train</span>)の集計 ＋ 公式可視化 <span class="mono">f021b650.png</span>
+  </footer>
+
+</div>
+</body>
+</html>
