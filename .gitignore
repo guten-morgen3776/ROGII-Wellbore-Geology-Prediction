@@ -1,2 +1,6 @@
 # コンペのデータセット
 input/
+
+# ビジュアライザのインデックスキャッシュ(再生成可)
+viz/.cache/
+viz_offset/.cache/

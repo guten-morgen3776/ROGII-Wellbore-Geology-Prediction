@@ -28,6 +28,7 @@
 
 - `input/` … コンペデータ（`train/`, `test/`, `sample_submission.csv` 等）
 - `docs/` … コンペ概要・まとめ資料
+  - `docs/cv_lb_scores.md` … **ローカルCV↔public LB 対応表**（提出したら1行追記する）
 - `EXP/` … 実験フォルダ（下記ルール）
 
 ## EXP フォルダの運用ルール
