@@ -1,0 +1,28 @@
+[exp006] load cached /Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp006/features.parquet
+
+坑井=773  rows=630988  flat(=ΔTVT0) pooled=15.9056  honest坑井rows=286471
+
+==============================================================================
+ablation         #feat  OOF pooled honest(nbr≥960)
+==============================================================================
+A0_cheap            18     15.4372          16.8186   (22s)
+A1_nb_thin          30     12.1626          13.7786   (30s)
+A1_nb_rich          50     12.2020          13.9556   (28s)
+A1_nb_full          58     12.0794          13.8276   (44s)
+A2_cloud            26     11.9765          13.2435   (18s)
+A3_cloud_dense      30     11.3308          12.6816   (15s)
+A4_rich_all         58     11.2451          12.4892   (28s)
+A4_full_all         66     11.2646          12.5032   (48s)
+
+[saved] /Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp006/results.csv
+
+[解釈] 公平な基準 = A1_nb_rich(忠実な NB FormationPlaneKNN フルブロック)
+  A1_nb_thin (簡略版, 参考)        = 12.1626
+  A1_nb_rich (★公平基準)           = 12.2020  (honest 13.9556)
+  A2_cloud   (点群平面のみ)         = 11.9765  (vs rich -0.2256)
+  A3_cloud_dense (median→点群置換)  = 11.3308  (vs rich -0.8712)
+  A4_rich_all (★cloud を上積み)     = 11.2451  (vs rich -0.9569, honest -1.4664)
+
+  [保守基準] A1_nb_full(最強NB流, 結合予測子付き) = 12.0794 (honest 13.8276)
+            A4_full_all (cloud 上積み)          = 11.2646  (vs full -0.8148, honest -1.3244)
+  → cloud 利得は『忠実基準で ~−0.96 / 保守基準で ~−0.6』のレンジ。周辺坑井ではさらに大。
