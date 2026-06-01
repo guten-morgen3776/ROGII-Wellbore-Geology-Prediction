@@ -37,9 +37,11 @@
 | flat persistence | 15.91 | 15.88 | −0.03 | **≈一致**。坑井固有のwanderで誤差が安定転移 |
 | offset spatial | 12.29 | 14.42 | **+2.13** | **CV楽観**(近傍利得が in-sample で膨張、test エッジで外挿失敗) |
 | DWT cloud-plane | 9.98 | 9.59 | −0.39 | LBやや良(public易+GBDT坑井内完結)。「LB≒CV改善の半分」 |
-| **PF (本稿)** | **11.08** | **9.15** | **−1.93** | **LB大幅楽観**。重テール×小標本の sampling 効果 |
+| **PF ungated (exp011)** | **11.08** | **9.15** | **−1.93** | **LB大幅楽観**。重テール×小標本の sampling 効果 |
+| **PF + global縮小 (exp012)** | **10.57** | **8.942** | **−1.63** | 同上(ゲートはtail縮めず)。LB=52井draw**26%ile**(exp011の21%ileと整合) |
 
 → **3手法で CV↔LB の関係が全く違う**。PF は最大の負ギャップで、機序は spatial(CV楽観)とも逆。
+**exp012(8.942)は2点目の確証**: 縮小でCV/LB両改善するが重テール楽観の構造は不変、LBは再び ~25%ile の favorable draw。
 
 ---
 
@@ -117,6 +119,9 @@ full 773 CV               11.08
   honest CV **11.08**。private(~148井)は **~10.5–11** へ回帰する公算大(§2.2 bootstrap median 10.97 / [9.18,12.99])。
 - **PF は本線 cloud-plane(CV 9.98)に standalone では劣る**(11.08)。9.15 を見て「PFが最強」と判断するのは
   典型的な小標本トラップ。提出最良は依然 cloud-plane。
+- ★**最終提出を public LB で選ぶな(実測確定)**: gated PF(exp012)は **public LB 8.942 で cloud-plane 9.587 に勝つ**が、
+  これは重テール×52井の楽観。well-bootstrap の **private(~148井)予測: gated PF median 10.42 [8.71,12.46] / cloud-plane ~9.8**
+  → **private では cloud-plane が勝つ公算**。public 順位は逆転の罠。**773 CV + private bootstrap で選ぶ**こと。
 - **PF の使い道はアンサンブル多様性のみ**(GBDTと直交の逐次状態空間)。混ぜるなら裾(壊滅井)を縮める前処理
   (exp012 の global縮小 11.08→10.57、または信頼度に依らない頑健化)とセットで。
 - 一般則として: **重テール手法は「per-well RMSE 中央値 ≪ pooled」を確認したら、LB(小標本)を絶対指標にしない**。

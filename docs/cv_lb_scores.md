@@ -10,8 +10,15 @@
 | 公開NB | 9-251 dwt-based(LGB×3+CB×3+hill+後処理) | 10.4046 | **9.8** | **−0.60** | 強NB。LB<CV(public52坑井が易しめ) |
 | exp007 | 公開NB + 点群平面(cloudplane) | 9.9754 | **9.587** | **−0.39** | **CV −0.43 → LB −0.21 ≈ 半分**。点群平面が実LBでも改善 |
 | exp011 | PF物理モデルNB(本番=PF-only) | **11.0791** | **9.15** | **−1.93** | ★最大の負ギャップ。**重テール手法**でLBが楽観。9.15は52井drawの~21%ile=favorable draw(過信禁物)。private 148井は ~10.5-11 へ回帰見込み。詳細 [pf_cv_lb_gap_analysis.md](pf_cv_lb_gap_analysis.md) |
+| exp012 | PF + global縮小 c=0.78(PF自信過剰補正) | **10.5688** | **8.942** | **−1.63** | ゲートでCV/LB両改善(11.08→10.57, 9.15→8.94)。だが**重テール楽観は継続**:LB=52井draw**26%ile**。private予測 **~10.4** [8.7,12.5]。⚠**public では cloud-plane(9.587)に勝つが privateで逆転の罠**(下記★) |
 
 > private LB(残り74% ≈ 148坑井)は最終提出後に判明。
+
+> ★**最終提出を public LB で選ぶな(重テール手法の罠, 2026-06-02 実測確定)**: gated PF(exp012)は public LB **8.942**
+> で cloud-plane(9.587)に勝つが、これは **PF が重テール(壊滅井が pooled 支配)で 52井小標本だと楽観に出る**ため
+> ([pf_cv_lb_gap_analysis.md](pf_cv_lb_gap_analysis.md))。well-bootstrap で **private ~148井の予測: gated PF ~10.4 / cloud-plane ~9.8**
+> → **private では cloud-plane が勝つ公算**。public LB の順位は信用せず、**773 honest CV** と private bootstrap で選ぶ。
+> per-well RMSE 中央値 ≪ pooled なら(重テール)その手法の小標本LBは絶対指標にしない。
 
 ## 公開NB(9-251 dwt-based)系の CV↔LB 関係 ★重要(2点で実測確定)
 
