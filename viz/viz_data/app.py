@@ -2,7 +2,7 @@
 ROGII - Wellbore Geology Prediction : インタラクティブ・ビジュアライザ
 
 起動:
-    streamlit run viz/app.py
+    streamlit run viz/viz_data/app.py
 (リポジトリ直下から実行。input/ を自動参照する)
 
 タブ構成:
@@ -21,6 +21,10 @@ import plotly.graph_objects as go
 import streamlit as st
 from plotly.subplots import make_subplots
 
+# 同フォルダの wellbore_data を確実に import できるよう、自分のディレクトリを path に追加
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import wellbore_data as wd
 
 st.set_page_config(page_title="ROGII Wellbore Visualizer", layout="wide")

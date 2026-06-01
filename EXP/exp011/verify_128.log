@@ -1,0 +1,13 @@
+INPUT_DIR=/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/input
+INPUT_DIR=/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/input  N_SEEDS=128
+
+==================== MODE: normal (visible→physical) ====================
+[identity min-vs-full] rows=14151  max|Δ|=0.000e+00  #rows_differ=0  exact_equal=True
+  pooled RMSE vs true TVT : min=0.005251  full=0.005251   (physical leak path ~0)
+
+==================== MODE: hidden (force PF engine) ====================
+[identity min-vs-full] rows=14151  max|Δ|=0.000e+00  #rows_differ=0  exact_equal=True
+  pooled RMSE vs true TVT : min=4.744942  full=4.744942   (PF engine (real-test相当))
+
+==================================================
+VERDICT: IDENTICAL ✅ (beam除去は予測に影響なし)

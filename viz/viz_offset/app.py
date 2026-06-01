@@ -9,7 +9,7 @@ exp004(EXP/exp004/exp004_offset_spatial.py)が 1 坑井について
 地層統合 → 後処理** の順に 1 ステップずつ可視化する教育用アプリ。
 
 起動:
-    streamlit run viz_offset/app.py
+    streamlit run viz/viz_offset/app.py
 (リポジトリ直下から。input/ を自動参照。初回のみ train 全坑井で reference を構築しキャッシュ)
 
 計算は offset_engine.predict_well_traced() が exp004 を忠実再現して返す trace を描くだけ。
@@ -24,6 +24,10 @@ import plotly.graph_objects as go
 import streamlit as st
 from plotly.subplots import make_subplots
 
+# 同フォルダの offset_engine を確実に import できるよう、自分のディレクトリを path に追加
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import offset_engine as oe
 
 warnings.filterwarnings("ignore")

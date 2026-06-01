@@ -31,9 +31,9 @@ import numpy as np
 import pandas as pd
 
 # -----------------------------------------------------------------------------
-# パス(viz_offset/ -> プロジェクトルート)
+# パス(viz/viz_offset/ -> プロジェクトルート)
 # -----------------------------------------------------------------------------
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 INPUT = ROOT / "input"
 CACHE = Path(__file__).resolve().parent / ".cache"
 CACHE.mkdir(parents=True, exist_ok=True)

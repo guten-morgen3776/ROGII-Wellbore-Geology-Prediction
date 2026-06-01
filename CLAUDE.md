@@ -48,3 +48,6 @@ EXP/
 
 - 1施策 = 1フォルダ。番号は連番で増やす。
 - 各 exp フォルダには考察・結果を記した `README.md` を置く。
+
+## ローカルに存在する/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/input/testについて
+これはあくまで提出確認用のsampleです　従ってコレはtestの一部でもなければtestの分布推定などに使うことはできません　

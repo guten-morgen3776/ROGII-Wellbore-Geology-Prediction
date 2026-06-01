@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]   # viz/viz_data/ -> リポジトリルート
 INPUT = ROOT / "input"
 CACHE = Path(__file__).resolve().parent / ".cache"
 CACHE.mkdir(parents=True, exist_ok=True)

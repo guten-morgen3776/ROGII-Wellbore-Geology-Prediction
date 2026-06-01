@@ -8,7 +8,7 @@ Streamlit ビジュアライザ。公式可視化(`docs/assets/official_viz_*.jp
 
 ```bash
 # リポジトリ直下から
-streamlit run viz/app.py
+streamlit run viz/viz_data/app.py
 ```
 
 ブラウザが開いたら、サイドバーで **split**(train/test)と **坑井(well)** を選ぶ。

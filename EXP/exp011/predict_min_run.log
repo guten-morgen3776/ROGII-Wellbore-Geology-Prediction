@@ -1,0 +1,21 @@
+INPUT_DIR=/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/input
+Processing 000d7d20...
+  Physical model OK
+  PF 128-seed lik-ensemble OK
+  Added 3836 rows
+Processing 00bbac68...
+  Physical model OK
+  PF 128-seed lik-ensemble OK
+  Added 6014 rows
+Processing 00e12e8b...
+  Physical model OK
+  PF 128-seed lik-ensemble OK
+  Added 4301 rows
+
+Done: 14151 rows
+              id           tvt
+0  000d7d20_1442  11747.378624
+1  000d7d20_1443  11747.388624
+2  000d7d20_1444  11747.398624
+3  000d7d20_1445  11747.408624
+4  000d7d20_1446  11747.418624

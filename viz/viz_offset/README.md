@@ -15,7 +15,7 @@ TVT = -Z + form_f(X,Y) + b_f
 
 ```bash
 # リポジトリ直下から
-streamlit run viz_offset/app.py
+streamlit run viz/viz_offset/app.py
 ```
 
 サイドバーで **対象坑井**(既定 `0a57a29c`)と **K / BLEND_L / DRIFT_CAP**(exp004 のハイパラ)を選ぶ。

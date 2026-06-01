@@ -117,25 +117,44 @@ group size 42 : edge density 1.00 ( 861/ 861)
 | `00bbac68` | #2 | 41 | train に出現済み |
 | `00e12e8b` | #19 | 14 | train に出現済み |
 
-- 公開 test 3 件の typewell ファイルは、**同 ID の train ファイルとバイト一致**。配布 test は train の部分集合サンプル(再提出で隠しテストに差し替わる、[data_relationships.md](data_relationships.md) §1 と整合)。
+- 公開 test 3 件の typewell ファイルは、**同 ID の train ファイルとバイト一致**。
+- ⚠️ **ただしこの 3 件はあくまで提出確認用 sample** であり、隠し test の一部でも分布の代表でもない(`CLAUDE.md` / [rogii-exp010-edge-extrap] と整合)。**「だから隠し test の型井も train にある」とは言えない**。隠し test に新規型井/新規フィールドが混じる可能性は未知。
 
 ---
 
-## 7. モデリングへの含意(重要)
+## 7. モデリングへの含意(実証済み)
 
-- **ランダム CV は激しくリークする**。同一型井が train/val 両側に入り、しかも型井の空間構造が予測の主役([rogii-key-lever-offset-well] の知見)。つまり「答えを見ながら検証」している状態。これは `exp005` の **「spatial CV は楽観(honest 帯 12.4〜13.3)」の正体の一部**。
-- **対策**: `typewell_group` を group key にした **GroupKFold で honest CV** を組む。
-- **成果物**: `EDA/typewell_groups.csv` … 列 `case, split, typewell_group`(776 行)。そのまま GroupKFold の groups に使える。
+公開NB / exp007 は既に `GroupKFold(groups=well)`(well 単位)を使っている。これが型井重複に対してリークするかを**実測**した(exp008 特徴量で同一 LightGBM, grouping だけ変更。詳細 [`EXP/exp008/cv_grouping_results.md`](../EXP/exp008/cv_grouping_results.md))。
+
+**(a) well 単位 GroupKFold は型井を分離していない**:各 fold の val 型井グループの **88〜100% が train fold にも存在**(straddle)。同一型井が train/val をまたぐ。
+
+**(b) だが実測リークは小さい**:
+
+| CV方式 | pooled OOF RMSE | honest(nbr≥960, 周辺井) |
+|---|---|---|
+| well 単位(現NB) | 10.4567 | 12.1373 |
+| 型井group 単位(フィールド分離) | 10.7470 | 12.2974 |
+| **リーク (差)** | **+0.29 ft** | **+0.16 ft** |
+
+理由: 特徴の多くがローカル(自井 GR↔自型井マッチ, 自井 X/Y/Z)で、**型井は共有入力**。さらに型井グループは地理的に散在(同型井井間 中央値 14,000ft)するため、group-holdout しても**地理近傍は他グループから残り** cloud 平面特徴がほぼ劣化しない(→ 地理クラスタ holdout の過補正 20.28 とは別物)。
+
+**(c) よって**:
+
+- CV の楽観性の**支配要因は型井リークではなく、(i) 地理的周辺性**(`exp005` 自然 nbr honest 帯 **12.4〜13.3**)**と (ii) 小標本 LB 分散**。型井リークは +0.29ft の二次要因。
+- ただし **+0.29 は cloud 平面の利得(−0.37)とほぼ同オーダー**。well-OOF だけでモデル選択/後処理を詰めると、隠し test に**新規型井/新規フィールド**が混じる場合(§6 の通り未知)に判断を誤り得る。
+- **推奨**: 主指標は well-OOF のままでよいが、**型井group OOF(保守側)を併記監視**する。`EDA/typewell_groups.csv`(列 `case, split, typewell_group`)をそのまま groups に使える:
 
 ```python
 import pandas as pd
 from sklearn.model_selection import GroupKFold
 
-g = pd.read_csv("EDA/typewell_groups.csv")          # case, split, typewell_group
-groups = g.set_index("case").loc[train_cases, "typewell_group"].values
-for tr, va in GroupKFold(n_splits=5).split(X, y, groups=groups):
-    ...   # 同じ型井が train/val をまたがない = honest CV
+g = pd.read_csv("EDA/typewell_groups.csv")                 # case, split, typewell_group
+tw = train_df['well'].map(g.set_index('case').typewell_group)
+for tr, va in GroupKFold(n_splits=5).split(X, y, groups=tw):
+    ...   # 同じ型井が train/val をまたがない = フィールド分離の保守的な物差し
 ```
+
+> 注: 上記実測は**モデル学習段**のリーク。`features.pkl` の cloud/nbr 特徴は全 773 井で global 計算(=test 時と同じ)に固定。型井井が地理散在のため feature 段リークは小さいと推定するが、厳密には fold ごと特徴再計算が要る(未実施)。
 
 ---
 
