@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
@@ -142,11 +143,25 @@ with tab_ov:
 
 # ================================================================ PFタブ
 with tab_pf:
-    st.subheader("パーティクルフィルタを一言で")
-    st.markdown(
-        "**たくさんの「TVT位置の候補(粒子)」をばら撒き → 各候補で『そのTVTなら Typewell の GR はこの値のはず』"
-        "を実測GRと比べ、合う候補を重く・合わない候補を軽く(尤度) → 偏ったら良い候補を複製(リサンプル) → "
-        "重み付き平均が予測。**これを評価ゾーンの1点ずつ前進しながら繰り返す。")
+    st.subheader("パーティクルフィルタ(PF)を直感で")
+    st.markdown("""
+**たとえ話:濃霧の中の坑道。** あなたは坑井の先端にいるが、自分の地質的な高さ **TVT** が分からない。
+手元にあるのは **GR センサー(今の岩石の自然放射線量)** だけ。一方
+**Typewell(縦の参照井)= 地図** には「**どの TVT なら GR はいくつか**」が記録されている。
+
+PF は「**自分の TVT はここかも**」という候補(=**粒子**)を何百個も持ち、**観測 GR と地図を照合**して
+つじつまの合う候補を信じる。これを評価ゾーンの **1ft ずつ前進しながら**更新していく。
+""")
+    st.markdown("##### 🔁 各点で繰り返す 4 ステップ")
+    st.markdown("""
+| ステップ | やること | 直感 |
+|---|---|---|
+| **① 予測(動く)** | 各粒子を**直近の傾き(慣性)で前へ**少し動かす + ゆらぎ | 地層は急に飛ばない=滑らかに続く前提 |
+| **② 照合(GR)** | 各粒子の TVT で**地図を引いた期待 GR** を **観測 GR** と比べる | 「その高さなら GR はこのはず」、合ってる? |
+| **③ 重み付け(尤度)** | 観測 GR に近い粒子ほど**重く**、遠いほど**軽く** | ありえる候補を信じ、ありえない候補を捨てる |
+| **④ 推定 / 再生成** | **重み付き平均**が予測。群れが痩せたら良い粒子を複製(リサンプル) | みんなの総意。崩れた群れを作り直す |
+""")
+    st.caption("以下、まず①〜④を通した『全体像(帯)』、次に1点を『完全分解』して②③を数値で確かめる。")
     res = cached_pf(wid, n_particles, seed)
     pers = pf.persistence_pred(hw)[hw["TVT_input"].isna().values]
     md = res["ev_md"]; true = res["tvt_true"]
@@ -187,60 +202,96 @@ with tab_pf:
         a, b = st.columns(2)
         a.metric("この seed の PF RMSE", f"{pf.rmse(res['pred'], true):.2f} ft")
         b.metric("persistence RMSE", f"{pf.rmse(pers, true):.2f} ft")
+    st.caption("読み方:**帯=粒子のばらつき(不確かさ)**。GRがよく効くと帯は細く、効かないと太る。"
+               "赤線(PF予測)は①の慣性で**直近の傾き(dip)を外挿**しつつ、②③のGR照合で軌道修正する。"
+               "灰破線の persistence(横引き)は dip を取り逃すが、PFは追えているのが分かる。")
 
-    # --- ステップ拡大:GR照合の瞬間
-    st.markdown("#### ② 1ステップを拡大:なぜその TVT に粒子が集まるのか")
-    st.caption("スライダーで評価ゾーンの位置を動かす。粒子は「自分のTVT位置なら Typewell GR はこの値」"
-               "という点に乗る。観測GR(縦の橙線)に近い粒子ほど重く(濃く)なる。")
+    # --- ② 1ステップを完全分解(②③④の中身)
+    st.markdown("#### ② 1ステップを完全分解:なぜその TVT に粒子が集まるのか")
+    st.caption("スライダーで評価ゾーン内の位置を選ぶ。下の【左】【右】【表】はすべて『同じ1点』を別角度で見たもの。")
     snaps = res["snaps"]
     si = st.slider("評価ゾーン内の位置(スナップショット)", 0, len(snaps) - 1, len(snaps) // 3)
     snp = snaps[si]
     tw_tvt, tw_gr, gs = res["tw_tvt"], res["tw_gr"], res["gs"]
-    parts = snp["tvt_particles"]; wts = snp["weight"]
-    gr_part = np.interp(parts, tw_tvt, tw_gr)          # 各粒子の期待GR
-    lo, hi = np.percentile(parts, 1) - 30, np.percentile(parts, 99) + 30
+    parts = snp["tvt_particles"]
+    gr_part = np.interp(parts, tw_tvt, tw_gr)                        # 各粒子の期待GR(地図引き)
+    lk = np.exp(-0.5 * np.minimum(((snp["gr_obs"] - gr_part) / gs) ** 2, 600.0))   # GR一致度=尤度(0〜1)
+    lo, hi = np.percentile(parts, 1) - 25, np.percentile(parts, 99) + 25
     msk = (tw_tvt >= lo) & (tw_tvt <= hi)
+    twt_w, twg_w = tw_tvt[msk], tw_gr[msk]
+    # 観測GR と地図カーブが交わる TVT(= GR 的に「ありえる高さ」候補)
+    dgr = twg_w - snp["gr_obs"]
+    cross = []
+    for i in np.where(np.diff(np.sign(dgr)) != 0)[0]:
+        g0, g1 = dgr[i], dgr[i + 1]
+        if g1 != g0:
+            cross.append(twt_w[i] + (-g0) * (twt_w[i + 1] - twt_w[i]) / (g1 - g0))
+    cross = sorted(cross, key=lambda t: abs(t - snp["pred"]))[:5]   # 予測に近い候補だけ表示
 
-    colL, colR = st.columns([3, 2])
+    colL, colR = st.columns(2)
     with colL:
+        st.markdown("**【左】GR照合(②③)** — 地図と観測GRの交点(緑点線)=ありえる高さ。粒子は濃いほどGR一致。"
+                    "GRは多義的で候補が複数出るが、**どれを選ぶかは①の慣性(直前の高さの続き)が決める**")
         f2 = go.Figure()
-        # Typewell GR カーブ(地図)
-        f2.add_trace(go.Scatter(x=tw_gr[msk], y=tw_tvt[msk], mode="lines",
-                                name="Typewell GR(地図)", line=dict(color=C_TW, width=2)))
-        # 観測GRの縦線 ± 尤度の幅
+        f2.add_trace(go.Scatter(x=twg_w, y=twt_w, mode="lines",
+                                name="Typewell GR=地図", line=dict(color=C_TW, width=2)))
         f2.add_vrect(x0=snp["gr_obs"] - gs, x1=snp["gr_obs"] + gs,
-                     fillcolor="rgba(226,35,26,0.08)", line_width=0)
+                     fillcolor="rgba(226,35,26,0.07)", line_width=0)
         f2.add_vline(x=snp["gr_obs"], line=dict(color=C_PRED, dash="dash"),
                      annotation_text="観測GR", annotation_position="top")
-        # 粒子(期待GR, TVT)を重みで濃淡
-        f2.add_trace(go.Scatter(x=gr_part, y=parts, mode="markers", name="粒子",
-                                marker=dict(size=7, color=wts, colorscale="Blues",
-                                            cmin=0, line=dict(width=0.3, color="#3b6"))))
+        for tc in cross:
+            f2.add_hline(y=tc, line=dict(color="#2a9d8f", width=1, dash="dot"))
+        f2.add_trace(go.Scatter(x=gr_part, y=parts, mode="markers", name="粒子(濃い=GR一致)",
+                                marker=dict(size=7, color=lk, colorscale="Blues", cmin=0, cmax=1,
+                                            line=dict(width=0.3, color="#36a"))))
         if snp["tvt_true"] is not None:
             f2.add_hline(y=snp["tvt_true"], line=dict(color=C_TRUE, dash="dot"),
                          annotation_text="真のTVT", annotation_position="right")
         f2.add_hline(y=snp["pred"], line=dict(color=C_PRED),
                      annotation_text="PF予測", annotation_position="left")
-        f2.update_layout(height=440, xaxis_title="GR(API)", yaxis_title="TVT(ft)",
-                         legend=dict(orientation="h", y=1.12), margin=dict(t=30, b=40))
+        f2.update_layout(height=430, xaxis_title="GR(API)", yaxis_title="TVT(ft)",
+                         yaxis_range=[lo, hi], legend=dict(orientation="h", y=1.14),
+                         margin=dict(t=30, b=40))
         st.plotly_chart(f2, width="stretch")
     with colR:
-        st.markdown(f"""
-**MD = {snp['md']:.0f} ft 地点**
-
-- 観測GR = **{snp['gr_obs']:.1f}**（補間後）
-- 予測位置の期待GR = **{snp['gr_exp']:.1f}**
-- 有効粒子数 n_eff = **{snp['neff']:.0f}** / {n_particles}
-- リサンプリング: **{'起きた🔁' if snp['resampled'] else '無し'}**
-
-読み方:
-1. Typewell GR(橙)は「TVTごとに GR はこの値」という地図。
-2. 各粒子は自分のTVTで地図を引いた**期待GR**の位置に乗る。
-3. 観測GR(赤縦線)に近い粒子＝高尤度＝**濃い青**。
-4. 濃い粒子の集まる TVT に**予測(赤線)**が寄る。
-""")
+        st.markdown("**【右】高さの確からしさ(④)** — GR照合後の粒子分布。予測=この山の重み付き平均")
+        edges = np.linspace(lo, hi, 41)
+        centers = 0.5 * (edges[:-1] + edges[1:])
+        wsum, _ = np.histogram(parts, bins=edges, weights=lk)
+        fh = go.Figure(go.Bar(y=centers, x=wsum, orientation="h", marker_color=C_PART))
         if snp["tvt_true"] is not None:
-            st.metric("この点の予測誤差", f"{abs(snp['pred']-snp['tvt_true']):.1f} ft")
+            fh.add_hline(y=snp["tvt_true"], line=dict(color=C_TRUE, dash="dot"),
+                         annotation_text="真", annotation_position="right")
+        fh.add_hline(y=snp["pred"], line=dict(color=C_PRED),
+                     annotation_text="予測", annotation_position="left")
+        fh.update_layout(height=430, xaxis_title="重み(尤度)の合計", yaxis_title="TVT(ft)",
+                         yaxis_range=[lo, hi], showlegend=False, margin=dict(t=30, b=40))
+        st.plotly_chart(fh, width="stretch")
+
+    # 【表】具体的な数値で「GRが近い→尤度大→重い」を確認
+    st.markdown(f"**【表】粒子を高さ順に8つ抜粋** — この点の **観測GR = {snp['gr_obs']:.1f}**。"
+                "ズレ ΔGR が小さい粒子ほど尤度・重みが大きいのが分かる:")
+    order_t = np.argsort(parts)
+    pick = order_t[np.linspace(0, len(parts) - 1, 8).astype(int)]
+    lk_n = lk / lk.sum()
+    tbl = pd.DataFrame({
+        "粒子TVT(ft)": np.round(parts[pick], 1),
+        "地図の期待GR": np.round(gr_part[pick], 1),
+        "ΔGR=|観測−期待|": np.round(np.abs(snp["gr_obs"] - gr_part[pick]), 1),
+        "尤度(0〜1)": np.round(lk[pick], 3),
+        "重み(全粒子中)%": np.round(lk_n[pick] * 100, 2),
+    })
+    st.dataframe(tbl, width="stretch", hide_index=True)
+
+    m1, m2, m3 = st.columns(3)
+    m1.metric("有効粒子数 n_eff", f"{snp['neff']:.0f} / {n_particles}")
+    m2.metric("リサンプリング", "起きた 🔁" if snp["resampled"] else "無し")
+    if snp["tvt_true"] is not None:
+        m3.metric("この点の予測誤差", f"{abs(snp['pred'] - snp['tvt_true']):.1f} ft")
+    st.markdown(
+        f"**予測(④)の作り方**:予測 = Σ(重み × 粒子TVT) = **{snp['pred']:.1f} ft**。"
+        f"予測位置で地図を引いた期待GR **{snp['gr_exp']:.1f}** が観測GR **{snp['gr_obs']:.1f}** に"
+        "近いほど、その高さに確信が持てている、という読み方。")
 
     # --- GR追従 & n_eff
     st.markdown("#### ③ GR追従の良さ と リサンプリング")
@@ -335,7 +386,9 @@ with tab_phys:
             f"- ref_tvt(基準コンタクト {phys['ref_col']} の TVT)= **{phys['ref_tvt']:.1f}**  \n"
             f"- offset(真TVTへ平均で合わせる)= **{phys['offset']:.2f}**  \n"
             "Z(掘削深度)と地層面の深度差から TVT を**幾何的に逆算**するだけ。"
-            "真TVTでoffsetを合わせるので可視井ではほぼ完全(RMSE~0.01)。**隠れ井では列が無く使えない**。")
+            "地層面列は真TVTと整合するよう作られ、offsetも真TVTで合わせる**ほぼ恒等式**なので、"
+            "可視井では必ず **RMSE≈0.005ft**(スコアタブの2桁丸めで '0.01' と出るのはこれ。バグではない)。"
+            "**隠れ井ではこの列も真TVTも無く発火しない**。")
         ev = hw["TVT_input"].isna().values
         md_all = hw["MD"].values
         f = go.Figure()
@@ -378,13 +431,17 @@ with tab_score:
         if not ens.get("empty"):
             rows.append(("PF アンサンブル", pf.rmse(ens["ensemble"], true), "#6a0dad"))
         if visible:
-            rows.append(("物理モデル(可視井)", pf.rmse(phys["pred"][ev], true), C_PHYS))
+            rows.append(("物理モデル(可視井=リーク・参考)", pf.rmse(phys["pred"][ev], true), C_PHYS))
         rows.sort(key=lambda r: r[1])
         fb = go.Figure(go.Bar(y=[r[0] for r in rows], x=[r[1] for r in rows], orientation="h",
                               marker_color=[r[2] for r in rows],
-                              text=[f"{r[1]:.2f}" for r in rows], textposition="auto"))
+                              text=[f"{r[1]:.3f}" for r in rows], textposition="auto"))
         fb.update_layout(height=300, xaxis_title="RMSE(ft, 小さいほど良い)", margin=dict(t=20, b=40))
         st.plotly_chart(fb, width="stretch")
+        if visible:
+            st.warning("⚠️ **物理モデルの ~0.005ft はバグではなくリーク。** train限定列(EGFDU等)と真TVTで"
+                       "offsetを合わせる**ほぼ恒等式**なので可視井では必ず極小になる(表示は2→3桁丸めの差)。"
+                       "本物の隠れ井ではこれらの列が無く**発火しない** → 本番の実力は **PF**。")
 
         st.markdown("#### 全手法の予測を重ねて見る")
         md = res["ev_md"]
@@ -399,7 +456,7 @@ with tab_score:
             f.add_trace(go.Scatter(x=md, y=ens["ensemble"], mode="lines", name="PF アンサンブル",
                                    line=dict(color="#6a0dad", width=2.5)))
         if visible:
-            f.add_trace(go.Scatter(x=md, y=phys["pred"][ev], mode="lines", name="物理モデル",
+            f.add_trace(go.Scatter(x=md, y=phys["pred"][ev], mode="lines", name="物理モデル(リーク・参考)",
                                    line=dict(color=C_PHYS, width=1.5)))
         f.update_layout(height=420, xaxis_title="MD(ft)", yaxis_title="TVT(ft)",
                         legend=dict(orientation="h", y=1.08), margin=dict(t=20, b=40))

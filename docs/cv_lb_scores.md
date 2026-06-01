@@ -9,6 +9,7 @@
 | exp004 | offset spatial (K=3) | 12.2919 | **14.419** | +2.13 | spatial単体。CV楽観(test周辺)でLB悪化 |
 | 公開NB | 9-251 dwt-based(LGB×3+CB×3+hill+後処理) | 10.4046 | **9.8** | **−0.60** | 強NB。LB<CV(public52坑井が易しめ) |
 | exp007 | 公開NB + 点群平面(cloudplane) | 9.9754 | **9.587** | **−0.39** | **CV −0.43 → LB −0.21 ≈ 半分**。点群平面が実LBでも改善 |
+| exp011 | PF物理モデルNB(本番=PF-only) | **11.0791** | **9.15** | **−1.93** | ★最大の負ギャップ。**重テール手法**でLBが楽観。9.15は52井drawの~21%ile=favorable draw(過信禁物)。private 148井は ~10.5-11 へ回帰見込み。詳細 [pf_cv_lb_gap_analysis.md](pf_cv_lb_gap_analysis.md) |
 
 > private LB(残り74% ≈ 148坑井)は最終提出後に判明。
 

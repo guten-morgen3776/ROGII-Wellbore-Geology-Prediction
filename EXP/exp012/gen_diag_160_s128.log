@@ -1,0 +1,12 @@
+[cfg] wells=160 seeds=128 particles=500 proc=8
+  ...20/160 done
+  ...40/160 done
+  ...60/160 done
+  ...80/160 done
+  ...100/160 done
+  ...120/160 done
+  ...140/160 done
+  ...160/160 done
+
+scored 160 wells (0 err). pooled PF=9.4455  pers=15.5988
+saved -> /Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp012/diagnostics.csv

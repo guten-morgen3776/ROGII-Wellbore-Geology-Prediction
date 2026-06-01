@@ -1,0 +1,42 @@
+[cfg] wells=773 seeds=128 particles=500 proc=9
+  ...20/773 done
+  ...40/773 done
+  ...60/773 done
+  ...80/773 done
+  ...100/773 done
+  ...120/773 done
+  ...140/773 done
+  ...160/773 done
+  ...180/773 done
+  ...200/773 done
+  ...220/773 done
+  ...240/773 done
+  ...260/773 done
+  ...280/773 done
+  ...300/773 done
+  ...320/773 done
+  ...340/773 done
+  ...360/773 done
+  ...380/773 done
+  ...400/773 done
+  ...420/773 done
+  ...440/773 done
+  ...460/773 done
+  ...480/773 done
+  ...500/773 done
+  ...520/773 done
+  ...540/773 done
+  ...560/773 done
+  ...580/773 done
+  ...600/773 done
+  ...620/773 done
+  ...640/773 done
+  ...660/773 done
+  ...680/773 done
+  ...700/773 done
+  ...720/773 done
+  ...740/773 done
+  ...760/773 done
+
+scored 773 wells (0 err). pooled PF=11.0791  pers=15.9099
+saved -> /Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp012/diagnostics.csv
