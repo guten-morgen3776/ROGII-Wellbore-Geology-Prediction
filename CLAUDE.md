@@ -16,13 +16,15 @@
 
 ## 実行環境
 
-ローカルと Kaggle Notebook の**両方**で動かすことを前提にする。
-
-- **ローカル**: 検証・実験用。スクリプト(.py)で素早くCV・EDAを回す。
-- **Kaggle**: 提出用。Code Competition（**ネット無効 / CPU・GPUとも実行 ≤ 9時間 /
-  出力名 `submission.csv`**）。ローカルで検証したロジックを Notebook(.ipynb) に移植する。
-- パスは環境差を吸収できるよう書く（ローカルは `input/`、Kaggleは
-  `/kaggle/input/...` を想定）。
+- **学習(GBDT等の重い処理)は基本 Kaggle 上で実行する**(2026-06-01 方針)。理由: ローカル(Mac)は
+  GPU 無し+CPU 学習が数時間かかり、その間 PC を開けておく必要がある。Kaggle は GPU で速く、回しっぱなしにできる。
+  → 改善ロジックは Notebook(.ipynb)に組み込み、ユーザが Kaggle で Run、**実行ログ(.log)を共有 →
+  こちらで CV/LB を読み解く**、という運用。exp008 の整合性検証で **ローカル↔Kaggle は delta 一致**を確認済
+  なので、迷ったらローカルで方向性だけ素早く見て、確定値・提出は Kaggle。
+- **ローカル**: 軽い検証・EDA・特徴単体の正しさ確認用(.py で素早く)。重い full 学習はやらない。
+  full を回す必要がある時は `EXP/exp008/`(arm64 py3.11 venv + numba、8コア並列)を使う。
+- **Kaggle**: 学習・提出。Code Competition（**ネット無効 / 実行 ≤ 9時間 / 出力名 `submission.csv`**）。
+- パスは環境差を吸収（ローカルは `input/`、Kaggle は `/kaggle/input/...`）。
 
 ## ディレクトリ構成
 

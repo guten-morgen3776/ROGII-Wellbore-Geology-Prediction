@@ -4,3 +4,26 @@ input/
 # ビジュアライザのインデックスキャッシュ(再生成可)
 viz/.cache/
 viz_offset/.cache/
+*.parquet
+
+# macOS
+.DS_Store
+
+# Python キャッシュ / コンパイル済み
+__pycache__/
+*.py[cod]
+
+# Numba JIT キャッシュ
+*.nbc
+*.nbi
+
+# 仮想環境
+.venv/
+venv/
+
+# 特徴量・モデルのダンプ(再生成可・大容量。features.pkl は 3.3GB)
+*.pkl
+*.joblib
+
+# CatBoost 学習ログ/成果物(再生成可)
+catboost_info/

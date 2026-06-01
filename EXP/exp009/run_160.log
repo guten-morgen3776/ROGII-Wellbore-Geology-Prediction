@@ -1,0 +1,29 @@
+[cfg] wells=160 seeds=32 particles=500 proc=8
+  ...10/160 done
+  ...20/160 done
+  ...30/160 done
+  ...40/160 done
+  ...50/160 done
+  ...60/160 done
+  ...70/160 done
+  ...80/160 done
+  ...90/160 done
+  ...100/160 done
+  ...110/160 done
+  ...120/160 done
+  ...130/160 done
+  ...140/160 done
+  ...150/160 done
+  ...160/160 done
+
+==================== POOLED RMSE (leak-free, eval zone) ====================
+wells scored : 160  (skipped/err 0)   eval points pooled: 785634
+  flat persistence : 15.5988   (anchor; exp001 773-well = 15.91)
+  PF 128->32-seed  : 9.5115
+  beam 14-config   : 15.2383
+
+per-well RMSE medians:  pers 10.481  pf 5.951  beam 9.852
+PF beats persistence in 74% of wells
+PF pooled RMSE 95% well-bootstrap CI: [8.245, 10.759]
+
+saved -> /Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp009/pf_only_cv_results.csv

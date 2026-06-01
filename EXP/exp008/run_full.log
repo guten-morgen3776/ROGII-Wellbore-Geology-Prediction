@@ -1,0 +1,23 @@
+[exp008] building references from 773 wells ...
+  refs in 4.8s. building features (n_jobs=8, cloud on) ...
+  features: 3783989 rows, 234 cols in 739s
+  cached -> /Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp008/features.pkl
+
+坑井=773 rows=3783989 flat=15.9099 | n_base=222 n_cloud_cols=9
+
+=== baseline (NB feats)  (222 features) ===
+    lgb1 OOF RMSE=10.7636
+    cb1  OOF RMSE=10.5756
+  hill-climbing OOF pooled = 10.5245  | honest(nbr>=960, n=1717933) = 12.3317  (3034s)
+
+=== +cloud plane  (231 features) ===
+    lgb1 OOF RMSE=10.4374
+    cb1  OOF RMSE=10.2083
+  hill-climbing OOF pooled = 10.1535  | honest(nbr>=960, n=1717933) = 11.6850  (3055s)
+
+============================================================
+                         pooled   honest
+baseline (NB feats)     10.5245  12.3317
++cloud plane            10.1535  11.6850
+delta                   -0.3711  -0.6467
+[saved] /Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp008/results.csv
