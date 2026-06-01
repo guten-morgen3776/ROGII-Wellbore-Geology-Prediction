@@ -7,27 +7,33 @@
 |---|---|---|---|---|---|
 | exp001 | flat persistence | 15.9099 | **15.883** | −0.03 | CVがLBをほぼ的中 |
 | exp004 | offset spatial (K=3) | 12.2919 | **14.419** | +2.13 | spatial単体。CV楽観(test周辺)でLB悪化 |
-| 公開NB | 9-251 dwt-based(LGB×3+CB×3+hill+後処理) | 10.4046 | **9.8** | **−0.60** | 強NB。spatial単体と**逆にLB<CV**(下記) |
-| exp007 | 公開NB + 点群平面(cloudplane) | 9.9754 | (未提出) | — | full pipelineで CV −0.43。LB提出待ち(目安 ~9.4) |
+| 公開NB | 9-251 dwt-based(LGB×3+CB×3+hill+後処理) | 10.4046 | **9.8** | **−0.60** | 強NB。LB<CV(public52坑井が易しめ) |
+| exp007 | 公開NB + 点群平面(cloudplane) | 9.9754 | **9.587** | **−0.39** | **CV −0.43 → LB −0.21 ≈ 半分**。点群平面が実LBでも改善 |
 
 > private LB(残り74% ≈ 148坑井)は最終提出後に判明。
 
-## 公開NB(9-251 dwt-based)の CV↔LB 関係 ★重要
+## 公開NB(9-251 dwt-based)系の CV↔LB 関係 ★重要(2点で実測確定)
 
-提出実測(2026-06-01): **local CV(773坑井, hill-climbing 10.429 / 後処理 10.4046)に対し public LB = 9.8**。
-**LB が CV より ~0.6 良い**(team が事前に見積もった「public ~9.5」の実値)。
+提出実測(2026-06-01, public LB ≈52坑井):
 
-- これは exp004 の **spatial単体(CV 12.29 → LB 14.419, CVが楽観)とは逆**。模型タイプで CV↔LB 関係が違う:
-  - **spatial単体**: オフセット井の近傍密度に依存 → test坑井は周辺で疎 → CV楽観(LB悪化, [diag](../EXP/exp004/diag_cvlb.py))。
-  - **公開NB(強NB)**: 効きの主体が **GR予測子(beam/dtw/pf)= 坑井内で完結**(オフセット密度に依存しない)+
-    強い ensemble。spatial由来のCV楽観を受けにくく、むしろ public 52坑井サンプルが train中央値より易しめ
-    (52坑井LBは std≈1.6 のノイズ)で **LB<CV** になり得る。
-- **含意**: 強NB系では「CV改善はLBにそのまま(以上に)乗りやすい」。点群平面 cloudplane(CV 9.9754)が同じ
-  ~−0.6 オフセットなら **LB ~9.2〜9.4** が期待値(要・提出確認)。**flat/spatial単体時代の「LB改善≒CV改善の半分」
-  は弱い手法の話で、強NBには当てはまらない**(CV改善がLBにほぼ等倍で乗っている: baseline CV10.40→LB9.8 の関係を
-  cloudplane に当てると CV9.98→LB~9.4)。
-- 運用: 強NB系の主指標は **773坑井 local CV(低分散)**。LB は方向確認。提出は cloudplane で LB を取り、この
-  CV↔LB オフセット(~−0.6)を更新する。
+| | local CV(773坑井, 後処理) | public LB | LB−CV(絶対) |
+|---|---|---|---|
+| 公開NB(baseline) | 10.4046 | 9.8 | −0.60 |
+| + 点群平面(cloudplane) | 9.9754 | **9.587** | −0.39 |
+| **改善(baseline→cloud)** | **−0.429** | **−0.213** | |
+
+**2つの読み取り**:
+1. **絶対では LB < CV**(公開NB系は LB が CV より良い)。理由: public 52坑井サンプルが train 中央値より易しめ
+   (52坑井LBは std≈1.6 ノイズ)+ 強NBは効きの主体が GR予測子(坑井内完結, オフセット密度非依存)で
+   spatial単体のような CV楽観(exp004: CV12.29→LB14.419)を受けにくい。
+2. **改善の乗り方は ~半分**: CV −0.43 に対し LB −0.21(比 ≈ 0.50)。**team の旧知見「LB改善 ≒ CV改善の約半分」が
+   強NBでも成立**(前ターンに書いた「強NBは等倍で乗る」は **この提出で否定された**ので撤回)。
+   半分になる機序: 点群平面の利得は**周辺/難坑井で大きい**(exp008 honest −0.65 vs pooled −0.37)が、public 52坑井は
+   易しめ → そこでの利得は小さく出る。LB<CV のオフセットも改善で縮む(−0.60→−0.39)。
+
+**運用**:
+- 主指標は **773坑井 local CV(低分散)**。**LB への伝達は「CV改善の約半分」を見込む**(強弱問わずこの目安で扱う)。
+- 点群平面は **CV −0.43 / LB −0.21 = 実LBで本物の改善**。さらに伸ばす施策も同じ「CV改善×~0.5 が LB」で評価する。
 
 **公開NB(9-251 dwt-based)のベースライン CV(2026-05-31, Kaggle 実行ログより)**: 773坑井 5-fold OOF
 (RMSE on ΔTVT=TVT)。単体 CatBoost 最良 10.474 → **hill climbing 結合 10.429** → 後処理 Optuna **10.4046**
@@ -37,8 +43,8 @@ exp007 で点群多地層平面を組み込んだ `...-cloudplane.ipynb` を Kag
 **hill-climbing 10.003 → 後処理 9.9754**。**baseline 10.40 から −0.43ft(−4.1%)の確かな改善**。
 exp008 のローカル full pipeline(--fast)とも delta 一致(local baseline 10.52→+cloud 10.15=−0.37、
 Kaggle full=−0.43; local --fast は ×3+GPU でない分だけ絶対値 ~0.1 高いが delta は同方向同規模)。
-→ 点群平面(exp004 主役レバー)の組込が full pipeline で実証。public LB は提出後判明
-(CV↔LB 関係は上の「公開NBの CV↔LB 関係」節を参照。強NBでは LB<CV で、CV改善はLBにほぼ等倍で乗る見込み)。
+→ 点群平面(exp004 主役レバー)の組込が full pipeline で実証。**実LB: baseline 9.8 → cloudplane 9.587(−0.21)**
+(CV −0.43 の約半分が LB に伝達。詳細は下の「公開NB系の CV↔LB 関係」節)。
 
 ## 読み方 / 知見
 
