@@ -1,0 +1,9 @@
+BAR global blend honest well=9.5119 tw=9.4988
+FULL feats=['d_pf', 'd_knn', 'disagree', 'abs_d_pf', 'abs_d_knn', 'abs_disagree', 'md_since', 'log_md', 'seed_std_max', 'knn_known_rmse', 'nbr_dist_meanK', 'gs_clean']
+FULL in=4.2293 well=9.7470 tw=10.3387 gap_tw_well=+0.5917 overfit_in_vs_well=+5.5177 perfold_w=[8.267, 9.02, 10.237, 11.592, 9.332] (90s)
+NOMEM feats=['d_pf', 'd_knn', 'disagree', 'abs_d_pf', 'abs_d_knn', 'abs_disagree']
+NOMEM in=8.4488 well=10.2054 tw=10.4639 gap_tw_well=+0.2585 overfit_in_vs_well=+1.7566 perfold_w=[8.567, 9.617, 10.327, 11.573, 10.737] (191s)
+PLUSGATE feats=['d_pf', 'd_knn', 'disagree', 'abs_d_pf', 'abs_d_knn', 'abs_disagree', 'seed_std_max', 'knn_known_rmse', 'nbr_dist_meanK', 'gs_clean']
+PLUSGATE in=4.5968 well=9.8233 tw=10.4117 gap_tw_well=+0.5884 overfit_in_vs_well=+5.2265 perfold_w=[8.478, 8.946, 10.176, 11.888, 9.315] (280s)
+BEST_by_tw kind=FULL in=4.2293 well=9.7470 tw=10.3387 pf=[8.2666, 9.0196, 10.2371, 11.592, 9.3322]
+SAVED oof_stack_lgbm.npz total 280s

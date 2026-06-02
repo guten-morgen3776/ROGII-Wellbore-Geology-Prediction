@@ -1,0 +1,22 @@
+[cfg] wells=773 seeds=128 proc=9  building offset reference ...
+  ...50/773
+  ...100/773
+  ...150/773
+  ...200/773
+  ...250/773
+  ...300/773
+  ...350/773
+  ...400/773
+  ...450/773
+  ...500/773
+  ...550/773
+  ...600/773
+  ...650/773
+  ...700/773
+  ...750/773
+
+saved 773 wells, 3783989 points.
+pooled persistence=15.9099 (exp001 15.9099)
+pooled PF         =11.0791 (exp011 11.0791)
+pooled KNN        =12.2919 (exp004 12.2919)
+typewell_group coverage: 773/773 groups=54

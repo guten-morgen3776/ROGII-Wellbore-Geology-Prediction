@@ -1,0 +1,21 @@
+col,direction,n_valid,in_sample_gain,in_sample_pooled,n_routed,honest_mean,honest_min,per_split,spearman_pf_loss,spearman_rmse_pf
+a5_margin,low,773,0.1671,10.9119,49,0.1136,0.1029,"{'hexlast': 0.1313, 'hexfirst': 0.1067, 'parity': 0.1029}",-0.491,-0.333
+a5_margin_k3,low,773,0.1663,10.9127,59,0.1007,0.0757,"{'hexlast': 0.0757, 'hexfirst': 0.1017, 'parity': 0.1246}",-0.469,-0.37
+a5_devmax_over_seedmean,low,773,0.1473,10.9317,88,0.0198,-0.0431,"{'hexlast': 0.0309, 'hexfirst': -0.0431, 'parity': 0.0717}",-0.504,-0.286
+a5_devmean_over_seedmean,low,773,0.1337,10.9453,98,0.0033,-0.0709,"{'hexlast': 0.0654, 'hexfirst': 0.0153, 'parity': -0.0709}",-0.54,-0.246
+a5_neg_loglik_x_devmax,low,773,0.0002,11.0788,1,-0.0032,-0.0048,"{'hexlast': 0.0, 'hexfirst': -0.0047, 'parity': -0.0048}",-0.318,0.17
+a5_devmax_over_poststd,low,773,0.002,11.077,20,-0.0052,-0.008,"{'hexlast': -0.007, 'hexfirst': -0.0006, 'parity': -0.008}",-0.486,-0.073
+a5_devmax_scalefree,low,773,0.0035,11.0756,10,-0.0055,-0.0141,"{'hexlast': -0.0022, 'hexfirst': 0.0, 'parity': -0.0141}",-0.413,0.17
+a5_devmean_scalefree,low,773,0.0063,11.0728,40,-0.0105,-0.014,"{'hexlast': -0.014, 'hexfirst': -0.0042, 'parity': -0.0134}",-0.46,0.14
+a5_devmax_x_seedmax,low,773,0.0364,11.0427,10,-0.0127,-0.0359,"{'hexlast': -0.0002, 'hexfirst': -0.0359, 'parity': -0.002}",-0.11,0.463
+a5_devmean_x_seedmax,low,773,0.0361,11.0429,10,-0.0127,-0.036,"{'hexlast': -0.0002, 'hexfirst': -0.036, 'parity': -0.0018}",-0.173,0.445
+a5_devmean_over_poststd,low,773,0.0013,11.0778,10,-0.0225,-0.0248,"{'hexlast': -0.018, 'hexfirst': -0.0248, 'parity': -0.0246}",-0.511,-0.058
+a5_conf_move,low,773,0.0318,11.0473,176,-0.0284,-0.0323,"{'hexlast': -0.0281, 'hexfirst': -0.0323, 'parity': -0.0249}",-0.517,-0.278
+a5_devmax_over_allstd,low,773,0.0335,11.0456,147,-0.0346,-0.0393,"{'hexlast': -0.0393, 'hexfirst': -0.0338, 'parity': -0.0307}",-0.514,-0.284
+a5_seed_tailratio,low,773,0.0707,11.0083,1,-0.0368,-0.111,"{'hexlast': -0.032, 'hexfirst': -0.111, 'parity': 0.0325}",-0.233,-0.338
+a5_devmean_over_allstd,low,773,0.0517,11.0273,157,-0.0418,-0.0935,"{'hexlast': -0.0665, 'hexfirst': 0.0346, 'parity': -0.0935}",-0.532,-0.236
+a5_devmax_x_poststd,high,773,0.0,11.0791,0,-0.0961,-0.2884,"{'hexlast': 0.0, 'hexfirst': 0.0, 'parity': -0.2884}",-0.162,0.363
+a5_devmax_over_seedmax,high,773,0.0707,11.0083,1,-0.1225,-0.3858,"{'hexlast': 0.0, 'hexfirst': 0.0182, 'parity': -0.3858}",-0.454,-0.312
+a5_neg_loglik_x_n,high,773,0.0122,11.0669,10,-0.2099,-0.4142,"{'hexlast': -0.4142, 'hexfirst': -0.0053, 'parity': -0.2101}",-0.041,0.13
+a5_neg_neff,high,773,0.0,11.0791,0,-0.3838,-0.6201,"{'hexlast': -0.4784, 'hexfirst': -0.0527, 'parity': -0.6201}",-0.02,0.011
+a5_neg_loglik,high,773,0.0684,11.0107,10,-0.4325,-0.867,"{'hexlast': -0.4067, 'hexfirst': -0.0238, 'parity': -0.867}",-0.021,0.07
