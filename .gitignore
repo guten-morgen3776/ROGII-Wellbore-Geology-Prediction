@@ -25,3 +25,6 @@ venv/
 
 # CatBoost 学習ログ/成果物(再生成可)
 catboost_info/
+
+# でかいファイル
+*.npz
