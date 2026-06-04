@@ -101,7 +101,57 @@ global 調整では届かない部分。よって **Rung 0/1 で global の天�
 - OOF(10.55) と in-sample(10.32) が僅差 → **typewell群を跨いで汎化**(過学習小)。fold winners=[56,96,56,56,56]（#56が4/5）。
 - 勝因の方向（cand#56）: VN 0.002→0.0012 / PN 0.005→0.003（動きを締める）, MOM 0.998→0.9996, RESAMP 0.5→0.60（頻繁リサンプル）,
   **robust_thresh 600→348（重テール尤度=GR外れ値に強い）**, gs_scale 1→1.17。「緩める」でなく「滑らかに締める+ロバスト尤度」。
-- **拘束ゲートは verify(128×500)** 実行中（`bklkalxnj`）。baseline≈11.08 を確認の上、full OOF が 11.08 を割るか確定。
+
+#### verify 結果（32×500 ≈ デプロイ忠実度, 転送確認）
+
+| | 16×300(探索) | 32×500(verify) |
+|---|---|---|
+| baseline(cand#0) | 11.31 | **11.01**（公式11.08とほぼ一致✓ 集計整合） |
+| honest OOF | 10.55 | **10.53** |
+| 同一忠実度Δ | +0.754 | **+0.483** [95% +0.025, +0.966] |
+| | | **転送比 0.64** |
+
+- baseline は 16×300→32×500 で 0.30 改善（seed/粒子増の分散低減）、#56 はほぼ不動 → **#56 の優位の一部は seed平均と重複**し高忠実度で目減り。
+  **Δは +0.75→+0.48 に縮小、辛うじて有意**（CI下限+0.025）。転送リスクが顕在化 = verify の価値。
+- **per-well 機構（16×300）**: #56 の SSE削減は **重テール井に集中**——最悪40井(5%)で **73%**、Q4寄与+133.7%/勝率76%、
+  逆に易しい井 Q1/Q2 は寄与マイナス（#56は易井をむしろ悪化）。= global `robust_thresh` は「重テール救済↔易井のシャープさ」の
+  **一律トレードオフ壁**を踏んでいる。
+
+#### Rung 0 結論
+
+- **global調整だけで PF天井 11.08 → ~10.5（実在するが ~0.5ft・辛うじて有意）**。レバー = ロバスト尤度+滑らかな締め。
+- だが ~10.5 は本線（cloud-plane 9.98 / stack 9.50）に依然 ~1ft 及ばず。PFの価値は**アンサンブル材料**のまま（exp012 と整合）。
+- **DPFへの含意（重要）**: global の利得が「重テール集中・易井犠牲」= **状態依存ロバストネスの壁**。これは exp012 の
+  「per-state shrink ≈ 一律shrink」とは異なり、**DPF の heteroscedastic per-state σ が核心的に除去できる壁**
+  （断層付近σ↑/GR良好域σ↓で易井を犠牲にせず重テール利得を取る）。→ 転送目減りの数字単独より、**機構はRung2に追い風**。
+- Gate A: 技術的には 10.5<11.08 で通過するが**改善は modest**。Rung1/2 着手は「per-state σ が ~10.5 をどれだけ割れるか」次第。
+
+### Rung 0.5 — 状態依存ロバストネス probe（2026-06-04, `rung0_5_adaptive.py`）★否定
+
+DPF の核心(heteroscedastic per-state σ)を JAX前に numpy で安く検証。元PFに**状態依存の観測ノイズ s_t**
+(GR と filter推定GR の食い違い EMA `mm` が大きい所で `s_t=gs·(1+inflation)` → GR を局所的に信頼しない)を実装
+(`adapt_alpha=0` で bit恒等維持)。#56 base に適応4パラメータ(alpha/ema/thresh/cap)を Sobol 32点 + default 8点、16×300。
+
+| | 値 |
+|---|---|
+| control#56(適応OFF=倒すべき) | 10.3246（Rung0 best-in-sample と一致✓） |
+| 適応#56 honest GroupKFold-OOF | **10.7275**（control より悪い） |
+| best-in-sample 適応#56(真値cheat) | 10.2362（control比 −0.09 のみ） |
+| **同一忠実度Δ = control − 適応OOF** | **−0.403ft** [95% paired −0.828, −0.055] |
+| 適応-default best | 11.21（global調整#56 に完敗） |
+
+- **適応版は過学習**: 各foldで train勝ち→選択→held-outで汎化せず(5/5 fold適応選択でOOF 10.73 < control 10.32)。honest では有害。
+- 真値cheatでも control を −0.09 しか超えず = この信号の天井が極薄。適応-default 11.21 で「状態依存 > global調整」も不成立。
+- **結論**: GR食い違い信号では **per-state σ に realizable 伸びしろほぼ無し**。= exp012「per-state shrink ≈ 一律shrink」の再現。
+  PF の改善可能構造は大半が global、per-state 適応は過学習する。**留保**: 信号は1系統のみ(観測σ側)。process側(状態依存の動き自由度=
+  motion-lock直撃)は未検証 → 完全 no-go には process側 probe があと1本欲しい。
+
+### exp020 中間総括（Rung 0/0.5 後）
+
+- **realizable な実利得 = global ハイパラ調整のみ(11.08→~10.5)**。レバー=ロバスト尤度。per-state σ(観測側)は honest では無効。
+- ~10.5 は本線(stack 9.50 / cloud-plane 9.98, kriging材料 [[rogii-exp021-kriging]])に依然 ~1ft 及ばず → PF はアンサンブル材料のまま。
+- **DPF(Rung1/2, JAX数日)の期待値は低下**: distinctive な per-state σ がcheap probeで不発 + exp012再現 → 実DPF天井 ≈ global-tuned ~10.5 の公算。
+- **cheap win の取り込み候補**: global-tuned #56 を stack(exp019, w_pf)の改良PF材料として投入(11.08→~10.5 のPFを ML無しで)。
 
 ## 3. Rung 1 — JAX 微分可能PF（substrate 検証）
 

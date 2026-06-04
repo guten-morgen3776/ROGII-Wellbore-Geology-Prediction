@@ -1,0 +1,50 @@
+[cfg] wells=773 seeds=64 particles=500 proc=9
+  ...25/773 done (1.2 min, 2.90s/well)
+  ...50/773 done (2.2 min, 2.61s/well)
+  ...75/773 done (3.2 min, 2.60s/well)
+  ...100/773 done (4.3 min, 2.60s/well)
+  ...125/773 done (5.4 min, 2.59s/well)
+  ...150/773 done (6.4 min, 2.55s/well)
+  ...175/773 done (7.3 min, 2.49s/well)
+  ...200/773 done (8.3 min, 2.49s/well)
+  ...225/773 done (9.3 min, 2.49s/well)
+  ...250/773 done (10.2 min, 2.45s/well)
+  ...275/773 done (11.2 min, 2.45s/well)
+  ...300/773 done (12.0 min, 2.41s/well)
+  ...325/773 done (13.4 min, 2.47s/well)
+  ...350/773 done (14.2 min, 2.44s/well)
+  ...375/773 done (15.2 min, 2.43s/well)
+  ...400/773 done (16.3 min, 2.44s/well)
+  ...425/773 done (17.4 min, 2.45s/well)
+  ...450/773 done (18.4 min, 2.45s/well)
+  ...475/773 done (19.3 min, 2.44s/well)
+  ...500/773 done (20.1 min, 2.42s/well)
+  ...525/773 done (21.3 min, 2.44s/well)
+  ...550/773 done (22.3 min, 2.43s/well)
+  ...575/773 done (23.3 min, 2.43s/well)
+  ...600/773 done (24.4 min, 2.44s/well)
+  ...625/773 done (25.4 min, 2.44s/well)
+  ...650/773 done (26.5 min, 2.44s/well)
+  ...675/773 done (27.4 min, 2.43s/well)
+  ...700/773 done (28.6 min, 2.45s/well)
+  ...725/773 done (29.2 min, 2.42s/well)
+  ...750/773 done (30.3 min, 2.42s/well)
+
+==================== POOLED RMSE (leak-free, eval zone) ====================
+wells scored : 773  (skipped/err 0)   eval points pooled: 3783989
+  flat persistence  : 15.9099   (anchor; exp001 773-well = 15.9099)
+  SELECTOR (notebook): 10.3680   <-- headline (hidden-well engine)
+  pf_scale_8        : 11.0018
+  pf_scale_5        : 11.0649
+  pf_scale_3        : 11.1979
+  pf_scale_12       : 10.9487
+  pf_mean           : 11.5221
+  beam 14-config    : 15.6972
+
+per-well RMSE medians: pers 10.665  selector 5.859  pf_scale_8 5.690
+selector beats persistence in 78% of wells
+pf_scale_8 beats persistence in 75% of wells
+SELECTOR pooled RMSE 95% well-bootstrap CI: [9.348, 11.429]
+
+total 31.1 min
+saved -> /Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp023/exp023_cv_results.csv

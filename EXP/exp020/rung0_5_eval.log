@@ -1,0 +1,59 @@
+[evaluate] 42 cands (ctrl2 + adapt#56 32 + adapt-def 8) @ 16x300 proc=9
+  cand 1/42 pooled=10.3246  (2124s, ~87071s left)
+  cand 2/42 pooled=11.3077  (2125s, ~42494s left)
+  cand 3/42 pooled=10.5207  (2291s, ~29779s left)
+  cand 4/42 pooled=10.3684  (2291s, ~21761s left)
+  cand 5/42 pooled=10.3289  (2294s, ~16975s left)
+  cand 6/42 pooled=10.3249  (2310s, ~13860s left)
+  cand 7/42 pooled=10.2362  (2310s, ~11550s left)
+  cand 8/42 pooled=10.3265  (2310s, ~9817s left)
+  cand 9/42 pooled=10.2938  (2310s, ~8470s left)
+  cand 10/42 pooled=10.7453  (4145s, ~13265s left)
+  cand 11/42 pooled=10.3253  (4145s, ~11682s left)
+  cand 12/42 pooled=10.3900  (4219s, ~10548s left)
+  cand 13/42 pooled=10.2520  (4229s, ~9434s left)
+  cand 14/42 pooled=10.3239  (4229s, ~8458s left)
+  cand 15/42 pooled=10.3547  (4240s, ~7631s left)
+  cand 16/42 pooled=10.3279  (4240s, ~6890s left)
+  cand 17/42 pooled=10.3472  (4241s, ~6237s left)
+  cand 18/42 pooled=10.3293  (4265s, ~5686s left)
+  cand 19/42 pooled=10.9679  (6018s, ~7285s left)
+  cand 20/42 pooled=10.3248  (6070s, ~6677s left)
+  cand 21/42 pooled=10.2471  (6119s, ~6119s left)
+  cand 22/42 pooled=10.3382  (6133s, ~5575s left)
+  cand 23/42 pooled=10.2900  (6135s, ~5068s left)
+  cand 24/42 pooled=10.3997  (6159s, ~4619s left)
+  cand 25/42 pooled=10.3727  (6159s, ~4188s left)
+  cand 26/42 pooled=10.4462  (6159s, ~3790s left)
+  cand 27/42 pooled=10.2407  (6191s, ~3439s left)
+  cand 28/42 pooled=10.3509  (7905s, ~3952s left)
+  cand 29/42 pooled=10.3250  (7983s, ~3579s left)
+  cand 30/42 pooled=10.2844  (8003s, ~3201s left)
+  cand 31/42 pooled=10.4472  (8019s, ~2846s left)
+  cand 32/42 pooled=10.3395  (8022s, ~2507s left)
+  cand 33/42 pooled=10.4712  (8044s, ~2194s left)
+  cand 34/42 pooled=10.3460  (8053s, ~1895s left)
+  cand 35/42 pooled=11.2193  (8071s, ~1614s left)
+  cand 36/42 pooled=11.3887  (8107s, ~1351s left)
+  cand 37/42 pooled=11.3146  (9484s, ~1282s left)
+  cand 38/42 pooled=11.3702  (9547s, ~1005s left)
+  cand 39/42 pooled=11.2110  (9557s, ~735s left)
+  cand 40/42 pooled=11.3381  (9564s, ~478s left)
+  cand 41/42 pooled=11.4355  (9566s, ~233s left)
+  cand 42/42 pooled=11.3072  (9584s, ~0s left)
+
+==================== Rung 0.5 結果 (16x300) ====================
+  control#56 (adapt off)     = 10.3246   ← 倒すべき global-best
+  control-default (adapt off)= 11.3077
+
+  適応#56 honest GroupKFold-OOF = 10.7275  [95% well-boot 9.690, 11.891]
+  best-in-sample 適応#56        = 10.2362 (cand#6)
+  fold winners(adapt採用 5/5): [28, 31, 5, 11, 19]  (0=control#56=適応不採用)
+
+  ★同一忠実度Δ = control#56 - 適応OOF = -0.4029ft  [95% paired -0.828, -0.055]
+  => 手作り状態依存σは global-best を改善せず(Δ=-0.403) → この信号では per-state に realizable 伸びしろ薄い(留保: 信号選択次第)
+
+  参考: 適応-default best-in-sample = 11.2110 (< control#56 10.3246 なら「状態依存 > global調整」)
+
+saved -> /Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp020/rung0_5_matrix.npz, /Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp020/rung0_5_result.json
+best 適応#56 params: {'adapt_alpha': 1.5243, 'adapt_ema': 0.1562, 'adapt_thresh': 1.5433, 'adapt_cap': 4.241}

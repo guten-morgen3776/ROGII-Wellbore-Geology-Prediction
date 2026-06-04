@@ -1,1 +1,22 @@
-[verify] re-eval 6 candidates @ 128x500 (full 773)
+[verify] re-eval 6 candidates @ 32x500 (full 773)
+  cand pool#0 pooled=11.0106
+  cand pool#3 pooled=10.7887
+  cand pool#4 pooled=10.9546
+  cand pool#56 pooled=10.2295
+  cand pool#96 pooled=10.4915
+  cand pool#112 pooled=10.6970
+
+---------------- verify (32x500) ----------------
+  cand#  0: pooled=11.0106 <- baseline(=cand0)
+  cand#  3: pooled=10.7887
+  cand#  4: pooled=10.9546
+  cand# 56: pooled=10.2295 <- best-in-sample
+  cand# 96: pooled=10.4915
+  cand#112: pooled=10.6970
+
+---------------- Gate A: 転送確認 (32x500) ----------------
+  baseline(cand#0)     = 11.0106   (探索16x300 baseline 11.3077)
+  pool内 honest OOF    = 10.5275   (探索16x300 OOF 10.5535)
+  同一忠実度Δ          = +0.4831ft  [95% well-boot +0.025, +0.966]
+  探索忠実度Δ          = +0.7541ft  → 転送比 = 0.64
+  => Δ下限 +0.025<=0: 高忠実度で改善が消失 → global調整は無効、Rung2のper-state(heteroscedastic σ)へ

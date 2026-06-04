@@ -210,6 +210,16 @@ def pf_single(cw, p, seed, n_particles):
     rthr, cmar = p['robust_thresh'], p['clip_margin']
     clip_lo, clip_hi = tw_tvt[0] - cmar, tw_tvt[-1] + cmar
 
+    # --- 状態依存ロバストネス (Rung0.5: heteroscedastic σ の手作り版) ---
+    # GR と filter推定GR の食い違い(raw GR単位)の EMA mm が大きい所で観測ノイズ s_t を膨らます
+    # → GR を局所的に信頼せず motion 優位に → 重テール井の GR-lock 破綻を防ぐ。
+    # a_alpha==0 で完全に無効=元PFと bit恒等(RNG列も不変, s_t=gs)。mm は遅延参照(循環なし)。
+    a_alpha = p.get('adapt_alpha', 0.0)
+    a_ema = p.get('adapt_ema', 0.1)
+    a_thr = p.get('adapt_thresh', 1.0)
+    a_cap = p.get('adapt_cap', 4.0)
+    mm = 0.0
+
     res = np.empty(n)
     prev_MD = cw['last_MD']
     log_lik = 0.0
@@ -222,7 +232,11 @@ def pf_single(cw, p, seed, n_particles):
         pos = tvt_p + z_v[i]
 
         eg = np.interp(tvt_p, tw_tvt, tw_gr)
-        d = (gr_v[i] - eg) / gs
+        if a_alpha > 0.0:
+            s_t = gs * (1.0 + min(a_alpha * max(mm / gs - a_thr, 0.0), a_cap))  # 前ステップmm由来(遅延)
+        else:
+            s_t = gs
+        d = (gr_v[i] - eg) / s_t
         lk = np.exp(-0.5 * np.minimum(d ** 2, rthr))
         lk = np.maximum(lk, 1e-300)
         avg_lk = float((w * lk).sum())
@@ -230,6 +244,9 @@ def pf_single(cw, p, seed, n_particles):
         w = w * lk
         ws = w.sum()
         w = w / ws if ws > 0 else np.ones(N) / N
+
+        if a_alpha > 0.0:   # 重み付き推定GRとの残差で mm を更新(RNG不使用=alpha=0で無影響)
+            mm = (1.0 - a_ema) * mm + a_ema * abs(gr_v[i] - float((w * eg).sum()))
 
         n_eff = 1.0 / (w ** 2).sum()
         if n_eff < RESAMP * N:
@@ -578,26 +595,43 @@ def verify(n_seeds=128, n_particles=500, n_proc=8):
             Mv[ci] = sse
             print(f'  cand pool#{pool[ci]} pooled={np.sqrt(sse.sum()/n_vec.sum()):.4f}', flush=True)
 
-    print('\n---------------- verify (full fidelity 128x500) ----------------')
+    full = (n_seeds >= 128 and n_particles >= 500)
+    print(f'\n---------------- verify ({n_seeds}x{n_particles}) ----------------')
     for i, c in enumerate(pool):
         tag = ' <- baseline(=cand0)' if c == 0 else (' <- best-in-sample' if c == sel['best_in_sample_cand'] else '')
         print(f'  cand#{c:3d}: pooled={np.sqrt(Mv[i].sum()/n_vec.sum()):.4f}{tag}')
 
-    # --- full-fidelity OOF = 拘束力を持つ Gate A 確定 ---
+    # --- この忠実度の baseline / pool内 honest OOF ---
     base_i = pool.index(0) if 0 in pool else None
-    base_full = float(np.sqrt(Mv[base_i].sum() / n_vec.sum())) if base_i is not None else float('nan')
+    base_v = float(np.sqrt(Mv[base_i].sum() / n_vec.sum())) if base_i is not None else float('nan')
     oof_sse, assigned, winners = _groupkfold_oof(Mv, n_vec, groups, K=5)
-    oof_full = _pooled(oof_sse[assigned], n_vec[assigned])
-    print('\n---------------- Gate A 確定（拘束力: full fidelity 128x500）----------------')
-    integ = 'OK 集計が公式と整合' if abs(base_full - RAW_PF_CV) < 0.2 else '要確認(11.08から乖離)'
-    print(f'  baseline(cand#0) full = {base_full:.4f}   (anchor {RAW_PF_CV}; {integ})')
-    print(f'  pool内 honest GroupKFold-OOF full = {oof_full:.4f}   '
-          f'(Δ vs baseline {base_full - oof_full:+.3f})')
-    if oof_full < RAW_PF_CV - 0.1:
-        print(f'  => full OOF {oof_full:.3f} < {RAW_PF_CV} : global調整は 11.08 を下回る → Rung1/2 前進')
+    oof_v = _pooled(oof_sse[assigned], n_vec[assigned])
+    delta_v = base_v - oof_v
+    d_lo, d_hi, d_med = _bootstrap_paired_delta(Mv[base_i], oof_sse, n_vec, assigned)
+
+    # --- 転送分析: 探索忠実度(16x300)のΔと比較 ---
+    s_base = sel.get('baseline_pooled', float('nan'))
+    s_oof = sel.get('groupkfold_oof_pooled', float('nan'))
+    s_delta = s_base - s_oof
+    print(f'\n---------------- Gate A: 転送確認 ({n_seeds}x{n_particles}) ----------------')
+    print(f'  baseline(cand#0)     = {base_v:.4f}   (探索16x300 baseline {s_base:.4f})')
+    print(f'  pool内 honest OOF    = {oof_v:.4f}   (探索16x300 OOF {s_oof:.4f})')
+    print(f'  同一忠実度Δ          = {delta_v:+.4f}ft  [95% well-boot {d_lo:+.3f}, {d_hi:+.3f}]')
+    print(f'  探索忠実度Δ          = {s_delta:+.4f}ft  → 転送比 = {delta_v/s_delta if s_delta else float("nan"):.2f}')
+    if full:
+        integ = 'OK 集計が公式と整合' if abs(base_v - RAW_PF_CV) < 0.2 else '要確認(11.08から乖離)'
+        print(f'  ※ baseline full {base_v:.4f} vs anchor {RAW_PF_CV}: {integ}')
+    # 判定: 同一忠実度Δが有意(下限>0)かつ探索Δから大きく縮まなければ転送確定
+    if d_lo > 0.05 and delta_v > 0.4:
+        proj = RAW_PF_CV - delta_v
+        print(f'  => 同一忠実度Δ下限 {d_lo:+.3f}>0 かつ Δ={delta_v:.3f} 維持: 転送確定。'
+              f'フル投影天井 ≈ 11.08 - {delta_v:.3f} = {proj:.3f}ft → Rung1/2 前進')
+    elif d_lo > 0.05:
+        print(f'  => Δ下限 {d_lo:+.3f}>0 だが Δ={delta_v:.3f} は探索Δ{s_delta:.3f}から縮小: '
+              f'改善は本物だが目減り。Rung2のper-state上乗せが本丸')
     else:
-        print(f'  => full OOF {oof_full:.3f} >= {RAW_PF_CV} 近傍 : global で 11.08 を割れず '
-              f'→ Rung2 の per-state(heteroscedastic σ)上乗せが本丸')
+        print(f'  => Δ下限 {d_lo:+.3f}<=0: 高忠実度で改善が消失 → global調整は無効、'
+              f'Rung2のper-state(heteroscedastic σ)へ')
 
 
 # ============================================================================
@@ -650,6 +684,8 @@ def main():
     ap.add_argument('--particles', type=int, default=300)   # 探索忠実度（軽め）
     ap.add_argument('--proc', type=int, default=9)
     ap.add_argument('--kfold', type=int, default=5)
+    ap.add_argument('--verify-seeds', type=int, default=128)      # verify 忠実度（32で転送確認, 128で公式一致）
+    ap.add_argument('--verify-particles', type=int, default=500)
     args = ap.parse_args()
 
     if args.selftest:
@@ -668,7 +704,7 @@ def main():
     if args.select or args.all:
         select(K=args.kfold)
     if args.verify:
-        verify(n_proc=args.proc)
+        verify(n_seeds=args.verify_seeds, n_particles=args.verify_particles, n_proc=args.proc)
     if not any([args.build_cache, args.evaluate, args.select, args.verify, args.all]):
         ap.print_help()
 
