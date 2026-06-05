@@ -1,0 +1,23 @@
+{
+  "P1_provenance": {
+    "n_wells": 120,
+    "median_abs_diff_ft": 0.11999999999999389,
+    "frac_within_0_5ft": 0.9614740368509213
+  },
+  "P2_rounding": {
+    "max_range_ft": 0.010000000003856258,
+    "within_std_median_ft": 0.0036151130753897644
+  },
+  "P3_isopach": {
+    "interval_std_ft": {
+      "ANCC-ASTNU": 41.97660540521738,
+      "ASTNU-ASTNL": 23.117105045783813,
+      "ASTNL-EGFDU": 39.269168751350435,
+      "EGFDU-EGFDL": 8.161525465725179,
+      "EGFDL-BUDA": 18.858086901087393
+    },
+    "total_cv": 0.05462077100529931,
+    "thickness_xcorr_offdiag_mean": -0.17090943746242715,
+    "near_far_semivar_ratio": 0.008128498433032122
+  }
+}

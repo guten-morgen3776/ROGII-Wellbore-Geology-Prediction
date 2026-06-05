@@ -91,8 +91,52 @@ well-bootstrap CI がゼロを跨ぐ(subagent 実測)→ **実質同値**。"dis
    - σ²(x) を活かす唯一の未否定路は本予測器の **外**(σ で UK→PF/KNN/cloud-plane を steer; seed_std が PF→KNN を
      steer した [[rogii-exp018-three-way]] [[rogii-exp019-stack]] と同型)。ユーザ意図(他モデル不使用)の外なので保留。
 
+---
+
+## 解説 — cdist 施策の中身と「なぜ効くか」の考察
+
+### 予測の作り(分解)
+1点ごとに予測は `予測TVT = anchor + drift` と書ける。
+- **anchor** = PS点で既知の最後の `TVT_input`。これを横引きしたのが **flat(persistence)** = 強いベースライン(地層に沿い TVT ほぼ一定)。
+- **drift** = 近傍井の地層面を UK で復元し坑井方向の TVT 変化を予測した**補正項**(anchor からのズレ)。
+
+最終ブレンドは `最終 = wgt·(anchor+drift) + (1-wgt)·anchor = anchor + wgt·drift` と整理でき、
+**`wgt` は「クリギングが出した drift 補正を何%採用するか」** という係数そのもの。
+
+### cdist 施策の正体 = 「ドリフトを縮める」
+`cdist` は `wgt = 0.9·exp(-dist/16000)` = **drift 補正を 100% ではなく ~73%(平均)だけ採用**(遠ざかるほどさらに減らす)。
+実測したドリフト倍率 vs 773CV(diag.npz):
+
+| drift を何倍採用 | RMSE |
+|---|---|
+| ×1.0(exp021 実質これ) | 10.99 |
+| ×0.9 | 10.38 |
+| ×0.8 | 10.02 |
+| **×0.73(最適)** | **9.94** |
+| ×0.5 | 10.67 |
+| ×0.0(=flat) | 15.91 |
+
+きれいな U 字で、**ドリフトを ~3割削った所が底**。一言で言えば exp024 の施策は
+「**クリギングの地質補正を信じすぎていたので 2〜3割割り引いた**」だけ。
+
+### なぜ効くか(誤差内訳の実測に基づく考察)
+1. **drift は系統的に「効かせすぎ」。** 0.73倍が最良 → UK 外挿は変化量を過大評価(1次トレンドの坑井方向外挿が発散、近傍井が局所地質を完全代表しない)。「方向は合うが振幅がノイジー」→ 縮小推定が勝つ。
+2. **UK 誤差の 66.4% は井ごとの一定オフセット**(実測; 残り 33.6% が井内ばらつき、|井バイアス|中央値≈4.5ft)。各井の自分の anchor(PS点で正しい)へ縮めるとこの一定ズレが相殺される=**回帰平均**。shrink が大きく効く主因。
+3. **persistence は強く leak-free な錨。** TVT はほぼ一定で anchor 横引きが元々近い。UK 補正は小さな上乗せで外すと危険、縮める先は安全側 → 部分採用が低リスク。
+4. **「UK は全 σ 帯で flat に勝つのに混ぜると改善」の正体** = corr(UK誤差, flat誤差)=**+0.232**(弱い)。誤差の出方が違う2推定器の凸結合は分散低減(=アンサンブル)。per-bin 優劣と pooled 共分散は別物で非矛盾。最適 73%UK+27%flat は内点。
+5. **手調整 `damp`・`BLEND_L=40000` は空回り**(実効 wgt≈0.94=ほぼ縮めず)。過剰な作り込みより素直/定数の shrink が良い、という教訓。
+
+### より大きな含意
+- **「分散」は本件の本質でなかった。** 誤差の正体は井ごと系統バイアス(②)で、σ²(幾何的不確かさ)はそれを見られない。だから σ² は効かず一律縮小が効いた。「不確かさの形」より「補正全体を割り引く」が正解だった。
+- **CV は楽観なので割引く。** −0.99 は spatial CV。リーク制御で 359井 −0.5、最孤立井で反転 → LB は **C 下げ(persistence 厚め 0.65–0.70)が安全**。
+- **この種の shrink は本来 stack が自前で学習する。** PF/KNN を混ぜる本番 stack([[rogii-exp019-stack]] CV9.50)に offset-UK を材料投入するなら最適ブレンドはスタッカーが学ぶので部分冗長。**単体提出を安く底上げする手**という位置づけ(単体では SOTA 9.5 に未達)。
+
 ## ファイル
 - `exp024_uk_variance.py` — Phase1 + part1(collect/analyze/gate)。diag.npz 生成。
 - `exp024_schemes.py` — part2 本体。全スキーム(Idea1/Idea2 + 対照 + リーク分解 + 両fold)を1パスで評価。
   `EXP/exp008/.venv/bin/python EXP/exp024/exp024_schemes.py --procs 9`(~25s)。
+- `exp024_submit_cdist.py` — **提出用**。exp021 の machinery 据え置きで最終ブレンドだけ cdist(SHRINK_C=0.9, SHRINK_L=16000)に置換。
+  `--mode cv --procs 9` で **773CV=9.8752 を再現**、`--mode submit` で submission.csv 生成。`partA_variogram.json` を同梱し自己完結。
+- `partA_variogram.json` — exp021 のバリオグラム(9.875 厳密再現のため同梱)。
+- `diag.npz` — 全773評価点の診断量(true/pred_dc/anchor/dist/kvar_×3/well 等)。
 - 検証: adversarial workflow(leakage監査/帰属skeptic/ensemble-LB/completeness)で C1/C2/C3 を独立確認済。
