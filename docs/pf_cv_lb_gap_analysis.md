@@ -4,6 +4,8 @@
 > 実測: **フル773 honest pooled CV = 11.0791**(リーク排除, [exp012](../EXP/exp012/) で確定) / **public LB = 9.15**(提出実測)。
 > 差 **LB − CV = −1.93ft**(LB が大幅に良い=楽観)。関連: [cv_lb_scores.md](cv_lb_scores.md), [exp012/README.md](../EXP/exp012/README.md)。
 > 全数値の出典: `EXP/exp012/diagnostics_s128_full.csv`(773井 PF per-well SSE)+ well-bootstrap。
+> ★**「PFにとって何が難ターゲットか」のメカニズム分解は [exp031](../EXP/exp031/)**(本稿§2/§4の重テールを
+> 「GR尤度の非識別性(aliasing)× wander × 評価帯長」へ分解。LB<CV条件=壊滅井~1本/期待3本)。
 
 ---
 

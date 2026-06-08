@@ -1,0 +1,136 @@
+==============================================================================
+exp027 — exp021(offset-UK)誤差トレンド分析
+wells=773  eval_points=3783989
+==============================================================================
+
+【1】誤差の重テール分解(誤差は少数井に集中するか)
+  上位    1% 井(  8井) が pooled二乗誤差の  19.9% を占める
+  上位    2% 井( 15井) が pooled二乗誤差の  26.3% を占める
+  上位    5% 井( 39井) が pooled二乗誤差の  40.8% を占める
+  上位   10% 井( 77井) が pooled二乗誤差の  54.0% を占める
+  上位   20% 井(155井) が pooled二乗誤差の  69.8% を占める
+  per-well RMSE: median=6.92  mean=8.55  p90=15.72  p99=32.27  max=58.62
+  → pooled RMSE 10.86 は重テール支配。worst 39井除けば pooled=8.61
+
+【2】per-well 誤差ドライバ(Spearman 相関)
+    rmse=UK誤差 / rmse_flat=固有難度(persistence) / excess=rmse-rmse_flat(UK特有の失敗)
+
+  -- UK誤差(rmse)との相関 |r| 上位 --
+    drift_abs_max          r_uk=+0.337  r_flat=+0.552  r_excess=-0.395
+    drift_abs_mean         r_uk=+0.321  r_flat=+0.599  r_excess=-0.478
+    wgt_min                r_uk=-0.291  r_flat=-0.019  r_excess=-0.232
+    wgt_mean               r_uk=-0.286  r_flat=-0.012  r_excess=-0.237
+    knerr_wmean            r_uk=+0.275  r_flat=-0.001  r_excess=+0.243
+    damp                   r_uk=-0.274  r_flat=-0.002  r_excess=-0.240
+    knerr_best             r_uk=+0.274  r_flat=+0.002  r_excess=+0.241
+    cloud_maxgap_deg       r_uk=+0.225  r_flat=+0.115  r_excess=+0.070
+    cloud_onesided_R       r_uk=+0.180  r_flat=+0.107  r_excess=+0.058
+    bbox_out_frac          r_uk=+0.178  r_flat=+0.073  r_excess=+0.073
+    gr_eval_std            r_uk=+0.167  r_flat=+0.221  r_excess=-0.138
+    cloud_centroid_off     r_uk=+0.160  r_flat=+0.099  r_excess=+0.056
+    nb_onesided_R          r_uk=+0.157  r_flat=+0.096  r_excess=+0.033
+    nb_maxgap_deg          r_uk=+0.155  r_flat=+0.092  r_excess=+0.035
+    cloud_min_dist         r_uk=+0.149  r_flat=+0.077  r_excess=+0.048
+
+  -- UK特有の失敗(excess=UK-flat)との相関 |r| 上位(=flat より悪化する条件) --
+    drift_abs_mean         r_excess=-0.478  (r_uk=+0.321 r_flat=+0.599)
+    drift_abs_max          r_excess=-0.395  (r_uk=+0.337 r_flat=+0.552)
+    knerr_wmean            r_excess=+0.243  (r_uk=+0.275 r_flat=-0.001)
+    knerr_best             r_excess=+0.241  (r_uk=+0.274 r_flat=+0.002)
+    damp                   r_excess=-0.240  (r_uk=-0.274 r_flat=-0.002)
+    wgt_mean               r_excess=-0.237  (r_uk=-0.286 r_flat=-0.012)
+    wgt_min                r_excess=-0.232  (r_uk=-0.291 r_flat=-0.019)
+    gr_eval_std            r_excess=-0.138  (r_uk=+0.167 r_flat=+0.221)
+    known_resid_std        r_excess=+0.083  (r_uk=+0.086 r_flat=-0.005)
+    knerr_spread           r_excess=+0.075  (r_uk=+0.106 r_flat=+0.005)
+    bbox_out_frac          r_excess=+0.073  (r_uk=+0.178 r_flat=+0.073)
+    known_md_span          r_excess=+0.072  (r_uk=+0.034 r_flat=-0.035)
+
+【3】誤差予測モデル(HistGB / typewell-group CV で log-RMSE を予測)
+  OOF Spearman(予測logRMSE, 実logRMSE) = 0.390  (R²=0.158)  ← 誤差はどこまで事前予測可能か
+  -- permutation importance 上位12(モデルが誤差予測に使う特徴) --
+    drift_abs_max          0.1114
+    gr_eval_std            0.1012
+    wgt_min                0.0811
+    drift_abs_mean         0.0672
+    gr_eval_mean           0.0516
+    cloud_min_dist         0.0513
+    n_eval                 0.0365
+    cloud_centroid_off     0.0318
+    cloud_maxgap_deg       0.0318
+    knerr_spread           0.0311
+    n_cloud                0.0309
+    gr_known_std           0.0299
+
+【4】per-point 平均|誤差| のドライバ別トレンド(全378万点・十分位ビン)
+  注: dist_xy と md_from_ps は spearman=1.00 で完全共線(直線水平坑井ゆえXY変位∝沿坑MD)= 実質『PSアンカーからの距離』という単一軸。
+  dist_xy(XY外挿距離)         : 最下位ビン MAE= 2.24 → 最上位ビン MAE= 10.29  (× 4.6)
+  md_from_ps(沿坑距離)        : 最下位ビン MAE= 2.24 → 最上位ビン MAE= 10.29  (× 4.6)
+  dz(|Z-Z_anchor|)        : 最下位ビン MAE= 3.03 → 最上位ビン MAE= 10.46  (× 3.5)
+  wgt(blend重み)            : 最下位ビン MAE=12.58 → 最上位ビン MAE=  4.50  (× 0.4)
+  form_spread(地層不一致)      : 最下位ビン MAE= 4.18 → 最上位ビン MAE=  9.38  (× 2.2)
+  drift(|pred-anchor|)    : 最下位ビン MAE= 3.98 → 最上位ビン MAE= 14.81  (× 3.7)
+  参考: 全点 MAE(UK)=7.41  MAE(flat)=11.20
+
+  ◆ PSアンカー距離 別の UK vs flat(十分位):
+    dist(中央値ft)   RMSE_UK  RMSE_flat  UK/flat  絶対利得ft
+          245          3.82      5.97    0.64    +2.14
+          734          7.10     10.95    0.65    +3.86
+         1224          8.73     13.62    0.64    +4.89
+         1714          9.70     15.10    0.64    +5.41
+         2207         10.35     15.87    0.65    +5.52
+         2704         11.18     16.88    0.66    +5.70
+         3223         12.40     18.08    0.69    +5.69
+         3791         13.20     18.99    0.69    +5.79
+         4466         13.32     18.54    0.72    +5.22
+         5561         14.41     19.86    0.73    +5.44
+    → UK は全距離帯で flat に勝つが、相対優位は近0.59→遠0.72へ縮小。遠方の誤差増大は坑井固有の random-walk(exp022)が主因で手法非依存。
+
+【5】レジーム交差表 — 片側外挿(exp010仮説)を exp021 内で検証
+  per-well RMSE 中央値(行=片側性, 列=最近傍距離):
+    dist_q     近     中     遠
+    one_q                   
+    等方      5.92  5.87  7.44
+    中       7.52  6.11  6.59
+    片側      6.90  7.13  9.37
+  excess(UK-flat)中央値(>0=UKがflatより悪い):
+    dist_q     近     中     遠
+    one_q                   
+    等方     -3.65 -4.27 -3.14
+    中      -2.55 -2.79 -2.70
+    片側     -2.55 -2.77 -2.84
+
+  近傍点群bbox外に出る割合 別 per-well RMSE 中央値 / excess中央値 / 井数:
+    0%(内挿)      : rmse=  6.18  excess= -3.34  n=499
+    <25%        : rmse=  7.96  excess= -2.63  n=179
+    25-75%      : rmse=  9.33  excess= -1.80  n=51
+    >75%(外挿)    : rmse=  8.12  excess= -2.03  n=44
+
+【6】診断信号は『使える』か — UK→anchor ゲートの honest probe
+  (a) knerr_best>thr の井を UK→flat(anchor) に置換(knerr は既知ゾーンのみ=leak-free):
+      thr  n_wells  pooled   Δ_vs_UK
+         6    542   14.189  +3.325
+         8    436   13.488  +2.624
+        10    355   12.806  +1.942
+        12    274   12.084  +1.220
+        15    205   11.846  +0.983
+        20    118   11.385  +0.521
+  (b) UK 全体を anchor 側へ大域 shrink (1-s)*UK + s*anchor:
+      s=0.1  pooled=11.023  Δ=+0.159
+      s=0.2  pooled=11.279  Δ=+0.415
+      s=0.3  pooled=11.625  Δ=+0.761
+  → どちらも pooled を悪化させる。knerr は excess と相関(r+0.24)するが、高knerr井でも UK は平均で flat に勝つため、anchor へ倒すと損。**誤差は診断可だが単純ゲートでは回収不可**(exp015/exp024/exp026 のゲート否定と整合)。
+
+  worst 10 井のシグネチャ(誤差レジームの実例):
+               rmse  rmse_flat  n_eval  knerr_best  drift_abs_max  dist_xy_max  cloud_onesided_R  bbox_out_frac  form_spread_mean  gr_eval_std  damp
+    wid                                                                                                                                             
+    1b1eba53  58.62      70.64    4655       35.20         100.00      4647.56              0.23           0.00             15.42        17.14  0.20
+    a959858c  53.79      65.36    4404       46.62          87.18      4375.14              0.19           0.00              0.01        13.58  0.20
+    389ae58f  51.03      49.76    6463       36.99          17.47      6457.39              0.79           0.14              0.06        14.49  0.20
+    fb03ae90  44.53      42.89    6431       23.02          26.67      6426.39              0.45           0.07              0.02        12.27  0.20
+    f6d009f4  35.54      47.04    6715       16.51          83.55      6695.81              0.48           0.05              0.01        28.21  0.32
+    91b301ce  34.13      35.32    6570       44.72          24.10      6557.61              0.80           0.44              0.08        13.81  0.20
+    86454a6f  33.87      70.26    7964        2.40          59.30      7944.27              0.93           0.76              0.01        13.66  1.00
+    94d813a4  32.75      36.73    4847       39.54          47.32      4840.12              0.22           0.00              0.01        14.30  0.20
+    43e16325  32.08      45.78    3720       32.88         100.00      3716.27              0.97           1.00              0.00        13.24  0.20
+    d924e971  29.32      32.77    3184       20.95          42.43      3180.13              0.16           0.00              0.71        20.10  0.20

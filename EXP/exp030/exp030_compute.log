@@ -1,0 +1,58 @@
+[truth] 773 井を走査して canonical 順序/truth を確定 ...
+[truth] valid wells=773  eval_points=3783989  (1.7s)
+[ref] reference/点群を構築(STEP=25) ...
+[vgm] JSON(production) + seed0..7 を準備 ...
+   seed0 fit  (2.0s)
+   seed1 fit  (1.9s)
+   seed2 fit  (1.9s)
+   seed3 fit  (1.9s)
+   seed4 fit  (1.9s)
+   seed5 fit  (1.9s)
+   seed6 fit  (1.9s)
+   seed7 fit  (1.9s)
+[vgm] -> exp030_vgm_params.csv
+[run] configs=29  (各 ~25s, 計 ~12分)
+   ... 2000/22417 (69s)
+   ... 4000/22417 (117s)
+   ... 6000/22417 (165s)
+   ... 8000/22417 (211s)
+   ... 10000/22417 (258s)
+   ... 12000/22417 (293s)
+   ... 14000/22417 (373s)
+   ... 16000/22417 (419s)
+   ... 18000/22417 (466s)
+   ... 20000/22417 (513s)
+   ... 22000/22417 (560s)
+
+[result] per-config pooled RMSE:
+   prod_json    [anchor  ] = 10.6414
+   seed0        [seed    ] = 10.6426
+   seed1        [seed    ] = 10.6398
+   seed2        [seed    ] = 10.6327
+   seed3        [seed    ] = 10.6399
+   seed4        [seed    ] = 10.6424
+   seed5        [seed    ] = 10.6317
+   seed6        [seed    ] = 10.6628
+   seed7        [seed    ] = 10.6469
+   K2           [K       ] = 11.2159
+   K3           [K       ] = 10.8638
+   K5           [K       ] = 10.7020
+   K6           [K       ] = 10.7915
+   K8           [K       ] = 10.7692
+   ncap100      [N_CAP   ] = 10.6848
+   ncap150      [N_CAP   ] = 10.6531
+   ncap300      [N_CAP   ] = 10.6610
+   ncap400      [N_CAP   ] = 10.6690
+   blend20k     [BLEND_L ] = 10.7509
+   blend30k     [BLEND_L ] = 10.6694
+   blend60k     [BLEND_L ] = 10.6235
+   blend80k     [BLEND_L ] = 10.6189
+   drift60      [DRIFT_CAP] = 10.7932
+   drift80      [DRIFT_CAP] = 10.6730
+   drift150     [DRIFT_CAP] = 10.6311
+   drift200     [DRIFT_CAP] = 10.6310
+   dampden15    [DAMP_DEN] = 11.0078
+   dampden25    [DAMP_DEN] = 10.3772
+   dampden30    [DAMP_DEN] = 10.2135
+
+[save] EXP/exp030/exp030_preds.npz  shape=(29, 3783989)  (569s total)
