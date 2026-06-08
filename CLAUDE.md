@@ -61,6 +61,10 @@ EXP/
 
 - 1施策 = 1フォルダ。番号は連番で増やす。
 - 各 exp フォルダには考察・結果を記した `README.md` を置く。
+- **新しい exp フォルダを作ったら、まずその中に `README.md`(施策・結果・結論)を作成し、
+  その後 [docs/all_exps.md](docs/all_exps.md) の表に1行 要約を追記する**(2026-06-08 確立)。
+  `all_exps.md` は全 exp の一覧表で、各 exp で何をやったか(theme / 結果(CV・LB) / 結論・採否)を
+  即座に把握するためのもの。新 exp を追加するたびに必ず追記して最新に保つこと。
 
 ## ローカルに存在する/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/input/testについて
 これはあくまで提出確認用のsampleです　従ってコレはtestの一部でもなければtestの分布推定などに使うことはできません　

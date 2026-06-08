@@ -1,0 +1,41 @@
+[canon] method_preds rows=3783989 wells=773
+[uk] building offset reference from 773 train wells ...
+[VGM] partA_variogram.json から読込: ANCC(c0=63,a=2859), ASTNU(c0=66,a=2859) ...
+[run] selector(sp45 spread=4.5, seeds=64) + offset-UK-k4 over 773 wells, procs=9
+  ...25/773 (0.7 min, 1.74s/well)
+  ...50/773 (1.2 min, 1.47s/well)
+  ...75/773 (1.8 min, 1.45s/well)
+  ...100/773 (2.4 min, 1.43s/well)
+  ...125/773 (3.0 min, 1.43s/well)
+  ...150/773 (3.5 min, 1.41s/well)
+  ...175/773 (4.0 min, 1.39s/well)
+  ...200/773 (4.6 min, 1.38s/well)
+  ...225/773 (5.2 min, 1.38s/well)
+  ...250/773 (5.7 min, 1.36s/well)
+  ...275/773 (6.2 min, 1.36s/well)
+  ...300/773 (6.7 min, 1.33s/well)
+  ...325/773 (7.4 min, 1.37s/well)
+  ...350/773 (7.9 min, 1.35s/well)
+  ...375/773 (8.4 min, 1.35s/well)
+  ...400/773 (9.0 min, 1.35s/well)
+  ...425/773 (9.6 min, 1.35s/well)
+  ...450/773 (10.1 min, 1.35s/well)
+  ...475/773 (10.7 min, 1.35s/well)
+  ...500/773 (11.1 min, 1.34s/well)
+  ...525/773 (11.8 min, 1.35s/well)
+  ...550/773 (12.3 min, 1.34s/well)
+  ...575/773 (12.9 min, 1.34s/well)
+  ...600/773 (13.5 min, 1.35s/well)
+  ...625/773 (14.0 min, 1.35s/well)
+  ...650/773 (14.7 min, 1.35s/well)
+  ...675/773 (15.1 min, 1.35s/well)
+  ...700/773 (15.9 min, 1.36s/well)
+  ...725/773 (16.2 min, 1.34s/well)
+  ...750/773 (16.8 min, 1.34s/well)
+
+[align] target match: max|Δ| = 0.000938416 over 3783989 rows (OK)
+[pooled] selector-PF(sp45) = 10.5862   (exp023 spread3/seed64 = 10.368)
+[pooled] offset-UK-k4      = 10.6414   (exp029 = 10.641)
+[pooled] flat              = 15.9099   (exp001 = 15.9099)
+
+[saved] /Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp034/exp034_components.npz  (46.3 MB)   total 17.3 min

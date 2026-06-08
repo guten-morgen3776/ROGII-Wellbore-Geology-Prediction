@@ -1,0 +1,47 @@
+rows=3783989 wells=773  flat=15.9099 (exp001 15.9099)
+well-fold sizes=[758564 777866 755859 745401 746299]  tw-fold sizes=[972420 875101 696451 651483 588534]
+
+== standalone base ΔTVT (773 pooled) ==
+  selector-PF (sp45)                 pooled=10.5862
+  offset-UK-k4                       pooled=10.6414
+  cloud_comb (exp004 plane)          pooled=12.2919
+  beam_mean                          pooled=15.7743
+  raw-PF (exp011)                    pooled=14.8196
+  flat                               pooled=15.9099
+
+== combiners (well-fold / typewell-fold OOF) ==
+  lin2 sel+uk (no-icpt)              well= 8.6175  tw= 8.6179  gap=+0.000  a~0.628 b~0.707
+  lin3 +cloud_comb                   well= 8.6232  tw= 8.6226  gap=-0.001  w~[ 0.629  0.717 -0.015]
+  linN +cloud+beam+rawpf             well= 8.6042  tw= 8.6116  gap=+0.007  w~[ 0.59  0.72 -0.02 -0.02  0.06]
+  NNLS sel+uk+cloud+beam+rawpf       well= 8.5978  tw= 8.6013  gap=+0.004  w~[0.59 0.7  0.   0.   0.06]
+  ridge+ (sel,uk,cloud,beam,rawpf)   well= 8.5958  tw= 8.5939  gap=-0.002  NB-style positive
+  regime md_since@980 (sel|uk)       well= 8.6192  tw= 8.6188  gap=-0.000  near->PF far->UK
+  GBDT comps only                    well= 9.0026  tw= 9.2658  gap=+0.263  exp019 warns: tw overfit
+  GBDT comps+gates                   well= 9.0589  tw= 9.0335  gap=-0.025  24 feats
+
+  [gated] global a=0.627 b=0.707  pooled=8.5676
+  [gated] per-well LINEAR oracle pooled=4.9676 (ceiling)
+  gated-perwell lam=0.3              well= 8.4730  tw= 8.4958  gap=+0.023
+  gated-perwell lam=0.5              well= 8.4407  tw= 8.4861  gap=+0.045
+
+== summary (sorted by tw-fold, robust first) ==
+                        combiner     well       tw       gap                                 note
+           gated-perwell lam=0.5 8.440715 8.486119  0.045404 sel,uk + gate@well -> GBDT -> shrink
+           gated-perwell lam=0.3 8.472985 8.495801  0.022816 sel,uk + gate@well -> GBDT -> shrink
+ridge+ (sel,uk,cloud,beam,rawpf) 8.595813 8.593872 -0.001941                    NB-style positive
+    NNLS sel+uk+cloud+beam+rawpf 8.597759 8.601349  0.003590         w~[0.59 0.7  0.   0.   0.06]
+          linN +cloud+beam+rawpf 8.604159 8.611554  0.007395    w~[ 0.59  0.72 -0.02 -0.02  0.06]
+           lin2 sel+uk (no-icpt) 8.617506 8.617910  0.000405                      a~0.628 b~0.707
+    regime md_since@980 (sel|uk) 8.619214 8.618815 -0.000399                     near->PF far->UK
+                lin3 +cloud_comb 8.623226 8.622558 -0.000669             w~[ 0.629  0.717 -0.015]
+                GBDT comps+gates 9.058886 9.033504 -0.025382                             24 feats
+                 GBDT comps only 9.002604 9.265832  0.263227             exp019 warns: tw overfit
+
+lin2 sel+uk well-bootstrap 95% CI: [7.948, 9.315]
+
+== full-773 fitted coefficients (production) ==
+  sel+uk                       -> sel=0.62727, uk=0.70731   pooled=8.5676
+  sel+uk+cloud                 -> sel=0.62781, uk=0.71835, cloud=-0.01556   pooled=8.5672
+  sel+uk+cloud                 -> sel=0.62727, uk=0.70731, cloud=0.00000   pooled=8.5676
+
+total 9.6 min
