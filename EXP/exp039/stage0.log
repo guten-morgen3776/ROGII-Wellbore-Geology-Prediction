@@ -1,0 +1,114 @@
+[cfg] tail=40 ctrl=15 rand=25 seeds=64 proc=9 sigma=(8.0, 12.0, 16.0, 25.0, 40.0, inf)
+[tail] rmse_selector [20.2,59.8] seed_std median=2.84  CBW=20 drift=20
+[ctrl] PF-wins(worst-case) rmse_selector [0.49,2.15] vs UK [3.7,11.3]
+[rand] typical body rmse_selector median=4.88 (estimates typical body harm => population net)
+  ...1/80 [tail] 86454a6f (1.9 min)  rmse_inf=59.85
+  ...2/80 [tail] 1b1eba53 (1.9 min)  rmse_inf=56.26
+  ...3/80 [tail] efe96181 (1.9 min)  rmse_inf=45.63
+  ...4/80 [tail] 5f4d2a52 (1.9 min)  rmse_inf=45.63
+  ...5/80 [tail] 91b301ce (1.9 min)  rmse_inf=39.64
+  ...6/80 [tail] 708caea9 (1.9 min)  rmse_inf=37.90
+  ...7/80 [tail] 91db7070 (1.9 min)  rmse_inf=37.29
+  ...8/80 [tail] 4c2208f5 (1.9 min)  rmse_inf=36.40
+  ...9/80 [tail] 81bf5923 (1.9 min)  rmse_inf=31.49
+  ...10/80 [tail] a4f989c2 (2.2 min)  rmse_inf=31.07
+  ...11/80 [tail] 206b6193 (2.5 min)  rmse_inf=30.54
+  ...12/80 [tail] f6d009f4 (2.7 min)  rmse_inf=30.01
+  ...13/80 [tail] ab112491 (2.7 min)  rmse_inf=29.14
+  ...14/80 [tail] 70925e23 (2.7 min)  rmse_inf=29.12
+  ...15/80 [tail] bb682ebd (2.7 min)  rmse_inf=27.68
+  ...16/80 [tail] 1fdbba44 (2.7 min)  rmse_inf=27.56
+  ...17/80 [tail] 4caa7289 (2.9 min)  rmse_inf=27.11
+  ...18/80 [tail] ee0300f7 (2.9 min)  rmse_inf=26.32
+  ...19/80 [tail] e5864244 (3.2 min)  rmse_inf=25.99
+  ...20/80 [tail] b8c49c1a (3.3 min)  rmse_inf=25.47
+  ...21/80 [tail] 529e88ca (3.3 min)  rmse_inf=25.33
+  ...22/80 [tail] c1708b88 (4.0 min)  rmse_inf=25.10
+  ...23/80 [tail] 368131f9 (4.0 min)  rmse_inf=25.02
+  ...24/80 [tail] 1b1c5372 (4.0 min)  rmse_inf=24.94
+  ...25/80 [tail] 543198e8 (4.2 min)  rmse_inf=24.41
+  ...26/80 [tail] 1a68190b (4.2 min)  rmse_inf=24.28
+  ...27/80 [tail] 137d1e44 (4.2 min)  rmse_inf=23.77
+  ...28/80 [tail] fb03ae90 (4.6 min)  rmse_inf=23.50
+  ...29/80 [tail] 113011eb (4.6 min)  rmse_inf=23.44
+  ...30/80 [tail] 173ed841 (4.6 min)  rmse_inf=22.52
+  ...31/80 [tail] 84c3b497 (4.9 min)  rmse_inf=22.26
+  ...32/80 [tail] 52f1e77a (4.9 min)  rmse_inf=21.71
+  ...33/80 [tail] 8612b37f (5.1 min)  rmse_inf=21.54
+  ...34/80 [tail] 6d1d74e1 (5.4 min)  rmse_inf=21.23
+  ...35/80 [tail] e7818f7a (5.4 min)  rmse_inf=21.15
+  ...36/80 [tail] 5aa403d0 (5.4 min)  rmse_inf=21.06
+  ...37/80 [tail] 94d813a4 (5.4 min)  rmse_inf=20.96
+  ...38/80 [tail] e3b34f5b (5.9 min)  rmse_inf=20.70
+  ...39/80 [tail] 8cc800b3 (6.1 min)  rmse_inf=20.66
+  ...40/80 [tail] 3407f5bf (6.1 min)  rmse_inf=20.23
+  ...41/80 [ctrl] ed6436d6 (6.1 min)  rmse_inf=0.49
+  ...42/80 [ctrl] 25fd32b3 (6.1 min)  rmse_inf=1.04
+  ...43/80 [ctrl] d40f61d5 (6.1 min)  rmse_inf=1.27
+  ...44/80 [ctrl] e161bd0c (6.1 min)  rmse_inf=1.45
+  ...45/80 [ctrl] 44441e54 (6.5 min)  rmse_inf=1.48
+  ...46/80 [ctrl] 7c607683 (6.7 min)  rmse_inf=1.57
+  ...47/80 [ctrl] 357c12f9 (6.7 min)  rmse_inf=1.61
+  ...48/80 [ctrl] 24d8997e (6.7 min)  rmse_inf=1.73
+  ...49/80 [ctrl] 87aa3730 (6.9 min)  rmse_inf=1.75
+  ...50/80 [ctrl] 2b547943 (6.9 min)  rmse_inf=1.76
+  ...51/80 [ctrl] 22c5f93f (7.1 min)  rmse_inf=1.81
+  ...52/80 [ctrl] 593876b6 (7.2 min)  rmse_inf=2.07
+  ...53/80 [ctrl] 3bbe1f5d (7.8 min)  rmse_inf=2.08
+  ...54/80 [ctrl] 96936c22 (7.8 min)  rmse_inf=2.14
+  ...55/80 [ctrl] 16e4a047 (7.8 min)  rmse_inf=2.15
+  ...56/80 [ctrl] 4630ab92 (7.8 min)  rmse_inf=3.99
+  ...57/80 [ctrl] a612d5a0 (7.9 min)  rmse_inf=3.03
+  ...58/80 [ctrl] 8d5d46d7 (8.0 min)  rmse_inf=8.84
+  ...59/80 [ctrl] 577eec7c (8.3 min)  rmse_inf=11.89
+  ...60/80 [ctrl] 46d24a09 (8.3 min)  rmse_inf=4.61
+  ...61/80 [ctrl] b4f37e6e (8.3 min)  rmse_inf=2.61
+  ...62/80 [ctrl] fae0c593 (8.3 min)  rmse_inf=4.88
+  ...63/80 [ctrl] 96ae5806 (9.7 min)  rmse_inf=10.08
+  ...64/80 [ctrl] 9c211c53 (9.7 min)  rmse_inf=2.97
+  ...65/80 [ctrl] 939d9c34 (9.7 min)  rmse_inf=11.79
+  ...66/80 [ctrl] 9d3ec64c (9.7 min)  rmse_inf=9.39
+  ...67/80 [ctrl] c36625df (9.7 min)  rmse_inf=3.26
+  ...68/80 [ctrl] 896d15b9 (9.7 min)  rmse_inf=12.18
+  ...69/80 [ctrl] 99529c45 (9.7 min)  rmse_inf=4.07
+  ...70/80 [ctrl] 877ed19c (9.7 min)  rmse_inf=1.45
+  ...71/80 [ctrl] ef8e3ed0 (9.7 min)  rmse_inf=18.01
+  ...72/80 [ctrl] 3a86fe8d (9.8 min)  rmse_inf=6.06
+  ...73/80 [ctrl] ffefef30 (10.0 min)  rmse_inf=3.53
+  ...74/80 [ctrl] 4f4ac5ce (10.1 min)  rmse_inf=5.32
+  ...75/80 [ctrl] dd168de0 (10.1 min)  rmse_inf=3.17
+  ...76/80 [ctrl] c3957531 (10.2 min)  rmse_inf=3.86
+  ...77/80 [ctrl] d5df0ff5 (10.3 min)  rmse_inf=5.62
+  ...78/80 [ctrl] 2043abc5 (10.8 min)  rmse_inf=15.67
+  ...79/80 [ctrl] 9a8ae0d6 (10.9 min)  rmse_inf=4.29
+  ...80/80 [ctrl] 2fa01aa6 (10.9 min)  rmse_inf=6.99
+
+[verify] sigma=inf vs exp023 rmse_selector (same seeds/spread -> must match):
+  max|Δ|=0.0000  mean|Δ|=0.0000  (n=80)  OK (bit-reproduces baseline)
+
+==================== exp039 Stage-0 (spatial-prior-PF) ====================
+TAIL (40 wells): baseline selPF-RMSE @inf = 30.9942   (UK on same = 20.2935)
+
+ sigma |  TAIL_RMSE     Δvs∞     CBW   drift  mad_sUK || CTRL_RMSE    Δvs∞ || RAND_RMSE    Δvs∞  mad_sUK
+     8 |    21.9836  -9.0107   21.57   22.38     2.95 ||    6.5531 +4.8224 ||   11.3907 +3.0675     1.39
+    12 |    22.0232  -8.9711   21.63   22.40     3.18 ||    6.5431 +4.8125 ||   11.4089 +3.0856     1.56
+    16 |    21.8377  -9.1565   21.18   22.46     3.70 ||    6.2969 +4.5662 ||   11.4264 +3.1032     1.70
+    25 |    22.3484  -8.6458   22.20   22.50     4.20 ||    5.8524 +4.1217 ||   11.4171 +3.0939     2.17
+    40 |    22.1364  -8.8578   21.82   22.44     4.83 ||    4.6996 +2.9689 ||   11.0578 +2.7345     2.58
+   inf |    30.9942  +0.0000   29.91   32.02    16.43 ||    1.7307 +0.0000 ||    8.3233 +0.0000     7.55
+
+[net est] population-weighted pooled-SSE Δ (tail as-is + rand×29 as body proxy):
+ sigma |    tail_ΔSSE  body_ΔSSE(scaled)     net_ΔSSE  (negative = net win)
+     8 |    -98038252          218521691    120483440
+    12 |    -97680452          220017822    122337370
+    16 |    -99351080          221463876    122112796
+    25 |    -94716540          220695763    125979223
+    40 |    -96653493          191509577     94856084
+
+[GATE-i  tail helps ] best sigma=16 TAIL=21.8377 Δ=-9.1565  PASS
+[GATE-ii real branch] mad|selPF-UK|@best(tail)=3.702 (vs ∞ 16.427; large => not a UK copy)
+[GATE-iii body kept ] RAND Δ@best=+3.1032  CTRL(worst) Δ@best=+4.5662  (FAIL: prior harms typical body)
+
+>> Advances to Stage-1 only if GATE-i PASS AND GATE-ii large AND GATE-iii PASS AND net_ΔSSE<0 at some sigma.
+
+total 11.0 min  saved -> EXP/exp039/stage0_results.csv

@@ -1,0 +1,8 @@
+[cfg] device=mps stride=4 epochs=50 seeds=1 smoke=False
+
+[A_full] 773 wells, M_arr=3,783,989, ablate_gr=False
+    fold1/5 done (a=0.632 b=0.710)
+    fold2/5 done (a=0.645 b=0.650)
+    fold3/5 done (a=0.610 b=0.721)
+    fold4/5 done (a=0.628 b=0.692)
+    fold5/5 done (a=0.627 b=0.754)

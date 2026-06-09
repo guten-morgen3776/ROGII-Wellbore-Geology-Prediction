@@ -65,6 +65,7 @@ EXP/
   その後 [docs/all_exps.md](docs/all_exps.md) の表に1行 要約を追記する**(2026-06-08 確立)。
   `all_exps.md` は全 exp の一覧表で、各 exp で何をやったか(theme / 結果(CV・LB) / 結論・採否)を
   即座に把握するためのもの。新 exp を追加するたびに必ず追記して最新に保つこと。
+- 実験や検証を行った際は主要な結果をグラフ化して.png形式で出力すること　また日本語の文字化けしないようにjapanize-matplotlibを用いること
 
 ## ローカルに存在する/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/input/testについて
 これはあくまで提出確認用のsampleです　従ってコレはtestの一部でもなければtestの分布推定などに使うことはできません　

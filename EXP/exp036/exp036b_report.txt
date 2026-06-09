@@ -1,0 +1,42 @@
+[cache] loaded exp036b_implied.npz
+
+=== 基準: lin2 残差 RMSE = 8.5676 ===
+
+=== 主張1a: 符号スクランブルが直るか (per-well corr の符号分布) ===
+         feature | signed median | med|corr| |    +の井 |    −の井
+          mm_raw |        +0.003 |     0.159 |  50.7% |  49.3%
+     mm_sgn_hard |        +0.015 |     0.104 |  53.7% |  46.3%
+     mm_sgn_soft |        +0.016 |     0.111 |  54.6% |  45.4%
+           idtvt |        -0.000 |     0.074 |  49.9% |  50.1%
+  → mm_raw は ~50/50(符号反転)、mm_sgn_* は + に偏れば符号修正成功
+
+=== 主張2: 有効メモリ長 (MA窓スイープ + 負の対照) ===
+  corr(e, MA_W(mm_sgn_soft)) : 実 vs 井内 n//2 循環シフト(=平滑度同一・整合のみ破壊)
+   W(ft) | median(corr)実 |  med|corr|実 |   control循環shift
+       1 |        +0.016 |       0.111 |           -0.005
+       5 |        +0.017 |       0.114 |           -0.005
+      15 |        +0.017 |       0.120 |           -0.006
+      25 |        +0.018 |       0.125 |           -0.007
+      50 |        +0.021 |       0.136 |           -0.006
+     100 |        +0.023 |       0.158 |           -0.010
+     200 |        +0.026 |       0.196 |           -0.016
+     400 |        +0.032 |       0.245 |           -0.030
+  → 実が W で伸び・control が ~0 で平坦なら、長距離メモリは本物(平滑度artifactでない)
+
+=== 主張1b: 実現可能 RMSE (grouped 5fold linear ridge, 54型井群) ===
+  A baseline (gr系のみ, mismatch無し)             : 8.4903  (Δ -0.077)
+  B +mm_raw pointwise (符号スクランブル)             : 8.4852  (Δ -0.082)
+  C +mm_sgn pointwise (符号修正)                 : 8.4927  (Δ -0.075)
+  [受容野幅 W_max スイープ] mm_sgn_soft の MA 窓を W_max まで足す:
+    W_max=   1ft (受容野1ft, 5feat) : 8.4927  (Δ -0.075)
+    W_max=  25ft (受容野50ft, 6feat) : 8.4928  (Δ -0.075)
+    W_max=  50ft (受容野100ft, 8feat) : 8.4884  (Δ -0.079)
+    W_max= 100ft (受容野200ft, 9feat) : 8.4888  (Δ -0.079)
+    W_max= 200ft (受容野400ft, 10feat) : 8.4894  (Δ -0.078)
+    W_max= 400ft (受容野800ft, 11feat) : 8.4905  (Δ -0.077)
+  [fold頑健性] 符号修正フル特徴で well-fold vs typewell-fold:
+    typewell-fold(保守)=8.4894  well-fold(楽観)=8.5076  gap=-0.0182
+    (gap小 = 群暗記でない. exp035 ゲート: gap<0.10)
+
+=== 天井 (per-well, 符号既知) 参考 ===
+  per-well best-W slope (in-sample, 揺らぎのみ) : 8.3942  (Δ -0.173)

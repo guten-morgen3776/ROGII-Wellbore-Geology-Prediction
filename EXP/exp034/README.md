@@ -13,6 +13,9 @@
 - **2成分の固定2スカラ線形ブレンド `pred = last + 0.627·(selPF−last) + 0.707·(UK−last)` が最適かつ最堅牢**。
   **honest 773 CV = 8.618(well-fold=typewell-fold, gap +0.0004 = リークなし)**。
   → exp019(raw-PF 11.08 ⊥ offset-plane 12.29 → 9.51)から **honest CV −0.89ft**。両成分の単体精度向上がそのまま乗った。
+- ★**提出実測(2026-06-09): public LB = 9.221**。**robust honest-CV stack で LB 最良を更新**(exp019 9.559 / cloud-plane 9.587 を −0.34〜−0.37)。
+  CV −0.89 のうち LB に乗ったのは −0.34(転移率 ~38% ≒「LB改善≒CV改善の約半分」目安)。**LB−CV=+0.60** は §5 の予測どおり
+  offset-UK の spatial CV楽観が selector-PF の重テール CV悲観を相殺しきれなかった結果(exp019 の gap+0.05 とは非対称)。
 - **周辺特徴量(cloud_comb 第3 offset / beam / raw-PF)・regime handoff・per-point GBDT は、いずれも 2スカラ線形を上回らない**:
   - 線形に周辺特徴を足しても **−0.02ft(ノイズ内)**。cloud_comb は offset-UK と冗長(重み ≈ 0)。
   - **per-point GBDT スタッカは✗**: well 9.00 / **tw 9.27(gap +0.26)= 型井過学習**(exp019 と同じ轍を再現)。
@@ -99,15 +102,23 @@ pred_TVT = last_known + 0.62727·(selector_PF − last_known) + 0.70731·(offset
 | 手法 | 773 honest CV (well / tw) | public LB | 出所 |
 |---|---|---|---|
 | exp019 PF+KNN(raw-PF ⊥ offset-plane) | 9.512 / 9.499 | **9.559** | [exp019](../exp019/) |
-| **exp034 selector-PF(sp45) ⊥ offset-UK-k4 (lin2)** | **8.618 / 8.618** | **未提出** | 本exp |
+| **exp034 selector-PF(sp45) ⊥ offset-UK-k4 (lin2)** | **8.618 / 8.618** | **9.221** | 本exp |
 | exp034 gated-per-well lam0.3(CV最良) | 8.473 / 8.496 | 未提出 | 本exp |
 
 → honest CV では **−0.89ft(lin2)〜−1.04ft(gated)** の大幅改善。両 fold 一致でリークは無い。
-**ただし absolute な CV→LB 転移は別問題**(§5)。
+**実 LB = 9.221**(exp019 9.559 から −0.34 = robust stack で最良)。CV 改善 −0.89 のうち LB へは −0.34 が転移(~38%)。
+absolute な CV→LB 転移は別問題で、その正体が §5(LB−CV=+0.60)。
 
 ---
 
-## 5. ⚠ CV→LB 転移の注意(最重要・提出前に必読)
+## 5. CV→LB 転移(★提出で確認: LB 9.221, LB−CV=+0.60)
+
+> **実測(2026-06-09)**: lin2 LB=**9.221**(CV 8.618)。下記の「相殺は exp019 ほどきれいに釣り合わない可能性」が**的中**:
+> +0.60 の正ギャップ = offset-UK の spatial CV楽観(単体 ×1.13 悲観でも blend では楽観方向に効く)が、
+> selector-PF の重テール CV悲観を**相殺しきれなかった**。well=tw 一致で CV 8.618 自体はリークなしの真値であり、
+> +0.60 は純粋に「spatial 成分が train 近傍で利得を膨らませた分が test で目減りした」転移性の問題。
+> それでも **robust honest-CV stack としては LB 最良**(exp019 9.559 / cloud-plane 9.587 を更新)で、方向性は正しい。
+
 
 - exp019 の 9.51 が LB 9.559 に**ほぼ等倍転移**したのは、**raw-PF の重テール CV悲観(11.08→LB 9.15)と
   offset-plane の spatial CV楽観(12.29→LB 14.42)が逆向きに相殺**したため([[rogii-exp019-stack]])。

@@ -1,0 +1,89 @@
+=== checksums (pooled ΔTVT RMSE) ===
+  flat persistence  = 15.9099   (exp001 = 15.9099)
+  selector-PF       = 10.5862   (exp034 = 10.586)
+  offset-UK         = 10.6414   (exp034 = 10.641)
+  lin2 (stack)      = 8.5676   (exp034 = 8.568)  ← 残差の基準
+
+=== Part A — 残差 e_lin2 の系列構造 (pooled, 773井) ===
+  [level ACF]  (井内demean; 非定常RWなので参考値. RW→lag大でも緩やかに残る)
+    lag   1ft : +1.000
+    lag   5ft : +0.997
+    lag  10ft : +0.994
+    lag  25ft : +0.984
+    lag  50ft : +0.962
+    lag 100ft : +0.914
+  [increment ACF]  (井内demean増分; ★RW→≈0, ≠0なら短距離で読めるwiggle)
+    lag  1ft : +0.2322
+    lag  2ft : +0.3016
+    lag  5ft : +0.2357
+  [variance ratio VR(k) = Var(e[t+k]-e[t]) / (k·Var(Δe))]
+    (=1 RW / >1 トレンド・momentum / <1 平均回帰)
+    k=   2ft : VR=1.234
+    k=   5ft : VR=2.062
+    k=  10ft : VR=3.252
+    k=  25ft : VR=5.701
+    k=  50ft : VR=8.070
+    k= 100ft : VR=10.793
+    k= 200ft : VR=13.806
+
+=== Part C — reachability: corr(e_lin2, MA_W(gr_mismatch)) ===
+  W=1 は pointwise。W で |corr| が伸びれば『系列で積分する』固有の価値。
+  (per-well corr の中央値、および |corr| の中央値・>0.1 割合)
+   W(ft) |  median(corr) | median|corr| | %|corr|>.1 | med|corr| obs-only
+       1 |        -0.002 |        0.179 |      67.9% |              0.178
+       5 |        -0.002 |        0.182 |      68.6% |              0.184
+      15 |        -0.002 |        0.186 |      69.5% |              0.189
+      25 |        -0.003 |        0.188 |      70.5% |              0.192
+      50 |        -0.005 |        0.196 |      72.4% |              0.200
+     100 |        -0.008 |        0.214 |      74.6% |              0.217
+     200 |        -0.005 |        0.246 |      77.6% |              0.254
+  [参照] corr(e_UK, MA_W(gr_mismatch)) median|corr| (gr_mismatch の素の届き方):
+    W1=0.186  W5=0.187  W15=0.192  W25=0.197  W50=0.206  W100=0.230  W200=0.270
+  corr(Δe, dz_dmd) median|.| = 0.099
+
+=== Part B — 地質条件で層別 ===
+  [by seed_std_max]  (分位; n / VR100 / |corr|@pointwise / |corr|@bestW / Δseq / rmse_e)
+    Q1(seed_std_max∈[0.000119,3.23]) n=193 VR100=23.24 pw=0.186 best=0.260 Δseq=+0.064 rmse=4.05
+    Q2(seed_std_max∈[3.23,5.52]) n=193 VR100=21.55 pw=0.174 best=0.246 Δseq=+0.059 rmse=5.36
+    Q3(seed_std_max∈[5.53,8.77]) n=193 VR100=20.95 pw=0.170 best=0.228 Δseq=+0.054 rmse=5.96
+    Q4(seed_std_max∈[8.83,33.8]) n=194 VR100=20.71 pw=0.193 best=0.260 Δseq=+0.067 rmse=7.06
+
+  [by nbr_dist_meanK]  (分位; n / VR100 / |corr|@pointwise / |corr|@bestW / Δseq / rmse_e)
+    Q1(nbr_dist_meanK∈[179,636]) n=193 VR100=20.95 pw=0.158 best=0.228 Δseq=+0.059 rmse=4.97
+    Q2(nbr_dist_meanK∈[637,921]) n=193 VR100=21.22 pw=0.189 best=0.262 Δseq=+0.064 rmse=5.05
+    Q3(nbr_dist_meanK∈[922,1.52e+03]) n=193 VR100=21.31 pw=0.177 best=0.234 Δseq=+0.059 rmse=5.28
+    Q4(nbr_dist_meanK∈[1.53e+03,8.66e+03]) n=194 VR100=22.04 pw=0.191 best=0.271 Δseq=+0.062 rmse=6.68
+
+  [by gr_nan_frac]  (分位; n / VR100 / |corr|@pointwise / |corr|@bestW / Δseq / rmse_e)
+    Q1(gr_nan_frac∈[0.00671,0.125]) n=193 VR100=17.08 pw=0.181 best=0.252 Δseq=+0.058 rmse=5.83
+    Q2(gr_nan_frac∈[0.131,0.303]) n=193 VR100=20.20 pw=0.174 best=0.252 Δseq=+0.068 rmse=5.43
+    Q3(gr_nan_frac∈[0.303,0.497]) n=193 VR100=25.46 pw=0.182 best=0.245 Δseq=+0.058 rmse=5.90
+    Q4(gr_nan_frac∈[0.498,0.812]) n=194 VR100=24.18 pw=0.173 best=0.237 Δseq=+0.059 rmse=5.29
+
+  [by knn_known_rmse]  (分位; n / VR100 / |corr|@pointwise / |corr|@bestW / Δseq / rmse_e)
+    Q1(knn_known_rmse∈[6.19,176]) n=193 VR100=18.61 pw=0.142 best=0.211 Δseq=+0.059 rmse=5.72
+    Q2(knn_known_rmse∈[177,251]) n=193 VR100=20.76 pw=0.182 best=0.246 Δseq=+0.062 rmse=5.48
+    Q3(knn_known_rmse∈[252,306]) n=193 VR100=22.29 pw=0.178 best=0.238 Δseq=+0.058 rmse=5.17
+    Q4(knn_known_rmse∈[307,619]) n=194 VR100=25.10 pw=0.213 best=0.297 Δseq=+0.066 rmse=5.76
+
+  [by true_drift_max]  (分位; n / VR100 / |corr|@pointwise / |corr|@bestW / Δseq / rmse_e)
+    Q1(true_drift_max∈[2.49,14.6]) n=193 VR100=22.01 pw=0.197 best=0.276 Δseq=+0.059 rmse=3.94
+    Q2(true_drift_max∈[14.6,20.4]) n=193 VR100=21.00 pw=0.155 best=0.218 Δseq=+0.058 rmse=4.74
+    Q3(true_drift_max∈[20.4,28.5]) n=193 VR100=21.20 pw=0.185 best=0.269 Δseq=+0.066 rmse=6.29
+    Q4(true_drift_max∈[28.5,104]) n=194 VR100=21.79 pw=0.178 best=0.239 Δseq=+0.064 rmse=7.57
+
+  [by grp_size]  (分位; n / VR100 / |corr|@pointwise / |corr|@bestW / Δseq / rmse_e)
+    Q1(grp_size∈[1,14]) n=179 VR100=24.21 pw=0.166 best=0.234 Δseq=+0.059 rmse=6.53
+    Q2(grp_size∈[15,25]) n=190 VR100=19.66 pw=0.199 best=0.279 Δseq=+0.063 rmse=5.67
+    Q3(grp_size∈[26,31]) n=201 VR100=20.95 pw=0.193 best=0.276 Δseq=+0.065 rmse=5.56
+    Q4(grp_size∈[38,71]) n=203 VR100=21.69 pw=0.140 best=0.199 Δseq=+0.056 rmse=4.43
+
+=== 符号スクランブル検査 (signed corr vs |corr|) ===
+  corr(e, MA25(gr_mm)): signed median=-0.003  |median|=0.188
+    符号 +の井=49.5% / −の井=50.5%  (signed≈0 かつ |.|大 → 井毎に符号反転 = 局所typewell-GR勾配の反転)
+
+=== Part D — 残差をどれだけ削れるか (lin2 残差 8.568 基準) ===
+  [天井] per-well best-W slope (in-sample, 揺らぎのみ) : 8.3550  (Δ -0.213)
+  [床] grouped-5fold linear  pointwise : 8.4911  (Δ -0.076)
+  [床] grouped-5fold linear  +sequence : 8.4943  (Δ -0.073; 系列追加分 +0.003)
+  注: 線形床は符号反転を吸収できず過小評価。bi-GRU の天井は per-well |corr| 側(局所勾配を学べば届く)
