@@ -1,0 +1,2 @@
+epoch,train_loss,val_per1ft_rmse,persist_rmse,elapsed_sec
+0,2.6852975487709045,63.16220784906805,10.578625478365469,17

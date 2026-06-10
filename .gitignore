@@ -28,3 +28,4 @@ catboost_info/
 
 # でかいファイル
 *.npz
+*.pth

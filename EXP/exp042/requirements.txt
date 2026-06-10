@@ -1,0 +1,21 @@
+# exp042 CNN-SDF をローカル(arm64 Mac)で動かすための依存
+#
+# ★重要: transformers は 4.x 系に固定すること。
+#   学習済みチェックポイント 00007913.pth は transformers 4.x 時代の SegFormer の
+#   state_dict キー命名(backbone.encoder.block..., attention.self.query/key/value...)で
+#   保存されている。transformers 5.x はバックボーンを backbone.stages... / q_proj... に
+#   全面リネームしたため、5.x では strict load が失敗する(missing/unexpected 各192キー)。
+#   4.49.0 で missing 0 / unexpected 0 を確認済み。
+#
+# venv 作成(arm64 py3.11):
+#   /opt/homebrew/bin/python3.11 -m venv .venv
+#   .venv/bin/python -m pip install -r requirements.txt
+
+torch
+transformers==4.49.0
+numpy
+pandas
+scipy
+opencv-python-headless
+matplotlib
+japanize-matplotlib
