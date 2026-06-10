@@ -106,6 +106,22 @@ honest CV は真値(well==tw でリーク無)。だが memory の鉄則「CV利�
 **public LB は favorable draw(exp031)で単独採否禁止**、private 視点で判断。提出後 docs/cv_lb_scores.md に追記。
 転移確認できたら follow-up: ①λ チューニング ②整合性特徴の拡張(in-pipeline で算出可能な範囲)。
 
+## ★提出結果(2026-06-10)= LB 8.907 🟢 予測を上回る over-transfer
+
+**public LB = 8.907**(consistency-only λ=0.5, CV tw-OOF 8.396)。
+
+- exp034 lin2(CV 8.6175 / LB 9.221)比: **ΔCV = −0.222 → ΔLB = −0.314**。
+  **転移率 ~1.4倍 = 等倍超の over-transfer**(事前予測 ~9.11 を −0.20 上回った)。
+  exp034 の「~半分転移(38%)」や旧目安「LB≒CV改善の半分」を**上回る稀なケース**。
+- **機序の裏付け**: gated 利得は重テールの少数井でなく、アブレで判明したとおり
+  **多数井の地質/整合性 aware な穏やかな再加重(diffuse)**が担う → 52井小標本でも目減りせず、
+  むしろ favorable-draw の影響を受けにくい。NO-SPATIAL/seed_std 除外でも利得が残った honest 分析と整合。
+- **LB−CV = +0.51 の正ギャップ**は exp034(+0.60)と同系(offset-UK spatial CV楽観 × selector-PF 重テール CV悲観)。
+- **位置づけ**: robust honest-CV stack の **LB 最良を更新**(exp034 9.221 → 8.907)。さらに
+  重テール favorable-draw 系(exp012 8.942 / exp017 8.986 / exp023 8.777)に public で肉薄しつつ
+  **honest CV の裏付けあり** → private でも崩れにくい本命。
+- 詳細は [docs/cv_lb_scores.md](../../docs/cv_lb_scores.md) の exp041 行。
+
 ## ファイル
 - `combiner.py` … 本体(λ sweep, well/tw-fold, bootstrap, 重要度)/ `ablation.py` … 特徴アブレーション
 - `combiner_results.csv` `combiner_perwell.csv` … 結果 / `exp041_plot.png` … 図
