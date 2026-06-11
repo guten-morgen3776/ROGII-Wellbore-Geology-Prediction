@@ -1,0 +1,336 @@
+# dataset.py
+import numpy as np
+import pandas as pd
+import torch
+from torch.utils.data import Dataset
+from scipy.signal import savgol_filter
+import cv2
+from pathlib import Path
+from config import Config
+
+def resample_typewell_by_step(t, target_step=0.5):
+    t_tvt = t["TVT"].values.astype(np.float64)
+    t_gr  = t["GR"].values.astype(np.float64)
+
+    gr_s = pd.Series(t_gr)
+    gr_roll10 = gr_s.rolling(10, center=True, min_periods=1).mean().values
+    gr_roll50 = gr_s.rolling(50, center=True, min_periods=1).mean().values
+    dgr = np.gradient(t_gr, t_tvt, edge_order=1)
+    dgr = np.nan_to_num(dgr, 0.0)
+
+    t_feat = np.stack([t_gr, gr_roll10, gr_roll50, dgr], axis=1)
+
+    diffs = np.abs(np.diff(t_tvt))
+    diffs = diffs[diffs > 0]
+    step = np.median(diffs) if len(diffs) > 0 else 0.5
+    ratio = step / target_step
+
+    if np.isclose(ratio, 1.0):
+        pass
+    elif ratio < 1.0:
+        group_size = int(round(1 / ratio))
+        n = len(t_tvt)
+        pad_len = (-n) % group_size
+        if pad_len > 0:
+            t_tvt = np.pad(t_tvt, (0, pad_len), mode="edge")
+            t_feat = np.pad(t_feat, ((0, pad_len), (0, 0)), mode="edge")
+        t_tvt = t_tvt.reshape(-1, group_size).mean(axis=1)
+        t_feat = t_feat.reshape(-1, group_size, t_feat.shape[1]).mean(axis=1)
+    else:
+        up_factor = int(round(ratio))
+        old_idx = np.arange(len(t_tvt))
+        new_idx = np.linspace(0, len(t_tvt) - 1, (len(t_tvt) - 1) * up_factor + 1)
+        new_tvt = np.interp(new_idx, old_idx, t_tvt)
+        new_feat = np.stack([np.interp(new_idx, old_idx, t_feat[:, k]) for k in range(t_feat.shape[1])], axis=1)
+        t_tvt = new_tvt
+        t_feat = new_feat
+
+    return t_tvt, t_feat
+
+
+def resample_horizontal_by_step(h, target_step=32, offset=0):
+    h = h.copy()
+    
+    h_gr_raw = h["GR"].astype(float).interpolate().bfill().ffill().fillna(85.0).values
+    if len(h_gr_raw) > Config.H_GR_FILTER:
+        h_gr_smooth = savgol_filter(h_gr_raw, Config.H_GR_FILTER, 2)
+    else:
+        h_gr_smooth = h_gr_raw.copy()
+    
+    gr_s = pd.Series(h_gr_smooth)
+    gr_roll10 = gr_s.rolling(10, center=True, min_periods=1).mean().values
+    gr_roll50 = gr_s.rolling(50, center=True, min_periods=1).mean().values
+    dgr = np.gradient(h_gr_smooth)
+    dgr = np.nan_to_num(dgr, 0.0)
+
+    Z = h["Z"].values.astype(float) if "Z" in h.columns else np.zeros(len(h))
+    MD = h["MD"].values.astype(float) if "MD" in h.columns else np.arange(len(h), dtype=float)
+    X = h["X"].values.astype(float) if "X" in h.columns else np.zeros(len(h))
+    Y = h["Y"].values.astype(float) if "Y" in h.columns else np.zeros(len(h))
+    
+    dz = np.gradient(Z); dz = np.nan_to_num(dz, 0.0)
+    dmd = np.gradient(MD); dmd = np.nan_to_num(dmd, 1.0)
+    dz_dmd = dz / (np.abs(dmd) + 1e-8)
+    dx = np.gradient(X); dx = np.nan_to_num(dx, 0.0)
+    dy = np.gradient(Y); dy = np.nan_to_num(dy, 0.0)
+    azimuth = np.arctan2(dy, dx + 1e-8)
+    relative_md = MD - MD.min()
+    relative_md = relative_md / (relative_md.max() + 1e-8)
+    
+    tvt_input = h["TVT_input"].values.astype(float) if "TVT_input" in h.columns else np.full(len(h), np.nan)
+    c_est = tvt_input + Z
+    c_est = pd.Series(c_est).interpolate(limit_direction='both').ffill().bfill().fillna(0.0).values
+    c_est = (c_est - c_est.mean()) / (c_est.std() + 1e-8)
+
+    # FIXED Fallback logic for test set evaluation
+    if "TVT" in h.columns and h["TVT"].notna().sum() > 0:
+        tvt_vals = h["TVT"].values.astype(float)
+    elif "TVT_input" in h.columns and h["TVT_input"].notna().sum() > 0:
+        tvt_vals = h["TVT_input"].astype(float).ffill().bfill().fillna(0.0).values
+    else:
+        tvt_vals = h["Z"].values.astype(float)
+    
+    data = np.stack([
+        h_gr_smooth,   # 0: GR_smooth
+        dz,            # 1: dZ
+        dmd,           # 2: dMD
+        dz_dmd,        # 3: dZ/dMD
+        dx,            # 4: dX
+        dy,            # 5: dY
+        azimuth,       # 6: azimuth
+        gr_roll10,     # 7: GR_roll10
+        gr_roll50,     # 8: GR_roll50
+        dgr,           # 9: dGR
+        relative_md,   # 10: relative_md
+        c_est,         # 11: C_estimate
+    ], axis=1)
+
+    if "TVT_input" in h.columns and h["TVT_input"].notna().sum() > 0:
+        h_ps = int(np.flatnonzero(h["TVT_input"].notna().values)[-1]) + offset
+    else:
+        h_ps = len(h) // 2
+
+    tvt_all = tvt_vals
+    before_tvt = tvt_all[:h_ps+1]
+    after_tvt  = tvt_all[h_ps+1:]
+    before_feat = data[:h_ps+1]
+    after_feat  = data[h_ps+1:]
+
+    def bin_avg(arr, step):
+        if len(arr) == 0:
+            return np.array([])
+        pad_n = (-len(arr)) % step
+        if pad_n < step // 2 and len(arr) > 0:
+            arr = np.pad(arr, ((pad_n, 0),) + ((0, 0),) * (arr.ndim - 1), mode="edge")
+        elif len(arr) > 0 and pad_n > 0:
+            arr = arr[(step - pad_n):]
+        if len(arr) == 0:
+            return np.array([])
+        new_shape = (len(arr) // step, step) + arr.shape[1:]
+        return arr.reshape(new_shape).mean(axis=1)
+
+    def bin_avg_1d(arr, step):
+        if len(arr) == 0:
+            return np.array([])
+        pad_n = (-len(arr)) % step
+        if pad_n < step // 2:
+            arr = np.pad(arr, (pad_n, 0), mode="edge")
+        elif pad_n > 0:
+            arr = arr[(step - pad_n):]
+        if len(arr) == 0:
+            return np.array([])
+        return arr.reshape(-1, step).mean(axis=1)
+
+    def bin_avg_after(arr, step):
+        if len(arr) == 0:
+            return np.array([])
+        pad_n = (-len(arr)) % step
+        if pad_n < step // 2 and len(arr) > 0:
+            arr = np.pad(arr, ((0, pad_n),) + ((0, 0),) * (arr.ndim - 1), mode="edge")
+        elif len(arr) > 0 and pad_n > 0:
+            arr = arr[:-(step - pad_n)]
+        if len(arr) == 0:
+            return np.array([])
+        new_shape = (len(arr) // step, step) + arr.shape[1:]
+        return arr.reshape(new_shape).mean(axis=1)
+
+    def bin_avg_after_1d(arr, step):
+        if len(arr) == 0:
+            return np.array([])
+        pad_n = (-len(arr)) % step
+        if pad_n < step // 2:
+            arr = np.pad(arr, (0, pad_n), mode="edge")
+        elif pad_n > 0:
+            arr = arr[:-(step - pad_n)]
+        if len(arr) == 0:
+            return np.array([])
+        return arr.reshape(-1, step).mean(axis=1)
+
+    h_tvt0  = bin_avg_1d(before_tvt, target_step)
+    h_feat0 = bin_avg(before_feat, target_step)
+    h_tvt1  = bin_avg_after_1d(after_tvt, target_step)
+    h_feat1 = bin_avg_after(after_feat, target_step)
+    
+    K_H = 12
+    if h_feat0.ndim != 2: h_feat0 = np.zeros((0, K_H))
+    if h_feat1.ndim != 2: h_feat1 = np.zeros((0, K_H))
+
+    return h_tvt0, h_tvt1, h_feat0, h_feat1
+
+
+def get_crop_index_and_pad_1d(n, center, history, future):
+    raw_i0 = center - history
+    raw_i1 = center + future
+    i0 = max(raw_i0, 0)
+    i1 = min(raw_i1, n)
+    pad_left = max(0, -int(raw_i0))
+    pad_right = max(0, int(raw_i1 - n))
+    return i0, i1, pad_left, pad_right
+
+
+class WellboreSDFDataset(Dataset):
+    K_T = 4
+    K_H = 12
+
+    def __init__(self, well_files, config=Config, is_train=True, offset=0, h_step=64):
+        self.well_files = well_files
+        self.config = config
+        self.is_train = is_train
+        self.offset = offset
+        self.h_step = h_step
+        self.H_S = self.h_step // self.config.NN_SCALE
+
+    def __len__(self):
+        return len(self.well_files)
+
+    def __getitem__(self, idx):
+        horiz_path = self.well_files[idx]
+        sample_id = horiz_path.name.split("__")[0]
+
+        h = pd.read_csv(horiz_path)
+        typewell_path = horiz_path.parent / f"{sample_id}{self.config.TYPEWELL_SUFFIX}"
+        t = pd.read_csv(typewell_path)
+
+        t_tvt, t_feat = resample_typewell_by_step(t, target_step=0.5)
+        h_tvt0, h_tvt1, h_feat0, h_feat1 = resample_horizontal_by_step(
+            h, target_step=self.H_S, offset=self.offset)
+
+        if len(h_tvt0) > 0:
+            last_tvt = h_tvt0[-1]
+            last_idx = np.abs(t_tvt - last_tvt).argmin()
+        else:
+            last_idx = len(t_tvt) // 2
+
+        j0, j1, pl, pr = get_crop_index_and_pad_1d(
+            len(t_tvt), last_idx + 1, history=self.config.T_H, future=self.config.T_F)
+
+        t_seg_mask = np.pad(np.ones(j1 - j0), (pl, pr))
+        t_seg_tvt  = np.pad(t_tvt[j0:j1], (pl, pr), mode="edge")
+        t_seg_feat = np.pad(t_feat[j0:j1], ((pl, pr), (0, 0)), mode="edge") if len(t_feat) > 0 \
+            else np.zeros((self.config.T_H + self.config.T_F, self.K_T))
+        t_seg_gr = t_seg_feat[:, 0]
+
+        j0_h0, j1_h0, pl_h0, pr_h0 = get_crop_index_and_pad_1d(
+            len(h_tvt0), len(h_tvt0), history=self.config.H_H, future=0)
+
+        h_seg_mask0 = np.pad(np.ones(j1_h0 - j0_h0), (pl_h0, pr_h0))
+        h_seg_tvt0  = np.pad(h_tvt0[j0_h0:j1_h0], (pl_h0, pr_h0), mode="edge") \
+            if len(h_tvt0) > 0 else np.zeros(self.config.H_H)
+        h_seg_feat0 = np.pad(h_feat0[j0_h0:j1_h0], ((pl_h0, pr_h0), (0, 0)), mode="edge") \
+            if len(h_feat0) > 0 else np.zeros((self.config.H_H, self.K_H))
+
+        j0_h1, j1_h1, pl_h1, pr_h1 = get_crop_index_and_pad_1d(
+            len(h_tvt1), 0, history=0, future=self.config.H_F)
+
+        h_seg_mask1 = np.pad(np.ones(j1_h1 - j0_h1), (pl_h1, pr_h1))
+        h_seg_tvt1  = np.pad(h_tvt1[j0_h1:j1_h1], (pl_h1, pr_h1), mode="edge") \
+            if len(h_tvt1) > 0 else np.zeros(self.config.H_F)
+        h_seg_feat1 = np.pad(h_feat1[j0_h1:j1_h1], ((pl_h1, pr_h1), (0, 0)), mode="edge") \
+            if len(h_feat1) > 0 else np.zeros((self.config.H_F, self.K_H))
+
+        h_seg_mask = np.concatenate([h_seg_mask0, h_seg_mask1])
+        h_seg_tvt  = np.concatenate([h_seg_tvt0, h_seg_tvt1])
+        h_seg_feat = np.concatenate([h_seg_feat0, h_seg_feat1], axis=0)
+        h_seg_gr   = h_seg_feat[:, 0]
+
+        history_mask = np.zeros(self.config.H_H + self.config.H_F, dtype=np.float32)
+        true_h0_len = j1_h0 - j0_h0
+        if true_h0_len > 0:
+            history_mask[pl_h0: pl_h0 + true_h0_len] = 1.0
+
+        eval_mask_h = np.zeros(self.config.H_H + self.config.H_F, dtype=np.float32)
+        true_h1_len = j1_h1 - j0_h1
+        if true_h1_len > 0:
+            eval_mask_h[self.config.H_H + pl_h1: self.config.H_H + pl_h1 + true_h1_len] = 1.0
+
+        sdf = (h_seg_tvt[None, :] - t_seg_tvt[:, None]) / 40.0
+        sdf = np.clip(sdf, -3, 3)
+
+        diff = np.abs(t_seg_tvt[:, None] - h_seg_tvt[None, :])
+        matched = diff.argmin(0)
+        matched_mask = (diff.min(0) < 1).astype(np.float32) * h_seg_mask
+
+        H = len(h_seg_gr)
+        T = len(t_seg_gr)
+        label = np.zeros((T, H), dtype=np.float32)
+        for i in range(H - 1):
+            if matched_mask[i] == 0 or matched_mask[i + 1] == 0:
+                continue
+            cv2.line(label, (i, matched[i]), (i + 1, matched[i + 1]), 1.0, 6, cv2.LINE_AA)
+
+        history = label.copy()
+        history[:, self.config.H_H + 1:] = 0
+        target = matched
+
+        # Horizontal Flip Data Augmentation (Only during training to avoid overfitting)
+        if self.is_train and np.random.rand() < 0.5:
+            h_seg_mask = h_seg_mask[::-1].copy()
+            h_seg_tvt = h_seg_tvt[::-1].copy()
+            h_seg_feat = h_seg_feat[::-1, :].copy()
+            h_seg_gr = h_seg_gr[::-1].copy()
+            history_mask = history_mask[::-1].copy()
+            eval_mask_h = eval_mask_h[::-1].copy()
+            sdf = sdf[:, ::-1].copy()
+            label = label[:, ::-1].copy()
+            history = history[:, ::-1].copy()
+            target = target[::-1].copy()
+            matched = matched[::-1].copy()
+            matched_mask = matched_mask[::-1].copy()
+
+        orig_tvt = h["TVT"].values if ("TVT" in h.columns and h["TVT"].notna().sum() > 0) \
+            else np.zeros(len(h))
+        orig_len = len(orig_tvt)
+        padded_orig = np.zeros(self.config.ORIG_PAD_LEN, dtype=np.float32)
+        use_len = min(orig_len, self.config.ORIG_PAD_LEN)
+        padded_orig[:use_len] = orig_tvt[:use_len]
+
+        if "TVT_input" in h.columns and h["TVT_input"].notna().sum() > 0:
+            h_ps = int(np.flatnonzero(h["TVT_input"].notna().values)[-1]) + self.offset
+        else:
+            h_ps = len(h) // 2
+
+        # The math anchor index is mathematically constant: self.config.T_H - 1
+        anchor_t_idx = self.config.T_H - 1
+
+        return {
+            "id": sample_id,
+            "t_gr":   torch.tensor(t_seg_gr, dtype=torch.float32),
+            "h_gr":   torch.tensor(h_seg_gr, dtype=torch.float32),
+            "t_feat": torch.tensor(t_seg_feat, dtype=torch.float32).T,
+            "h_feat": torch.tensor(h_seg_feat, dtype=torch.float32).T,
+            "history":      torch.tensor(history, dtype=torch.float32).unsqueeze(0),
+            "label":        torch.tensor(label, dtype=torch.float32).unsqueeze(0),
+            "target":       torch.tensor(target, dtype=torch.int64),
+            "h_mask":       torch.tensor(h_seg_mask, dtype=torch.float32),
+            "t_mask":       torch.tensor(t_seg_mask, dtype=torch.float32),
+            "sdf":          torch.tensor(sdf, dtype=torch.float32).unsqueeze(0),
+            "eval_mask":    torch.tensor(eval_mask_h, dtype=torch.float32),
+            "t_seg_tvt":    torch.tensor(t_seg_tvt, dtype=torch.float32),
+            "h_seg_tvt":    torch.tensor(h_seg_tvt, dtype=torch.float32),
+            "history_mask": torch.tensor(history_mask, dtype=torch.float32),
+            "matched_idx":  torch.tensor(matched, dtype=torch.int64),
+            "orig_tvt":     torch.tensor(padded_orig, dtype=torch.float32),
+            "orig_len":     torch.tensor(orig_len, dtype=torch.int64),
+            "h_ps":         torch.tensor(h_ps, dtype=torch.int64),
+            "anchor_t_idx": torch.tensor(anchor_t_idx, dtype=torch.int64),
+        }

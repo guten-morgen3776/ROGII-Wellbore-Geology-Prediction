@@ -1,0 +1,264 @@
+# train.py
+import os
+import numpy as np
+import pandas as pd
+import torch
+from torch.utils.data import DataLoader
+from config import Config
+from dataset import WellboreSDFDataset
+from model import GeoSteerNet
+from torch.optim.lr_scheduler import CosineAnnealingLR
+from pathlib import Path
+from tqdm import tqdm
+from sklearn.model_selection import GroupKFold
+import hashlib
+import json
+
+def viterbi_decode_future(cost_matrix, anchor_t_idx, H_H, transition_penalty=0.10):
+    """
+    Finds the optimal path specifically in the evaluation (future) zone,
+    forcing the sequence to start exactly from the known anchor position
+    at index H_H - 1.
+    """
+    T, H = cost_matrix.shape
+    dp = np.full((T, H), 1e9, dtype=np.float32)
+    pointers = np.zeros((T, H), dtype=np.int32)
+    
+    # Force anchor starting state at H_H - 1
+    dp[anchor_t_idx, H_H - 1] = cost_matrix[anchor_t_idx, H_H - 1]
+    
+    t_idx = np.arange(T)
+    abs_diff = np.abs(t_idx[:, None] - t_idx[None, :])
+    
+    # Forward Pass starting from history boundary
+    for h in range(H_H, H):
+        prev_dp = dp[:, h-1]
+        
+        # trans_costs[i, j] = prev_dp[j] + penalty * |i - j|
+        trans_costs = prev_dp[None, :] + transition_penalty * abs_diff
+        
+        # Best previous state index j for each current state i
+        min_costs_idx = np.argmin(trans_costs, axis=1)
+        
+        dp[:, h] = cost_matrix[:, h] + trans_costs[t_idx, min_costs_idx]
+        pointers[:, h] = min_costs_idx
+        
+    # Backward Pass starting from end of horizontal segment
+    path = np.zeros(H, dtype=np.int32)
+    path[:H_H] = anchor_t_idx  # Safe fallback for history indexes
+    
+    path[-1] = np.argmin(dp[:, -1])
+    for h in range(H-1, H_H - 1, -1):
+        path[h-1] = pointers[path[h], h]
+        
+    return path
+
+def map_h_to_original(pred_tvt_H, o_len, h_ps, H_S, H_H, H_F):
+    centers, vals = [], []
+    
+    # History mapping
+    for k in range(H_H):
+        h_idx = H_H - 1 - k
+        val = pred_tvt_H[h_idx]
+        center_i = h_ps - k * H_S - (H_S - 1) / 2.0
+        centers.append(center_i)
+        vals.append(val)
+        
+    # Future mapping
+    for k in range(H_F):
+        h_idx = H_H + k
+        val = pred_tvt_H[h_idx]
+        center_i = h_ps + 1 + k * H_S + (H_S - 1) / 2.0
+        centers.append(center_i)
+        vals.append(val)
+        
+    centers = np.array(centers)
+    vals = np.array(vals)
+    
+    sort_idx = np.argsort(centers)
+    centers = centers[sort_idx]
+    vals = vals[sort_idx]
+    
+    orig_indices = np.arange(o_len)
+    return np.interp(orig_indices, centers, vals)
+
+def train_one_epoch(model, dataloader, optimizer, scaler, device):
+    model.train()
+    total_loss = 0.0
+    for batch in tqdm(dataloader, desc="Training"):
+        optimizer.zero_grad()
+        with torch.amp.autocast('cuda'):
+            output = model(batch)
+            loss = output["sdf_loss"]
+            
+        scaler.scale(loss).backward()
+        scaler.unscale_(optimizer)
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        scaler.step(optimizer)
+        scaler.update()
+        total_loss += loss.item()
+    return total_loss / len(dataloader)
+
+@torch.no_grad()
+def evaluate_model(model, dataloader, device):
+    model.eval()
+    total_se = 0.0
+    total_points = 0
+    total_loss = 0.0
+    
+    for batch in tqdm(dataloader, desc="Evaluating"):
+        with torch.amp.autocast('cuda'):
+            output = model(batch)
+            sdf = output["sdf"]
+            loss = output["sdf_loss"]
+            
+        total_loss += loss.item()
+        
+        B = sdf.size(0)
+        sdf_np = sdf.squeeze(1).cpu().numpy()
+        t_seg_tvt = batch["t_seg_tvt"].numpy() 
+        h_seg_tvt = batch["h_seg_tvt"].numpy()
+        orig_tvt = batch["orig_tvt"].numpy() 
+        orig_len = batch["orig_len"].numpy() 
+        h_ps = batch["h_ps"].numpy() 
+        anchor_t_idx = batch["anchor_t_idx"].numpy()
+        
+        for b in range(B):
+            cost_mat = np.abs(sdf_np[b])
+            
+            best_t_idx = viterbi_decode_future(
+                cost_mat, 
+                anchor_t_idx=int(anchor_t_idx[b]), 
+                H_H=Config.H_H, 
+                transition_penalty=0.10
+            )
+            pred_tvt_H = t_seg_tvt[b][best_t_idx] 
+            
+            pred_tvt_H_eval = pred_tvt_H.copy()
+            pred_tvt_H_eval[:Config.H_H] = h_seg_tvt[b][:Config.H_H]
+            
+            o_len = int(orig_len[b])
+            ps = int(h_ps[b])
+            
+            pred_resampled = map_h_to_original(
+                pred_tvt_H_eval, o_len, ps, 
+                Config.H_S, Config.H_H, Config.H_F
+            )
+            
+            true_tvt = orig_tvt[b][:o_len]
+            
+            if ps < o_len - 1:
+                eval_pred = pred_resampled[ps + 1:]
+                eval_true = true_tvt[ps + 1:]
+                
+                total_se += np.sum((eval_pred - eval_true)**2)
+                total_points += len(eval_true)
+    
+    val_loss = total_loss / len(dataloader)
+    val_rmse = np.sqrt(total_se / total_points) if total_points > 0 else 0.0
+    return val_loss, val_rmse
+
+def get_typewell_hash(well_file, train_dir):
+    well_name = well_file.name.split("__")[0]
+    typewell_file = train_dir / f"{well_name}{Config.TYPEWELL_SUFFIX}"
+    if typewell_file.exists():
+        try:
+            df = pd.read_csv(typewell_file)
+            rounded_gr = np.round(df["GR"].values, 2).tobytes()
+            return hashlib.md5(rounded_gr).hexdigest()
+        except Exception:
+            return well_name
+    return well_name
+
+def run_training():
+    train_dir = Path(Config.TRAIN_DIR)
+    well_files = sorted(list(train_dir.glob(f"*{Config.HORIZONTAL_SUFFIX}")))
+    if not well_files:
+        print("No data found in", Config.TRAIN_DIR)
+        return
+
+    typewell_groups = [get_typewell_hash(f, train_dir) for f in well_files]
+    gkf = GroupKFold(n_splits=Config.N_FOLDS)
+
+    overall_val_loss = []
+    history = {}   # fold(str) -> list of per-epoch metric dicts
+
+    for fold, (train_idx, val_idx) in enumerate(gkf.split(well_files, groups=typewell_groups)):
+        print(f"\n{'='*20} Fold {fold} {'='*20}")
+        train_files = [well_files[i] for i in train_idx]
+        val_files = [well_files[i] for i in val_idx]
+
+        train_ds = WellboreSDFDataset(well_files=train_files, is_train=True)
+        val_ds = WellboreSDFDataset(well_files=val_files, is_train=False)
+
+        train_loader = DataLoader(train_ds, batch_size=Config.BATCH_SIZE, shuffle=True, num_workers=4, pin_memory=True)
+        val_loader = DataLoader(val_ds, batch_size=Config.BATCH_SIZE, shuffle=False, num_workers=4, pin_memory=True)
+
+        model = GeoSteerNet().to(Config.DEVICE)
+        optimizer = torch.optim.AdamW(model.parameters(), lr=Config.LR, weight_decay=1e-4)
+        scheduler = CosineAnnealingLR(optimizer, T_max=Config.EPOCHS)
+        scaler = torch.amp.GradScaler('cuda')
+
+        best_rmse = float('inf')
+        best_epoch = -1
+        epochs_no_improve = 0
+        fold_hist = []
+
+        for epoch in range(1, Config.EPOCHS + 1):
+            loss = train_one_epoch(model, train_loader, optimizer, scaler, Config.DEVICE)
+            val_loss, val_rmse = evaluate_model(model, val_loader, Config.DEVICE)
+            scheduler.step()
+            cur_lr = optimizer.param_groups[0]["lr"]
+
+            is_best  = val_rmse < best_rmse
+            improved = val_rmse < best_rmse - Config.EARLY_STOP_MIN_DELTA
+
+            status = ""
+            if is_best:
+                best_rmse = val_rmse
+                best_epoch = epoch
+                torch.save(model.state_dict(), f"fold_{fold}_best.pth")
+                status = " (Best RMSE Saved!)"
+
+            # patience uses MIN_DELTA so tiny noisy gains don't keep the run alive forever
+            epochs_no_improve = 0 if improved else (epochs_no_improve + 1)
+
+            fold_hist.append({
+                "fold": int(fold), "epoch": int(epoch),
+                "train_loss": float(loss),
+                "val_sdf_loss": float(val_loss),
+                "val_rmse": float(val_rmse),
+                "lr": float(cur_lr),
+                "is_best": bool(is_best),
+                "epochs_no_improve": int(epochs_no_improve),
+            })
+
+            print(f"Epoch {epoch:02d} | LR: {cur_lr:.2e} | Train Loss: {loss:.4f} | "
+                  f"Val Loss (SDF): {val_loss:.4f} | Val RMSE (ft): {val_rmse:.2f}{status}")
+
+            if Config.EARLY_STOP and epochs_no_improve >= Config.EARLY_STOP_PATIENCE:
+                print(f"  >> Early stop @ epoch {epoch}: no val-RMSE gain > "
+                      f"{Config.EARLY_STOP_MIN_DELTA} ft for {Config.EARLY_STOP_PATIENCE} epochs. "
+                      f"Best = {best_rmse:.2f} @ ep{best_epoch}")
+                break
+
+        history[str(fold)] = fold_hist
+        overall_val_loss.append(best_rmse)
+        print(f"Fold {fold} Best Val RMSE: {best_rmse:.2f} (epoch {best_epoch}, trained {len(fold_hist)} epochs)")
+
+        # dump incrementally: a crash mid-CV still leaves a usable history for plotting
+        with open(Config.HISTORY_PATH, "w") as f:
+            json.dump(history, f, indent=2)
+
+    print(f"\n{'='*20} Final Results {'='*20}")
+    print(f"Average CV RMSE (ft): {np.mean(overall_val_loss):.2f}")
+    for k, v in enumerate(overall_val_loss):
+        print(f"  Fold {k}: {v:.2f}")
+
+    with open(Config.HISTORY_PATH, "w") as f:
+        json.dump(history, f, indent=2)
+    print(f"Saved per-epoch history -> {Config.HISTORY_PATH}")
+
+
+if __name__ == "__main__":
+    run_training()
