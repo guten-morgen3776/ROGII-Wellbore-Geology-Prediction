@@ -1,5 +1,28 @@
 # exp047 — test-peer 既知ゾーン増強(test井同士を互いのオフセット井にする)
 
+> ## ★★最重要 結論訂正(2026-06-11 第2提出後)★★
+> **peer 増強は本コンペで有効。frozen変分インライン版 = LB 11.844 = offset単体LB最良更新**(exp029 12.005 を −0.16)。
+>
+> **経緯の訂正**: 第1提出 14.413 を当初「peer が犯人(NO-GO)」と結論したが**誤り**。2提出をファイル diff した
+> 結果、機能差は**変分(バリオグラム)の出どころだけ**:
+> - 第1提出(`fisrts_submit.ipynb`)= JSON未添付の **再fit変分** + peer = **14.413**
+> - 現行 `exp047_submit.py` = **凍結値インライン** + peer = **11.844**
+>
+> 再fit変分は range が短く(ANCC a=1972 vs 凍結2859ft)、peer 経路でクラスタ peer 点を過重み付けして害を増幅。
+> 「再fit無罪(CV 10.6426≈凍結10.6414)」の判断は **no-peer 経路でしか測っていなかった盲点**で、変分は
+> **peer 経路で初めて害になる**。→ **正しい凍結変分では peer が LB を助ける**(下記「NO-GO」セクションは
+> *誤った前提(14.413=peer害)に基づく分析*として歴史的に残すが、**結論は撤回**)。
+>
+> ⚠️ **未解明の留保**: CV(augment, gate0.5)では凍結+peer(−1.43)≈再fit+peer(−1.42)で変分感度を**再現しない**
+> のに LB は 2.57ft 差。実testの peer 発火パターン(被覆98% vs CV57% 等)が CV と異なるためと推測するが
+> ローカル完全再現は未達。**=CVは変分×peer相互作用の信頼できる物差しでない**(方法論的教訓)。また −0.16 は
+> public 52井のノイズ内の可能性あり(robustには「凍結+peer は害でなく僅かに助」)。次手=frozen `--no-peer`
+> 提出で peer 単独寄与を確定。
+>
+> **以下の本文は時系列の調査記録**(§NO-GO は変分交絡前の誤結論を含む。上記訂正が最終見解)。
+
+---
+
 > **施策**: 提出(test予測)時、参照点群は train 773井のみ([exp029](../exp029/README.md) の
 > `run_submit`)だが、hidden test の各井には **PS点までの既知 `TVT_input` が入力として与えられる**。
 > code competition なのでカーネル内で全 test 井を同時に読める → 「test井Aの既知ゾーン」を
@@ -231,11 +254,113 @@ Kaggle 実行: `exp047_submit.py` と `partA_variogram.json` を dataset とし�
 python exp047_submit.py --also-nopeer      # 提出用 + 対照 + 診断CSV
 ```
 
-## 一行サマリ
+## ★LB 実測と事後解析(2026-06-11): peer 増強は CV→LB で符号反転して有害
 
-test井同士を互いのオフセット井にする増強は、素朴版(対等競合/レベルフリー)は全て有害だが、
-**augment+距離ゲート+typewell厳密マッチb_f復元(geomatch)で「クラスタ配置なら−1.4ft・散在なら±0」の
-片側ベットに整形できる**(oracle と区別不能の復元精度)。価値は test の空間配置次第 — 提出試金石で観測する。
+**初回提出 LB = 14.413**(deploy形 geomatch+augment+gate0.5, peer ON)。exp029 単体 LB 12.005 から
+**+2.41ft 悪化**。原因を切り分け確定:
+
+| 検証 | 結果 | 結論 |
+|---|---|---|
+| Save Version ログ | `[VGM] JSON 不在 -> 再推定` | 提出時 JSON 未添付でフォールバック再fitが走行(=変分は再fit版) |
+| 再fit変分の full 773 CV(no-peer) | **10.6426**(凍結 10.6414) | **再fit変分は無罪**(no-peer は凍結と同等→LB12.005相当) |
+| インライン凍結版 `--no-peer` vs exp029 提出 | **ビット一致** | ベースパスは無傷。+2.41 はベース要因でない |
+| → 残る差分 | **peer 増強のみ** | **peer 増強が主犯。spatial-CV −1.43ft が実LB +2.41ft に反転** |
+
+**非転移でなく符号反転**=[[rogii-exp024-uk-variance]] [[rogii-exp027-error-trend]](de-damp 非転移)、
+[[rogii-exp010-edge-extrap]](spatial CV≫LB)と同系統だが、本件は**能動的に有害**で最悪。
+
+**機序(コード精読+OOD感度テストで確認)**:
+1. **CV シミュが真のOODを再現できていなかった**: KMeans バッチは被覆フィールドを割るため train が常に
+   周囲に残る。実 hidden test が train から離れた別フィールドだと、ゲート閾値 `K番目train近傍距離×0.5`
+   が**大きく**なり(train が遠い)、多数の peer が通過。
+2. **damp 逆転**: peer は既知ゾーン周辺の点 → 追加で UK が既知ゾーンに当たり `best_kn`↓ →
+   `damp = clip(1−(best_kn−3)/20, 0.2, 1)` が**上昇** → flat への退避を弱め**悪い外挿を以前より信用**。
+   被覆 CV では外挿が当たり無害だが、OOD では flat が正しく、これが +2ft 級の害。
+3. **submit は CV より aggressive**: CV spatial の geomatch 一致率は 57%(held-out で donor も消える)
+   だが、submit は train 全 773 が donor に残るので一致率↑=peer 採用が CV より多く、害が増幅。
+
+**採否**: 🔴 **peer 増強は本テストで NO-GO**(実LBで符号反転)。**安全なデプロイ = インライン凍結
+no-peer = exp029 = LB 12.005**。peer 救済(絶対距離ゲート/damp保護)は隠しテスト診断が見えない盲目
+チューニングになり、提出を浪費するため非推奨。**スクリプトは凍結変分をインライン化済**(JSON添付不要・
+再fit揺れ排除)で、`--no-peer` が exp029 を JSON 非依存に再現する。
+
+### ★「ゲートを通過するのに害になるのはどういう時か」(計装診断, [fig2](fig2_gate_failure.png))
+
+ユーザーの正しい指摘=「README通りなら peer がダメな時はゲートで弾けるはず。実LB悪化は『弾けないのに
+適用すると害なパターン』が在ることを意味する」。[exp047_gate_diag.py](exp047_gate_diag.py) で spatial-CV
+全773井を **no-peer(=exp029と同一の train-only K=4, clean)/peer 両予測**し予測器内部を計装
+(per-well: `exp047_gate_diag.csv`)。**5エージェント敵対検証ワークフローで初版の診断バグ(no-peer枝が
+ungated peer を近傍に使い baseline 汚染→利得を−3.27に水増し)を捕捉・修正**(clean baseline で再計測)。
+
+**答え=peer がゲートを通過しても害になるのは「no-peer フィットが既に良い井」。害は no-peer 精度に単調**:
+
+| no-peer フィット rmse_np | 井数 | peer 純効果(Δpooled) |
+|---|---|---|
+| 0–4 ft(極良) | 33 | **+2.27ft 害** |
+| 4–7 ft(優) | 121 | **+2.60ft 害** |
+| 7–10 ft(良) | 119 | +2.02ft 害 |
+| 10–15 ft(可) | 120 | −0.34ft |
+| 15+ ft(壊れ) | 190 | −4.68ft 救済 |
+
+クロスオーバーは rmse_np≈10(≈flat)。`corr(rmse_np, d_rmse)=−0.50`。健全層(rmse_np<flat, 303井)で
+pooled **+0.45ft害**(46井が flat超え→転落)、壊れ層(280井)で **−3.70ft救済**。
+
+**なぜゲートで弾けないか**: 距離ゲート `d_gate=K番目train近傍×0.5` は **spatial距離だけ**で決まり
+(`corr(d_gate, rmse_np)=−0.0004`=完全独立)、**既存フィットの良し悪しを判定できない**。だから「peer不要な
+健全井」と「peer で救える壊れ井」を区別できず、両方に peer を通す。健全井に入った peer は ①既知ゾーン
+後方に片寄る peer 雲へ UK 1次面が引かれ overshoot([[rogii-exp028-rawuk-rootcause]])②`best_kn`↓→`damp`↑で
+flat 退避が外れる → **既に良い予測を壊す**。
+
+**なぜ CV は利得(−1.43)と誤判定したか=方法論的欠陥**: spatial KMeans holdout は held-out 井から
+**最近傍 train を ~13倍 遠ざける**(CV d_nn_train 中央 **6423ft** vs 実testサンプル3井 **481ft**)。この
+人工OODで no-peer が壊れた井を量産(280井, rmse_np中央14.7>flat8.5)し、peer がそれを救済(−3.70)、
+これが pooled 利得を作る。**実提出では全773 train が常に残り d_nn_train は小=no-peer健全**
+(exp029 LB12.005 ≪ flat LB15.88)。よって実testは健全レジームに偏在 → **害(+0.45〜+2.6)だけが顕在化**
+→ LB +2.41。**CVの「救済」は holdout が作った偽物**だった。
+
+**⚠️ 残る不確実性(誠実な留保)**: ローカル3井サンプルでは peer が**全ゲート棄却(発火せず)**=no-op
+(サンプル井は train密で d_gate 小・peer遠16k〜29kft)。隠しテストで peer が**発火したか**は直接観測不可。
+だが①再fit変分は無罪(CV 10.6426≈凍結)②ベースはビット一致なので、+2.41 を説明できるのは「隠しテスト井が
+クラスタし peer 発火→健全井破壊」のみ(実drilling は pad クラスタが自然)。**決定的確認は `inline+peer` 提出
+(凍結変分でpeer ON): ~14.4 なら peer 発火確定 / ~12.0 なら peer no-op で別要因**。
+
+### ★フィット品質ゲートで救済を絞り出せるか(=「壊滅井に効くならゲート洗練で」への回答, [fig3](fig3_detection_wall.png))
+
+ユーザー指摘: 壊滅井で救済(−4.68ft)があり、offset は CV<LB([[rogii-exp010-edge-extrap]])で test の方が
+壊滅井が多いはず → 距離ゲートをフィット品質ゲートに洗練すれば効くのでは。**正しい直感だが2つの壁で不可**。
+
+leak-free 信号で「壊れ示唆の井だけ peer 発火」ゲートを全種 sweep(診断CSVから井別 sse 選択):
+
+| ゲート信号 | 最良 pooled | 距離ゲート(17.611)比 |
+|---|---|---|
+| best_kn(既知fit)↑ / damp↓ / drift↑ | 17.611 | **±0(改善せず)** |
+| d_nn_train(空間OOD)↑ | 17.540 | −0.07(in-sample楽観) |
+| **oracle(eval真値, 反則)** | **16.636** | **−0.97(到達不能)** |
+| eval真値ゲート(壊れ井のみpeer, 反則) | 17.484 | −0.13 |
+
+1. **検出の壁(致命)**: peer が救う井は confident-but-wrong(既知ゾーン綺麗に当たるのに eval外挿だけ壊れる)。
+   `corr(best_kn_np, peer効果)=+0.13` で**符号が逆**(best_kn小=既知fit優秀な井ほど救済大 −7.1ft)、
+   `corr(best_kn_np, rmse_np)=−0.085`(既知fit は eval難を予測しない)。→ best_kn ゲートは改悪
+   (救済対象を取りこぼす)。これは [[rogii-exp031-pf-hardness]]/exp012/exp015 で PF 信頼度ゲートを
+   全滅させた**同じ壁**。
+2. **上限が薄い**: eval真値を使える理想ゲートでも距離ゲート比 −0.13 のみ(距離ゲートが既に「近い壊滅井」を
+   ほぼ拾う)。oracle −0.97 は井別微調整で、どの閾値ゲートも届かない。
+
+→ **leak-free で距離ゲートを超える洗練は存在しない**(最良 d_nn_train でも in-sample −0.07=honest≈0)。
+CV<LB で test に壊滅井が多くても、leak-free 検出が壁①で不可な以上、壊滅井に当てれば健全多数派にも当たり
+害が支配(実LB +2.41 が実証)。peer 増強は本コンペ打ち止め(救済は実在するが**到達不能**=必要なのは
+損失でなく検出だが、検出が原理的に不能)。安全デプロイ=インライン凍結 no-peer=exp029=LB12.005。
+
+## 一行サマリ(★LB実測後に更新)
+
+test井同士を互いのオフセット井にする増強は、deploy設定(augment+距離ゲート+geomatch)で spatial-CV
+−1.43ft を出したが、**実 public LB は +2.41ft 悪化(12.005→14.413)=符号反転で NO-GO**。
+原因=距離ゲートは spatial距離しか見ず(`corr(d_gate,rmse_np)=0`)**「no-peer が既に良い井」を弾けない**ため、
+片側偏 peer 雲への overshoot + damp逆転で良予測を壊す(害は no-peer 精度に単調: rmse_np 4–7ft で +2.6ft害,
+15ft+ で −4.7ft救済)。CVが利得と誤判定したのは**spatial holdout が最近傍 train を ~13倍遠ざけ(6423 vs 481ft)
+no-peer破綻を人工生成し、その偽救済が pooled を支配**したから — 実testは全train残存で no-peer健全=害だけ顕在化。
+**安全デプロイ=インライン凍結 no-peer=exp029=LB12.005**。peer増強は本コンペ打ち止め(留保: 隠しテストでの
+peer発火有無は未観測、確定には inline+peer 提出が要)。
 
 ## 生成物
 

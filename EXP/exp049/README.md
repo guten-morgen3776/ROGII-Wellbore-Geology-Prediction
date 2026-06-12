@@ -1,0 +1,159 @@
+# exp049 — コントラスティブ埋め込みコストボリューム + 構造化デコード（実装計画）
+
+`idea.md` の構想を **実データ・既存ハーネス・既知の壁**に紐付けた具体的実装計画。
+状態: 🟡 **計画のみ（未実装）**。判定軸・フェーズ・go/no-go ゲートを確定させるのが本書の目的。
+
+---
+
+## 0. 一行要旨と「exp045 との本質的差分」（最重要）
+
+CNN-SDF（exp042〜046）は 2D パネルから **SDF 場を画像回帰**し、列ごと `argmin_i|SDF|` で層位を選ぶ。
+exp045 は既に「影の回帰でなく列の競争を採点せよ」を **列方向 CE**（`softmax(−|SDF|/τ)` → matched 行への CE）として実装済み。
+
+**だから「列 CE を足す」だけでは exp045 の再走に過ぎない。** idea.md の生きた新規性は損失形でなく **モデルの分解（factorization）**:
+
+| | exp045 列CE | exp049 本構想 |
+|---|---|---|
+| ロジット源 | `−|SDF[i,j]|`、**SDF は 2D U-Net が (i,j) 同時文脈から出力** | `⟨f(i), g(j)⟩`、**f は型井側のみ・g は水平側のみの分解埋め込み** |
+| エイリアス挙動 | 2D 場は joint context で **decoy 谷を能動抑制できる**（CE 勾配 `p−q` が decoy を埋める＝**commit を強制**） | f は重み共有 1D エンコーダ。GR 近傍がそっくりな `i*` と `i'` は **同じ関数の同じ入力 → f(i*)≈f(i') が構造的に必然**。`⟨f(i*),g⟩≈⟨f(i'),g⟩` が**結ばれていて CE では引き剥がせない** ＝ **エイリアスが保存** |
+| 谷の数 | 1 本に尖鋭化 | 似た層は自動温存（負例にしようがない） |
+
+**結論**: 本構想の核は「contrastive loss」という名前ではなく **bi-encoder（型井枝 f と水平枝 g の分離）**。
+2D SDF U-Net は (i,j) の非対称を彫って tie を割れるが、分解エンコーダは割れない。**これがエイリアス保存の唯一の機構**であり、実装の中心。
+
+---
+
+## 1. データとの紐付け（再利用マップ）
+
+| 構想の要素 | 実データ / 既存コード | 状態 |
+|---|---|---|
+| ΔGR 2D 盤面 (T×H) | `input/train/{id}__{horizontal_well,typewell}.csv`。盤面構築は [exp042/cnn_sdf_core.py](../exp042/cnn_sdf_core.py) `load_one_sample` / [exp045 dataset.py](../exp045/_build/dataset.py) | ✅ 既存。T=256（型井 0.5ft×±64ft）, H=768 列（水平 12ft/列, 履歴 H_H=64 + 評価 H_F=704） |
+| 真軌跡の教師 `i*(j)` | exp045 dataset が `matched_idx`(int64,(H,)) と `matched_mask`(float,(H,)) を **既に batch export 済**（[dataset.py:338-342](../exp045/_build/dataset.py)）。`matched=argmin_i|t_tvt[i]−h_tvt[j]|`、`mask=(min<1ft)&有効列` | ✅ そのまま正例に使える。SDF 教師と同格・リーク無し（exp045 で検証済） |
+| 型井グループ（実体54群） | `EDA/typewell_groups.csv`（case→typewell_group, 54群）。整列レシピ=NCC ラグ脱シフト（`docs/typewell_duplication.md` / [exp008](../exp008/)） | ✅ CV 分離は既存。**i-軸のグループ共有整列は新規（v3）** |
+| Viterbi/CRF デコード | 既存は列独立 `argmin`（[cnn_sdf_cv.py:347-366](../exp042/cnn_sdf_cv.py)）。連続性デコードは**新規** | 🆕 |
+| 空間事前（kriged 面） | [exp029_offset_uk_k4.py](../exp029/exp029_offset_uk_k4.py)（offset-UK, K=4, 単体 CV 10.641 / LB 12.005）。**OOF parquet は未保存→再生成要** | 🟠 スクリプトはあるが OOF 出力を足す必要 |
+| honest 773-CV ハーネス | [cnn_sdf_cv.py](../exp042/cnn_sdf_cv.py)（typewell-group GroupKFold, per-1ft pooled RMSE, OOF parquet） | ✅ デコード部だけ差し替えれば流用可 |
+| スタック直交性の判定材料 | [exp019/oof_stack_final.csv](../exp019/oof_stack_final.csv)（lin2/gated の OOF）、PF 残差 = `EXP/exp031/well_hardness.csv` ほか | ✅ |
+
+**型井 Geology**（`ANCC/ASTNU/.../BUDA` の地層トップ, 997/1296 行が非null）は型井枝 f の**任意追加チャンネル**として使える（v2 アブレーション）。v1 は GR のみ。
+
+---
+
+## 2. パイプライン実装（6 段、各段を具体化）
+
+### Step 1–2: 入力盤面 + グループ脱シフト整列
+- **v1**: [exp045 dataset.py](../exp045/_build/dataset.py) の盤面構築をそのまま使う（型井 0.5ft リサンプル / 水平 12ft ブロック平均 / PS 中心 crop / history は `col≥H_H` を 0 でリークフリー）。**i-軸のグループ共有はまだしない**（重み共有エンコーダが井間汎化を既に担う）。
+- **v3（後述）**: 同一 typewell_group 内を NCC ラグで共通 TVT データムに整列し、型井軸 `i` をグループ共有（最大71本の水平が共通型井1本を参照）。
+
+### Step 3: bi-encoder + コントラスティブ損失（★本体）
+```
+型井枝 f: 1D-CNN/小Transformer( t_gr[0..T) [+ Geology one-hot] )  -> f ∈ (T, D)   # 重み共有・水平を一切見ない
+水平枝 g: 1D-CNN/小Transformer( h_gr[0..H) [+ history ch]      )  -> g ∈ (H, D)   # 重み共有・型井を一切見ない
+正規化:   f, g を L2 正規化（cosine 類似）
+コスト:   C(i,j) = ⟨f(i), g(j)⟩ / τ          # (T, H)  ＝ 谷が複数立つ場
+```
+- **分解が必須**（§0）。SegFormer 2D バックボーンは使わない（tie を割ってしまう）。代わりに軽量 1D エンコーダ2本＝学習も速い。
+- **損失 = 列ごと InfoNCE**: 列 `j`（有効 future 列, `matched_mask[j]=1`）について `logits = C(:,j)`、target = `matched_idx[j]`。`L = −Σ_j log softmax_i(C(:,j))[matched_idx[j]]`。
+  - 量子化頑健化に exp045 と同じ **σ=2 行の狭ガウス soft ラベル**（±1ft）を採用可。
+  - padded 行 / 無効列は `−1e4` マスク（exp045 の数値安全策を流用）。
+- **エイリアス保存の検証**: 既知の等深 decoy 列で `softmax` が `i*` と `i'` に**質量を二分**することを assert（exp045 の「等深 decoy CE≈ln2」テストの bi-encoder 版）。**ここが SDF 版と分かれる核心テスト**。
+
+### Step 4: 出力 = 複数谷のコストボリューム
+- 学習が触るのは `C` の形だけ。選択はしない。`C` をそのまま下流へ。
+
+### Step 5: 推論時 Viterbi/chain-CRF（**損失には一切使わない**）
+状態 = 型井行 `i∈[0,T)`、鎖 = 水平列 `j`（MD 単調）。`i` は非単調なので DTW でなく chain-CRF。
+```
+観測コスト:  φ(i,j) = −log softmax_i(C(:,j))[i]            # 列内 NLL（保存済みの谷をそのまま）
+遷移コスト:  ψ(i', i) = λ · ρ( |tvt[i] − tvt[i']| )         # TVT 連続性（0.5ft/行を物理単位で）
+            ρ = Huber/上限付き二次（断層・急ステア用に外れを許容）
+DP:         V[j,i] = φ(i,j) + min_{i'}( V[j−1,i'] + ψ(i',i) )   # O(H·T²)=768·256²≈50M/井, 余裕
+```
+- **MAP 経路** = 1 本の予測軌跡 → `tvt[i_j]` → 1ft 補間（既存 [cnn_sdf_cv.py:360-366](../exp042/cnn_sdf_cv.py) の写像を流用）。
+- **k-best**（list Viterbi）= 多仮説（休眠していた `mtp` の正体）。
+- **forward-backward**（sum-product）= 列ごと事後 `p(i|j)` ＝ **較正された不確実性**（PF の seed_std に相当する、しかし full posterior）。
+- λ/ρ は固定（v1）。連続性で解ける曖昧性はここで解け、残りは `C` に保存されたまま Step 6 へ。
+
+> **cheap v0**: 既存 SDF（`φ=|SDF|`）に**この Viterbi をそのまま被せる**だけで「連続性デコード単独の利得」が測れる。bi-encoder 学習前に 1 時間で回せる de-risk（既存 OOF パイプにデコードだけ差し替え）。
+
+### Step 6: 空間事前（offset-UK 面）で最終選択
+**⚠ ここは既知の地雷**: 「空間 prior を GR 尤度に乗せる」は **exp039 Stage-0 で 🔴NO-GO**（[[rogii-exp023-...]]）。
+機構は壊滅尾を救う（TAIL −9.16）が**毎ステップ prior を再帰フィルタに掛けると body が複利ドリフトして +3.1 害**し net 悪化。
+
+本構想はこの罠を**構造的に回避**する設計（「保存して最後に1回だけ選ぶ」）。だが body 害リスクは残るので**必ずゲート計測**:
+- **(B) k-best 再ランク（推奨・第一候補）**: Step 5 の k-best 各仮説の TVT 軌跡を UK 予測と照合し、最も整合する仮説を選ぶ。**GR が確信的な列では MAP が既に UK と一致 → 動かさない**（body 不変）。複数仮説が立つ列でだけ UK が効く＝exp039 の複利ドリフトが原理的に起きない。idea.md §6 に最も忠実。
+- **(A) 単一 Viterbi に加法 prior**: `φ'(i,j) = φ(i,j) + γ·(tvt[i]−uk_j)²/(2σ²)`。1 パスで再帰でないので drift は γ で有界。だが body 害が出やすい → γ を 0 から振って **body/tail を分けて監視**（exp039 の net_ΔSSE 全σ正の轍を踏まないこと）。
+- 入力 = [exp029_offset_uk_k4.py](../exp029/exp029_offset_uk_k4.py) に OOF parquet 出力を追加（`well,row_idx,uk_pred`）。**外部知識が入るのはこの最終段だけ**。
+
+---
+
+## 3. 学習構造（重み共有 vs 座標共有）
+
+- **重み共有 = 全 54 型井**: f/g エンコーダは全井共有（層シグネチャ読取能力・規模非依存・シングルトンも底上げ）。**v1 で実装**。
+- **座標共有 = グループ内のみ**: 共通 TVT データムに整列した型井軸 `i` をグループ内で共有（71本グループで谷が鋭く・シングルトンでゼロ）。**v3 に保留**（NCC 整列＋per-group 埋め込みバンクが要るため）。
+- 谷の鋭さがグループ規模で不均一になるのは**欠陥でなくデータ量の正直な反映**。下流 CRF 遷移 λ の規模適応は v3 の論点。
+
+---
+
+## 4. CV と判定軸（★raw CV で決めない）
+
+- **CV 枠**: [cnn_sdf_cv.py](../exp042/cnn_sdf_cv.py) の **typewell-group GroupKFold（54群）+ per-1ft pooled RMSE** をそのまま使う。デコードだけ Viterbi に差し替え。集計検算 = persistence pooled が 15.9099 に一致するか（ハーネス整合）。
+- **判定軸 = raw CV でなく honest 773-CV OOF の対既存スタック残差直交性**（[[rogii-exp034-refined-stack]]/[[rogii-exp041-gated-combiner]] の結合器不変性, [[rogii-exp045-...]]）:
+  1. GR-only Viterbi MAP の OOF を作る → pooled CV と、**PF 残差**（GR アーム同士なので相関しやすい＝要確認）・**lin2/gated OOF**（[exp019/oof_stack_final.csv](../exp019/oof_stack_final.csv)）との残差相関を測る。
+  2. **go = 脱相関アームで、スタックに足すと（lin2→lin3 再fit）pooled が下がる**。結合器不変性ゆえ「既存アームのリスケール」では寄与 0。
+  3. 単体で空間系(8.6 ティア)を超える公算は低い（aliasing 壁, idea.md §位置づけ）。**価値は (a) 較正不確実性=p(i|j)、(b) k-best、(c) GR 尤度場という再利用可能な中間表現**＝空間系と誤差独立なら多様性アーム。
+  4. MAP が PF と冗長でも、**列ごと事後 `p(i|j)` の不確実性**を exp041 gated combiner の特徴に入れる道が別に残る（PF seed_std より豊富な posterior）。
+
+---
+
+## 5. 既知の壁とリスク（memory 由来）
+
+| リスク | 根拠 | 対処 |
+|---|---|---|
+| **GR エイリアス壁**（GR 単体で TVT 一意化不能） | [[rogii-exp031-pf-hardness]]/exp036/037 | idea.md も「壁は越えない」と認める。単体で空間超えは狙わない＝多様性アーム狙い |
+| **汎化壁**（overfit は 0.66ft 床まで通る＝formulation 健全, 落ちるのは val 限定） | [[rogii-exp046-overfit-test]] | bi-encoder でも overfit サニティ（exp046 の 4井1バッチ）を最初に通す。落ちるなら配管バグ |
+| **空間 prior の body ドリフト** | exp039 Stage-0 🔴NO-GO（[[rogii-exp023-...]]） | §6 を「保存→最後に1回選択」(B案) で回避。body/tail 分離監視必須 |
+| **型井リーク**（型井 GR を直接入力＝group 跨ぎで激リーク） | [[rogii-typewell-dedup]] | typewell-group GroupKFold 厳守（cnn_sdf_cv が既対応） |
+| **CV-LB 非転移** | exp024/027 de-damp 非転移 | public LB で採否決めない。honest OOF 直交性で判定 |
+
+---
+
+## 6. フェーズ分割と go/no-go ゲート
+
+| フェーズ | 内容 | 工数 | go/no-go |
+|---|---|---|---|
+| **v0** | 既存 SDF コストに **Viterbi 連続性デコード**だけ被せる（学習不要・デコード差し替え） | ~1h | 既存 argmin CV 15.0 から下がるか＝連続性単独の価値測定。下がらなくても本体には影響しない de-risk |
+| **v1a** | bi-encoder + 列 InfoNCE を **4井1バッチで overfit**（exp046 ハーネス） | ~半日 | SDF-loss でなく **1ft 復元 RMSE がオラクル床 0.66ft 付近**へ。届かねば配管/分解バグ |
+| **v1b** | v1a を 54-group GroupKFold で **honest 773-CV OOF**（GR-only MAP）。エイリアス保存 assert 同梱 | ~1日(Kaggle GPU) | OOF を作り **PF/lin2 との残差相関**を測る。これが本命の判定 |
+| **v2** | Step 6 空間融合（k-best 再ランク (B)）+ 型井 Geology チャンネル。offset-UK OOF 再生成 | ~1日 | body 不変かつ tail 改善か。lin3 再fit で pooled 改善か |
+| **v3** | グループ内 NCC 整列で型井軸共有（座標共有）+ CRF λ 規模適応 | 後日 | 71本グループで鋭さ↑が CV/直交性に効くか |
+
+**最初に着手すべきは v0 → v1a**（学習前のデコード価値測定と、formulation 健全性の overfit 確認）。両方クリアして初めて v1b（本命 OOF）に GPU 予算を投じる。
+
+---
+
+## 7. ファイル構成（予定）
+
+```
+EXP/exp049/
+├── README.md                 # 本書（計画）
+├── idea.md                   # 構想（既存）
+├── biencoder.py              # f/g エンコーダ + InfoNCE 損失（★本体）
+├── decode_viterbi.py         # chain-CRF Viterbi / k-best / forward-backward
+├── spatial_fuse.py           # Step6 k-best 再ランク（offset-UK OOF を読む）
+├── overfit_sanity.py         # v1a（exp046 ハーネスの bi-encoder 版）
+├── exp049_cv.py              # v1b（cnn_sdf_cv のデコードを Viterbi に差し替えた honest CV）
+├── orthogonality.py          # OOF を PF/lin2 と残差相関 → go/no-go
+└── *.png                     # エイリアス保存・posterior・CV のグラフ（japanize-matplotlib）
+```
+
+完了したら [docs/all_exps.md](../../docs/all_exps.md) に 1 行追記。
+
+---
+
+## 8. 未確定論点（idea.md §未確定 への回答方針）
+
+- **不均一の扱い**: v1 は一様モデル+創発で通す（一貫性優先）。v3 で規模適応 λ を測って初めて切替判断。
+- **共通 TVT データム**: v3 で NCC ラグ整列（`docs/typewell_duplication.md` のレシピ＝RES=0.5 絶対位相グリッド + FFT 正規化相互相関）。v1 は per-well crop の `last_idx` 中心で代用。
+- **CRF 遷移**: v1 固定 λ・Huber。v2 で k-best 本数 k と λ を CV でなく直交性で選ぶ。
+```

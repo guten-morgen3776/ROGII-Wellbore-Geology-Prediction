@@ -31,7 +31,6 @@ from __future__ import annotations
 
 import argparse
 import glob
-import json
 import os
 import warnings
 from pathlib import Path
@@ -164,30 +163,25 @@ def _fit_one(lags, gamma, npairs, model):
     return best
 
 
-def _find_variogram_json():
-    cands = [HERE / "partA_variogram.json"]
-    if IS_KAGGLE:
-        cands += [Path(p) for p in glob.glob("/kaggle/input/*/partA_variogram.json")]
-        cands += [Path(p) for p in glob.glob("/kaggle/input/*/*/partA_variogram.json")]
-    for p in cands:
-        if p.exists():
-            return p
-    return None
+# 凍結バリオグラム(exp021 partA_variogram.json の resid_fit をインライン埋め込み)。
+# exp029 の CV 10.6414 / LB 12.005 はこの値で得られたもの。外部ファイル依存を排除する。
+FROZEN_VGM = {
+    "ANCC": {"model": "exp", "c0": 62.88923162619719, "c": 175.09811690138363, "a": 2858.9544017227877},
+    "ASTNU": {"model": "exp", "c0": 65.97893945518828, "c": 183.66544719807197, "a": 2858.8492216922195},
+    "ASTNL": {"model": "exp", "c0": 63.25932797207119, "c": 177.0995086671807, "a": 2858.8492216922195},
+    "EGFDU": {"model": "exp", "c0": 62.444610563004844, "c": 179.9560772057211, "a": 3036.522381255088},
+    "EGFDL": {"model": "exp", "c0": 61.6625612375456, "c": 172.09009589783403, "a": 2858.851041190597},
+    "BUDA": {"model": "exp", "c0": 62.65028106603979, "c": 174.28042605933652, "a": 2858.8492216922195},
+}
 
 
 def fit_global_variograms(ref, clouds, verbose=True):
-    jp = _find_variogram_json()
-    if jp is not None:
-        try:
-            d = json.loads(jp.read_text())
-            vg = {c: d["forms"][c]["resid_fit"] for c in FORMS}
-            if verbose:
-                print(f"[VGM] {jp} から読込")
-            return vg
-        except Exception:
-            pass
+    if FROZEN_VGM is not None:
+        if verbose:
+            print("[VGM] インライン凍結値を使用(exp021 partA fit, exp029 LB12.005 と同一)")
+        return {c: dict(FROZEN_VGM[c]) for c in FORMS}
     if verbose:
-        print("[VGM] JSON 不在 -> train 点群から global 残差バリオグラムを推定(exp029 と同一手順)")
+        print("[VGM] train 点群から global 残差バリオグラムを推定(exp029 と同一手順)")
     rng = np.random.default_rng(0)
     sample = rng.choice(ref.index.values, size=min(VGM_N_SAMPLE, len(ref)), replace=False)
     nb = len(VGM_BINS) - 1
