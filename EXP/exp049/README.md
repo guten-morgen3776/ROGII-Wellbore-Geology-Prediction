@@ -1,7 +1,8 @@
 # exp049 — コントラスティブ埋め込みコストボリューム + 構造化デコード（実装計画）
 
 `idea.md` の構想を **実データ・既存ハーネス・既知の壁**に紐付けた具体的実装計画。
-状態: 🟡 **計画のみ（未実装）**。判定軸・フェーズ・go/no-go ゲートを確定させるのが本書の目的。
+状態: 🔴 **v1b で汎化壁に当たり GR-bi-encoder MAP は NO-GO**（§12 参照）。v1a(train fit)は健全だが
+held-out 型井群へ転移せず。構想の本旨（GR は壁を越えない・空間が本体）を実証した形。詳細は §12。
 
 ---
 
@@ -191,3 +192,75 @@ EXP/exp049/
 **残る本当の賭け（v1a の判定軸を鋭利化）**: 学習は型-C を割らないが、型-B を尖鋭化し絶対精度を最悪値27-31 から PF/SDF 級(~12-15)へ引き上げる。**問い = 「joint結合を捨てて保存したエイリアス + Step6 空間選択」が、捨てた点精度より多く回収するか**。支持材料 = exp046 で 2D SDF の commit は val で汎化せず persistence 床（＝捨てる commit は元々汎化してない）。⇒ v1a ゲート: 学習 bi-encoder が **SDF 自身の~15 を絶対値で下回るか**（下回らねば factorization コスト＞便益）＋列ヒット率が3%から大きく上昇するか。
 
 ⚠ **caveat**: 絶対 RMSE(27-31)は learning なし最悪ケース。学習 bi-encoder は遥かに良くなる。**堅牢なのは「type-C は GR-only で不可約・空間事前が必須」という構造的結論**であって絶対 ft ではない。
+
+---
+
+## 10. v1a 実走 — bi-encoder + InfoNCE overfit サニティ（鋭利化ゲート, 2026-06-13）
+
+**実装** [biencoder_overfit.py](biencoder_overfit.py): factorized bi-encoder（型井枝 f / 水平枝 g = 各々 1D dilated-conv RF~31・D64・cos類似/τ0.1, 0.18M params）+ 列 InfoNCE（σ=2 ガウス soft ラベル, matched_idx 教師）。**デコード・floor・per-1ft 写像は exp046 のハーネスを完全流用**（`viterbi_decode_future` アンカー付き leak-free + true-SDF oracle floor + persistence）⇒ CNN-SDF overfit と**直接比較可能**。モデルと損失だけ差し替え。
+
+**結果 = 決定的に PASS（branch 1）。** 4井 overfit:
+
+| | ep1 | 収束 |
+|---|---|---|
+| train-RMSE(1ft Viterbi) | 25.20 | **0.16 ft**(oracle 0.66 を下回る) |
+| 列 hit@2(評価ゾーン) | 6.3% | **100%**(probe 生 ~3% から学習で完全化) |
+| InfoNCE | 5.54 | **2.124**（= σ=2 soft ラベルの微分エントロピー H(q)=2.112 とほぼ一致＝**達成可能な床に到達、stuck でない**） |
+
+→ **factorized formulation は健全**。2D joint 結合を捨てても train の fit 能力は失われない。学習は probe の最悪ケース(27-31ft/3%)を oracle 床(0.16ft/100%)まで詰める＝synthesis の「学習は type-B を尖鋭化し絶対精度を引き上げる」を実証。曲線 [out_v1a/biencoder_overfit_curve.png](out_v1a/biencoder_overfit_curve.png): RMSE が損失に完全追従し ~ep110 で両者プラトー。
+
+**★スケール検証（井数を増やすと train にエイリアス足跡が出るか）**:
+
+| n井 | InfoNCE 床 | −H(q) | train-RMSE | hit@2 |
+|---|---|---|---|---|
+| 4 | 2.124 | **+0.012** | 0.16 | 100% |
+| 16 | 2.190 | **+0.078** | 0.26 | 100% |
+| 32 | 2.353 | **+0.241** | 0.53 | 98.5% |
+
+**InfoNCE 床が井数とともに H(q) を超えて上昇** = **train 側のエイリアス足跡**が顕在化（井が増える→「同 GR・異 row」衝突が増える→factorized f は構造的に分離不能 [f(i*)≈f(i')] →確率質量が i' に残り CE 床上昇）。**だが RMSE は persistence(~12-15) を遥か下回り hit@2 ~98-100% 維持** = i* が周辺で僅かに argmax のまま + Viterbi 連続性で正リボンを辿り train 復元は成功。**＝idea.md 本旨(エイリアスを保存しつつデコードで解く)を train 上でミニ実証**。エイリアス足跡は `InfoNCE床 − H(q)` で**定量化可能**(+0.012→+0.078→+0.241)。
+
+**含意 / 次手**: v1a ゲート(train/capacity 側)を通過。val 壁(type-C が「i* 僅か優勢」を汎化しない所)は **v1b honest 773-CV** で初めて出る(necessary-not-sufficient, exp046 と同じ)。**判定軸は raw CV でなく lin2(8.618)/gated(8.396) との OOF 残差直交性**。v1b は重い多 fold 学習ゆえ Kaggle GPU 推奨(CLAUDE.md 方針)。leak 監査: デコードは model(t_gr,h_gr のみ)→cost→anchor Viterbi→history[:H_H] のみ使用、future TVT 不介入(memorization は意図通り)。
+
+---
+
+## 11. v1b — honest 773-CV Kaggle Notebook(2026-06-13, 実行待ち)
+
+**📖 モデル構造・入力特徴の図解 → [MODEL_EXPLAINER.md](MODEL_EXPLAINER.md)**(パイプライン/bi-encoder/入力/損失デコードの4図)。
+
+**実装** [exp049_v1b_cv.py](exp049_v1b_cv.py)(self-contained Kaggle 用)+ [exp049_v1b_cv.ipynb](exp049_v1b_cv.ipynb)(NB ラッパ・GPU・使い方 md 同梱)。exp042 [cnn_sdf_cv.py](../exp042/cnn_sdf_cv.py) の **proven honest harness**(typewell-group GroupKFold 54群 / per-1ft pooled / persistence==15.9099 sanity / leak-free history)を土台に、**モデルと損失とデコードだけ** bi-encoder + 列 InfoNCE + anchored Viterbi(idea.md Step5)に差し替え。OOF = **GR-only Viterbi MAP**(空間事前はまだ無し=v2)。
+
+**配管検証済(ローカル dry-run [_dryrun_v1b.py](_dryrun_v1b.py), 60井1fold)**: dataset→model→InfoNCE→backward→anchored Viterbi→OOF parquet が end-to-end 動作・InfoNCE 降下・OOF 出力・persistence 算出を確認。path 自動探索(`resolve_paths`)で Kaggle マウント差を吸収。各 fold で **val tp-sweep**(decode の transition_penalty 感度)を表示し、saved OOF は tp=0.10 固定(honest, val非調整)。
+
+**実行手順**: Kaggle で GPU ON → コンペデータ + `typewell_groups.csv`(EDA/ を dataset 化)を Add → Run All。`oof_fold{k}.parquet`(well,row_idx,true_tvt,pred_tvt,persist_tvt,typewell_group)→ 全fold で `oof_all.parquet` + honest CV 表示。9h 超なら `FOLDS_TO_RUN` 分割。
+
+**判定計画(post-run)**: ⚠ **raw CV で採否しない**…(orthogonality は MAP が persistence を割る前提だったが §12 で前提崩壊→未実施)。
+
+---
+
+## 12. v1b 実走の結果 — 🔴 GR-bi-encoder MAP は汎化壁で NO-GO（2026-06-13）
+
+Kaggle fold0(618train/155val)で **InfoNCE は降下(5.34→4.75)するのに val_per1ft が persistence(14.2)より ~10ft 悪い 24-28 で頭打ち・振動**。バグか壁かを**ローカルで分解診断**([diag_v1b.py](diag_v1b.py), 160train/40val 別typewell群)+ **コード監査**(並列エージェント)で確定。
+
+**① バグでない**: 監査で train/val 不整合の全クラス(z正規化/anchor/per-1ft写像/cost符号スケール/教師vs採点単位/eval-dropout)を ABSENT 確認。教師==採点で完璧デコードは~0。
+
+**② コストボリュームが held-out 型井群へ全く汎化しない（=壁）**:
+
+| 指標(val) | 値 | 読み |
+|---|---|---|
+| persistence | 11.49 | ベースライン |
+| argmin_val(decode無) | **27-30** | コスト自体が壊滅(Viterbi/tpのせいでない) |
+| Viterbi tp=3.0(最強平滑) | 14-18 | tp上げても **persistence割れない**(極限=flat) |
+| **hit@2 train→val** | 18% → **7%** | ★学習はするが held-out へ転移せず(≈chance 2%) |
+
+**③ 真の谷の保存も弱い(v2 前提も崩壊気味)** — top-k valley hit@2(真行が上位k谷に保存されてるか):
+
+| | top1 | top3 | top5 | top10 |
+|---|---|---|---|---|
+| TRAIN | 18% | 34% | 43% | 59% |
+| **VAL** | **7%** | **17%** | **27%** | **45%** |
+
+val は chance(top1~2%)よりは上＝**転移信号はゼロでないが弱い**。真行が top5 に入るのは 27% のみ→**v2(空間事前で谷から選ぶ)の天井も per-column 27-45% に縛られ persistence を安定して割れない**。train→val ギャップ(top5 43%→27%)=**小データ壁**(ユニーク型井~54・hold-out~11群の GR 性格が未学習, [[rogii-exp046-overfit-test]]/Tucker「合成井プリトレ」)。
+
+**機序2層**: (1)GR エイリアス壁(層を一意決定不能, exp031/036/037) + (2)小データ壁(典型~54型井)。bi-encoder は history チャンネル無しで flat 退路が無く、間違ったGRマッチへ commit するため CNN-SDF(val≈persistence)より悪化(val>>persistence)。
+
+**🔴 判定: GR-bi-encoder MAP は raw 改善・クリーン多様性アーム共に NO-GO**(val>>persistence の予測子は残差もノイズ支配でスタック寄与見込めず→orthogonality 不要)。**構想は破綻でなく「GR は壁を越えない・空間が本体」を実証**(probe §9 と完全整合・v1a の train fit も健全)。**唯一の理論的伸びしろ=合成井プリトレで小データ壁を叩く**(高工数・aliasing 壁で天井あり・repo の本命=オフセット井空間とは別筋)。**推奨: GR-bi-encoder は畳む**(Kaggle fold 残りは止めてよい)、投資するなら synthetic-pretrain 一点。本命は依然オフセット井空間([[rogii-key-lever-offset-well]])。
