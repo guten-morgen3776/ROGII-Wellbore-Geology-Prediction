@@ -1,0 +1,69 @@
+====================================================================================================
+exp055 — 外挿度合い(ベクトル和 R)と RMSE の関係
+wells=773  eval_points=3783989  flat pooled=15.9099(期待15.9099)  rawuk=10.5105  final=10.6414
+外挿度の2定式化: h=符号付き凸包距離(スカラ) / R=単位ベクトル和の長さ∈[0,1](方向)
+  h>0(凸包外=外挿)割合 = 20.4%  ← スカラはほぼ全点を内挿扱い
+  R_cloud: median=0.504 p10=0.198 p90=0.839
+  R_well : median=0.872 p10=0.467 p90=0.985
+====================================================================================================
+
+【A】per-eval-point: ベクトル和 R_cloud の帯別 MAE(全 3783989 点)
+      R_cloud帯         点数      %   MAE_raw   MAE_fin  MAE_flat raw/flat fin/flat
+  0.0- 0.1        128478   3.4      5.14      6.82     11.25     0.46     0.61
+  0.1- 0.2        255766   6.8      5.32      6.40     10.66     0.50     0.60
+  0.2- 0.3        409161  10.8      5.50      6.10     10.30     0.53     0.59
+  0.3- 0.4        540562  14.3      5.65      6.04      9.91     0.57     0.61
+  0.4- 0.5        535142  14.1      5.61      6.17      9.83     0.57     0.63
+  0.5- 0.6        500905  13.2      6.38      6.97     10.50     0.61     0.66
+  0.6- 0.7        463317  12.2      8.02      8.15     11.70     0.69     0.70
+  0.7- 0.8        428479  11.3      8.54      8.38     12.10     0.71     0.69
+  0.8- 0.9        362081   9.6     10.27      9.49     13.71     0.75     0.69
+  0.9- 1.0        160098   4.2     14.13     10.95     15.86     0.89     0.69
+  → 内挿側 R<0.3 MAE_fin=6.31 vs 外挿側 R>0.7 MAE_fin=9.24 (×1.46); rawuk は ×1.88
+
+【B】どちらが誤差をよく説明するか(全点 per-point)
+  -- 対 |誤差|_rawuk --
+     h(凸包距離)                Pearson=+0.176  Spearman=+0.084
+     R_cloud(ベクトル和)         Pearson=+0.251  Spearman=+0.206
+     R_well(井重心和)           Pearson=+0.117  Spearman=+0.122
+     gap(角ギャップ)             Pearson=+0.263  Spearman=+0.196
+  -- 対 |誤差|_final --
+     h(凸包距離)                Pearson=+0.095  Spearman=+0.087
+     R_cloud(ベクトル和)         Pearson=+0.156  Spearman=+0.154
+     R_well(井重心和)           Pearson=+0.079  Spearman=+0.113
+     gap(角ギャップ)             Pearson=+0.175  Spearman=+0.157
+
+  高誤差点(|誤差|_final 上位)の検出 AUC(score大→誤差大であるべき):
+   閾値=p90(16.7ft, pos=378399): h AUC=0.556  R_cloud AUC=0.615  R_well AUC=0.576  gap AUC=0.629
+   閾値=p95(21.5ft, pos=189200): h AUC=0.560  R_cloud AUC=0.629  R_well AUC=0.576  gap AUC=0.636
+   閾値=p99(35.3ft, pos=37840): h AUC=0.614  R_cloud AUC=0.619  R_well AUC=0.598  gap AUC=0.652
+
+  ★井内 demean(各井で R・|誤差| の井平均を引く)= per-point 局在信号の純度
+   -- final --
+     h         corr(生)=+0.096  corr(井内demean)=+0.084  →per-point残存
+     R_cloud   corr(生)=+0.158  corr(井内demean)=+0.168  →per-point残存
+     R_well    corr(生)=+0.081  corr(井内demean)=+0.111  →per-point残存
+   -- rawuk --
+     h         corr(生)=+0.175  corr(井内demean)=+0.138  →per-point残存
+     R_cloud   corr(生)=+0.251  corr(井内demean)=+0.236  →per-point残存
+     R_well    corr(生)=+0.118  corr(井内demean)=+0.151  →per-point残存
+
+【C】h を固定した中で R はさらに誤差を層別するか(2D MAE_final)
+        h帯 vs R三分位         R低         R中         R高   (各セル MAE_final / n)
+           内挿<-500   6.6/665k   6.5/665k   7.6/665k
+         -500:-100   5.1/309k   6.1/309k   8.3/309k
+            -100:0    5.8/29k    9.0/29k    9.0/29k
+        0:200(外挿浅)    6.5/47k    7.9/47k   10.3/47k
+         >200(外挿深)   8.3/209k   9.1/209k  10.9/209k
+  → 同じ h 帯内で R低→R高 で MAE が上がれば R は h を超える情報を持つ
+
+【D】per-well: 井平均 外挿度 ↔ 井 RMSE(773井)
+  mean_R_cloud  : corr(,final RMSE) P=+0.173 S=+0.168   corr(,rawuk) P=+0.296
+  mean_R_well   : corr(,final RMSE) P=+0.066 S=+0.103   corr(,rawuk) P=+0.090
+  mean_h        : corr(,final RMSE) P=+0.123 S=+0.087   corr(,rawuk) P=+0.201
+  frac_extrap   : corr(,final RMSE) P=+0.174 S=+0.191   corr(,rawuk) P=+0.227
+  mean_gap      : corr(,final RMSE) P=+0.205 S=+0.197   corr(,rawuk) P=+0.303
+  ★ final-flat(>0=UKがpersistenceに負け)との相関(外挿が害の方向か):
+     mean_R_cloud  : P=+0.012 S=+0.053
+     mean_h        : P=+0.003 S=+0.006
+     frac_extrap   : P=-0.001 S=+0.031

@@ -1,0 +1,32 @@
+======================================================================
+exp057: typewell TVT-Geology vs horizontal TVT-Geology  (n=773 井)
+======================================================================
+  joined EXP/exp019/cache_well_stats.csv: ['seed_std_max']
+  joined EXP/exp055/exp055_well.csv: ['pers_rmse', 'uk_rmse', 'rawuk_rmse']
+
+[A] ラベル移送(恒等式 form_f = TVT + Z - b_f)
+  恒等式残差 std(6列max): med=0.007 mean=0.007 [0.006,0.007]  ft  => 丸め床=完全な代数恒等式
+  |b̂_f - typewell地層上端| max: med=0.440 mean=1.156 [0.170,0.508]  ft
+    <=0.5ft(=完全一致): 95.0%   >10ft(不一致尾): 1.4%
+  typewell 形成数 n_geol: med=6.000 mean=6.771 [6.000,10.000]  (6列はその地域マーカ部分集合)
+  6マーカが typewell に全在: 97.0%  (5在=22井, 4在=1井)
+
+[C] GR による独立検証 (horizontal GR vs typewell GR(TVT))
+  corr known     : med=0.814 mean=0.801 [0.626,0.928]
+  corr known+eval: med=0.755 mean=0.742 [0.549,0.887]
+  level bias     : med=-0.713 mean=-0.839 [-2.865,0.688]  GR
+  depth-match RMSE: med=11.935 mean=12.434 [8.049,18.015]  GR  (=横不均質+GRエイリアス残差)
+  典型被覆率 all_cov: med=1.000 mean=0.999 [1.000,1.000]
+
+[D] 評価ゾーンの地層占有
+  eval が 1 形成のみ: 87.7% / dom_frac>=0.9: 91.7%
+  eval == 最終known形成 (mean frac): 0.955
+  eval が別形成へ移る井(<0.5): 29  (geosteering で層を出る=persistence不利候補)
+
+[E] 整合性 vs 難易度 (Spearman ρ)
+  all_corr                   vs pers_rmse      : ρ=-0.030 (n=773)
+  all_corr                   vs uk_rmse        : ρ=-0.049 (n=773)
+  all_corr                   vs seed_std_max   : ρ=-0.190 (n=773)
+  all_rmse                   vs seed_std_max   : ρ=0.199 (n=773)
+  eval_same_as_lastknown     vs pers_rmse      : ρ=-0.135 (n=773)
+  eval_n_form                vs pers_rmse      : ρ=0.129 (n=773)

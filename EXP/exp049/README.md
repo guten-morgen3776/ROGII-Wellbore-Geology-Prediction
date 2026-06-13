@@ -157,3 +157,37 @@ EXP/exp049/
 - **共通 TVT データム**: v3 で NCC ラグ整列（`docs/typewell_duplication.md` のレシピ＝RES=0.5 絶対位相グリッド + FFT 正規化相互相関）。v1 は per-well crop の `last_idx` 中心で代用。
 - **CRF 遷移**: v1 固定 λ・Huber。v2 で k-best 本数 k と λ を CV でなく直交性で選ぶ。
 ```
+
+---
+
+## 9. 実証プローブ結果 — 設計フォークの決着（773井, 2026-06-12）
+
+**問い（ユーザー）**: joint context を捨てたコストボリュームを、(1) Viterbi 連続性だけでノイズ偽谷から守れるか（守れれば分業完成）、(2) 守れないなら g(j) に最小限の within-branch 平滑性を持たせる折衷が要るか。
+
+**実験**: factorized（joint 結合なし）コストボリュームを2種 — pointwise `C=(t_gr[i]−h_gr[j])²`(RF=1 最悪) と windowed(within-branch 4特徴 z化 Euclidean = 折衷の代理) — を **全773井**で構築し、{argmin, Viterbi λ-sweep} でデコード、復元 RMSE と偽谷の列相関を計測。集計は persistence=**15.9099**（公式枠と完全一致＝集計健全）でピン留め。スクリプト [probe_valley_viterbi.py](probe_valley_viterbi.py) / [crosscheck_corr.py](crosscheck_corr.py)、図 [fig1](fig1_costvolume_aliased.png)/[fig2](fig2_rmse_bars.png)/[fig3](fig3_runlength_autocorr.png)。
+
+**結果（per-1ft pooled RMSE, ft）**:
+
+| | argmin | Viterbi-best | best λ |
+|---|---|---|---|
+| persistence | 15.91 | — | — |
+| pointwise | **30.87** | **26.76** | 1.0(境界) |
+| windowed | 35.52 | 30.60 | 1.0(境界) |
+
+**決着 = 二択のどちらでもない（第3の答え）。** ユーザーの二択は「偽谷＝ノイズ」を前提にするが、偽谷は **2集団**に分かれる:
+1. **type-B 単列ノイズ ≈ 85%**（cross-check: nugget 比 0.847・shuffle-z 1.76 で確定。元プローブの「runs≥3 に誤差95%」は偽陽率88%の機械的産物で相関を過大評価していた、と独立3手法で訂正）。→ **Viterbi が捕捉する**（pointwise で −4.11ft 改善）。ユーザーの「守れる」はこの部分では**真**。
+2. **type-C 列相関した構造的エイリアス ≈ 15%**（GR ドリフト/並行層）。連続リボンなので detour 罰 2ψ を**1回だけ払えば走り続け**、Viterbi では**原理的に潰せない**。これは exp031/036/037 のエイリアス壁そのもの。
+
+**だが復元は依然失敗**（Viterbi 最良 26.76 ＝ persistence より +10.85ft 悪い）。型-B を消しても型-C が残るうえ、**折衷(2)は実測で死んでいる**: windowed は pointwise より**一様に悪化**（35.52/30.60）、列ヒット率も不変(3.0%→3.3%)。**理由は factorization 定理**（§0・Frame エージェントが厳密化）: type-C は型井 GR が i* と i' で本当に似ている（exp036 ACF ~55ft ≫ 数ft の識別スケール）＝重み共有 1D f は両者を**構造的に同一埋め込みへ写す**。within-branch 文脈は「型井側ギャップ」を作れないので、どんな g(j)/f(i) 平滑化でもエイリアスを割れない。
+
+**含意（idea.md の本旨を*否定でなく実証*）**:
+- ❌ Viterbi 単独で分業完成 → **NO**（type-C 残差 + persistence への +10.85 ギャップ）。
+- ❌ g(j) within-branch 平滑の折衷 → **NO**（実測で悪化・構造的に無効）。**この折衷案は追わない**。
+- ✅ **正しい解像 = 「ノイズ偽谷」という呼称が2集団を混同**していた。約85%は本当のノイズ（Viterbi の仕事＝処理済）、約15%は構造的エイリアス（**ノイズでなく、保存して Step6 へ渡すべき曖昧さ**＝bi-encoder が設計通り保存している）。
+- ⇒ **Step6 空間事前は「最終研磨」でなく「主たる曖昧性解消器＝価値の本体」に格上げ**。構想の利得は全て Step6 を通る。**exp039 NO-GO の轍（body 複利ドリフト）を避ける k-best 再ランク(B案)が中核工学リスク**。
+
+**敵対検証（3クレーム全 refuted だが収束）**: 「type-B 優位→Viterbi 復元→分業完成」は誤り（分散が単列ノイズ優位 ≠ 軌跡復元、26.76 が反証）/「学習で直る」は型-C には誤り（factorization は tie に対し学習不変、proxy は忠実）/「型-C は Viterbi 不能のみ」は型-C 優位を誇張（Viterbi は型-B を確かに消す、necessary-not-sufficient）。
+
+**残る本当の賭け（v1a の判定軸を鋭利化）**: 学習は型-C を割らないが、型-B を尖鋭化し絶対精度を最悪値27-31 から PF/SDF 級(~12-15)へ引き上げる。**問い = 「joint結合を捨てて保存したエイリアス + Step6 空間選択」が、捨てた点精度より多く回収するか**。支持材料 = exp046 で 2D SDF の commit は val で汎化せず persistence 床（＝捨てる commit は元々汎化してない）。⇒ v1a ゲート: 学習 bi-encoder が **SDF 自身の~15 を絶対値で下回るか**（下回らねば factorization コスト＞便益）＋列ヒット率が3%から大きく上昇するか。
+
+⚠ **caveat**: 絶対 RMSE(27-31)は learning なし最悪ケース。学習 bi-encoder は遥かに良くなる。**堅牢なのは「type-C は GR-only で不可約・空間事前が必須」という構造的結論**であって絶対 ft ではない。

@@ -1,0 +1,44 @@
+====================================================================================================
+exp056 — PF×offset-KNN ブレンドで ベクトル和(外挿度 R)を特徴に使えるか
+points=3783989  wells=773  pooled: flat=15.9099 UK=10.6414 PF=10.5862  (期待 15.91/10.641/10.586)
+====================================================================================================
+
+【A】KNN-offset と PF の補完性(per-well, 773井)
+  corr(rmse_uk, rmse_pf) = P+0.367 / S+0.278   (低い=誤差が独立=補完的; exp018 のρ0.16 と比較)
+  pooled: flat=15.910  UK=10.641  PF=10.586
+          best fixed convex blend(w_uk=0.50)=9.196  無制約2スカラ lin2(a=0.707uk+b=0.627pf)=8.568
+          oracle 井別pick(leaky上限)=7.170  oracle 点別pick(下限)=6.492
+  → 補完性の余地: fixed blend 9.196 → oracle井別 7.170 (−2.025) → 点別 6.492
+
+  ── rescue: 一方が弱い井で他方は強いか(井をrmse四分位で層別) ──
+   UK(KNN)弱い(Q4=193井): mean rmse_uk=16.48 / 相方 rmse_pf=10.56 → 相方が勝つ井=85%  相方優位 中央=+6.97ft
+   PF弱い(Q4=193井): mean rmse_pf=16.41 / 相方 rmse_uk=10.66 → 相方が勝つ井=77%  相方優位 中央=+5.95ft
+
+【B】ベクトル和 R は『どちらが良いか(UK vs PF)』を当てるゲートになるか
+  per-well: adv=rmse_uk−rmse_pf(>0=PF良)。各指標が adv を当てる corr / PF良 を当てる AUC
+  指標                            corr(adv) P   AUC(PF良) corr(,rmse_uk) corr(,rmse_pf)
+  R(ベクトル和=外挿度)                       +0.048      0.527         +0.173         +0.108
+  R_well                             +0.081      0.523         +0.066         -0.026
+  h(凸包距離)                            +0.061      0.511         +0.123         +0.048
+  gap(角ギャップ)                         +0.052      0.534         +0.205         +0.132
+  disagree_rms(整合性)                  -0.081      0.503         +0.489         +0.541
+  |sel_uk_corr|                      +0.216      0.617         -0.027         -0.259
+  seed_std(PF不確実)                    -0.223      0.375         +0.173         +0.402
+  cloud_onesided_R(exp041)           +0.036      0.536         +0.184         +0.131
+  → R は corr(,rmse_uk)>0(=UKが弱い所を当てる, exp055)。だが corr(,rmse_pf) も同符号なら 『UK弱い所でPFも弱い』=ゲート無効。adv を当てる力(corr_adv/AUC)が本質。
+
+  per-point(378万点): adv_pt=aeuk−aepf(>0=PF良)。R が点別に当てるか + 井内demean
+   R                corr(生,adv)=+0.012  corr(井内demean)=+0.003  AUC(PF良)=0.506
+   disagree|uk−pf|  corr(生,adv)=-0.082  corr(井内demean)=-0.107  AUC(PF良)=0.521
+   seed_std         corr(生,adv)=-0.158  corr(井内demean)=-0.084  AUC(PF良)=0.422
+
+【C】R ゲートは fixed blend を honest に超えるか(typewell群 holdout)
+  fold     fixed-w           R    disagree    seed_std  R+disagree   (test pooled, Δ vs fixed)
+  A→B       9.1278     +9.2579    +9.3815    +9.2191    +9.4918
+  B→A       9.2901     +9.5286    +9.2707    +9.0212    +9.2707
+  Δ(gate − fixed-w) 平均:
+    R             : +0.1843  ✗非改善
+    disagree      : +0.1172  ✗非改善
+    seed_std      : -0.0888  ✓改善
+    R+disagree    : +0.1724  ✗非改善
+  ★R+disagree が disagree 単独と同等なら『R は整合性に何も足さない』(=exp041 と一致)
