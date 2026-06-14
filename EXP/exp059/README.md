@@ -47,7 +47,15 @@ ridge メタ重み(tw-fold): lgb1 0.097 / lgb2 0.124 / lgb3 0.465 / cb1 0.000 / 
 ★honest 確定 bootstrap(w=0.90): blend **8.305**, **P(blend<exp041)=0.91**, Δpooled CI95 **[−0.110, +0.023]**(ほぼ全負・ゼロを僅かに跨ぐ)。
 → 事前登録ゲート(tw が >0.02 改善 AND P(gain)>0.80)を **辛うじて PASS**。
 
-## 結論 = 🟡 弱い GO(小さいが honest な多様性利得、第2提出ヘッジ向き)
+## ★LB 実測(2026-06-14) = 🟢 GO に格上げ
+
+- **exp059 = public LB 8.729**(exp041 8.907 を **−0.178 更新 = 我々の honest stack で LB 最良**)。
+- honest CV −0.044(8.349→8.305)が **LB −0.178 へ ~4倍 over-transfer** = モデルクラス多様性が素直に転移(LB−CV +0.42 で exp041 +0.51〜0.56 よりギャップ縮小)。
+  → 「小さいが正」の暫定評価より**良い結果**。第2提出(多様性ヘッジ)として価値確定。
+- 参考: **元の公開NB dual-pipeline = LB 7.620**(我々を 1.1ft 超)。これは **重複井オーバーライド(真TVTリーク)が public で発火**(過去分析「無発火寄り」を更新)+ 0.7 selector favorable-draw。
+  **両者とも private 非転移リスク大**(override=hidden で no-op / selector=148井で honest 回帰)→ public 7.620 は最終選択基準にしない。
+
+## 結論 = 🟢 GO(honest かつ public LB 最良更新、第2提出ヘッジ確定)
 
 - **honest CV −0.044(8.349→8.305)@ w(exp041)=0.90, P(gain)0.91**。事前 linear-proxy 3rd-arm 推定(−0.062)と同オーダー、
   **出力ブレンド(固定 global w)はやや小さい**(3rd-arm は per-fold 再fitで richのため)。exp041 が直交性天井近い([[rogii-exp041-gated-combiner]])と整合。
