@@ -21,6 +21,7 @@
 | [`oof_orthogonality.py`](oof_orthogonality.py) | **★採否ゲート**: OOF を exp034 lin2 components に結合→残差直交性 + 非負3アーム refit で**stack 増分**を採点（lin2 8.5676 を厳密再現） |
 | [`quadrant_analysis.py`](quadrant_analysis.py) | **§6 Stage-1 検証**: OOF を exp031 の wander×PF不安定 2x2 に結合し、どの経路が効いたか可視化 |
 | [`window_clip_check.py`](window_clip_check.py) | **§7.2 診断**: 真TVT excursion がクロップ窓 ±64ft を超える井の SSE 占有を計測（下記★所見）|
+| [`visualize_model.py`](visualize_model.py) → [`MODEL_VIZ.md`](MODEL_VIZ.md) | **モデル構造+入力特徴投入の可視化解説**（全体図/25ch内訳/コストボリューム実例の3図） |
 | [`lb-cnn-sdf-train-exp060-costvolume.ipynb`](lb-cnn-sdf-train-exp060-costvolume.ipynb) | **Kaggle 実行用 NB**（既定 = **STAGE=1**）|
 
 > **★window_clip_check 実測（773井ローカル）**: excursion>±64ft は **16井(2.1%)** のみだが **persistence-SSE の 22.2%** を占有
