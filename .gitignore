@@ -34,3 +34,7 @@ catboost_info/
 *.log
 *.csv
 *.zip
+*.tar.gz
+*.tar
+*.h5
+*.hdf5
