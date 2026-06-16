@@ -1,0 +1,43 @@
+### viterbi-fp32 (control) ###
+======================================================================
+SANITY (exp034 components alone)
+  persistence pooled OOF RMSE : 15.9099   (expect 15.9099)
+  lin2(0.627,0.707) pooled OOF RMSE :  8.5676   (expect ~8.57)
+
+======================================================================
+ALIGNMENT: matched 3,783,989/3,783,989 component points (100.0%), 773/773 wells
+
+======================================================================
+ON THE MATCHED SUBSET
+  CNN  pooled OOF RMSE : 14.8691
+  lin2 pooled OOF RMSE :  8.5676
+  corr(CNN resid, lin2 resid) : +0.5153   (low |rho| = diverse = promising)
+
+======================================================================
+INCREMENTAL STACK VALUE (global non-negative refit; upper bound, negligible overfit @3.8M pts)
+  2-arm [selPF,UK]      w=[0.627 0.707]  RMSE=8.5676
+  3-arm [selPF,UK,CNN]  w=[0.604 0.68  0.291]  RMSE=8.4229
+  -> Δ from adding CNN  : -0.1447 ft   (w_cnn=0.291)
+  VERDICT: CNN is a REALIZABLE stack arm (w_cnn>0 and it lowers OOF RMSE).
+
+### beam-best (MOM0.9 KAPPA0.005 wmean) ###
+======================================================================
+SANITY (exp034 components alone)
+  persistence pooled OOF RMSE : 15.9099   (expect 15.9099)
+  lin2(0.627,0.707) pooled OOF RMSE :  8.5676   (expect ~8.57)
+
+======================================================================
+ALIGNMENT: matched 3,783,989/3,783,989 component points (100.0%), 773/773 wells
+
+======================================================================
+ON THE MATCHED SUBSET
+  CNN  pooled OOF RMSE : 14.7085
+  lin2 pooled OOF RMSE :  8.5676
+  corr(CNN resid, lin2 resid) : +0.5041   (low |rho| = diverse = promising)
+
+======================================================================
+INCREMENTAL STACK VALUE (global non-negative refit; upper bound, negligible overfit @3.8M pts)
+  2-arm [selPF,UK]      w=[0.627 0.707]  RMSE=8.5676
+  3-arm [selPF,UK,CNN]  w=[0.589 0.686 0.274]  RMSE=8.3949
+  -> Δ from adding CNN  : -0.1727 ft   (w_cnn=0.274)
+  VERDICT: CNN is a REALIZABLE stack arm (w_cnn>0 and it lowers OOF RMSE).

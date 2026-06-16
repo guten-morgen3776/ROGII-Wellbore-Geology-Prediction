@@ -1,7 +1,16 @@
 # exp063 — exp061(dGRコストボリューム + 連鎖律損失) + SAM optimizer
 
 ベース = [exp061](../exp061/README.md)（dGR cost volume + 連鎖律(フルカーブ)整合損失）の Kaggle ノートブック。
-本 exp の変更は **2点**（ユーザ指示）。**実装完了・Kaggle 実走待ち**。
+本 exp の変更は **2点**（ユーザ指示）。**実装完了・1回 Kaggle 実走済（STAGE="B"+SAM, CV≈15.0）**。
+
+## ★results-14 実行結果の分析（[RESULTS14_ANALYSIS.md](RESULTS14_ANALYSIS.md)）
+
+STAGE="B"+USE_SAM の run（CV平均 15.005, pooled OOF 15.026）を解析。**結論=「persistence一様」ではなく「勝ち負け混在」**:
+- pooled 15.03≈persistence 15.91 だが、これは **改善井40%(中央gain+3.5ft)と壊滅井36%(中央−3.7ft)の相殺**。井ごとRMSE中央 10.53≈pers 10.67・レンジ 2.3〜62.9。**50.7%がpersistence超え=ほぼコイン**。
+- モデルは**能動的に動く**(79%の井, 中央 |pred−PS| 4.72ft)が、**静止点の59%で移動を捏造**して wanderLO井を自壊（CNN 8.7-9.0 > pers 7.4-7.5）。wanderHIでは微改善(CNN 18.9-19.3 < pers 20.7-21.3)だが **PF(9.2-14.9)に遠い**=PFと同型失敗だがPFより悪い（PFは慣性背骨で静止井を守る）。
+- 方向は真移動点で **63.7%正答**（コイン超だがexp050天井 AUC~0.70 に拘束）。dGR/連鎖律/SAM は aliasing 天井を破っていない。
+- スタック価値（oof_orthogonality）: corr(残差,lin2)=0.51、3アームrefitで **lin2 8.568→8.449 (Δ−0.12上限, w_cnn0.25)** = **限界的・不確実**。
+- 詳細・図・象限表・採否は [RESULTS14_ANALYSIS.md](RESULTS14_ANALYSIS.md)。
 
 ## 変更点
 
