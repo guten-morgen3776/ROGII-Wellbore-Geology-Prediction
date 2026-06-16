@@ -32,3 +32,5 @@ catboost_info/
 *.npy
 *.zip
 *.log
+*.csv
+*.zip
