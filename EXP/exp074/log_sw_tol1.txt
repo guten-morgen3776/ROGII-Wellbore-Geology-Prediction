@@ -1,0 +1,31 @@
+  150/773
+  300/773
+  450/773
+  600/773
+  750/773
+
+========================================================================
+exp074 スパイクマッチング  (tag=sw_tol1, prom=40.0, base=41.0ft, tol=1.0ft)  n=773
+========================================================================
+[1] 型井スパイク在庫: 個数中央値=38  最大prominence中央値=154API  dominance(top1/top2)=1.10
+
+[2] ★転写忠実度 prominence ビン別(build, 真TVT既知) — 大スパイクほど合うか?
+    bin                 n   transfer率        位置誤差中央(ft)      振幅比
+    prom15-25       25393        31%            2.00     1.26
+    prom25-40       21752        40%            1.50     1.01
+    prom40-60       13139        46%            1.00     0.89
+    prom60-90        6151        49%            1.00     0.82
+    prom90-inf       2915        54%            1.00     0.77
+  最大スパイク登録誤差: RMSE=2.15ft 中央値=1.00ft 1ft以内=65% 2ft以内=80%
+
+[3] honest シフトマッチ上限(TVT推定誤差 RMSE, ft)  完全 vs スパイク
+    build: full=3.43  promW=5.49  spikePos=8.55
+    eval : full=7.22  promW=6.55  spikePos=20.22
+    eval(+persist事前±15): full=3.46  promW=3.26
+    eval 3ft以内: full=84%  promW=86%  spikePos=13%
+
+[4] lateral マーカー可用性: 強スパイクが eval帯にある井=97%  帯内スパイク数中央値=4
+>>> 参考: persistence=15.91ft, exp073完全マッチ eval honest=13.4ft(+prior4.9ft)
+========================================================================
+saved fig: /Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp074/fig_sw_tol1.png
+COMPACT_JSON {"tag": "sw_tol1", "prom_threshold": 40.0, "transfer_rate_by_bin": {"prom15-25": 0.307, "prom25-40": 0.399, "prom40-60": 0.464, "prom60-90": 0.492, "prom90-inf": 0.538}, "pos_err_median_by_bin": {"prom15-25": 2.0, "prom25-40": 1.5, "prom40-60": 1.0, "prom60-90": 1.0, "prom90-inf": 1.0}, "big_spike_reg_rmse_ft": 2.15, "big_spike_within2ft": 0.796, "eval_full_rmse_ft": 7.22, "eval_promw_rmse_ft": 6.55, "eval_spike_rmse_ft": 20.22, "frac_wells_strong_spike_in_lateral_band": 0.968}

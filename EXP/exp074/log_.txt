@@ -1,0 +1,7 @@
+usage: exp074_spike_matching.py [-h] [--prom PROM]
+                                [--baseline-win BASELINE_WIN]
+                                [--match-tol MATCH_TOL]
+                                [--shift-range SHIFT_RANGE]
+                                [--smooth-eval SMOOTH_EVAL] [--tag TAG]
+                                [--limit LIMIT]
+exp074_spike_matching.py: error: argument --tag: expected one argument
