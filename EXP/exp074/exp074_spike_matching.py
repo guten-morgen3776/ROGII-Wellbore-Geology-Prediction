@@ -42,8 +42,9 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 TRAIN = os.path.join(ROOT, "input", "train")
 PERSISTENCE_CV = 15.91
 GRID = 0.5  # 共通TVTグリッド ft
-SHIFT_RANGE = 30.0  # シフト探索幅 ±ft(exp073は±40)。main で上書き
+SHIFT_RANGE = 40.0  # シフト探索幅 ±ft(exp073に合わせ既定±40。±30だと失敗テールがclipされ楽観化)
 SMOOTH_EVAL = 0.0   # eval マッチ前の HW GR 平滑窓 ft(exp073は5)。main で上書き
+NULL_SHIFT = 30.0   # 転写忠実度の NULL 対照(誤整列): TWスパイクを +30ft ずらして対応付け
 
 
 def well_ids():
@@ -158,25 +159,33 @@ def analyze_well(w, prom, baseline_win, match_tol, search_win=8.0):
             tw_sp = detect_spikes(tanom2, max(12.0, prom * 0.4), grid)
             hw_sp = detect_spikes(hanom, max(12.0, prom * 0.4), grid)
             build_ok = np.isfinite(hanom).sum() > 30 and len(tw_sp) > 0
-            hw_by_pol = {+1: [s for s in hw_sp if s["pol"] == +1],
-                         -1: [s for s in hw_sp if s["pol"] == -1]}
+            hw_by_pol = {+1: np.array([c["tvt"] for c in hw_sp if c["pol"] == +1]),
+                         -1: np.array([c["tvt"] for c in hw_sp if c["pol"] == -1])}
+            hw_amp_by_pol = {+1: np.array([c["amp"] for c in hw_sp if c["pol"] == +1]),
+                             -1: np.array([c["amp"] for c in hw_sp if c["pol"] == -1])}
             best_big = None
             for s in tw_sp:
-                cands = hw_by_pol[s["pol"]]
-                if not cands:
-                    per_spike.append((s["prom"], s["pol"], 0, np.nan, np.nan))
-                    continue
-                dists = np.array([c["tvt"] - s["tvt"] for c in cands])
-                j = int(np.argmin(np.abs(dists)))
-                if abs(dists[j]) <= search_win:
-                    pe = float(dists[j])
-                    matched = int(abs(pe) <= match_tol)
-                    ar = cands[j]["amp"] / s["amp"] if abs(s["amp"]) > 1e-6 else np.nan
-                    per_spike.append((s["prom"], s["pol"], matched, pe, ar))
-                    if best_big is None or s["prom"] > best_big[0]:
-                        best_big = (s["prom"], pe)
+                pos = hw_by_pol[s["pol"]]
+                # 真整列 transfer
+                if len(pos) == 0:
+                    matched, pe, ar = 0, np.nan, np.nan
                 else:
-                    per_spike.append((s["prom"], s["pol"], 0, np.nan, np.nan))
+                    d = pos - s["tvt"]
+                    j = int(np.argmin(np.abs(d)))
+                    if abs(d[j]) <= search_win:
+                        pe = float(d[j]); matched = int(abs(pe) <= match_tol)
+                        ar = hw_amp_by_pol[s["pol"]][j] / s["amp"] if abs(s["amp"]) > 1e-6 else np.nan
+                        if best_big is None or s["prom"] > best_big[0]:
+                            best_big = (s["prom"], pe)
+                    else:
+                        matched, pe, ar = 0, np.nan, np.nan
+                # NULL 対照(誤整列 +NULL_SHIFT): 偶然一致の基準率
+                if len(pos) == 0:
+                    null_matched = 0
+                else:
+                    dn = pos - (s["tvt"] + NULL_SHIFT)
+                    null_matched = int(np.min(np.abs(dn)) <= match_tol)
+                per_spike.append((s["prom"], s["pol"], matched, pe, ar, null_matched))
             if best_big is not None:
                 big_pos_err = best_big[1]
     res["big_spike_pos_err"] = big_pos_err
@@ -246,6 +255,14 @@ def analyze_well(w, prom, baseline_win, match_tol, search_win=8.0):
         # eval スパイク位置マッチング: HW eval スパイク(MD列, 真TVT付与) vs TW スパイク
         ev = spike_eval_match(gr_hw, tvt_hw, me, md_step, baseline_win, tw_spikes_all, prom)
         res["eval_spike"] = ev
+        # ★単一マーカー hard anchor(ユーザ仮説の最強形)oracle / naive
+        en, eo, ha = single_marker_anchor(gr_hw, tvt_hw, me, md_step, baseline_win, tw_spikes_all, prom)
+        res["anchor_naive_err"] = en
+        res["anchor_oracle_err"] = eo
+        res["has_eval_anchor"] = ha
+    else:
+        res["anchor_naive_err"] = res["anchor_oracle_err"] = np.nan
+        res["has_eval_anchor"] = 0
 
     # ===== [4] lateral マーカー可用性 =====
     if me.sum() >= 10:
@@ -293,6 +310,38 @@ def spike_position_match(tw_sp, hw_sp, shifts=None):
     return float(shifts[np.nanargmin(cost)]) if np.isfinite(cost).any() else np.nan
 
 
+def single_marker_anchor(gr_hw, tvt_hw, me, md_step, baseline_win, tw_spikes_all, prom):
+    """ユーザ仮説の最強形: eval内で最も distinctive な単一スパイクを hard anchor として
+    TVT を決める上限。oracle(真TVTで正しいTWマーカーに対応付け)と naive(最大prominenceの
+    TWマーカーに対応付け=correspondence未知)の TVT 誤差を返す。"""
+    base = rolling_median(gr_hw, max(3, round(baseline_win / md_step)))
+    anom = gr_hw - base
+    idx = np.where(me)[0]
+    a_ev = anom[idx]; tv_ev = tvt_hw[idx]
+    # eval 内で最強スパイク(両極性, prom閾値以上)
+    best = None
+    for pol, sig in [(+1, a_ev), (-1, -a_ev)]:
+        s = np.where(np.isfinite(sig), sig, -1e9)
+        pk, props = find_peaks(s, prominence=prom)
+        for k, i in enumerate(pk):
+            pr = float(props["prominences"][k])
+            if best is None or pr > best[0]:
+                best = (pr, pol, float(tv_ev[i]))
+    if best is None:
+        return np.nan, np.nan, 0
+    pr, pol, T0 = best
+    tw_pol = [s for s in tw_spikes_all if s["pol"] == pol]
+    if not tw_pol:
+        return np.nan, np.nan, 0
+    tvts = np.array([s["tvt"] for s in tw_pol])
+    proms = np.array([s["prom"] for s in tw_pol])
+    # oracle: 真TVT に最も近い TW マーカー(correspondence 既知)
+    err_oracle = float(tvts[int(np.argmin(np.abs(tvts - T0)))] - T0)
+    # naive: 最大 prominence の TW マーカー(correspondence 未知=最も distinctive と仮定)
+    err_naive = float(tvts[int(np.argmax(proms))] - T0)
+    return err_naive, err_oracle, 1
+
+
 def spike_eval_match(gr_hw, tvt_hw, me, md_step, baseline_win, tw_spikes_all, prom):
     """eval の HW スパイク(MD列で検出, 真TVT付与)を TW スパイクへ位置マッチ。"""
     base = rolling_median(gr_hw, max(3, round(baseline_win / md_step)))
@@ -316,7 +365,7 @@ def main():
     ap.add_argument("--prom", type=float, default=40.0)
     ap.add_argument("--baseline-win", type=float, default=41.0)
     ap.add_argument("--match-tol", type=float, default=2.0)
-    ap.add_argument("--shift-range", type=float, default=30.0)
+    ap.add_argument("--shift-range", type=float, default=40.0)
     ap.add_argument("--smooth-eval", type=float, default=0.0)
     ap.add_argument("--tag", type=str, default="default")
     ap.add_argument("--limit", type=int, default=0)
@@ -345,7 +394,7 @@ def main():
             print(f"  {i+1}/{len(ws)}")
 
     df = pd.DataFrame(rows)
-    sp = np.array(all_spikes, dtype=float) if all_spikes else np.zeros((0, 5))
+    sp = np.array(all_spikes, dtype=float) if all_spikes else np.zeros((0, 6))
     df.to_csv(os.path.join(HERE, f"per_well_{args.tag}.csv"), index=False)
     np.savez_compressed(os.path.join(HERE, f"per_spike_{args.tag}.npz"), spikes=sp)
 
@@ -359,24 +408,27 @@ def main():
 
 
 def prom_bin_stats(sp):
-    """prominence ビン別の transfer率 / 位置誤差中央値 / 振幅比中央値。"""
+    """prominence ビン別の transfer率 / NULL率 / lift / 位置誤差中央値 / 振幅比。
+    NULL=誤整列(+NULL_SHIFT)での偶然一致率。lift=transfer−NULL(真の地質転写の正味)。"""
     if len(sp) == 0:
         return {}
     prom = sp[:, 0]; matched = sp[:, 2]; pe = sp[:, 3]; ar = sp[:, 4]
+    null_m = sp[:, 5] if sp.shape[1] > 5 else np.zeros(len(sp))
     edges = [(15, 25), (25, 40), (40, 60), (60, 90), (90, 1e9)]
     out = {}
     for lo, hi in edges:
         m = (prom >= lo) & (prom < hi)
         if m.sum() < 20:
             continue
-        pem = pe[m & (sp[:, 2] >= 0)]
-        pem = pem[np.isfinite(pem)]
+        pem = pe[m]; pem = pem[np.isfinite(pem)]
         arm = ar[m]; arm = arm[np.isfinite(arm)]
+        tr = float(np.mean(matched[m])); nr = float(np.mean(null_m[m]))
         key = f"prom{lo}-{hi if hi < 1e9 else 'inf'}"
         out[key] = dict(
             n=int(m.sum()),
-            transfer_rate=float(np.mean(matched[m])),
-            within_searchwin_rate=float(np.mean(np.isfinite(pe[m]))),
+            transfer_rate=tr,
+            null_rate=nr,
+            lift=tr - nr,
             pos_err_median=float(np.median(np.abs(pem))) if len(pem) else np.nan,
             pos_err_p90=float(np.percentile(np.abs(pem), 90)) if len(pem) else np.nan,
             amp_ratio_median=float(np.median(arm)) if len(arm) else np.nan,
@@ -423,6 +475,13 @@ def build_summary(df, sp, args):
             "eval_promw_within3ft": frac_within(df["eval_promw"], 3),
             "eval_spike_within3ft": frac_within(df["eval_spike"], 3),
         },
+        "single_marker_anchor_ft": {
+            "n_wells_with_anchor": int(df["has_eval_anchor"].sum()),
+            "oracle_rmse": rmse(df["anchor_oracle_err"]),
+            "oracle_median_abs": float(df["anchor_oracle_err"].abs().median()),
+            "naive_rmse": rmse(df["anchor_naive_err"]),
+            "naive_median_abs": float(df["anchor_naive_err"].abs().median()),
+        },
         "lateral_marker_availability": {
             "frac_wells_strong_spike_in_band": float(df["lat_has_strong_spike"].mean()),
             "n_spike_in_band_median": float(df["lat_n_spike_in_band"].median()),
@@ -435,13 +494,18 @@ def build_summary(df, sp, args):
     s["headline"] = {
         "tag": args.tag,
         "prom_threshold": args.prom,
+        "shift_range": args.shift_range,
         "transfer_rate_by_bin": {k: round(pb[k]["transfer_rate"], 3) for k in keys},
+        "null_rate_by_bin": {k: round(pb[k]["null_rate"], 3) for k in keys},
+        "lift_by_bin": {k: round(pb[k]["lift"], 3) for k in keys},
         "pos_err_median_by_bin": {k: (round(pb[k]["pos_err_median"], 2) if np.isfinite(pb[k]["pos_err_median"]) else None) for k in keys},
         "big_spike_reg_rmse_ft": round(s["big_spike_registration"]["rmse_ft"], 2),
         "big_spike_within2ft": round(s["big_spike_registration"]["frac_within_2ft"], 3),
         "eval_full_rmse_ft": round(s["shift_match_ceiling_ft"]["eval_full_rmse"], 2),
         "eval_promw_rmse_ft": round(s["shift_match_ceiling_ft"]["eval_promw_rmse"], 2),
         "eval_spike_rmse_ft": round(s["shift_match_ceiling_ft"]["eval_spike_rmse"], 2),
+        "anchor_oracle_rmse_ft": round(s["single_marker_anchor_ft"]["oracle_rmse"], 2),
+        "anchor_naive_rmse_ft": round(s["single_marker_anchor_ft"]["naive_rmse"], 2),
         "frac_wells_strong_spike_in_lateral_band": round(s["lateral_marker_availability"]["frac_wells_strong_spike_in_band"], 3),
     }
     return s
@@ -456,9 +520,11 @@ def print_summary(s):
     print(f"[1] 型井スパイク在庫: 個数中央値={inv['n_tw_spikes_median']:.0f}  "
           f"最大prominence中央値={inv['tw_prom_max_median']:.0f}API  dominance(top1/top2)={inv['tw_dominance_median']:.2f}")
     print(f"\n[2] ★転写忠実度 prominence ビン別(build, 真TVT既知) — 大スパイクほど合うか?")
-    print(f"    {'bin':<14}{'n':>7}{'transfer率':>12}{'位置誤差中央(ft)':>18}{'振幅比':>9}")
+    print(f"    {'bin':<14}{'n':>7}{'transfer率':>11}{'NULL率':>9}{'lift':>8}{'位置誤差中央':>13}{'振幅比':>8}")
     for k, v in s["transfer_by_prominence"].items():
-        print(f"    {k:<14}{v['n']:>7}{v['transfer_rate']*100:>10.0f}%{v['pos_err_median']:>16.2f}{v['amp_ratio_median']:>9.2f}")
+        print(f"    {k:<14}{v['n']:>7}{v['transfer_rate']*100:>9.0f}%{v['null_rate']*100:>8.0f}%"
+              f"{v['lift']*100:>+7.0f}{v['pos_err_median']:>12.2f}{v['amp_ratio_median']:>8.2f}")
+    print(f"    (lift=transfer−NULL; NULL=誤整列+{int(NULL_SHIFT)}ftでの偶然一致率。liftが真の地質転写)")
     bg = s["big_spike_registration"]
     print(f"  最大スパイク登録誤差: RMSE={bg['rmse_ft']:.2f}ft 中央値={bg['abs_pos_err_median_ft']:.2f}ft "
           f"1ft以内={bg['frac_within_1ft']*100:.0f}% 2ft以内={bg['frac_within_2ft']*100:.0f}%")
@@ -468,6 +534,11 @@ def print_summary(s):
     print(f"    eval : full={sm['eval_full_rmse']:.2f}  promW={sm['eval_promw_rmse']:.2f}  spikePos={sm['eval_spike_rmse']:.2f}")
     print(f"    eval(+persist事前±15): full={sm['eval_full_win15_rmse']:.2f}  promW={sm['eval_promw_win15_rmse']:.2f}")
     print(f"    eval 3ft以内: full={sm['eval_full_within3ft']*100:.0f}%  promW={sm['eval_promw_within3ft']*100:.0f}%  spikePos={sm['eval_spike_within3ft']*100:.0f}%")
+    sma = s["single_marker_anchor_ft"]
+    print(f"\n[3b] ★単一マーカー hard anchor(ユーザ仮説最強形, eval, n={sma['n_wells_with_anchor']})")
+    print(f"    oracle(correspondence既知)={sma['oracle_rmse']:.2f}ft(中央{sma['oracle_median_abs']:.1f})  "
+          f"naive(最大prom対応)={sma['naive_rmse']:.1f}ft(中央{sma['naive_median_abs']:.0f})")
+    print(f"    => 完璧に対応付けてもfull窓付き(~3.5-4.9ft)に劣後, 素朴対応はdominance≈1.1で破綻")
     la = s["lateral_marker_availability"]
     print(f"\n[4] lateral マーカー可用性: 強スパイクが eval帯にある井={la['frac_wells_strong_spike_in_band']*100:.0f}%  "
           f"帯内スパイク数中央値={la['n_spike_in_band_median']:.0f}")
@@ -477,16 +548,18 @@ def print_summary(s):
 
 def make_plots(df, sp, s, args):
     fig, axes = plt.subplots(2, 3, figsize=(17, 10))
-    # 1) transfer率 vs prominence
+    # 1) transfer率 vs NULL vs lift, prominence別
     ax = axes[0, 0]
     pb = s["transfer_by_prominence"]
     ks = list(pb.keys())
-    xs = range(len(ks))
-    ax.bar(xs, [pb[k]["transfer_rate"] * 100 for k in ks], color="tab:green", alpha=0.7)
+    import numpy as _np
+    xs = _np.arange(len(ks))
+    ax.bar(xs - 0.2, [pb[k]["transfer_rate"] * 100 for k in ks], width=0.4, color="tab:green", alpha=0.8, label="transfer率(真整列)")
+    ax.bar(xs + 0.2, [pb[k]["null_rate"] * 100 for k in ks], width=0.4, color="tab:gray", alpha=0.6, label="NULL率(誤整列)")
+    ax.plot(xs, [pb[k]["lift"] * 100 for k in ks], "o-", color="tab:red", label="lift=transfer−NULL")
     ax.set_xticks(list(xs)); ax.set_xticklabels(ks, rotation=30, fontsize=8)
-    ax.set_ylabel("transfer率 [%] (位置一致)"); ax.set_title("(2) 大スパイクほど転写されるか\n(prominenceビン別 transfer率)")
-    for i, k in enumerate(ks):
-        ax.text(i, pb[k]["transfer_rate"] * 100 + 1, f"{pb[k]['transfer_rate']*100:.0f}", ha="center", fontsize=8)
+    ax.set_ylabel("[%]"); ax.set_title("(2) 大スパイクほど転写されるか\nlift(真の地質転写)が prominence で単調増")
+    ax.legend(fontsize=7)
     # 2) 位置誤差 vs prominence
     ax = axes[0, 1]
     ax.plot(xs, [pb[k]["pos_err_median"] for k in ks], "o-", color="tab:red", label="中央値")
@@ -500,21 +573,27 @@ def make_plots(df, sp, s, args):
     ax.axvline(0, color="k", lw=0.8)
     ax.set_title(f"(2) 最大スパイク登録誤差\nRMSE={bg['rmse_ft']:.1f}ft 2ft以内={bg['frac_within_2ft']*100:.0f}%")
     ax.set_xlabel("HW pick − TW pick [ft]")
-    # 4) シフトマッチ上限比較(eval)
+    # 4) シフトマッチ上限比較(eval): 完全 vs スパイク各種
     ax = axes[1, 0]
     sm = s["shift_match_ceiling_ft"]
-    modes = ["full", "promw", "spike"]
-    vals = [sm[f"eval_{m}_rmse"] for m in modes]
-    ax.bar(modes, vals, color=["tab:gray", "tab:purple", "tab:cyan"], alpha=0.8)
+    sma = s["single_marker_anchor_ft"]
+    labels = ["full\n曲線", "promW\n加重", "spikePos\n位置のみ", "anchor\noracle", "anchor\nnaive"]
+    vals = [sm["eval_full_rmse"], sm["eval_promw_rmse"], sm["eval_spike_rmse"],
+            sma["oracle_rmse"], sma["naive_rmse"]]
+    cols = ["tab:gray", "tab:purple", "tab:cyan", "tab:olive", "tab:brown"]
+    bars = ax.bar(range(len(vals)), [min(v, 40) for v in vals], color=cols, alpha=0.85)
+    ax.set_xticks(range(len(labels))); ax.set_xticklabels(labels, fontsize=7)
     ax.axhline(PERSISTENCE_CV, color="r", ls="--", label=f"persistence {PERSISTENCE_CV}")
-    ax.axhline(13.4, color="orange", ls=":", label="exp073 full eval 13.4")
+    ax.axhline(13.4, color="orange", ls=":", label="exp073 full 13.4")
     for i, v in enumerate(vals):
-        ax.text(i, v + 0.3, f"{v:.1f}", ha="center")
-    ax.set_ylabel("TVT推定誤差 RMSE [ft]"); ax.set_title("(3) eval honest マッチ: 完全 vs スパイク"); ax.legend(fontsize=8)
+        ax.text(i, min(v, 40) + 0.5, f"{v:.1f}" if v < 40 else f"{v:.0f}↑", ha="center", fontsize=8)
+    ax.set_ylim(0, 44)
+    ax.set_ylabel("TVT推定誤差 RMSE [ft]"); ax.set_title("(3) eval honest: 完全 vs スパイク(40で頭打ち表示)"); ax.legend(fontsize=7)
     # 5) build シフトマッチ
     ax = axes[1, 1]
-    vals = [sm[f"build_{m}_rmse"] for m in modes]
-    ax.bar(modes, vals, color=["tab:gray", "tab:purple", "tab:cyan"], alpha=0.8)
+    bmodes = ["full", "promw", "spike"]
+    vals = [sm[f"build_{m}_rmse"] for m in bmodes]
+    ax.bar(bmodes, vals, color=["tab:gray", "tab:purple", "tab:cyan"], alpha=0.8)
     for i, v in enumerate(vals):
         ax.text(i, v + 0.1, f"{v:.2f}", ha="center")
     ax.set_ylabel("TVT推定誤差 RMSE [ft]"); ax.set_title("(3) build honest マッチ(真TVT登録)")
