@@ -1,0 +1,5 @@
+{"features": ["t_gr", "h_gr", "history"], "n_wells": 150, "epochs": 6, "val_rmse": 15.644, "pers_rmse": 15.125, "delta": 0.519, "leak_free": true, "params_k": 59}
+{"features": ["t_gr", "h_gr", "history", "gr_diff", "t_dgr", "h_dgr", "h_z"], "n_wells": 150, "epochs": 6, "val_rmse": 15.52, "pers_rmse": 15.125, "delta": 0.395, "leak_free": true, "params_k": 59}
+{"features": ["t_gr", "h_gr", "history"], "n_wells": 12, "epochs": 1, "val_rmse": 20.347, "pers_rmse": 20.434, "delta": -0.087, "leak_free": true, "params_k": 59}
+{"features": ["t_gr", "h_gr", "history"], "n_wells": 150, "epochs": 6, "val_rmse": 15.644, "pers_rmse": 15.125, "delta": 0.519, "leak_free": true, "params_k": 59}
+{"features": ["t_gr", "h_gr", "history"], "n_wells": 150, "epochs": 6, "val_rmse": 37.948, "pers_rmse": 15.125, "delta": 22.823, "leak_free": true, "params_k": 59}

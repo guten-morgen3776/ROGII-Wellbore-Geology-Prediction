@@ -15,9 +15,11 @@ __pycache__/
 *.nbc
 *.nbi
 
-# 仮想環境
+# 仮想環境(agent が作る .agvenv 含む。EXP/expNN/ 配下のどこでも)
 .venv/
 venv/
+.agvenv/
+*venv/
 
 # 特徴量・モデルのダンプ(再生成可・大容量。features.pkl は 3.3GB)
 *.pkl
@@ -38,3 +40,6 @@ catboost_info/
 *.tar
 *.h5
 *.hdf5
+
+# Jupyter / エディタの一時物
+.ipynb_checkpoints/

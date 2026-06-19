@@ -1,0 +1,189 @@
+{
+  "persistence": 15.909852870734554,
+  "best_variant": "raw",
+  "best_lam": 3.2,
+  "best_rmse": 15.810151171374914,
+  "n_wells": 773,
+  "table": [
+    {
+      "variant": "raw",
+      "lam": 3.2,
+      "rmse": 15.810151171374914
+    },
+    {
+      "variant": "raw",
+      "lam": 6.4,
+      "rmse": 15.926427265072999
+    },
+    {
+      "variant": "deriv",
+      "lam": 3.2,
+      "rmse": 15.990909529167533
+    },
+    {
+      "variant": "deriv",
+      "lam": 6.4,
+      "rmse": 16.030492297825017
+    },
+    {
+      "variant": "raw",
+      "lam": 1.6,
+      "rmse": 16.04259781300794
+    },
+    {
+      "variant": "combo",
+      "lam": 6.4,
+      "rmse": 16.21686201559461
+    },
+    {
+      "variant": "calib",
+      "lam": 6.4,
+      "rmse": 16.37691585237853
+    },
+    {
+      "variant": "raw",
+      "lam": 0.8,
+      "rmse": 16.706942372227328
+    },
+    {
+      "variant": "deriv",
+      "lam": 1.6,
+      "rmse": 16.905852572638413
+    },
+    {
+      "variant": "calib",
+      "lam": 3.2,
+      "rmse": 17.26870763724283
+    },
+    {
+      "variant": "combo",
+      "lam": 3.2,
+      "rmse": 17.56077889706399
+    },
+    {
+      "variant": "raw",
+      "lam": 0.4,
+      "rmse": 17.93945096915559
+    },
+    {
+      "variant": "calib",
+      "lam": 1.6,
+      "rmse": 18.367215073886292
+    },
+    {
+      "variant": "combo",
+      "lam": 1.6,
+      "rmse": 19.393148094026277
+    },
+    {
+      "variant": "deriv",
+      "lam": 0.8,
+      "rmse": 19.55930292481662
+    },
+    {
+      "variant": "raw",
+      "lam": 0.2,
+      "rmse": 20.538150269357306
+    },
+    {
+      "variant": "calib",
+      "lam": 0.8,
+      "rmse": 20.906601097505067
+    },
+    {
+      "variant": "combo",
+      "lam": 0.8,
+      "rmse": 21.10427823111851
+    },
+    {
+      "variant": "combo",
+      "lam": 0.4,
+      "rmse": 22.767353095418024
+    },
+    {
+      "variant": "raw",
+      "lam": 0.1,
+      "rmse": 22.841163182708303
+    },
+    {
+      "variant": "deriv",
+      "lam": 0.4,
+      "rmse": 22.877406576274534
+    },
+    {
+      "variant": "calib",
+      "lam": 0.4,
+      "rmse": 24.291116451400534
+    },
+    {
+      "variant": "raw",
+      "lam": 0.05,
+      "rmse": 24.81628876327044
+    },
+    {
+      "variant": "combo",
+      "lam": 0.2,
+      "rmse": 25.196895686817673
+    },
+    {
+      "variant": "calib",
+      "lam": 0.2,
+      "rmse": 26.993221260659332
+    },
+    {
+      "variant": "combo",
+      "lam": 0.1,
+      "rmse": 27.193308242882125
+    },
+    {
+      "variant": "deriv",
+      "lam": 0.2,
+      "rmse": 27.54684012147672
+    },
+    {
+      "variant": "combo",
+      "lam": 0.05,
+      "rmse": 28.77065583374551
+    },
+    {
+      "variant": "calib",
+      "lam": 0.1,
+      "rmse": 30.233873866103565
+    },
+    {
+      "variant": "deriv",
+      "lam": 0.1,
+      "rmse": 30.79638850990288
+    },
+    {
+      "variant": "calib",
+      "lam": 0.05,
+      "rmse": 32.317714385149955
+    },
+    {
+      "variant": "deriv",
+      "lam": 0.05,
+      "rmse": 33.10624399280442
+    },
+    {
+      "variant": "combo",
+      "lam": 0.0,
+      "rmse": 35.08660033066631
+    },
+    {
+      "variant": "raw",
+      "lam": 0.0,
+      "rmse": 35.32480504785093
+    },
+    {
+      "variant": "calib",
+      "lam": 0.0,
+      "rmse": 38.12824429428049
+    },
+    {
+      "variant": "deriv",
+      "lam": 0.0,
+      "rmse": 40.74065770056978
+    }
+  ]
+}

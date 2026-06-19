@@ -1,0 +1,22 @@
+{
+ "0": {
+  "model": "single_HGB",
+  "best_iter": 350
+ },
+ "1": {
+  "model": "single_HGB",
+  "best_iter": 150
+ },
+ "2": {
+  "model": "single_HGB",
+  "best_iter": 50
+ },
+ "3": {
+  "model": "single_HGB",
+  "best_iter": 100
+ },
+ "4": {
+  "model": "single_HGB",
+  "best_iter": 150
+ }
+}

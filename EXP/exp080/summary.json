@@ -1,0 +1,31 @@
+{
+  "persistence": 15.909852870734554,
+  "best": "shape lam0.8 R6 dip",
+  "best_rmse": 18.304155264628804,
+  "table": [
+    {
+      "config": "shape lam0.8 R6 dip",
+      "rmse": 18.304155264628804
+    },
+    {
+      "config": "shape lam0.4 R8 dip",
+      "rmse": 34.81203230390734
+    },
+    {
+      "config": "shape lam0.8 R6 PHYS",
+      "rmse": 37.45562628816673
+    },
+    {
+      "config": "shape lam1.6 R4 PHYS",
+      "rmse": 37.546125064794694
+    },
+    {
+      "config": "shape lam0.4 R8 PHYS",
+      "rmse": 37.752006483918116
+    },
+    {
+      "config": "shape lam0.2 R12 PHYS",
+      "rmse": 42.869618054705604
+    }
+  ]
+}

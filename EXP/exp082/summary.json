@@ -1,0 +1,43 @@
+{
+  "persistence": 15.909852870734554,
+  "best": "ddtw  s40 B10 sl0.5",
+  "best_rmse": 16.025269084557134,
+  "table": [
+    {
+      "config": "ddtw  s40 B10 sl0.5",
+      "rmse": 16.025269084557134
+    },
+    {
+      "config": "ddtw  s40 B15 sl1",
+      "rmse": 16.078896858443915
+    },
+    {
+      "config": "sign  s40 B15 sl1",
+      "rmse": 16.117652216528786
+    },
+    {
+      "config": "ddtw  s60 B20 sl1",
+      "rmse": 16.134371560034047
+    },
+    {
+      "config": "ddtw+z s40 B15 sl1",
+      "rmse": 16.14116412608977
+    },
+    {
+      "config": "znorm s40 B10 sl0.5",
+      "rmse": 16.194748558655114
+    },
+    {
+      "config": "ddtw  s40 B25 sl1.5",
+      "rmse": 16.51544110618071
+    },
+    {
+      "config": "znorm s40 B15 sl1",
+      "rmse": 16.630193087181038
+    },
+    {
+      "config": "ddtw  s20 B15 sl1",
+      "rmse": 16.92524309970823
+    }
+  ]
+}
