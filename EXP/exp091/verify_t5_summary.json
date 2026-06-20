@@ -1,0 +1,13 @@
+{
+  "A_frac_below_nyq": 0.0,
+  "A_sinc_med": 0.003953118740037489,
+  "cal_reject_rate": 0.03,
+  "cal_p_median": 0.7786069651741294,
+  "real_reject_rate": 0.228310502283105,
+  "real_p_median": 0.3283582089552239,
+  "dogleg_med_cv": 0.0009661447041475178,
+  "raw_vs_smooth_dogleg": [
+    0.14297711487051284,
+    0.0186084262705354
+  ]
+}

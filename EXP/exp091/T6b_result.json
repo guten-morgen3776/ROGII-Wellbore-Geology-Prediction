@@ -1,0 +1,13 @@
+{
+  "n_wells": 200,
+  "n_segs": 445,
+  "pos_max_z": -12.133819725461025,
+  "lambda_pos_max": 37.5,
+  "p_bonf_pos_max": 1.0486611107240186e-32,
+  "floor_median": 2.0,
+  "floor_best": 2.0,
+  "lambda_best": 5.0,
+  "grstd": 11.201035252939231,
+  "floor_pct": 17.855492415088918,
+  "z_bonf_thr": 2.935199468866706
+}

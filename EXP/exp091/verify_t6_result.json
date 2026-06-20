@@ -1,0 +1,15 @@
+{
+  "n_segs": 468,
+  "zg_all_neg": false,
+  "zg_max": 0.4554434606710017,
+  "zg_max_lam": 10.0,
+  "zp_all_neg": false,
+  "zp_max": 0.46465232997379435,
+  "zp_max_lam": 10.0,
+  "zthr_bonf": 2.935199468866706,
+  "floor_median": 2.0,
+  "floor_best": 1.0,
+  "grstd": 10.777235577346548,
+  "inj_detect_global": 0.7333333333333333,
+  "inj_detect_local": 0.43333333333333335
+}

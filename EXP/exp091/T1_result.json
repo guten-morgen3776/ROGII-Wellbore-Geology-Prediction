@@ -1,0 +1,19 @@
+{
+  "nwells": 260,
+  "nseg": 471,
+  "NSEG": 512,
+  "NSURR": 300,
+  "obs_bandmax": 1.7075838978310656,
+  "obs_bandmax_wl": 5.565217391304348,
+  "fwe_p": 0.0,
+  "surr_bandmax_95": 1.6744154096306443,
+  "target_wl": 6.9,
+  "obs_at_target": 1.6152056762754354,
+  "p_target": 0.0,
+  "z_target": 5.715686344535669,
+  "peak_wl_median": 5.688888888888889,
+  "peak_wl_CV": 1.1968602717859407,
+  "peak_wl_entropy": 0.5625334661166131,
+  "n_sig_bins": 115,
+  "n_band_bins": 246
+}

@@ -1,0 +1,62 @@
+==============================================================================
+(i) GR STRENGTH SWEEP on EASY wells  (gs_mult>1 = WEAKEN GR likelihood)
+==============================================================================
+    n_eval-WEIGHTED POOLED RMSE (true pooled metric), easy set (n=155 wells):
+      gs_mult= 1  pooled RMSE =   8.9138
+      gs_mult= 2  pooled RMSE =  11.1946
+      gs_mult= 4  pooled RMSE =  19.9385
+      gs_mult= 8  pooled RMSE =  31.6687
+    monotone increasing (gs1<gs2<gs4<gs8)? True  => weakening GR WORSENS easy wells
+    persist pooled (easy) = 4.9628
+
+    [simplified RMS-of-per-well-RMSE for comparison to preliminary]:
+      gs_mult= 1  RMS-of-RMSE =   8.8036   median =   4.7813
+      gs_mult= 2  RMS-of-RMSE =  11.1959   median =   7.2817
+      gs_mult= 4  RMS-of-RMSE =  19.7055   median =  12.5855
+      gs_mult= 8  RMS-of-RMSE =  30.7692   median =  20.6110
+
+    Same sweep on HARD wells (for contrast):
+      gs_mult= 1  pooled RMSE =  17.0536
+      gs_mult= 2  pooled RMSE =  18.9531
+      gs_mult= 4  pooled RMSE =  29.6055
+      gs_mult= 8  pooled RMSE =  49.7229
+
+==============================================================================
+(ii) OVER-MOVE RATIO  (move_pred / move_true)
+==============================================================================
+    easy: median=1.2880  mean=1.6363  frac>1 (over-move)=0.697  frac<1=0.303
+    hard: median=0.9284  mean=0.8368  frac>1 (over-move)=0.303  frac<1=0.697
+    Confirms easy median (~1.29) > hard median (~0.93)? True
+
+==============================================================================
+(iii) HONEST SHRINK GAIN vs ORACLE  (easy set)
+==============================================================================
+    pooled RMSE  pure PF (w=1)       = 8.9138
+    pooled RMSE  pure persist (w=0)  = 4.9628
+    pooled RMSE  PER-WELL ORACLE w*  = 3.9660   (oracle gain vs PF = 4.9479 ft, vs persist = 0.9969 ft)
+    pooled RMSE  SINGLE GLOBAL w     = 4.6805  at w*=0.179  (honest gain vs PF = 4.2333 ft)
+      [best-case B=sqrt(AC)]  global = 4.9628  at w*=0.000  (gain vs PF = 3.9510 ft)
+    => fraction of ORACLE gain that survives a single global w: 85.6% (recovered B), 79.9% (best-case B)
+    persist-gated (gate=frac_seed_div): apply global w=0.18 only to gated wells
+        thr>=0.2  : n_flag=  3  pooled RMSE=7.9854  gain vs PF=0.9285 ft (18.8% of oracle)
+        thr>=0.3  : n_flag=  1  pooled RMSE=8.3393  gain vs PF=0.5745 ft (11.6% of oracle)
+        thr>=0.5  : n_flag=  1  pooled RMSE=8.3393  gain vs PF=0.5745 ft (11.6% of oracle)
+    persist-gated (gate=frac_ambig): apply global w=0.18 only to gated wells
+        thr>=0.5  : n_flag=155  pooled RMSE=4.6805  gain vs PF=4.2333 ft (85.6% of oracle)
+        thr>=0.7  : n_flag=155  pooled RMSE=4.6805  gain vs PF=4.2333 ft (85.6% of oracle)
+        thr>=0.9  : n_flag=154  pooled RMSE=4.6717  gain vs PF=4.2422 ft (85.7% of oracle)
+    persist-gated (gate=move_pred): apply global w=0.18 only to gated wells
+        thr>=3.0  : n_flag=138  pooled RMSE=4.7218  gain vs PF=4.1921 ft (84.7% of oracle)
+        thr>=5.0  : n_flag=105  pooled RMSE=4.7025  gain vs PF=4.2113 ft (85.1% of oracle)
+        thr>=8.0  : n_flag= 49  pooled RMSE=4.8465  gain vs PF=4.0674 ft (82.2% of oracle)
+
+==============================================================================
+(iv) IS RESIDUAL OVER-MOVE STRUCTURAL (PF lacks a stay-flat prior)?
+==============================================================================
+    easy: median move_pred=6.144 ft, median move_true=5.025 ft  (PF moves 1.22x the truth)
+    hard: median move_pred=20.927 ft, median move_true=23.031 ft
+    optimal global w on easy = 0.179 (<1 => optimum is to damp PF toward FLAT persistence; i.e. a stay-flat prior is the fix, not weaker GR)
+    Spearman(overmove, oracle shrink 1-w*) on easy = 0.522
+    Spearman(move_pred, oracle shrink 1-w*) on easy = 0.421
+
+saved: /Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp097/overmove_honest_summary.csv

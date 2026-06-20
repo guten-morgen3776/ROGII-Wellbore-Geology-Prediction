@@ -1,0 +1,11 @@
+{
+  "n_wells": 387,
+  "corr_gr_tvt_median": -0.023345003031905762,
+  "corr_gr_tvt_absmean": 0.24832278473113964,
+  "corr_dgr_dtvt_median": -0.004066131945914379,
+  "sign_agree_median": 0.4080333088415381,
+  "wander_median": 26.5,
+  "lin_resid_rms_median": 5.437799121693612,
+  "slope_abs_median": 2.5733032487431395,
+  "curv_rms_median": 0.03692382098151318
+}

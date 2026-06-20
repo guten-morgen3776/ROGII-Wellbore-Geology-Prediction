@@ -69,3 +69,18 @@ EXP/
 
 ## ローカルに存在する/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/input/testについて
 これはあくまで提出確認用のsampleです　従ってコレはtestの一部でもなければtestの分布推定などに使うことはできません　
+
+## ローカルマシンのスペックについて
+このpcはmacbook pro M5で具体的なコアの構成は以下のようです
+```
+スーパーコア  × 4個  (hw.perflevel0.name: Super)
+効率コア     × 6個  (hw.perflevel1.name: Efficiency)
+gpuコア     × 10個
+```
+従ってcpuの並列数は4~8くらいに設定してください　タスクの計算の重さも考慮して柔軟に対応してください。
+
+## 機械学習コードの方針
+- 深層学習などの重めの行列演算を行う際はcpuではなくMPSを使用してください
+- PyTorchなどを使う場合はMPSバックエンドを優先すること
+- `torch.backends.mps.is_available()`で確認してからdeviceを設定すること
+- CPUへのフォールバックも必ず書くこと

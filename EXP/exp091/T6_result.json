@@ -1,0 +1,13 @@
+{
+  "n_wells": 250,
+  "n_segs": 538,
+  "total_ft": 552658,
+  "lambda_max_z": 12.0,
+  "max_z": -3.80778862400209,
+  "p_bonf_at_max": 0.005047741553387698,
+  "ratio_med_at_max": 0.9761485236810135,
+  "floor_median_API": 3.0,
+  "gr_std": 11.026981217892605,
+  "floor_pct_of_grstd": 27.205995373712426,
+  "z_thr_bonf": 3.196950229131253
+}
