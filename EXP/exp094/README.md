@@ -105,8 +105,9 @@ exp075 blend 提出NB([EXP/exp075/submission_blend_top50_nb.ipynb])に **project
 - **後処理のみ・再学習不要・CPU可**。井別 `try/except` + 既知prefix<5・非有限はその井を blend 維持 + sample_submission への完全性フォールバックで 9h ランを壊さない。
 - **ローカル端到端 smoke**(input/test 3井, projection セルを **verbatim exec**): 14151行=sample一致・NaN無し・id順一致・tvt∈[11600,12230]・`mean|proj−blend|`=1.319。フォールバック発火も確認(パス不正時に blend 保持)。
 - **アタッチ**(exp075 blend NB と同一): ①コンペデータ ②`exp075_train_top50.parquet` ③`exp041_train_table.csv`。koolbox/LGB/CB 非依存。
-- **CV↔LB 読み**: honest 773 CV は 8.2582→**8.182(−0.076)**。後処理系の LB 転移率は不確実(cv_lb_scores「強NB系後処理は CV改善の約半分が LB」目安なら **LB −0.03〜−0.04**)が、
-  幾何平滑は well-internal で draw 依存が低く、leak も無いので privateでも崩れにくい。**第1提出=exp075 blend(8.640)、第2提出=本projection版**で転移を実測するのが堅い。
+- **★LB 実測(2026-06-21)= public LB 8.545**(CV 8.1824)。**= 我々の honest stack で LB 最良更新(exp075 blend 8.640 → 8.545, −0.095)**。
+  honest CV −0.076 が **LB −0.095 へ ~1.25倍 over-transfer**(事前見込み「CV改善の約半分≈−0.03〜−0.04」を上回る好結果)= **後処理(幾何平滑)も honest CV 改善が LB に素直に乗る**。
+  LB−CV=+0.36 は exp075 blend(+0.38)よりギャップ漸減=projection 利得が目減りせず転移。well-internal・leak-free のため private でも崩れにくい見込み(public 52井ノイズ±1.6内の可能性は残る)。詳細 [docs/cv_lb_scores.md](../../docs/cv_lb_scores.md)。
 
 ## ファイル
 - `submission_blend_proj_nb.ipynb` — **提出NB**(exp075 blend + projection 後処理, 19セル)

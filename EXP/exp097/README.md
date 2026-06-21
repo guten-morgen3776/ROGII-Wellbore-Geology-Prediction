@@ -57,6 +57,69 @@ exp096 は結果論(相関)だった。**なぜ** seedアンサンブルが発�
 - 過剰移動も**persistence事前/縮約**で原理上は直るが、honestな易井ゲートが無いと実ゲインは小([[exp093-blend-orthogonality-ceiling]] の
   52井ノイズと整合)。GRは触らない。
 
+## 追補(ミクロ): ずれ始めるステップを逐次追跡(`micro.py`/`onset_generality.py`/`step_trace.py`)
+
+全ステップ・全粒子を記録する計装PFで「ずれ始め(onset)」前後を1ステップずつ確認。fig4/fig5は概観、
+**fig6/fig7(step_trace.py)が1ステップ分解の決定版**。
+
+### ★訂正(step_traceで判明): 乖離は「スパイク/モード飛び」でなく緩やかなドリフト蓄積
+fig4/fig5 で書いた「GRスパイクが蹴る/別モードへ剥離(onset≈1547/4736)」は **(a) onset検出が遅すぎ(既に+18/+47ft後)**
+**(b) onset検出(N=400)とトレース(N=600)で乱数列が別realization** という2つのアーティファクトだった。同一runで真の起点から
+1ステップ追うと機序は下記。
+
+### 過剰移動 step_trace(fig6, 113011eb 平井, onset~1114)
+局所dip: **真=−0.003(平ら) vs pred運動=+0.016**。各step: **pull≈0.0**(GRは予測をほぼ動かさない)、pred≈prop(運動提案)、
+**粒子雲はtight・単峰(p05–p95≈6ft)でゆっくり並進**(モード飛びなし)、誤差0.01–0.02ft/stepずつ蓄積(+2.5→…→+27)。
+→ 平らな真値に運動dip(+0.016)が乗り pred がじわ上昇。GRはtight雲で局所平坦=矯正勾配ゼロ(pull≈0)で止められない。
+
+### 発散 step_trace(fig7, 91b301ce 難井, onset~1823)
+局所dip: **真=+0.005 vs pred運動=−0.207**。**粒子雲はwide(p05–p95≈26ft=広い事前)**、**rateが不安定でresampleの度に符号反転
+(+0.008↔−0.015)**、momentumで反転後dipが持続→pred暴走。GRのpullは±0.2〜+2と出る(wide雲)が**不安定rateを安定化できず**走り去る。
+
+### ミクロ統一機序(step_traceで確定)
+> **各stepで pred≈運動モデルの提案。誤差は「運動モデルのdip(rate)が真の局所dipとズレ、momentum0.998で持続」して
+> 0.01〜0.3ft/stepずつ*蓄積*する。GRは矯正できない —— tight雲では局所尤度平坦でpull≈0、wide雲ではpullは出るが不安定rateを安定化不可。**
+> 平井=運動dip≠0でtight雲がドリフト→**過剰移動**(全seed同→系統的)。難井=事前広くrate不安定(resampで符号反転)→wide雲が暴走→**発散**(seedで方向違い→割れる)。
+
+→ **引き金はGRでなく運動dip誤差**(pull≈0でdepartureが始まる)。GR前提崩壊が効くのは**「矯正できない」受動的形**
+(GR尤度が局所平坦/多峰すぎてドリフトを真値へ戻す勾配を生めない=非一意の前提崩壊が*補正力欠如*として顕現)。
+**能動トリガー=運動dip誤差+momentum持続 / 受動失敗=GR前提崩壊+復元力(stay-flat事前)欠如。** aggregate(難易度・wide prior+復元力なし、GRは効かない手綱)とミクロで一致。「GRスパイクが引き金」説は撤回。
+直すのはGRでなく**persistence復元力**(発散検知→縮約 / stay-flat事前)。一般性: onset直前まで追従78%/乖離は93%居座る(=復元力なしが普遍)。
+
+## 追補2(dip誤差 vs GR補正力の分離, `dip_vs_gr.py`, fig8)
+
+ユーザ要望: 「運動dipのズレ」と「GRがそれを直せないこと」のどちらが主因かをステップ単位で切り分け。
+各ステップの誤差変化は厳密分解できる(pos空間, Z相殺, 残差中央0.089ft=妥当):
+**ΔE_i = (rate_i − 真dip_i)·ΔMD [運動項] + pull_i [GR補正項]**。
+GR補正力の指標= **gsens=|g'(pred)|/gs**(位置1ft誤差→GR何σ=GRが誤差を感じ取り直せる能力)。
+133井(良好50/過剰移動40/発散43)をトレースし、独立な32-seed ensemble pf_rmse でも検証(敵対Workflow `wf_dvg_*`)。
+
+### 判定: **dip誤差の大きさが主因。GRの「直せなさ」は独立の主因でない**
+- **dip誤差が失敗を支配**: ρ(pf_rmse, |dip誤差|)=**+0.672**(p9e-19) / ρ(pf, Σ|motion|)=+0.601。標準化回帰 β_motion=+0.570(支配的)・ユニークΔR²=**+0.323**(全R²0.446)。
+- **GR感度はnull**: ρ(pf, gsens)=**+0.0195**(p0.82) / β=+0.054 / ユニークΔR²=+0.003(dip誤差の~115分の1)。指標を変えても null(gsens_corr_hi/unc とも n.s.)。
+- **群中央値**(良好→過剰移動→発散): dip誤差 0.012→0.016→**0.023**(単調増)/ gsens 0.128→0.106→0.141(**非単調**)/ corr_eff 0.44→0.32→**0.08**(単調減)。
+- **大dip誤差ステップで「直る vs 直らない」の gsens = 0.133 vs 0.122(差なし)**=GR感度は補正可否を分けない。直る/直らないを分けるのはdip誤差が一過性か持続的か(大きく持続すると一定で弱いGRが追いつけない)。
+- **GRの失敗は二次的・下流**: corr_eff(ドリフトをGRが打ち消した割合)は ρ−0.387・ユニークΔR²+0.080(dip誤差の~4分の1)で、しかも大ドリフトに従属(corr_eff低=GR感度が低いからでなく、ドリフトが大きすぎて一定容量のGRが追いつけないから)。
+- **循環性の排除**: 最も非循環な mean_abs_diperr(累積でなく毎step率)が最強予測(+0.672)、独立ensembleを予測、難易度を制御しても残る(partial|persist,pos_range,gsens=+0.627 vs gsens|…=+0.0002)。
+
+### nuance / 含意
+- 良性域(非発散井 pf<q75)では gsens が弱く正しく効く(−0.248, p0.013)=GR感度はbenignでのみ微力。全体では dip誤差に圧倒され null。
+- dip誤差の一部は難易度そのもの(真dipが大)。pf_minus_pers に対しては弱まる(diperr +0.278, motion n.s.)。
+- **梃子はGRでない**(弱めると悪化・粒子/seed増やしても無駄=earlier exp097)。**運動モデルのdip(rate)推定の改善 / dip暴走を抑えるpersistence(stay-flat)事前**が方向。「GR尤度のチューニング」から「運動モデル側」へ努力を振り向けるべき、という**否定的(ruling-out)知見**。
+
+## 追補3(dip誤差の蓄積構造: spike か 持続バイアスか, `motion_structure.py`, fig9)
+
+ユーザ問い: GRオフ RMSE~80-90 のうち「一回のステップで大きくズレる部分(spike)」が効くのか。
+位置誤差 E = Σ motion を、dip誤差の sustained(移動平均)/spike(残差)に分解して計測(115井, GRon/off)。
+**答え: spikeでなく『小さな一方向バイアスの蓄積』**。GRoff(群中央値):
+- **coherence=|Σmotion|/Σ|motion| = 0.96–0.98**(≈1=一方向持続ドリフト)。
+- **frac_sustained = 1.00**(誤差は全て持続成分の積分、spike寄与≈0; fig9左で青=spike寄与が平ら)。
+- **max単一|motion| / |E| = 0.001–0.004**(どの1stepも全誤差の0.1–0.4%=一発で決まる部分なし)。top5%share≈0.10(一様0.05に近い=多数で分散)。
+- 1step誤差 中央~0.03ft が ~2500step 積もって 74–91ft。
+原因=rateが系統的に真dipからズレ続ける(momentum0.998でrateが0へ減衰し真dipを下回り続ける/初期irのズレが乗り続ける)→滑らかな単調ランプ。
+GRオンで coherence 0.97→0.56(GRが一方向ドリフトを少しずつ崩すが、持続バイアス大の井では追いつかずcorr_eff0.08)。
+→ 精緻化: 主因は「dip誤差の大きさ」=正確には**持続バイアスの大きさ**(spikeでない)。対策はspike叩きでなく**rate系統ズレを断つ(dip事前改善/stay-flat persistence事前)**。
+
 ## ファイル
-`ambiguity.py`/`particle_seed_sweep.py`/`easy_overmove.py`/`pf_variants.py`/`make_figs.py`/`analyze3.py`、
-`merged.csv`/`particle_seed_sweep.csv`/`easy_overmove.csv`、fig1–3、`wf_*.py`(Workflow各エージェント検証=監査証跡)。
+`ambiguity.py`/`particle_seed_sweep.py`/`easy_overmove.py`/`pf_variants.py`/`make_figs.py`/`analyze3.py`/
+`micro.py`/`onset_generality.py`/`step_trace.py`/`dip_vs_gr.py`/`motion_structure.py`、`merged.csv`/各CSV、fig1–9、`wf_*.py`(Workflow検証=監査証跡)。
