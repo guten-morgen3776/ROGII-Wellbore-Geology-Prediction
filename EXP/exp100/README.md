@@ -35,5 +35,37 @@ GroupKFoldで学習(OOF)。GR再重みを保つ版は軌道がGR-PFに近く露�
 実行: `pyenv 3.13.0`。比較基準: flat 15.91 / 正準GR-PF 11.31 / exp075 HGB 10.41。
 決定的問い: **MLでdip補正したPFは standalone で GR-PF(11.31)や exp075(10.41)を超えるか**。
 
-## 結果
-(実行後に追記)
+## 結果(773 honest, 打ち切り)
+
+### ★決定的: dip補正は「弱くしか予測できない」(実装に依らない)
+GR-PF軌道で抽出した特徴(近傍幾何50＋粒子分布/確率分布/生尤度12)→ `target_dip` を HGB well-GroupKFold:
+```
+[dip補正OOF] R²(target_dip) = 0.0927,  corr = 0.306   (全773 honest)
+target_dip: std=0.038 ft/ft, |>0.05|=2.4%  (補正すべきdipは微小・ほぼ0中心)
+```
+= geometry＋粒子分布/尤度から **dip補正の約9%しか説明できず、91%はノイズ**。ユーザ仮説「粒子分布/尤度で
+dip補正を賢くする」は**ゼロではないが信号が極めて薄い**(exp097のdip残差≈ノイズ, exp099のGR尤度診断null と整合)。
+
+### 再帰適用は発散(15本スモーク)
+学習済みdip補正器をループ内で逐次適用: **GRオン 453.3 / GRオフ 453.9 ft**(flat12.7/GR-PF10.7に対し大破綻)。
+原因: (a)dipは積分される量で微小誤差が累積、(b)運動慣性 **MOM=0.998** のため毎step足す補正が
+**定常で 1/(1−MOM)=500倍に増幅**(系統誤差−0.002→rate−1.0ft/ft暴走)。α(補正強度)スイープで緩和を試みたが—
+
+### 全773 再帰αスイープは計算非現実的で打ち切り
+in-loop MLは**再帰ゆえバッチ不可**で `model.predict` を**全step×全設定=約2270万回**単一行呼び出し→
+8コア全開でも**1掃引2.5時間で未完**。exp075(表モデル)が同特徴を**1回バッチ**で済むのと対照的。
+ユーザ承認のもと打ち切り(`learned_dip_well.csv`は15本スモーク残骸)。
+
+## 結論(exp100=PF/dip補正路線の結着)
+1. **dip補正は学習可能だが信号9%・ノイズ91%**(R²0.093)。これ単独で「賢い補正」の見込みを否定。
+2. **再帰適用は構造的に発散**(微分の積分＋慣性500倍増幅)。in-loop MLは**計算的にも非現実的**(2.5h未完)。
+3. ★**概念的決定打**: exp075は**同じ幾何特徴**を安定・バッチで使い既に**10.41**を出す。dip(微分)を弱信号で
+   再帰補正する版が、その安定・直接版を超えることは構造上ない([[exp098-hgb-motion-pf-gr-hurts-good-prior]]
+   のHGB-as-motion 10.4天井・再帰/GRは害、と整合)。
+4. → **PF/dip補正/in-loop ML は全て打ち切り**。本命はHGB系: exp094 projection **8.18** / exp093 blend **8.26**。
+
+## ファイル
+`pf_lib.py`(特徴+再帰フィルタ核)/`extract_round0.py`/`train_and_run.py`(αスイープ, 打切り)/`make_fig.py`、
+`round0_feats.parquet`、`fig_dip_ml.png`。
+[[exp099-pf-gr-correction-to-ml-no-standalone-gain]]/[[exp098-hgb-motion-pf-gr-hurts-good-prior]]/
+[[exp097-pf-divergence-is-wide-prior-not-gr-multimodality]] の結着。
