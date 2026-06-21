@@ -94,8 +94,8 @@ def step_features(tvt_t, rate_prior, w, lk, S):
                      neff, loglik, lk_max, w_entropy, gr_shift, gr_resid, gr_sens], dtype=np.float64), prior_pred
 
 
-def run_filter(S, geom=None, corrector=None, gr_on=True, n_seeds=8, n_part=150, seed0=0):
-    """corrector=None: Round0記録(feats,target_dip)。corrector: 実行(pred)。"""
+def run_filter(S, geom=None, corrector=None, gr_on=True, n_seeds=8, n_part=150, seed0=0, alpha=1.0):
+    """corrector=None: Round0記録(feats,target_dip)。corrector: 実行(pred)。alpha=dip補正の強さ(0=GR-PF)。"""
     md_v, z_v, gr_v = S["md_v"], S["z_v"], S["gr_v"]
     last_tvt, last_Z, last_MD, ir = S["last_tvt"], S["last_Z"], S["last_MD"], S["ir"]
     lo, hi = S["tw_tvt"][0] - 100, S["tw_tvt"][-1] + 100
@@ -124,8 +124,8 @@ def run_filter(S, geom=None, corrector=None, gr_on=True, n_seeds=8, n_part=150, 
             delta = 0.0
         else:
             full = np.concatenate([geom[i], live])[None, :]
-            delta = float(corrector(full))
-        rate = rate + delta                                           # dip補正
+            delta = alpha * float(corrector(full))
+        rate = rate + delta                                           # dip補正(alpha倍)
         pos = pos + rate * dm + pn                                    # 補正dipで再伝播(同PN)
         tvt_p = np.clip(pos - z_v[i], lo, hi)
         pos = tvt_p + z_v[i]

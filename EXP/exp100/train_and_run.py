@@ -40,6 +40,11 @@ def init_worker(geom_cols):
     _G["geom_cols"] = geom_cols
 
 
+# dip補正の強さスイープ。(tag, gr_on, alpha)。alpha=0 の GR-PF は round0 の pred_grpf を再利用。
+RUN_CFG = [("gron_a01", True, 0.01), ("gron_a05", True, 0.05), ("gron_a2", True, 0.2),
+           ("gron_a1", True, 1.0), ("groff_a05", False, 0.05), ("groff_a1", False, 1.0)]
+
+
 def run_worker(args):
     wid, fold, geom = args                       # geom: (n,50) float in geom_cols order
     S = L.load_setup(wid)
@@ -50,8 +55,8 @@ def run_worker(args):
     true = S["tvt_true"]; ok = np.isfinite(true)
     out = {"wid": wid, "n": int(ok.sum())}
     out["sse_flat"] = float(np.sum((S["last_tvt"] - true[ok]) ** 2))
-    for gr_on, tag in ((True, "gron"), (False, "groff")):
-        p = L.run_filter(S, geom=geom, corrector=corrector, gr_on=gr_on)["pred"]
+    for tag, gr_on, alpha in RUN_CFG:
+        p = L.run_filter(S, geom=geom, corrector=corrector, gr_on=gr_on, alpha=alpha)["pred"]
         out[f"sse_{tag}"] = float(np.sum((p[ok] - true[ok]) ** 2))
     return out
 
@@ -100,11 +105,12 @@ def main():
     grpf = float(np.sqrt(np.mean((df.loc[okm, "pred_grpf"] - df.loc[okm, "true_tvt"]).values ** 2)))
     print(f"\nwells={len(R)}")
     print(f"[SANITY] flat = {pooled('sse_flat'):.4f} (=15.9099?)")
-    print(f"--- standalone honest RMSE ---")
-    print(f"  正準GR-PF(8seed, 参考)         = {grpf:.4f}")
+    print(f"--- standalone honest RMSE (dip補正PF, αスイープ) ---")
+    print(f"  flat                          = 15.9099")
+    print(f"  正準GR-PF(8seed,=α0 gr_on)     = {grpf:.4f}")
     print(f"  exp075 d_sub1(参考)            = 10.41")
-    print(f"  learned-dip PF [GRオン]        = {pooled('sse_gron'):.4f}")
-    print(f"  learned-dip PF [GRオフ]        = {pooled('sse_groff'):.4f}")
+    for tag, gr_on, alpha in RUN_CFG:
+        print(f"  GR{'オン' if gr_on else 'オフ'} α={alpha:<5} = {pooled('sse_'+tag):.4f}")
     print("saved learned_dip_well.csv")
 
 
