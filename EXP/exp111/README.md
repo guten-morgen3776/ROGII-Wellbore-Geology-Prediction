@@ -101,10 +101,37 @@ base 固定 = **local IDW trend / γon(λ=0.3) / shared / k_feat=8 / 12ep / seed
   - `viz_predictions.png` / `viz_scatter.png` … best-FF 構成で exp110 `viz_predictions.py` 流儀を再利用（勝った構成のみ）。
 - 実行ログ `*.log`（各 run の pooled RMSE と flat checksum）。
 
-## 結果（測定後に追記）
+## 結果（2026-06-23, 全773 honest CV, MPS, 各 run flat=15.9099 一致）
 
-（E0〜E5 の pooled RMSE 表をここに追記。flat=15.9099 一致を各 run で確認。）
+| ID | 構成 | pooled RMSE | vs E0 |
+|---|---|---|---|
+| **E0** | raw（FF無し＝exp110最良） | **13.6434** | — （exp110 13.6427 を再現 ✓）|
+| E1 | coords nf8 σ=0.5 | 14.1409 | +0.50 |
+| E1 | coords nf8 **σ=1**（σ最良） | 14.0862 | +0.44 |
+| E1 | coords nf8 σ=2 | 14.1603 | +0.52 |
+| E1 | coords nf8 σ=4 | 14.2263 | +0.58 |
+| E1 | coords nf8 σ=8 | 14.5982 | +0.95 |
+| E2 | coords nf4 σ1 | 14.2664 | +0.62 |
+| E2 | coords **nf16 σ1**（best-FF） | **14.0187** | +0.38 |
+| E5 | coords nf16 σ1 **learnable-B** | 14.0171 | +0.37 |
+| E3 | **all**（=提案 in_dim=3, 誤用対照） nf16 σ1 | 14.5770 | +0.93 |
 
-## 結論（測定後に追記）
+ベースライン: UK-on-5fold **11.16** / LOO-UK 10.6414 / flat 15.9099。図 → [ff_sigma_sensitivity.png](ff_sigma_sensitivity.png)。
 
-（go 基準に照らした採否と機序の結論。capacity が律速だったか irreducibility が律速だったかの結着。）
+## 結論（🔴 NO-GO — FF は spectral bias を緩和しても効かない・むしろ悪化）
+
+- **E0 raw = 13.6434 が exp110 を完全再現**（FF off でハーネス同一性を確認）。
+- **FF はどの σ/n_freq/fixed-learnable でも raw(13.64) を超えられず、一律に悪化**（best-FF 14.02 = +0.38）。
+  - **σ が大きい（高周波）ほど単調悪化**（σ8 で +0.95）。
+  - **`all`（提案の literal `in_dim=3`, r̃ も周期符号化）が最悪（14.58）** = 値チャネルを FF に通すのは
+    監査の予測どおり有害。`coords`（座標のみ FF）の方が一貫してマシだがそれでも raw 未満。
+  - learnable-B も改善なし（14.02）。
+- **go 基準（baseline を seed ノイズ超で下回り UK へ近づく）を満たさず → 本線非採用。**
+
+**機序（本 exp の主目的＝切り分けの結着）**: FF は **高周波関数の学習**を助ける手法だが、本タスクの
+予測可能な残差は exp106 のとおり **along-well 99.7% 平滑（低周波）**。座標を高周波基底に持ち上げると、
+raw座標が持っていた「近いほど重い」滑らかな単調プライアが壊れ、平滑ターゲットの学習をむしろ阻害する
+（σ↑で悪化が単調なのが決定的証拠）。→ **頭打ちの律速は『浅い MLP の spectral bias（表現力）』ではなく
+『irreducible cross-well 面ズレ（情報）』**であることが確定。exp106/107/108/109 の面側 floor を NK 内部でも再確認。
+
+副産物の確認: 監査が指摘した「提案の in_dim=3 は値チャネル r̃ を周期化して有害」を実測で裏付け（all=14.58 最悪）。

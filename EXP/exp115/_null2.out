@@ -1,0 +1,18 @@
+...50/472 done
+...100/472 done
+...150/472 done
+...200/472 done
+...250/472 done
+...300/472 done
+...350/472 done
+...400/472 done
+...450/472 done
+
+=== (A) self vs partner vs random ===
+n=472 median r_self=0.8374 r_part30=0.3024 r_part120=0.5179
+median r_random=0.3721 (n=471)
+frac self>part30=0.9936  self>part120=0.9852  self>random=0.9979
+
+=== (C) rank of SELF among all cov>=0.9 groups ===
+n=458 median_ncand=10 frac_self_argmax=0.9498 frac_top3=1.0000 median_rank=0.0
+DONE_OK
