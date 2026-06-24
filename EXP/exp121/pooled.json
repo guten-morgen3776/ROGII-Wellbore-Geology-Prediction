@@ -1,0 +1,15 @@
+{
+  "n_wells": 773,
+  "pooled_persist": 15.909852870734554,
+  "pooled_pf": 11.307678319198988,
+  "pooled_modeavg_readout": 11.345604113393494,
+  "pooled_map_readout": 11.415880751394758,
+  "pooled_nearmode_oracle": 10.232722677743054,
+  "bimodal_frac_overall": 0.19319004362856235,
+  "rmse_pf_bimodal": 12.853928381571462,
+  "rmse_modeavg_bimodal": 12.871989532201711,
+  "rmse_pf_unimodal": 10.904943470850265,
+  "rmse_modeavg_unimodal": 10.948579795147475,
+  "frac_trap_mean": 0.9565954941279717,
+  "n_diverged": 15
+}

@@ -130,6 +130,9 @@ b 重み {0.5,1,2} も。一致は ARI/AMI vs **typewell grp(54=既知の地質�
 - `fig10_predict_diagnostic.png` … 核心診断(訂正): ディップは予測可能だが steer out、残る wander 予測不能
 - `fig11_predict_examples.png` … 例井予測(persistence / oracle / operational)
 - `fig12_neighbor_ab.png` … ★改訂版(exp029流近傍+掘削方位b+収縮): persistence+3.76(12.15)/b OOS R²0.98/c最適0.6
+- `fig13_estimation_accuracy.png` … a,b の train 推定精度(b R²0.98 当たる / a R²≈0 当たらない / 何が空間予測可能か)
+- `fig14_inference_examples.png` … 推論結果: 誤差分位 p10〜p99 代表井の 予測/真/persistence TVT vs MD(`plot_inference.py`)
+- `fig15_inference_summary.png` … 推論サマリー: 井別 RMSE method vs persistence + 改善分布(改善井72%/中央+2.3ft)
 
 ## 予測法の検証(ユーザ依頼③): 近傍(a,b)→未知井(a,b)→TVT 予測
 
@@ -214,6 +217,22 @@ honest CV(773フル, ft):
 - **レバー腕**: b は R²0.98 でも残差 ×N(最大6500ft)が効くため、**生 a=−1(c=1)は悪化**し、
   収縮 c≈0.6(=a_eff−0.6)が内部最適(fig12c)。完全 b なら c=1 で 7.59 だが、b 誤差がそれを許さない。
 - 残る per-well wander は[[exp106-geology-surface-estimation-error]]の面ズレ=UK の領域。
+
+### a,b それぞれの train 推定精度(`estimation_accuracy.py`, fig13)
+LOO で各井の真の最適値に対する近傍推定の当たり具合(773 honest):
+
+| 量 | 目標 | 推定 | OOS R² | corr | RMSE | bias |
+|---|---|---|---|---|---|---|
+| **b** | b_am1(=a−1の最適b=地層ディップ率) | 近傍K80 掘削方位 D·u | **0.983** | 0.992 | 0.0044 | ≈0 |
+| b(方位なし) | b_am1 | 近傍 plain IDW | 0.750 | 0.880 | 0.0172 | ≈0 |
+| **a** | a_free(自由joint fit) | 近傍 IDW | **−0.05** | 0.29 | 0.573 | ≈0 |
+
+- **b はよく当たる(R²0.98)**。掘削方位の利用が plain IDW 0.75 → **0.98** へ押上げ(双方向掘りの符号処理＝「b はやりやすい」の正体)。bias≈0。
+- **a は当たらない(OOS R²≈0, corr0.29)**。重要: a は**各井では精密に確定**している(井内回帰 SE_a≈0.008 ≪ a_free 井間 std 0.56=比0.015)。
+  つまり a の井間変動は本物の信号だが、**空間的にランダム**で近傍から予測できない。
+  理由: ΔZ と dN は井内で強共線(|cos|≈0.998)で、a/b の分離は**井固有の Z-wander**に支配される idiosyncratic 量だから(地質ディップ b と違い空間的に滑らかでない)。
+- **∴ 手法は a を per-well 推定せず固定/収縮(a_eff=−c=−0.6)し、当たる b だけ近傍推定する**のが正解だった。
+- **レバー腕**: b は R²0.98 でも `|Δb|×dN` は eval 全点で中央 4.4ft/p90 18ft(収縮前)。収縮 c=0.6 後で中央 2.6ft/p90 11ft。これが RMSE 12.15 の主要因の一つ(b はほぼ当たるが評価長 N が長く残差を増幅)。
 
 ### 次の一手(本当の価値): **UK との直交性 → blend アーム化**
 本手法は「**既知 Z 軌道 × ディップ**」を使い、UK の純空間 surface kriging とは別軸。standalone は UK 未満でも
