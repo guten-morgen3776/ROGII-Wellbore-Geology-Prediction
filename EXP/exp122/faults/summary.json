@@ -1,0 +1,19 @@
+{
+  "min_throw": 2.0,
+  "n_wells": 773,
+  "n_faults": 275,
+  "n_wells_with_fault": 188,
+  "frac_wells_with_fault": 0.243,
+  "mean_faults_per_well": 0.356,
+  "n_faults_eval": 182,
+  "throw_median": 3.12,
+  "throw_max": 152.38,
+  "counts_by_threshold": {
+    "2": 275,
+    "3": 145,
+    "5": 48,
+    "10": 7
+  },
+  "n_edge": 8,
+  "n_mid": 267
+}

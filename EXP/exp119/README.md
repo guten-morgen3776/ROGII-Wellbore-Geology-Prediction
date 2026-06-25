@@ -89,8 +89,16 @@ bundle d41(exp93/exp94/exp119 の解析基盤)は full-FEATS gate で作られ�
 ブロッカー0 / REFUTED0 / UNCERTAIN0。leak-free(全項目)・headline 数値の独立再現・提出NB正しさ全 CONFIRMED。
 churn レンズが本 README の robustness/placebo 統計の過大評価を 2 件指摘 → 上記の通り訂正済(訂正後も churn 結論は不変、むしろ強化)。
 
-## LB 見込み
-提出 gate honest −0.0070〜−0.009 は noise 規模(2井牽引)。**LB は exp94(8.545)と実質同値の見込み**(exp117 が exp029 を LB 上動かさなかったのと同系)。提出したら [docs/cv_lb_scores.md](../../docs/cv_lb_scores.md) に追記する。
+## LB 実測(2026-06-24 提出)= public LB **8.399**(★我々の honest stack で LB 最良更新, exp94 8.545 → −0.146)
+
+⚠ **honest 773 CV は −0.0070(noise規模)なのに LB は −0.146 = ~20倍 over-transfer** → **favorable public draw の公算大**:
+augment が大きく直す境界井(例 91db7070 per-well RMSE 26.6→22.3, 4a8ecc0b 3.13→1.95)が public 52井に入った可能性。
+検算: 1井 5000点を 26→22ft で直すだけで 52井 pooled RMSE は 8.545→~8.33 動く=−0.146 は境界井 1-2 本で説明可。
+**±1.5 の 52井ノイズ band 内**でもある(事前見込み「LB は exp94 と実質同値」も棄却されてはいない)。
+**ただし downside 無し**: exp119 は exp94 と **19境界井のみ差**(754井は exp94 と同等、19井は augment が改善/中立)→
+private 148井でも境界井は同様に改善するが **margin は full-773 の −0.007 へ回帰見込み**。
+**public 8.399 を最終選択の絶対指標にしない**(重テール/少数井 favorable-draw の罠, docs/cv_lb_scores.md 冒頭ルール)。
+[docs/cv_lb_scores.md](../../docs/cv_lb_scores.md) に追記済。
 
 ## ファイル
 - `submission_blend_proj_augUK_refit_nb.ipynb`(★採用, gate再学習) / `submission_blend_proj_augUK_nb.ipynb`(保守代替, gate不変)

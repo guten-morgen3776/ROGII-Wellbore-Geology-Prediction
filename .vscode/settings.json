@@ -1,4 +1,4 @@
 {
-  "python.defaultInterpreterPath": "/Users/aokitenju/.pyenv/versions/3.13.0/bin/python",
+  "python.defaultInterpreterPath": "/opt/homebrew/bin/python3",
   "python.terminal.activateEnvironment": true
 }

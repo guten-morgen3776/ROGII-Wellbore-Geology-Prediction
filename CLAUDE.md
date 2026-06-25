@@ -67,6 +67,17 @@ EXP/
   即座に把握するためのもの。新 exp を追加するたびに必ず追記して最新に保つこと。
 - 実験や検証を行った際は主要な結果をグラフ化して.png形式で出力すること　また日本語の文字化けしないようにjapanize-matplotlibを用いること
 
+## 提出ノートブック(.ipynb)の運用ルール ★必須(2026-06-25 確立)
+
+- **提出用 .ipynb を作成・更新したら、必ず先頭セル(冒頭)に「アタッチが必要な外部データセット」を
+  明示パス付きの一覧で記載する**。これが無いと何を attach すればよいか分からず実行できないため。
+  - 各ファイルにつき:データセット名 / Kaggle 上の絶対パス(`/kaggle/input/...`) / 必須か任意(推奨)か、を書く。
+  - モデル/コードのアタッチ要否、Accelerator(CPU/GPU)、出力ファイル名(`submission.csv`)も併記すると親切。
+  - パスは各ファインダの**先頭候補にハードコード**しつつ、`/kaggle/input/**` の glob フォールバックも残す
+    (= attach 名が変わっても拾える)。ローカル実行では存在しないパスは素通りし EXP/ ローカルへフォールバックすること。
+- 実例: [EXP/exp124/submission_exp124_joint_gate_nb.ipynb](EXP/exp124/submission_exp124_joint_gate_nb.ipynb)
+  の cell0(アタッチ必須表)+ `EXP/exp124/patch_paths.py`(明示パスをファインダ先頭へ注入)。
+
 ## ローカルに存在する/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/input/testについて
 これはあくまで提出確認用のsampleです　従ってコレはtestの一部でもなければtestの分布推定などに使うことはできません　
 
