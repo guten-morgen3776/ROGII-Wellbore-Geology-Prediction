@@ -6,6 +6,18 @@
 > 包括的に探索する。線型結合 / ridge スタッキング / well 別比率予測 / step 別比率予測(PF で意味)など
 > あらゆる戦略を検証し最良を見つける。ML 予測を使う際は **リーク・test 利用可否を厳重に**確認する。
 
+## ★提出結果(2026-06-25): LB 8.831 = exp119(8.399)から +0.43 明確悪化 → **REFUTED / revert to exp119**
+
+honest CV −0.18(8.236→8.06)が **LB +0.43 へ逆噴射**(LB−CV=**+0.77**、我々の stack 系譜 exp041→119 の +0.17〜+0.51 を大きく逸脱、初の LB 後退)。
+**敵対検証の CONFIRMED_THIN 警告が的中** = thin-tail 過適合: CV 利得は破綻 PF/UK 井の HGB joint 救済に支配され
+(tw 利得 0.181 → top10 井除外で 0.002, helped 399/hurt 374)、[[exp012]]/[[exp024]] の「少数井局在の CV 利得は
+52井LB/148井private に乗らない」罠そのもの。**leak は無関係**(target 摂動 0.0 で検証済)=純過適合。
+
+**教訓**: gate は exp041 の default GBDT(depth3/leaf15)の **diffuse**(多数井の穏やかな再加重 [[rogii-exp041-gated-combiner]])版を保つこと。
+CV を下げる目的の gate **shallow 化(depth2/leaf7)/ 腕追加(joint-HGB)** は per-well 重みを sharp/brittle にし、thin-tail 過適合で **LB 逆効果**。
+→ **本提出は撤回。standing best は exp119(LB 8.399)**。有効な副産物のみ残る = **exp116 は4本目の腕として無価値**(UK 共線 0.796, 直交性天井 [[exp093-blend-orthogonality-ceiling]] の4腕版)。
+以下の「8.06」は honest CV 上の値であり LB では非転移だった点に注意。
+
 ## 結論(先に要点)
 
 1. **最適ブレンド = 3腕 joint gate{pf, uk, hgb}(HGB を固定0.15でなく per-well 重みで gate)+ shallow 化した
