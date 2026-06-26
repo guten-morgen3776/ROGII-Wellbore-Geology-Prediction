@@ -66,3 +66,15 @@ typewell-PF と比較する。ユーザ注意:「**PF最適とマッチRMSE最�
 ## ファイル
 - `pf132.py` 堅牢ランナー(チャンク並列/逐次書込/`--combine`)、`analyze.py` 診断+作図、
   `pf132_results.csv`(pooled)、`pf132_per_well.csv`(井別)、`pf132_compare.png`(4パネル)。
+
+## 提出ノートブック
+- [submission_simplePF_ramp_nb.ipynb](submission_simplePF_ramp_nb.ipynb)(builder: `submission_simplePF_ramp.py`)。
+  cell0にアタッチ表(コンペデータのみ・外部不要・CPU・出力submission.csv)。`USE_RAMP`トグルで
+  ramp(True)↔型井baseline(False, =canonical exp011)を同一コードでA/B。128 seed。
+  可視井=物理モデル/隠れ井=単純PF(ramp)。ローカルsmoke(FORCE_HIDDEN)で14151行・NaN0確認済。LB測定待ち。
+
+## LB結果（2026-06-26）→ 🔴 改善なし（thin-tail 非転移 確定）
+- **simple-PF(ramp) LB = 9.220**。simple-PF typewell baseline = exp011 LB **9.15** → **+0.07（52井ノイズ±1.6内＝改善せず、点推定は僅か悪化）**。
+- **honest CV −0.49（tw11.27→ramp10.78）が LB へ転移せず**。exp132 で診断した通り、利得が ~10-15 発散井救済に集中（excl-div −0.08, median 0）する **thin-tail** だったため、52井LBに乗らなかった。
+- [[exp124-blend-search-joint-hgb-gate]]/[[exp012]]/[[exp024]]「少数発散井のCV利得は非転移」の系譜どおり。私が提出前に出した thin-tail 警告が的中。
+- ⚠提出は128seed・honest CVは12seed計測でやや非対称だが、結論（改善なし）は揺るがない。
