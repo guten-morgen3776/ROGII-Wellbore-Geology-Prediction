@@ -1,0 +1,3 @@
+=== exp135 simple-PF per-well distribution | 773 wells | 128 seeds ===
+pooled: persist 15.9099 | simple-PF 11.0791
+per-well PF RMSE: mean 7.959 median 5.631
