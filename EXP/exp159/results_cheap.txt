@@ -1,0 +1,17 @@
+=== exp159 likelihood PF | 773 wells | 128 seeds | WIN=20 | ['baseline', 't3', 't5', 't8', 'multichan'] ===
+sanity persist pooled = 15.9099 (expect 15.9099 @773)
+
+motion       pooled  between   within   vsBase
+----------------------------------------------
+baseline    11.0791   8.4480   7.1678  +0.0000
+t3          11.1018   8.4889   7.1546  +0.0227
+t5          10.7686   8.2384   6.9349  -0.3104
+t8          10.7259   8.1601   6.9612  -0.3531
+multichan   13.7217  10.3925   8.9599  +2.6427
+
+=== transfer screen (per-well, vs baseline) ===
+t3         pooledΔ=+0.0227 | top10wells=-891.2% of Δ | medWellΔ=-0.067 | excl-div(>30): 9.114->9.319 (+0.2053)
+t5         pooledΔ=-0.3104 | top10wells=112.4% of Δ | medWellΔ=-0.042 | excl-div(>30): 9.114->9.072 (-0.0419)
+t8         pooledΔ=-0.3531 | top10wells=110.2% of Δ | medWellΔ=-0.023 | excl-div(>30): 9.114->9.059 (-0.0549)
+multichan  pooledΔ=+2.6427 | top10wells=-28.0% of Δ | medWellΔ=+0.937 | excl-div(>30): 9.114->12.826 (+3.7121)
+読み: top10wells%が高+medWellΔ≈0 = thin-tail(LB非転移, exp132型). excl-divで利得消失も同様.

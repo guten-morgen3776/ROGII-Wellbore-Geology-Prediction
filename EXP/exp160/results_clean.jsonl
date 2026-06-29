@@ -1,0 +1,7 @@
+{"method":"ref","time":221.09,"rmse":8.4326,"wells":12,"seeds":128,"npart":500,"speedup":1.00,"max_abs_diff":0.0,"rmse_delta":0.0,"threads":"","device":""}
+{"method":"vec","time":147.63,"rmse":8.4326,"wells":12,"seeds":128,"npart":500,"speedup":1.50,"max_abs_diff":7.276e-12,"rmse_delta":0.0000,"threads":"","device":""}
+{"method":"vec_fast","time":153.80,"rmse":8.4280,"wells":12,"seeds":128,"npart":500,"speedup":1.44,"max_abs_diff":3.322,"rmse_delta":-0.0046,"threads":"","device":""}
+{"method":"numba","time":124.73,"rmse":8.4336,"wells":12,"seeds":128,"npart":500,"speedup":1.77,"max_abs_diff":6.949,"rmse_delta":0.0011,"threads":"","device":""}
+{"method":"numba","time":628.74,"rmse":8.4336,"wells":12,"seeds":128,"npart":500,"speedup":0.35,"max_abs_diff":6.949,"rmse_delta":0.0011,"threads":"1","device":""}
+{"method":"numba_grid","time":29.64,"rmse":8.4300,"wells":12,"seeds":128,"npart":500,"speedup":7.46,"max_abs_diff":6.949,"rmse_delta":-0.0026,"threads":"","device":""}
+{"method":"torch","time":62.65,"rmse":8.3841,"wells":12,"seeds":128,"npart":500,"speedup":3.53,"max_abs_diff":3.618,"rmse_delta":-0.0484,"threads":"","device":"mps"}

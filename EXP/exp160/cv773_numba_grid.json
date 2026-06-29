@@ -1,0 +1,10 @@
+{
+  "method": "numba_grid",
+  "wells": 773,
+  "seeds": 128,
+  "npart": 500,
+  "pooled_pf": 10.724824898303185,
+  "pooled_persist": 15.909852870734554,
+  "time_s": 1386.919179201126,
+  "procs": 1
+}

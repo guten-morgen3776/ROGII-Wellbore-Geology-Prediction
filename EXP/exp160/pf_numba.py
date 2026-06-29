@@ -1,0 +1,159 @@
+"""
+変種2: numba njit 単一seed PF + prange による seed 並列。
+
+- Python インタプリタ越しの per-step オーバーヘッドを完全に除去(JIT コンパイル)。
+- 128 seed は prange で全コアに分散(各 seed の PF は独立 = embarrassingly parallel)。
+  各 prange イテレーション冒頭で np.random.seed(s) を呼ぶので、スレッド割当に依らず
+  seed ごとに決定的(numba 標準パターン)。
+- grid=False: np.interp(numba 対応の二分探索)。アルゴリズムは exp011 と同一。
+- grid=True : 等間隔 0.1ft グリッドの O(1) 補間(_interp1)。np.interp の二分探索を置換。
+
+注意: numba の RNG(Mersenne)は numpy default_rng(PCG64)と別系列のため exp011 と
+ビット一致はしない。ハイパラ同一の等価 PF として CV 同等性で検証する。
+"""
+import numpy as np
+from numba import njit, prange
+from pf_common import MOM, VN, PN, RP, RR, RESAMP
+
+
+@njit(cache=True, fastmath=False)
+def _interp1(gg, v, vmin, step):
+    """等間隔グリッド gg(vmin から step刻み)を O(1) 線形補間。範囲外は端値(np.interp と同挙動)。"""
+    n = len(gg) - 1
+    t = (v - vmin) / step
+    i = int(t)
+    if i < 0:
+        return gg[0]
+    if i >= n:
+        return gg[n]
+    f = t - i
+    return gg[i] * (1.0 - f) + gg[i + 1] * f
+
+
+@njit(cache=True, fastmath=False)
+def _systematic(w, N, u0):
+    """systematic resampling の index(exp011: searchsorted(cumsum, u0+arange/N))。"""
+    idx = np.empty(N, np.int64)
+    ci = 0
+    cums = np.cumsum(w)
+    for j in range(N):
+        u = u0 + j / N
+        while ci < N - 1 and cums[ci] < u:
+            ci += 1
+        idx[j] = ci
+    return idx
+
+
+@njit(cache=True, fastmath=False)
+def _pf_once(md_v, z_v, gr_v, tw_tvt, tw_gr, gg, vmin, step, use_grid,
+             gs, last_tvt, last_Z, last_MD, ir, lo, hi, N, seed, out_pred):
+    np.random.seed(int(seed))
+    base = last_tvt + last_Z
+    pos = base + 2.0 * np.random.standard_normal(N)
+    rate = ir + 0.01 * np.random.standard_normal(N)
+    w = np.ones(N) / N
+    n = len(md_v)
+    prev_MD = last_MD
+    log_lik = 0.0
+    for i in range(n):
+        dm = md_v[i] - prev_MD
+        if dm < 1.0:
+            dm = 1.0
+        rate = MOM * rate + VN * np.random.standard_normal(N)
+        pos = pos + rate * dm + PN * np.random.standard_normal(N)
+        zi = z_v[i]
+        # clip tvt then re-add z
+        ws = 0.0
+        gri = gr_v[i]
+        for j in range(N):
+            tvt_j = pos[j] - zi
+            if tvt_j < lo:
+                tvt_j = lo
+            elif tvt_j > hi:
+                tvt_j = hi
+            pos[j] = tvt_j + zi
+            if use_grid:
+                eg = _interp1(gg, tvt_j, vmin, step)
+            else:
+                eg = np.interp(tvt_j, tw_tvt, tw_gr)
+            d = (gri - eg) / gs
+            dd = d * d
+            if dd > 600.0:
+                dd = 600.0
+            lk = np.exp(-0.5 * dd)
+            if lk < 1e-300:
+                lk = 1e-300
+            w[j] = w[j] * lk
+            ws += w[j]
+        # avg_lk over PRE-normalized? exp011: avg_lk=(w_prev*lk).sum() BEFORE w*=lk normalization.
+        # Here w already *=lk; we reconstruct avg_lk = ws (== sum of w_prev*lk since w_prev summed to 1
+        # only right after a resample/normalize). To match exp011 we track avg_lk explicitly below.
+        # (ws here = sum_j w_prev[j]*lk[j] == avg_lk because w_prev was normalized to sum 1.)
+        log_lik += np.log(ws if ws > 1e-300 else 1e-300)
+        if ws > 0.0:
+            for j in range(N):
+                w[j] = w[j] / ws
+        else:
+            for j in range(N):
+                w[j] = 1.0 / N
+        # ESS
+        s2 = 0.0
+        for j in range(N):
+            s2 += w[j] * w[j]
+        if 1.0 / s2 < RESAMP * N:
+            u0 = np.random.uniform(0.0, 1.0 / N)
+            idx = _systematic(w, N, u0)
+            posn = np.empty(N)
+            raten = np.empty(N)
+            rp = RP * np.random.standard_normal(N)
+            rr = RR * np.random.standard_normal(N)
+            for j in range(N):
+                posn[j] = pos[idx[j]] + rp[j]
+                raten[j] = rate[idx[j]] + rr[j]
+            pos = posn
+            rate = raten
+            for j in range(N):
+                w[j] = 1.0 / N
+        tv = 0.0
+        for j in range(N):
+            tv += w[j] * (pos[j] - zi)
+        out_pred[i] = tv
+        prev_MD = md_v[i]
+    return log_lik
+
+
+@njit(parallel=True, cache=True, fastmath=False)
+def _ens(md_v, z_v, gr_v, tw_tvt, tw_gr, gg, vmin, step, use_grid,
+         gs, last_tvt, last_Z, last_MD, ir, lo, hi, N, Sd, seeds, preds):
+    liks = np.empty(Sd)
+    for s in prange(Sd):
+        liks[s] = _pf_once(md_v, z_v, gr_v, tw_tvt, tw_gr, gg, vmin, step, use_grid,
+                           gs, last_tvt, last_Z, last_MD, ir, lo, hi, N, seeds[s], preds[s])
+    return liks
+
+
+def _build_grid(tw_tvt, tw_gr, step=0.1):
+    vmin = float(tw_tvt[0])
+    vmax = float(tw_tvt[-1])
+    xs = np.arange(vmin, vmax + step, step)
+    gg = np.interp(xs, tw_tvt, tw_gr).astype(np.float64)
+    return gg, vmin, step
+
+
+def run_ens(S, n_seeds=128, n_particles=500, scale=5.0, grid=False):
+    md_v, z_v, gr_v = S["md_v"], S["z_v"], S["gr_v"]
+    tw_tvt, tw_gr = S["tw_tvt"], S["tw_gr"]
+    Sd, N, n = n_seeds, n_particles, len(md_v)
+    if grid:
+        gg, vmin, step = _build_grid(tw_tvt, tw_gr)
+    else:
+        gg, vmin, step = np.zeros(2), 0.0, 1.0
+    preds = np.empty((Sd, n))
+    # numba の MT は小さな連番 seed で相関しやすい → numpy SeedSequence で良分散の seed を供給
+    seeds = np.random.SeedSequence(12345).generate_state(Sd).astype(np.int64)
+    liks = _ens(md_v, z_v, gr_v, tw_tvt, tw_gr, gg, vmin, step, grid,
+                S["gs"], S["last_tvt"], S["last_Z"], S["last_MD"], S["ir"],
+                S["lo"], S["hi"], N, Sd, seeds, preds)
+    weights = np.exp((liks - liks.max()) / scale)
+    weights /= weights.sum()
+    return (weights[:, None] * preds).sum(0)
