@@ -1,0 +1,10 @@
+{
+  "method": "vec",
+  "wells": 773,
+  "seeds": 128,
+  "npart": 500,
+  "pooled_pf": 11.079053526239262,
+  "pooled_persist": 15.909852870734554,
+  "time_s": 1235.394522190094,
+  "procs": 8
+}

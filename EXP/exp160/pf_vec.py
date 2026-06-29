@@ -20,8 +20,10 @@ def _interp2d(x2d, xp, fp):
     return np.interp(x2d.ravel(), xp, fp).reshape(x2d.shape)
 
 
-def run_filter(S, n_seeds=128, n_particles=500, seed0=0, bitexact=True):
-    """returns preds (Sd, n_eval), log_lik (Sd,)"""
+def run_filter(S, n_seeds=128, n_particles=500, seed0=0, bitexact=True, seeds=None):
+    """returns preds (Sd, n_eval), log_lik (Sd,).
+    seeds: 各 seed の default_rng シード列(None なら range(seed0, seed0+Sd) = exp011 と同じ 0..127)。
+           SeedSequence で良分散させた列を渡すと bitexact のまま別のアンサンブル実現になる。"""
     md_v, z_v, gr_v = S["md_v"], S["z_v"], S["gr_v"]
     tw_tvt, tw_gr = S["tw_tvt"], S["tw_gr"]
     gs, lo, hi = S["gs"], S["lo"], S["hi"]
@@ -29,9 +31,11 @@ def run_filter(S, n_seeds=128, n_particles=500, seed0=0, bitexact=True):
     n = len(md_v)
     base = S["last_tvt"] + S["last_Z"]
     ar = np.arange(N) / N
+    if seeds is None:
+        seeds = [seed0 + s for s in range(Sd)]
 
     if bitexact:
-        rngs = [np.random.default_rng(seed0 + s) for s in range(Sd)]
+        rngs = [np.random.default_rng(int(seeds[s])) for s in range(Sd)]
         def randn():  # (Sd,N), per-seed stream order == exp011
             return np.stack([g.standard_normal(N) for g in rngs])
         pos = base + 2.0 * randn()
@@ -91,8 +95,8 @@ def run_filter(S, n_seeds=128, n_particles=500, seed0=0, bitexact=True):
     return preds, log_lik
 
 
-def run_ens(S, n_seeds=128, n_particles=500, scale=5.0, bitexact=True):
-    preds, liks = run_filter(S, n_seeds=n_seeds, n_particles=n_particles, bitexact=bitexact)
+def run_ens(S, n_seeds=128, n_particles=500, scale=5.0, bitexact=True, seeds=None):
+    preds, liks = run_filter(S, n_seeds=n_seeds, n_particles=n_particles, bitexact=bitexact, seeds=seeds)
     weights = np.exp((liks - liks.max()) / scale)
     weights /= weights.sum()
     return (weights[:, None] * preds).sum(0)

@@ -28,6 +28,11 @@ def _one(args):
     if method == "vec":
         import pf_vec
         pred = pf_vec.run_ens(S, n_seeds=seeds, n_particles=npart, bitexact=True)
+    elif method == "vec_ss":
+        # numpy PCG だが numba と同じ SeedSequence 分散シードを使う(seed選択 vs RNG型 の切り分け)
+        import pf_vec
+        ss = np.random.SeedSequence(12345).generate_state(seeds).astype(np.int64)
+        pred = pf_vec.run_ens(S, n_seeds=seeds, n_particles=npart, bitexact=True, seeds=ss)
     elif method == "numba_grid":
         import pf_numba
         pred = pf_numba.run_ens(S, n_seeds=seeds, n_particles=npart, grid=True)

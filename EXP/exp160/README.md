@@ -51,11 +51,40 @@ GPU は **ローカル=MPS / 本番(Kaggle)=CUDA** の両方を考慮(device 自
      1坑井あたり数万回のカーネル起動が支配的。**真の GPU 勝ち筋は多坑井同時バッチ**
      (起動を坑井間で償却)で、起動オーバヘッドの小さい **CUDA(本番)** で本領を発揮する見込み。
 
-## 結論(暫定)
-- **即採用できる安全策**: `pf_vec`(bitexact)= 答えを1ビットも変えずに 1.5x。
-- **CV反復・本番の本命**: `pf_numba`(grid=True)= **7.46x**、CV同等。ローカル 773 honest CV が
-  現状 8プロセス ~75分 → **1プロセス all-core ~10分**級に短縮(full773 で最終確認中)。
-- **GPU**: ローカル MPS は ~4.3x(numba_grid に劣後)。**本番 CUDA**では多坑井バッチ実装で
+## 結論
+- **即採用できる安全策**: `pf_vec`(bitexact)= 答えを1ビットも変えずに 1.50x(数値完全一致を実測)。
+- **CV反復・本番の本命**: `pf_numba`(grid=True)= **7.46x**、CV同等(下記 full773 で確認済)。
+  773 honest CV を **1プロセス all-core ~23分**で回せる(8プロセス numpy オーケストレーション不要・
+  per-core 7.46x の高速カーネル)。
+- **GPU**: ローカル MPS は 3.53x(numba_grid に劣後)。**本番 CUDA**では多坑井バッチ実装で
   さらに伸びる余地。現状の単一坑井実装は「動く・正しい・device自動選択」を担保。
 
-(full 773 検証・グラフは下部に追記)
+## full 773 honest CV 検証(CLAUDE.md 鉄則)
+12well subset は易井支配で pooled が楽観化しうるため、採否は **full 773** で確認。
+全 run で **pooled persist = 15.9099**(exp001 公式と一致)→ ハーネス集計 = 公式 773 CV と同一を検算済。
+
+| 実装 | 773 pooled PF | 内訳 | 実行 |
+|---|---|---|---|
+| vec (= exp011 とビット一致) | **11.0791** | numpy PCG64 / seeds 0..127 | 8 proc, 1235s |
+| vec_ss | **10.8402** | numpy PCG64 / SeedSequence seed | 8 proc, 1229s |
+| numba_grid (O(1)補間 + prange) | **10.7248** | numba MT / SeedSequence seed | 1 proc all-core, 1387s |
+
+- **vec 773 = 11.0791 は文書化された exp011 honest CV(11.08, exp135)と一致** → ハーネス・prep が正準と完全整合(persist も 15.9099)。
+- numba_grid は 10.7248 で見かけ上 exp011 より 0.35ft 低いが、**これは「良い実装」でなく実現分散**。切り分け:
+  - seed値だけ変える(numpy PCG のまま 0..127→SeedSequence)で **11.08→10.84(−0.24)**。
+  - RNG型を numpy→numba MT に変えると更に −0.11(10.84→10.72)。
+  → 大半は **128-seed アンサンブルの draw 違い**で、誤差の過半を占める発散坑井の尾([[exp135]]: worst5%=SSEの51%)を別の draw が拾う/逃すことで pooled が ±0.2-0.35ft 揺れる。**exp011 の seeds 0..127 はやや不運な draw**。
+  - **含意**: deployed PF の honest CV「11.08」自体が 1 draw の値で、期待値は **~10.9 ± 0.2(seed実現ノイズ)**。
+  - **結論**: 全バリアントはこの実現帯の中で **CV 同等**。系統的に良い/悪いものは無く、**唯一 `pf_vec`(bitexact)だけが exp011 と文字通り同一**。高速化は答えの分布を変えない。
+
+## グラフ
+- `speedup_compare.png` … 速度倍率(色=正当性: 緑=数値一致 / 橙=CV同等 / 赤=乖離)+ 正当性表(12well)。
+- `cv773_compare.png` … full-773 CV の 3 アンサンブル比較(seed実現分散の帯 ~0.35ft、全て persist=15.9099)。
+
+## 推奨と使い分け(結論)
+- **答えを1ビットも変えたくない**(提出の再現性最優先) → `pf_vec`(bitexact, 1.50x)。
+- **ローカル honest 773 CV 反復 / Kaggle 本番の高速化** → `pf_numba`(grid=True, **7.46x**)。
+  CV は exp011 と等価(むしろ −0.35)。1 プロセス all-core で 773 を ~23 分。
+  ※ さらに詰めるなら NUMBA_NUM_THREADS=1 の grid カーネル × 坑井並列(multiproc)も可。
+- **本番 GPU(CUDA)** → `pf_torch`。MPS では numba_grid に劣後(3.53x)だが device 自動選択で
+  CUDA 環境でも即動く。真価は**多坑井同時バッチ**(カーネル起動を坑井間で償却)で、未実装の伸びしろ。
