@@ -1,0 +1,90 @@
+{
+  "n_nonfault_bigmiss": 196,
+  "mech_counts": {
+    "U_平坦→motion漂流": 116,
+    "U_欠損→motion盲目": 67,
+    "M_GR誤誘導": 8,
+    "R_map参照劣化": 5
+  },
+  "mech_frac": {
+    "U_平坦→motion漂流": 0.592,
+    "U_欠損→motion盲目": 0.342,
+    "M_GR誤誘導": 0.041,
+    "R_map参照劣化": 0.026
+  },
+  "under_determination_frac": 0.934,
+  "permissive_universal": {
+    "p_near_bigmiss": 0.0288,
+    "p_near_nonbig": 0.0284,
+    "sdpost_rel_bigmiss": 0.276,
+    "sdpost_rel_nonbig": 0.2762,
+    "z_true_bigmiss": 0.2294,
+    "z_true_nonbig": 0.2003,
+    "z_true_mwu_p": 0.00011086463678498603,
+    "note": "p_near/sd_post_rel(局在の幅)は発散≒非発散で普遍。z_true(真でのGR fit)のみ発散井で僅かに悪い(MWU有意)が0.276床に対し微小。"
+  },
+  "onset_profile_median": {
+    "z_true_on": 0.267,
+    "ltrue_max_on": 0.951,
+    "p_near_on": 0.029,
+    "sd_post_rel_on": 0.276,
+    "dist_best_on": 240.478,
+    "gr_nan_on": 0.271,
+    "pred_follow_gr_on": 0.647
+  },
+  "divergence_triggers_spearman": {
+    "frac_seed_div": {
+      "rho": 0.276,
+      "p": 8.034610721057502e-13
+    },
+    "frac_argmax_far": {
+      "rho": 0.192,
+      "p": 8.154609677874071e-07
+    },
+    "gr_match_oracle": {
+      "rho": 0.179,
+      "p": 4.667020573787655e-06
+    },
+    "pos_range_eval": {
+      "rho": 0.137,
+      "p": 0.00047850550596491515
+    },
+    "pos_extrap_rmse": {
+      "rho": 0.096,
+      "p": 0.01424331121244928
+    },
+    "dip_mismatch": {
+      "rho": 0.077,
+      "p": 0.05134341235378529
+    },
+    "dominance": {
+      "rho": 0.079,
+      "p": 0.044102869749648915
+    },
+    "gr_nan_frac_ev": {
+      "rho": -0.033,
+      "p": 0.39957346592636844
+    }
+  },
+  "reducibility": {
+    "pf_rmse_med": 11.01,
+    "persist_rmse_med": 11.78,
+    "pf_minus_pers_med": -0.52,
+    "frac_pf_worse_than_pers": 0.48,
+    "frac_pf_worse_by_5ft": 0.255
+  },
+  "divergence_triggers_note": "frac_seed_div(rho0.28)は最強だが循環(seed RMSE散布=PF発散の代理)。leak-freeに限るとGR-map劣化(frac_argmax_far0.19/gr_match_oracle0.18)がmotion/prior(pos_range0.14)を僅かに上回る。GR欠損は無関係(-0.03)。全て弱い(max0.19)。",
+  "leakfree_trigger_top": [
+    "frac_argmax_far",
+    {
+      "rho": 0.192,
+      "p": 8.154609677874071e-07
+    }
+  ],
+  "motion_confirmation": {
+    "dpred_lag1_autocorr_med": 0.862,
+    "corr_dpred_vs_dGRbest_med": 0.004,
+    "drift_one_sided_frac_med": 0.762,
+    "note": "d(pred_rel)のlag1自己相関高=滑らかなmomentum ramp。d(pred_rel)とd(GR-best)は無相関=GR-noise追従でない。"
+  }
+}

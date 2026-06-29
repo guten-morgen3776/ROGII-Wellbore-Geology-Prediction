@@ -1,0 +1,59 @@
+{
+  "n_paired": 773,
+  "hf_std_ratio_hz_tw": 0.7881870354096094,
+  "test1": {
+    "sigmas": [
+      0.0,
+      0.5,
+      1.0,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "reg_err_median_ft": {
+      "0.0": 0.25,
+      "0.5": 0.25,
+      "1.0": 0.25,
+      "2.0": 0.25,
+      "3.0": 0.5,
+      "4.0": 0.5
+    },
+    "reg_err_mean_ft": {
+      "0.0": 0.5239327296248383,
+      "0.5": 0.49288486416558863,
+      "1.0": 0.6002587322121604,
+      "2.0": 0.8350582147477361,
+      "3.0": 1.1161060802069858,
+      "4.0": 1.434346701164295
+    },
+    "match_rms_median_API": {
+      "0.0": 13.697649907492979,
+      "0.5": 13.220320876599438,
+      "1.0": 12.902807683102917,
+      "2.0": 13.117133798764815,
+      "3.0": 13.319943455044893,
+      "4.0": 13.508943525827815
+    },
+    "best_sigma_by_reg_err": 0.0,
+    "best_sigma_by_match_rms": 1.0,
+    "reg_err_delta_best_vs_raw_median_ft": 0.0,
+    "reg_err_delta_best_vs_raw_mean_ft": 0.07632600258732213,
+    "match_rms_delta_best_vs_raw_median_API": -0.660964478357382,
+    "match_rms_delta_best_vs_raw_mean_API": -0.6159614117623817,
+    "match_rms_frac_wells_improved": 0.7930142302716688
+  },
+  "test2": {
+    "offset_std_API": 3.020067903884313,
+    "knn_resid_std_API": 2.9360696121812295,
+    "knn_R2": 0.05485317297425729,
+    "linear_resid_std_API": 3.0243584905442638,
+    "linear_R2": -0.002843402597503264,
+    "combined_resid_std_API": 2.8432678926809576,
+    "combined_R2": 0.1136563329514656,
+    "within_well_geology_floor_API": 13.89440557859223,
+    "pooled_resid_no_removal_API": 14.218836679788085,
+    "pooled_resid_best_leakfree_API": 14.182336855820527,
+    "pooled_resid_oracle_API": 13.89440557859223,
+    "best_leakfree": "comb"
+  }
+}

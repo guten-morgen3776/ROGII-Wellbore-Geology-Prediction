@@ -1,0 +1,16 @@
+{
+  "within_lag1_corr": 0.9999652884623491,
+  "resid_lag1_corr": 0.9999864343545739,
+  "median_abs_within": 2.5547094805969737,
+  "median_abs_delta_within_lag1": 0.011570048077505612,
+  "ratio_step_to_level": 0.0045289095160839865,
+  "fault_test": {
+    "wells_covered": 124,
+    "win_ft": 30.0,
+    "near_n": 11068,
+    "far_n": 634774,
+    "frac_points_near_fault": 0.017137318415339976,
+    "within_rmse_near": 6.307357084119809,
+    "within_rmse_far": 6.688127482881069
+  }
+}

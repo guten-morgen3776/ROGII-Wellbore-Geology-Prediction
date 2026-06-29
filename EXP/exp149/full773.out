@@ -1,0 +1,8 @@
+=== exp149 KDE-proposal PF | 773 wells | 128 seeds | motions=['baseline', 'kde_heavy', 'gauss_matched', 'kde_build'] ===
+sanity persist pooled = 15.9099  (expect 15.9099 at full 773)
+motion             pooled  between   within   vs base
+-----------------------------------------------------
+baseline          11.0791   8.4480   7.1678   +0.0000
+kde_heavy         10.6306   8.0723   6.9171   -0.4485
+gauss_matched     11.3611   8.5581   7.4721   +0.2820
+kde_build         12.8808  10.1997   7.8665   +1.8018

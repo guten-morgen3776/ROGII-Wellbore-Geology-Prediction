@@ -1,0 +1,7 @@
+{
+  "AUC_near50_seed_std_in_faultwells": 0.5247726692350678,
+  "AUC_near50_absres_blend_in_faultwells": 0.52612067355333,
+  "well_AUC_seedstd_hasfault": 0.6143819275311894,
+  "well_AUC_absres_hasfault": 0.6207316467021223,
+  "well_corr_seedstd_throw": 0.14122056616806397
+}

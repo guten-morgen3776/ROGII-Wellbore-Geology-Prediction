@@ -1,0 +1,17 @@
+{
+  "pooled_cv_6stage": 8.60046947192639,
+  "pooled_cv_5stage": 8.502083537149906,
+  "per_well_median_delta_5_minus_6": -0.021334698561152443,
+  "per_well_mean_delta_5_minus_6": -0.05029033428572856,
+  "frac_wells_5stage_better": 0.5045278137128072,
+  "bootstrap_pooled_delta_mean": -0.09861240271217395,
+  "bootstrap_95ci": [
+    -0.3115527672986754,
+    0.11262625056896094
+  ],
+  "P_5stage_better": 0.8174,
+  "excl_worst5pct_cv_6stage": 6.897587854464693,
+  "excl_worst5pct_cv_5stage": 7.011649084161034,
+  "run_noise_band_exp140_ft": 0.5,
+  "verdict": "CV delta NOT significant (95% CI straddles 0; ~50% of wells each way; tiny pooled edge is tail-driven, bulk slightly worse). Defensible claim = '-17% params did NOT cost CV', NOT 'improved CV'."
+}

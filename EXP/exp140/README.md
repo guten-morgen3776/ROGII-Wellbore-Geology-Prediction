@@ -60,10 +60,38 @@ honest CV = 各井をその「復元除外model」で予測 → pooled RMSE
   exp041/093 blend の追加armに(直交性が出れば)。CV最適化での腕追加は [[exp124]] 型の非転移に注意。
 - ★**Savitzky-Golay 後処理はほぼ無効**(10.18→10.17)。eval zoneが既に平坦で平滑余地が小さい。
 
+## ★公開設定で再学習 (retrain/) — shipped 重みは準最適だったと確定
+
+ユーザ依頼: 「exp140 を**公開ノートブックと全く同じ設定で**再学習し honest CV を測れ」。
+`retrain/src/`=exp140 の `src/` をコピー(**Kaggle出力パス1行のみローカル化、学習設定はバイト一致**)、
+`retrain/run_retrain.py`=exp140 自身の `run_cv_training`(GroupKFold5 balanced / TrainConfig同一 /
+AdamW1e-3 wd1e-4 / CosineAnnealing / deep-supervision / ep50 pat7 seed49) を呼ぶだけ。
+exp140 自身の `features_cache.pkl` を使用。MPS、1964秒、shipped重みには非干渉(別dir出力)。
+
+| 指標 | 値 |
+|---|---|
+| **公開設定で再学習 honest CV (TVT)** | **9.4695** |
+| run_cv_training 返り値 cv_rmse_tvt | 9.4695(一致) |
+| flat-persistence sanity | 15.9099 ✓ |
+| per-fold val_rmse(delta) | [9.06, 9.15, 9.39, 8.86, 10.78] |
+| GroupKFold(5) val sizes | [155,155,155,154,154](公開コードの分割=balanced) |
+
+**★決定的所見**: この再学習 OOF は **[[exp137]] の full56 再学習 OOF と bit 完全一致**
+(`max|Δ|=0.000e+00` / 3,783,989点全て)。
+
+- **exp137≡exp140 は文字どおり同一パイプライン**: それぞれ自分のコードで再学習すると予測が1点も違わず同一
+  (特徴バイト一致+コード機能同一+GroupKFold決定論+seed同一の帰結)。
+- **shipped の 10.18(exp140) vs 10.76(exp137) は手法差でなく『学習draw(fold分割+収束)の当たり外れ』**。
+  公開コードのまま正しく回すと**どちらも 9.4695 に収束**。前評価の「0.58ftは run分散」を bit一致で裏づけ。
+- **配布 shipped 重み(10.18/10.76)は両方とも準最適** = 公開設定で再学習するだけで 9.47(両shipped超え)。
+  なお特徴を絞った refined-31 では更に 9.30([[exp137]] §特徴洗練)。
+- → 本標準版の "本当の standalone 実力" は **9.47**(再学習)。ただし blend 8.06-8.26 には依然届かず採用妙味は限定的。
+
 ## 再現
 ```
 EXP/exp008/.venv/bin/python EXP/exp140/build_features.py   # 773井 56次元 → features_cache.pkl (~36分)
-EXP/exp008/.venv/bin/python EXP/exp140/cv_honest.py        # 5x773推論 → honest CV (~数分, MPS)
+EXP/exp008/.venv/bin/python EXP/exp140/cv_honest.py        # 5x773推論 → shipped honest CV 10.18 (~数分, MPS)
+EXP/exp008/.venv/bin/python EXP/exp140/retrain/run_retrain.py  # 公開設定で5fold再学習 → honest CV 9.4695 (~33分, MPS)
 ```
-出力: `honest_cv.png`, `oof_honest.csv`(leak-free OOF), `per_well_rmse.csv`,
-`xfold_rmse.npy`(5x773行列), `recovered_fold.npy`(復元除外fold)。
+出力: `honest_cv.png`, `oof_honest.csv`(shipped leak-free OOF), `per_well_rmse.csv`,
+`xfold_rmse.npy`, `recovered_fold.npy`; `retrain/{oof_honest_retrain.csv, per_well_rmse_retrain.csv, summary.json, retrain_cv.png}`。

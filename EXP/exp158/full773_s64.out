@@ -1,0 +1,24 @@
+exp158 AMCL-PF CV | NSEEDS=64 NWELLS=0 MOTIONS=default chunks=6
+=== exp158 AMCL-PF | 773 wells | 64 seeds | motions=['baseline', 'amcl_at05', 'amcl_fc05', 'amcl_fc03'] ===
+   knobs: a_slow=0.001 a_fast=0.1 inj_sigma_rate=0.02 inj_thresh=0.3
+sanity persist pooled = 15.9099  (expect 15.9099 at full 773)
+
+motion             pooled  between   within  vs base
+----------------------------------------------------
+baseline          11.0080   8.3791   7.1390  +0.0000
+amcl_at05         34.3360  22.7759  25.6947 +23.3280
+amcl_fc05         33.1349  20.3073  26.1827 +22.1269
+amcl_fc03         60.6723  41.2158  44.5240 +49.6643
+
+--- thin-tail screen (gain decomposition; deploy criterion per [[exp149]]/[[exp152]]) ---
+motion             dSSE_tot %gain@w5%  med_dRMSE  #impr  #wors
+amcl_at05        4002643087.2     13.0%    +0.0000     41    104
+amcl_fc05        3695998447.2     32.5%    +0.0000     34    119
+amcl_fc03        13470802357.5     14.3%    +0.0000     39    221
+  (%gain@w5% near 100 => thin-tail = rescue concentrated in worst-5% wells => LB non-transfer risk;
+   med_dRMSE<0 => diffuse improvement reaching the median well => transfer-plausible.)
+
+--- AMCL injection activity (mean over wells) ---
+amcl_at05        wells_with_injection=146/773 mean_inj_events=1.12 mean_inj_particles=370.3 mean_frac_steps_pinj=0.280 mean_pinj=0.032
+amcl_fc05        wells_with_injection=157/773 mean_inj_events=2.44 mean_inj_particles=717.9 mean_frac_steps_pinj=0.280 mean_pinj=0.032
+amcl_fc03        wells_with_injection=260/773 mean_inj_events=8.91 mean_inj_particles=1739.9 mean_frac_steps_pinj=0.280 mean_pinj=0.030

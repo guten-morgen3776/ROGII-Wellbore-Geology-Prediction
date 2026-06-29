@@ -1,0 +1,22 @@
+{
+  "full": 8.055864214508027,
+  "ceilingA_prefault_baseline": {
+    "pooled": 7.245923891223218,
+    "drop": 0.8099403232848088,
+    "n_down": 357050
+  },
+  "ceilingB_allfaultwell_to_nofaultmean": {
+    "pooled": 7.456100764076156,
+    "drop": 0.5997634504318707,
+    "n": 645842
+  },
+  "ceilingC_downstream_to_nofaultmean": {
+    "pooled": 7.41136487113522,
+    "drop": 0.6444993433728072,
+    "n": 357050
+  },
+  "nofault_well_rms": 7.456100764076156,
+  "faultwell_rms": 10.492983940558169,
+  "downstream_rms": 12.6980357387693,
+  "prefault_rms": 6.846797197584371
+}

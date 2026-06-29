@@ -1,0 +1,30 @@
+{
+  "blend": {
+    "pooled_all": 8.055864214508027,
+    "pooled_fault": 10.492983940558169,
+    "pooled_nofault": 7.456100764076156,
+    "sse_share_fault": 0.2895677294468487
+  },
+  "pf": {
+    "pooled_all": 10.586228139487465,
+    "pooled_fault": 12.794440517091356,
+    "pooled_nofault": 10.071876297462314,
+    "sse_share_fault": 0.2493081753069643
+  },
+  "uk": {
+    "pooled_all": 10.62175358677192,
+    "pooled_fault": 13.33251463539423,
+    "pooled_nofault": 9.972859975231312,
+    "sse_share_fault": 0.26891071858794396
+  },
+  "hgb": {
+    "pooled_all": 10.405884389612469,
+    "pooled_fault": 11.899599453397089,
+    "pooled_nofault": 10.071020672866002,
+    "sse_share_fault": 0.22319430663978748
+  },
+  "n_eval_fault": 645842,
+  "n_eval_total": 3783989,
+  "frac_pts_fault": 0.17067755746647256,
+  "n_fault_wells": 124
+}

@@ -1,0 +1,11 @@
+{
+  "n_wells_ran": 773,
+  "n_bigmiss": 250,
+  "pf_pooled_rmse": 12.6059,
+  "persistence_pooled_rmse": 15.9099,
+  "pf_mean_per_well": 9.2175,
+  "pf_median_per_well": 6.2214,
+  "n_trace_wells": 362,
+  "npart": 800,
+  "seed": 0
+}

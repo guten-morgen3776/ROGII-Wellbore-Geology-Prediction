@@ -101,11 +101,15 @@
 | keep_pos (refined) | 31 | **9.3045** | 有害25列除去 |
 
 - **特徴洗練の純効果 = −0.165ft**（9.47→9.30, 同一分割A/B）。frozen ablation の−0.5ftは劣化ベースライン相手の過大評価。
+- **★LB実測(両者 standalone 提出済)**: refined31 **CV9.3045→LB9.158**(Δ−0.15) / full56 **CV9.4695→LB9.313**(Δ−0.16)。
+  **2アンカーが同一の小 favorable gap −0.15 で一致＝honest CV harness は LB-faithful**(−0.15は主に deploy時5fold-ens, CVは単一excluded-fold OOF=保守側)。
+  **特徴洗練が CV→LB へ ~1:1 転移**(full56→refined: CV−0.165 / LB−0.155, 順位もCV通り)。詳細 [docs/cv_lb_scores.md](../../docs/cv_lb_scores.md)。
 - **★配布frozen重み(10.76)は劣化チェックポイント**: 同一構成で再学習すると full56 で 9.47＝報告9.55に整合。
   → 報告9.55は「再学習で再現可能、配布.ptからは不可」。
 - **★U2NetはGBDTに勝つ(当初結論の訂正)**: 単一HGB(exp075 `r_raw`=10.4709, 同一eval)に対し full56 9.47/refined 9.30 で
-  **~1.0–1.17ft 上回る**。系列(MD方向)conv+マルチスケール平滑が、行独立GBDTのノイズを抑えるのが効いている可能性。
-  ただし HGB側は OOF無平滑なので、優位の一部は「平滑化」由来の可能性あり(要切り分け)。
+  **~1.0–1.17ft 上回る**。当初「系列conv+平滑が効いている可能性」と推測したが、**exp143 で正体は特徴 `likpf`(128-seed lik-PF) と判明**：
+  HGB に likpf 3列を足すだけで 10.41→9.54(U2Net 9.30 目前)・within は U2Net と完全一致＝**conv/連続性アーキの優位はゼロ、強特徴likpf の差**。
+  → 「系列conv+平滑が主因」は**否定**。[EXP/exp143/README.md](../exp143/README.md)。
 - 留保: keep_pos の特徴選択は全773井集計から1回(exp075同様の軽い選択バイアス)。厳密版は fold内選択。
   full56(選択無)が既に 9.47 で勝つので、HGB超えは選択バイアスに依存しない。
 - per-fold(delta): keep_pos [8.98,9.20,9.04,8.34,10.80] / full56 [9.06,9.15,9.39,8.86,10.78]（fold4が重い＝難井集中）。
@@ -145,6 +149,13 @@
   推奨 slug `sca-u2net-refined31` → `/kaggle/input/sca-u2net-refined31/retrain/keep_pos/...` に展開され notebook 先頭候補パスに一致。
 - 手順: ①zip を Kaggle Dataset 化 → ②notebook にコンペ + 当 dataset を attach → ③GPU で Run → `submission.csv`。
 - 注: これは **standalone refined-U2Net(honest 9.30)** の提出＝LB 転移の実測用。**ブレンド(proj_aug+0.23·U2Net=8.03)** は別途 exp119 パイプラインへの腕追加が必要（次の一手）。
+
+### 切り分け用: full-56 再学習版（特徴は公開NBのまま）
+「**特徴洗練の効果**」と「**再学習の効果**」を分離するため、**特徴を全56のまま再学習しただけ**(honest CV **9.4695**)の提出物も用意。refined-31(9.30) と対で LB を測れば、9.47→9.30 の差(=特徴洗練 −0.17)が LB でも出るか判定できる。
+- [submission_full56_retrained_nb.ipynb](submission_full56_retrained_nb.ipynb) … refined-31 と**同一ドライバ**（norm.pkl の keep_idx でスライス、full56 は keep_idx=0..55=恒等）。ローカル実機実行で検証済(14151行/NaN0)。
+- [sca-u2net-full56-retrained.zip](sca-u2net-full56-retrained.zip)(7.7MB) … `retrain/full56/{fold0..4.pt, norm.pkl}` を構造保持。推奨 slug `sca-u2net-full56-retrained`。
+- weights は `EXP/exp137/retrain/full56/`（= [[exp140]] の公開設定再学習と OOF bit 完全一致＝同一パイプライン）。
+- **3点セットで提出すると最も情報的**: ①full56 再学習(9.47) ②refined-31(9.30) ③（参考）配布shipped(10.76)。①②の差=特徴洗練、shipped→①の差=再学習。
 
 ## 次の一手（高価値）
 

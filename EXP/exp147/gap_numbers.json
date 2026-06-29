@@ -1,0 +1,83 @@
+{
+  "note": "pooled TVT RMSE on sampled train wells vs val wells, same GroupKFold(5) split & same train subsample for both arches. gap = val - train = generalization gap.",
+  "n_train_sample_per_fold": 155,
+  "6stage_params": 399477,
+  "5stage_params": 331311,
+  "6stage": {
+    "per_fold": [
+      {
+        "fold": 0,
+        "train_rmse": 4.928202152252197,
+        "val_rmse": 8.106648445129395,
+        "gap": 3.1784462928771973
+      },
+      {
+        "fold": 1,
+        "train_rmse": 7.080218315124512,
+        "val_rmse": 9.359800338745117,
+        "gap": 2.2795820236206055
+      },
+      {
+        "fold": 2,
+        "train_rmse": 5.264588832855225,
+        "val_rmse": 8.240012168884277,
+        "gap": 2.9754233360290527
+      },
+      {
+        "fold": 3,
+        "train_rmse": 5.543697357177734,
+        "val_rmse": 7.983922958374023,
+        "gap": 2.440225601196289
+      },
+      {
+        "fold": 4,
+        "train_rmse": 4.758037567138672,
+        "val_rmse": 9.222274780273438,
+        "gap": 4.464237213134766
+      }
+    ],
+    "mean_train_rmse": 5.514948844909668,
+    "mean_val_rmse": 8.58253173828125,
+    "mean_gap": 3.0675828933715827
+  },
+  "5stage": {
+    "per_fold": [
+      {
+        "fold": 0,
+        "train_rmse": 4.9507155418396,
+        "val_rmse": 8.274974822998047,
+        "gap": 3.3242592811584473
+      },
+      {
+        "fold": 1,
+        "train_rmse": 4.8783464431762695,
+        "val_rmse": 8.746028900146484,
+        "gap": 3.867682456970215
+      },
+      {
+        "fold": 2,
+        "train_rmse": 5.403140068054199,
+        "val_rmse": 8.190656661987305,
+        "gap": 2.7875165939331055
+      },
+      {
+        "fold": 3,
+        "train_rmse": 5.6151580810546875,
+        "val_rmse": 8.178411483764648,
+        "gap": 2.563253402709961
+      },
+      {
+        "fold": 4,
+        "train_rmse": 6.390348434448242,
+        "val_rmse": 9.090327262878418,
+        "gap": 2.699978828430176
+      }
+    ],
+    "mean_train_rmse": 5.4475417137146,
+    "mean_val_rmse": 8.49607982635498,
+    "mean_gap": 3.048538112640381
+  },
+  "gap_change_5_minus_6": -0.019044780731201527,
+  "val_change_5_minus_6": -0.08645191192626989,
+  "train_change_5_minus_6": -0.06740713119506836
+}

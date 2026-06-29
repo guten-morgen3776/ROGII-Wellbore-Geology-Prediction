@@ -1,0 +1,8 @@
+{
+  "n_bigmiss": 250,
+  "n_nonfault_bigmiss": 196,
+  "persistence_pooled_rmse": 15.9099,
+  "win": 200.0,
+  "npart": 800,
+  "seed": 0
+}
