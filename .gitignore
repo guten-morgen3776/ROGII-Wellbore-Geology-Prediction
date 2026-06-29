@@ -30,6 +30,7 @@ catboost_info/
 
 # でかいファイル
 *.npz
+*.pt
 *.pth
 *.npy
 *.zip

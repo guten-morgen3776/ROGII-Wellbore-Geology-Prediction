@@ -81,6 +81,30 @@ GPU は **ローカル=MPS / 本番(Kaggle)=CUDA** の両方を考慮(device 自
 - `speedup_compare.png` … 速度倍率(色=正当性: 緑=数値一致 / 橙=CV同等 / 赤=乖離)+ 正当性表(12well)。
 - `cv773_compare.png` … full-773 CV の 3 アンサンブル比較(seed実現分散の帯 ~0.35ft、全て persist=15.9099)。
 
+## Kaggle 提出結果(2026-06-29)
+- **public LB = 8.929**、**推論 ~1h**(他提出比で明確に速い → **numba 高速化が Kaggle 4コアで機能していることを実証**)。
+- Kaggle 実測: `numba 0.65.1` / `NUMBA_NUM_THREADS = 4`(Kaggle CPU は **4 コア**)/ prange 並列動作。
+- **高速化なしの対応 exp = [exp011](../exp011/)**(PF物理モデルNB, 本番=PF-only)。exp160 はその **PFエンジンを numba_grid に差し替えただけ**で submission ロジックは同一。
+  - exp011: CV **11.0791** / LB **9.15**。exp160: CV **10.7248** / LB **8.929**。
+  - LB 差 −0.22・CV 差 −0.35 は **seed 実現分散**(numba SeedSequence seeds vs exp011 PCG seeds0..127 の別アンサンブル draw、本exp で実測した ±0.2-0.35 帯)。**高速化自体はスコアに影響しない**(答えの分布は同じ)。
+  - LB−CV = −1.80 は PF 系の重テール楽観系譜(exp011 −1.93 / exp012 −1.63 / exp017 −1.50)= public 52井 favorable draw。**private 148井は ~10.5-11 へ回帰見込み**(過信禁物)。global 縮小([exp012](../exp012/))等のゲートは未適用 = 純 exp011 相当。
+  - cv↔LB は [docs/cv_lb_scores.md](../../docs/cv_lb_scores.md) に追記済。
+
+## 提出ノートブック(Kaggle numba 動作検証)
+`submission_exp160_numba_grid_pf.ipynb` — numba_grid PF を**インライン自己完結**(コード添付不要)で
+持つ提出ノート。`build_nb.py` で生成。
+- **アタッチ**: コンペデータのみ(`/kaggle/input/rogii-wellbore-geology-prediction/`)。Accelerator=**CPU**、出力=`submission.csv`。
+- **構成**: cell0=アタッチ表 / cell1=numba チェック + パス / cell2=numba_grid PF + prep + 物理モデル(exp011) /
+  cell3=**JIT暖機 + スループット計測**(numba が Kaggle で compile/並列実行できるかの実証) / cell4=submission 生成。
+- **代入は exp011 と同一**(可視井=物理 tvt_from_contacts / 隠し井=numba PF)。本番 test は全隠し井→全 PF。
+  numba 不可環境では numpy フォールバックで提出は継続(ログに engine 明示)。
+- **ローカル実行検証済**: numba 0.65.1 / NUMBA_NUM_THREADS=10 / throughput 2.1-2.2s/well(128seed, n~4-6k) /
+  submission 14151行=sample_submission 一致 / 全 finite。
+- ⚠️ **重要な落とし穴(検証で発見・修正)**: **ノートのセルは source file を持たないため `@njit(cache=True)` は
+  `no locator available` で失敗する**(Kaggle でも同様)。インライン版は `cache=True` を外した(セッション内で
+  一度だけコンパイルされるので実害なし)。`pf_numba.py`(実ファイル)側は cache=True のままで可。
+- Kaggle 本番では `NUMBA_NUM_THREADS` が 4(Kaggle CPU コア数)になり prange はそのコア数で並列。
+
 ## 推奨と使い分け(結論)
 - **答えを1ビットも変えたくない**(提出の再現性最優先) → `pf_vec`(bitexact, 1.50x)。
 - **ローカル honest 773 CV 反復 / Kaggle 本番の高速化** → `pf_numba`(grid=True, **7.46x**)。

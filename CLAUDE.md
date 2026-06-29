@@ -24,6 +24,12 @@
 - **ローカル**: 軽い検証・EDA・特徴単体の正しさ確認用(.py で素早く)。重い full 学習はやらない。
   full を回す必要がある時は `EXP/exp008/`(arm64 py3.11 venv + numba、8コア並列)を使う。
 - **Kaggle**: 学習・提出。Code Competition（**ネット無効 / 実行 ≤ 9時間 / 出力名 `submission.csv`**）。
+  - **CPU インスタンスは 4 コア**(2026-06-29 exp160 で実測、`numba.get_num_threads()=4`)。
+    numba `prange` / multiprocessing の並列数はこの 4 が上限。ローカル Mac(スーパー4+効率6=計10コア)で
+    測った並列高速化はそのままは出ない(例: numba_grid PF はローカル10コアで7.46x → Kaggle 4コアでは概ね半分弱)。
+  - **numba は Kaggle で問題なく JIT/`prange` 動作**するが、**ノートのセルは source file を持たないため
+    `@njit(cache=True)` は `no locator available` で失敗**する。.ipynb 内インライン njit は `cache=True` を外すこと
+    (実ファイル .py 側は可)。実例 [EXP/exp160/submission_exp160_numba_grid_pf.ipynb](EXP/exp160/submission_exp160_numba_grid_pf.ipynb)。
 - パスは環境差を吸収（ローカルは `input/`、Kaggle は `/kaggle/input/...`）。
 
 ## ローカルCV算出の鉄則 ★必読(2026-06-02 確立)
