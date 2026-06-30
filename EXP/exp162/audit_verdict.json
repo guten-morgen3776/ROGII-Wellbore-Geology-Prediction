@@ -1,0 +1,245 @@
+{
+ "audits": [
+  {
+   "component": "EXP/exp162/step1_sp45_sub1_cv.py — sp45 sub_1 honest 773-CV reconstruction vs pub_nb/rogii-lb7295-public-rebuild.ipynb cells 11-14",
+   "faithful": "yes",
+   "summary": "The script faithfully reproduces the notebook's sp45 sub_1 honest CV. All four checked items pass: (a) the ridge stack — koolbox Trainer.fit (trainer.py L81-100) does exactly cv.split(X,y,groups=g) then per-fold clone(Ridge).fit(X.iloc[tr],y[tr]).predict(X.iloc[va]) -> oof_preds[va], identical to the script's manual GroupKFold(5) loop; same params (alpha=1.6602834637650032, positive=True, fit_intercept=True); random_state/tol are irrelevant for deterministic Ridge. (b) booster OOF column order [lgb1,lgb2,lgb3,cb1,cb2] matches the notebook dict insertion order (and ridge is column-permutation invariant anyway); all 5 boosters present with per-booster ΔTVT RMSE 10.47-10.77. (c) apply_pp formula and params (alpha=1.0, tau=85, w_pf=0.09; d=md*(1-w_pf)+pf*w_pf then *=(1-exp(-max(md_since,0)/tau)) then *alpha) are identical to cell 13/cell 7. (d) base=last_known_tvt, ytrue=y+base, pf_oof=pf_ancc-base, score=rmse(ytrue, base+d) exactly match cell 14. Verified: data/train.csv has a RangeIndex (so koolbox's label-based y[train_idx] == script's positional y[tr]); 773 unique wells; npz row order == train.csv order (same first/last well); GroupKFold is deterministic and array-vs-Series groups give bit-identical splits; group purity (each well in exactly one fold) and full single-coverage hold. Persistence checksum 15.9099 matches exp001, confirming the aggregation == official 773-pooled RMSE. Reproduced ridge dTVT OOF=10.4129 and sub_1 CV=10.3662 exactly. One deviation exists but is provably harmless (see findings) and does not bias the honest CV.",
+   "findings": [
+    {
+     "issue": "koolbox Trainer clips OOF predictions to [y.min(), y.max()] (base.py _get_y_preds L120: estimator.predict(X).clip(self.y_min,self.y_max), y_min/y_max set globally in fit L71-72), but the script's manual loop uses r.predict(OOF[va]) with no clip. This is a behavioral difference between the script and the koolbox path the notebook actually runs.",
+     "severity": "note",
+     "cv_impact_ft": "0.0000",
+     "evidence": "base.py L119-122 clips; script L49 does not. Measured directly: 0 of 3,783,989 ridge OOF preds fall outside [-103.78, 98.92] (max pred is 40.4 ft below ymax, min is 56 ft above ymin), so clip vs no-clip are bit-identical — both give ridge dTVT RMSE 10.4129 and sub_1 CV 10.3662. Harmless for sub_1; would only matter if a variant produced out-of-range preds."
+    },
+    {
+     "issue": "Provenance dependency (not a bug): correctness relies on booster_oof.npz being the artifact pkls' genuine cross-fold .oof_preds and on train_keycols.npz being row-aligned with it (both from the same data/train.csv). If the artifact boosters had used a different fold map than the script's GroupKFold(5)-on-well, the ridge OOF would be leaky. The artifacts were built with the same koolbox GroupKFold(5) on well (CFG.cv, cv_args groups=g), so this is consistent.",
+     "severity": "note",
+     "cv_impact_ft": "0",
+     "evidence": "Per-booster ΔTVT OOF RMSE 10.4733-10.7668 (matches RESUME), ridge stack 10.4129 beats every single booster (would degrade if rows misaligned), npz well order == train.csv order (first=000d7d20,last=ffefef30, n=3783989 both), group purity max-folds-per-well=1, full coverage. RESUME.md documents booster_oof <- pkl .oof_preds and train_keycols <- data/train.csv."
+    }
+   ]
+  },
+  {
+   "component": "EXP/exp162/step2_sp45_sub2.py vs pub_nb/rogii-lb7295-public-rebuild.ipynb sp45 sub_2 path (cell 4 functions + cell 17 inference loop), honest 773-train CV",
+   "faithful": "yes",
+   "summary": "step2_sp45_sub2.py is a faithful, LEAK-FREE reconstruction of the sp45 sub_2 path (PF 128-seed lik-ensemble + 14-config beam + selector). All five core functions (run_particle_filter, run_pf_lik_ensemble_scales, beam_search, run_beam_ensemble, selector_well_code/parse/apply) are verbatim copies of cell 4 (token-identical after stripping whitespace/comments; only the legitimate CFG.dataset_path -> os.path.join(DATA,...) path swap differs). All selector/beam constants match exactly (SELECTOR_N_EVAL_THRESHOLD=4840.0, SELECTOR_Z_SPAN_THRESHOLDS, SELECTOR_BIN_VARIANTS, SELECTOR_GLOBAL_VARIANT, SELECTOR_SCALES=(3,5,8,12), BEAM_CONFIGS 14 entries). PF params verbatim: n_particles=500, n_seeds=128, MOM=0.998/VN=0.002/PN=0.005/RP=0.1/RR=0.001/RESAMP=0.5, pos init = ls + 4.5*randn (the sp45 patch). MOST IMPORTANT CHECK PASSES: the physical-model override is correctly removed. tvt_from_contacts (and its FORMATION_COLS) is entirely absent; process_well never reads the ground-truth hw['TVT'] column or any formation-contact column (ANCC/ASTNU/.../BUDA/Geology), and never applies tvt_phys. Every train well goes through the selector path only (selector variant chosen by selector_well_code per well), using each well's own typewell (an input, not a label) plus only TVT_input/GR/Z/MD. I recomputed the honest pooled RMSE from the saved OOF (3,783,989 eval rows, 0 NaN, all 773 wells, 0 fails) and got 10.4452, exactly matching the reported value, and verified bit-exact (max diff 0.0) reproduction of one well via process_well. The companion flat-persistence harness check (15.9099, per RESUME.md) confirms the pooling matches the official 773-CV aggregation. No leak or deviation found.",
+   "findings": [
+    {
+     "issue": "Physical-model override (the LEAK) is correctly excluded. In cell 17, every train-overlapping well gets tvt_phys = tvt_from_contacts(hw_tr, tw_tr) built from ground-truth contact columns + hw['TVT'], and the final value uses tvt_phys.iloc[ridx] (selector output discarded) — a no-op on private but a leak for honest CV. step2 omits tvt_from_contacts/FORMATION_COLS entirely and process_well applies only apply_selector_variant; grep confirms no hw['TVT'] / contact-column / Geology usage.",
+     "severity": "note",
+     "cv_impact_ft": "0 (leak correctly avoided; including it would spuriously lower CV)",
+     "evidence": "cell17: if wid in train_wells: tvt_phys=tvt_from_contacts(...); later tvt_val=float(tvt_phys.iloc[ridx]). step2 lines 193-215 (process_well) has no tvt_phys/contacts; column-usage scan found zero hw['TVT'] and zero contact-col references."
+    },
+    {
+     "issue": "Selector variant per well matches notebook. selector_well_code/parse_selector_variant/apply_selector_variant are token-identical to cell 4; all 6 used variants resolve their base pf_scale_{3,5,8,12} key present in pf_by_scale, so the fallback branch is never hit, matching cell 17. Variant distribution over 773 wells is all pf_scale_* (no physical override).",
+     "severity": "note",
+     "cv_impact_ft": "0",
+     "evidence": "step2.log variant value_counts (6 pf_scale variants, sums to 773); apply_selector_variant identical (token); SELECTOR_SCALES keys superset of needed scales."
+    },
+    {
+     "issue": "Typewell usage is leak-free. PF/beam use the train well's own typewell (tw from load_well(wid,'train')) for tw_tvt/tw_gr, exactly as cell 17 uses tw_ref=tw_tr for visible wells; typewell (TVT/GR/Geology) is a provided per-well input, not the horizontal well's label. Horizontal-well inputs limited to TVT_input/GR/Z/MD.",
+     "severity": "note",
+     "cv_impact_ft": "0",
+     "evidence": "step2 process_well: load_well(wid,'train') -> run_pf_lik_ensemble_scales(hw,tw) and run_beam_ensemble(hw,tw); typewell cols are ['TVT','GR','Geology']; run_particle_filter reads only hw TVT_input/GR/Z/MD."
+    },
+    {
+     "issue": "Reported sub_2 CV 10.4452 independently reproduced. Recomputed pooled RMSE from sp45_sub2_oof.npz against ground-truth TVT over 3,783,989 eval rows = 10.4452; single-well rerun bit-exact (max|diff|=0.0). id format {well}_{0-based row idx} matches official scheme and aligns positionally with cell 17's sample row_idx.",
+     "severity": "note",
+     "cv_impact_ft": "0",
+     "evidence": "Recompute script printed 'honest pooled RMSE = 10.4452', pred/y NaN=0; step2.log rows=3783989 fails=0; process_well one-well max|reproduced-saved|=0.0; known-zone TVT_input==TVT verified True."
+    },
+    {
+     "issue": "Cosmetic only: step2 collapses multi-line statements into semicolon-joined one-liners and drops the unused single-scale helper run_pf_lik_ensemble (cell 17 uses run_pf_lik_ensemble_scales). No logic/numeric change.",
+     "severity": "note",
+     "cv_impact_ft": "0",
+     "evidence": "Per-function token diff: all DIFFERS cases are whitespace/formatting only and normalize to IDENTICAL; run_pf_lik_ensemble missing but unused by the sub_2 path."
+    }
+   ]
+  },
+  {
+   "component": "EXP/exp162/step4_sp45_full.py (sp45 full branch reconstruction of pub_nb/rogii-lb7295-public-rebuild.ipynb cells 13/15/16/19/20)",
+   "faithful": "yes",
+   "summary": "step4_sp45_full.py faithfully reproduces the sp45 full (projection) branch of the public notebook, leak-free. All four requested checks pass. (a) sub_1 gets per-well Savitzky-Golay (w=17,p=3) BEFORE the blend, matching cell 15->16 (cell 15 sg_smooths test_df2['pred'], cell 16 builds sub_1 from it); the sg logic (wl=min(17,n), force odd, guard wl>=sg_p+2) matches cell 13 byte-for-byte, and sub_2 is correctly left un-smoothed. (b) blend weights are 0.3*sub1_sm + 0.7*sub2 = cell 19. (c) projection matches cell 20 exactly: robfit 4 IRLS iterations, deg=5 default but CALLED with 4 (as in the notebook), s=(md-ps)/max(end-ps,1e-6), blend 0.25*tvt+0.75*tvt_fit_full, anchor=last_known TVT_input+Z, tvt_fit_full=(anchor+fit)-Z, and the Tukey weight 1/(1+(r/(2*sc))**2) with sc=median|r|*1.4826+1e-6. (d) leak-free confirmed: anchor uses the last TVT_input.notna() row whose index is strictly before the first eval row in every well; ps/end/MD/Z are pure geometry; sub_2 OOF deliberately excludes the cell-17 tvt_phys physical override (the train-contact leak that is a no-op on private). geom_cache anchor/ps/end/Z/MD match the raw horizontal_well files exactly (maxerr 0); s correctly normalizes to [0.0001, 1.0000] (not mis-scaled). I reproduced blend=9.547 and sp45 FULL projection=9.3587 from the cached artifacts, matching the reported numbers. Only deviation found is a benign non-identical skip-guard condition (cell20 guards on len(known)<5, step4 on len(eval)<5) that never fires (min known=851, min eval=407; all 773 wells projected in both). pp_params (alpha=1.0,tau=85,w_pf=0.09) and apply_pp arg order (md=ridge gets 1-w_pf, pf gets w_pf) also verified against cell 14.",
+   "findings": [
+    {
+     "issue": "sub_1 per-well Savitzky-Golay (w=17,p=3) applied BEFORE the 0.3/0.7 blend, exactly as cell 15 sg_smooths test_df2['pred'] then cell 16 builds sub_1 from it. sg_smooth_arr matches cell-13 logic (wl=min(17,n), force odd, guard wl>=sg_p+2) and runs in increasing-row_idx(=MD) order per well (verified 0/773 non-monotonic). sub_2 correctly NOT smoothed.",
+     "severity": "note",
+     "cv_impact_ft": "0",
+     "evidence": "step4 line 51 sub1_sm=sg_smooth_arr(sub1,well) (defaults 17,3) and line 64 uses sub1_sm; cell13 sg_smooth defaults sg_w=17,sg_p=3; cell15 test_df2=sg_smooth(test_df2,'pred'); cell16 sub_1 from test_df2['pred']"
+    },
+    {
+     "issue": "Blend weights 0.3*sub1 + 0.7*sub2 match cell 19 (0.3*tvt_1+0.7*tvt_2). Reproduced blend CV=9.547.",
+     "severity": "note",
+     "cv_impact_ft": "0",
+     "evidence": "step4 line 64 blend=0.3*sub1_sm+0.7*sub2; cell19 assign(tvt=0.3*x['tvt_1']+0.7*x['tvt_2']); reproduced 9.547"
+    },
+    {
+     "issue": "Projection matches cell 20 on every detail: robfit 4 iterations, _robfit default deg=5 but CALLED with deg=4, s=(md-ps)/max(end-ps,1e-6), 0.25*tvt+0.75*tvt_fit_full, anchor=last_known TVT_input+Z, tvt_fit_full=(anchor+fit)-Z, Tukey weight 1/(1+(r/(2*sc))**2), sc=median|r|*1.4826+1e-6. Reproduced projection CV=9.3587.",
+     "severity": "note",
+     "cv_impact_ft": "0",
+     "evidence": "step4 lines 68-97 vs cell20 _robfit/_fit; both call robfit(...,4); s computed identically; reproduced 9.3587, s range [0.0001,1.0000] (not mis-scaled)"
+    },
+    {
+     "issue": "Projection is leak-free: anchor uses last TVT_input.notna() row whose index is strictly < first eval row in every sampled well; ps/end/MD/Z are pure geometry; sub_2 OOF excludes the cell-17 tvt_phys physical override (train-contact leak, no-op on private). geom_cache anchor/ps/end/Z/MD match raw files exactly (maxerr 0).",
+     "severity": "note",
+     "cv_impact_ft": "0",
+     "evidence": "step3b lines 17-26 build anchor from kn=hw[TVT_input.notna()].iloc[-1]; verified last_known_idx<first_eval and maxerr=0 vs raw; step2 docstring lines 4-7 + process_well exclude physical override"
+    },
+    {
+     "issue": "Non-identical (but benign) skip-guard: cell 20 outer guard skips wells with len(known)<5, while step4/step3b guard on len(eval idx)<5. Never fires in practice (min known=851, min eval=407) so all 773 wells get the projection in both; results identical.",
+     "severity": "minor",
+     "cv_impact_ft": "0",
+     "evidence": "cell20 'if len(_kn)<5: continue' vs step4 line 88 'if a is None or len(idx)<5' / step3b line 19; measured 0 wells with <5 known and 0 with <5 eval; 'projection applied to 773 wells' in both"
+    },
+    {
+     "issue": "pp_params and apply_pp arg order for sub_1 verified against cell 14: md=ridge stack gets (1-w_pf), pf gets w_pf; alpha=1.0,tau=85,w_pf=0.09; warmup uses md_since (known-prefix length, leak-free).",
+     "severity": "note",
+     "cv_impact_ft": "0",
+     "evidence": "cell14 apply_pp(train_df,ridge_oof_preds,pf_oof,**pp_params) with d=md*(1-w_pf)+pd_*w_pf; step1 lines 53-59 apply_pp(md_since,ridge_oof,pf_oof,alpha=1.0,tau=85,w_pf=0.09)"
+    }
+   ]
+  },
+  {
+   "component": "pub_nb/rogii-lb7295-public-rebuild.ipynb post-blend layers (cells 17/36/37/38) and EXP/exp162 honest-CV reconstruction",
+   "faithful": "yes",
+   "summary": "exp162's honest-CV accounting is correct. There are two distinct overlap-well contact-override layers (cell 17 in-loop, and cell 36 guarded post-blend re-apply), both are ground-truth-train-contact LEAKS that inflate public LB but are no-ops on a disjoint private test set; excluding them for honest CV is the right call. The Gold overlay (cell 38) is leak-free (uses only the TVT_input visible prefix via backtest cuts, no eval-zone TVT) and is correctly treated as small/non-transfer and omitted from the headline. exp162's leak-free reconstruction (step2/step4/step6) faithfully reproduces the notebook EXCLUDING the override, giving sp45_full 9.3587 and final blend pending fleongg. The submitted LB 7.295 vs honest ~9.x gap is dominated by the override leak (it overwrites ALL eval-zone rows of every overlap well with near-oracle contact-derived TVT). One nuance to flag: cell 36 (re-applied again inside cell 38 via _gold_reapply_guarded_contact_override) makes the Gold layer's net effect on overlap wells also a leak, but exp162 already excludes override on overlap, so its accounting is unaffected.",
+   "findings": [
+    {
+     "issue": "Cell 17 in-loop physical override is a ground-truth contact LEAK on overlap wells, no-op on private. tvt_from_contacts(hw_tr,tw_tr) computes offset=(hw_tr['TVT'] - (ref_tvt-(hw_tr['Z']-hw_tr[ref_col]))).mean() using hw_tr['TVT'] = the FULL train-copy ground-truth TVT, including the eval-zone rows that are the answer. The offset (a per-well DC level) is therefore fit to the answers. Cell 17 then dispatches: `if tvt_phys is not None: tvt_val = tvt_phys.iloc[ridx]` (lines 68-69) -> the entire eval zone of every overlap well is replaced by this near-oracle contact reconstruction, bypassing the selector blend. Triggered only `if wid in train_wells` (line 22) i.e. test wells that are byte-for-byte present in train. On a real private set (disjoint wells) this branch never fires -> pure no-op. CLASSIFICATION: (i) LEAK that inflates public LB, no-op on private. exp162 correctly excludes it.",
+     "severity": "critical",
+     "cv_impact_ft": "-2 to -3 ft on public LB only (overlap subset near-oracle); 0 ft on private",
+     "evidence": "cell 4 def tvt_from_contacts uses hw_tr['TVT'] (full GT) in offset.mean(); cell 17 lines 22-30 gate on `wid in train_wells`, lines 68-69 force tvt_val=tvt_phys for overlap wells. Local sample test∩train overlap=3/3 wells (000d7d20,00bbac68,00e12e8b) confirms test sample is train duplicates."
+    },
+    {
+     "issue": "Cell 36 GUARDED contact override is the SAME leak re-applied post-blend, with an MD-interp + known-prefix RMSE<1ft guard. It loads hw_tr/tw_tr from train, recomputes _ov_tvt_from_contacts (identical offset-on-full-GT-TVT leak), validates the train-copy contact curve against the TEST copy's TVT_input prefix interpolated by MD (rmse<1.0 ft, >=50 comparable rows), and only then overrides eval rows whose MD lies inside the train MD range. Guard only confirms train copy == test copy (version/alignment safety); it does NOT make the override leak-free — the override values still come from hw_tr['TVT'] ground truth. Gated on `wid not in _train_wells: continue` (line 110) -> disjoint private wells skipped -> verified NO-OP on private. On overlap it is oracle-like (rmse<1ft check guarantees the contact curve matches truth, so overridden rows are ~exact). CLASSIFICATION: (i) LEAK inflating public LB, no-op on private. exp162 correctly excludes.",
+     "severity": "critical",
+     "cv_impact_ft": "public-only; bulk of the LB 7.295 vs honest ~9.x gap. 0 ft on private",
+     "evidence": "cell 36 lines 85-91 _ov_tvt_from_contacts offset on full hw_tr['TVT']; line 110 skips non-train wells (private no-op); lines 124-133 guard = known-prefix(TVT_input) rmse<1ft self-check; lines 134-143 override eval rows by MD-interp of train GT contact curve. By construction >= plain blend (comment lines 75-80)."
+    },
+    {
+     "issue": "Cell 37 audit is a no-op verification layer (sha256/columns/row-count/id-order/finiteness). Does not change predictions and is leak-irrelevant. Correctly not part of exp162's CV accounting.",
+     "severity": "note",
+     "cv_impact_ft": "0 ft",
+     "evidence": "cell 37 _build_submission_audit only reads submission.csv and writes version2_submission_audit.json + a copy; no tvt mutation."
+    },
+    {
+     "issue": "Cell 38 Gold visible-prefix calibration overlay is LEAK-FREE. For each well it backtests candidates (poly_u, surface/dense imputers, contact_md_lookup, PF-selector variants) by cutting the KNOWN prefix at fracs 0.55/0.70/0.84 (_gold_calibrate_well: hw_m.loc[index>cutoff,'TVT_input']=nan, scores against held-out KNOWN prefix rows tvt[hold_idx], never against eval-zone TVT which is NaN at test time). It then applies a small ramped alpha-weighted nudge toward the winning candidate on the eval zone. All inputs are the TVT_input prefix + X/Y/Z/MD/GR + typewell, i.e. info available at test time. CLASSIFICATION: (ii) leak-free. exp162's treatment (leak-free, small, non-transfer, omitted from headline) is correct and consistent with exp094's finding that Gold honest-CV does not help.",
+     "severity": "note",
+     "cv_impact_ft": "~0 ft net (small/non-transfer, conservative profile); leak-free",
+     "evidence": "cell 38 _gold_calibrate_well lines 569-571 mask TVT_input beyond cutoff; line 578 y=tvt[hold_idx] are KNOWN prefix rows; _gold_poly/surface/pf_candidates all consume hw_masked['TVT_input'] prefix only. conservative profile base=0.06 cap=0.22 with ramp -> tiny moves."
+    },
+    {
+     "issue": "NUANCE (not a mis-classification by exp162, but worth flagging): cell 38 calls _gold_reapply_guarded_contact_override on each profile sub (line 858) BEFORE writing the chosen submission. So the shipped Gold layer RE-INJECTS the cell-36 contact leak on overlap wells. The leak-free Gold nudge and the overlap leak are bundled in the same shipped cell. exp162 keeps them correctly separated (override excluded, Gold-as-nudge leak-free), so the accounting stance is right — but anyone reading cell 38 alone could mistake the whole cell as leak-free. The Gold *nudge mechanism* is leak-free; the *cell as shipped* re-applies the override leak.",
+     "severity": "minor",
+     "cv_impact_ft": "0 ft on honest CV (exp162 already excludes the override); public-only otherwise",
+     "evidence": "cell 38 line 858 _profile_sub=_gold_reapply_guarded_contact_override(...) inside the profile loop; _gold_reapply (lines 708-755) is a verbatim re-implementation of cell 36's overlap leak (uses hw_tr GT contacts, skips non-train wells)."
+    },
+    {
+     "issue": "exp162 honest-CV reconstruction is faithful: step2 (sp45 sub_2 PF lik-ens+beam+selector) treats EVERY train well as unseen using only its own GR+typewell+TVT_input prefix, with NO physical override (docstring + process_well loads train split but only reads TVT_input/GR, predicts eval zone). step1 validates harness vs exp001 persistence checksum 15.9099 (exact match => aggregation == official 773 CV). step4 blend 0.3*sub1_sg+0.7*sub2 then projection (cell-20-faithful) => 9.3587. step6 final = 0.55*sp45_full + 0.45*fleongg (cell-35 weights), override excluded, Gold separate. Excluding the override is the correct choice for a private-expectation CV because the override is identically a no-op on disjoint private wells.",
+     "severity": "note",
+     "cv_impact_ft": "n/a (validation)",
+     "evidence": "step1 line 37 persistence checksum vs 15.9099; step2 docstring 'EXCLUDING the physical-model override'; step4.log sub1 10.3648 / sub2 10.4452 / blend 9.547 / proj 9.3587; step6 lines 3-6 documents override-excluded + Gold-separate."
+    },
+    {
+     "issue": "Plausible magnitude of the override leak inflating public LB vs honest CV. The override replaces ALL eval-zone rows of overlap wells with a contact reconstruction whose level is fit to the answers (guard rmse<1ft => near-oracle, ~1 ft RMSE on overridden wells vs ~9-15 ft for the honest blend). If the private test set has zero train overlap (designed disjoint), the entire LB 7.295 -> honest-CV gap on those wells is leak. Public LB 7.295 vs honest sp45_full 9.36 (and the full blend will land lower than 9.36 but still well above 7.3) implies the override + favorable public draw together account for roughly 1.5-2.5 ft of public optimism, the override being the dominant component. exp162's stance (private expectation ~ honest CV, public LB leak-inflated) is sound.",
+     "severity": "major",
+     "cv_impact_ft": "public LB inflated ~+1.5 to +2.5 ft vs honest/private expectation",
+     "evidence": "override-overridden wells have known-prefix rmse<1ft (cell 36 guard) => eval-zone error ~1ft vs honest ~9-15ft; LB 7.295 (docs/cv_lb_scores.md context) vs honest sp45_full 9.3587 (step4.log). Aligns with MEMORY pub-rebuild-lb7295-vs-exp075: 7.295 diff vs exp075 8.640 = leak (duplicate override = private no-op) + selector draw + Gold non-transfer."
+    }
+   ]
+  },
+  {
+   "component": "EXP/exp162/step5_fleongg.py vs fleongg branch (cells 23-33) of pub_nb/rogii-lb7295-public-rebuild.ipynb",
+   "faithful": "minor-gaps",
+   "summary": "step5_fleongg.py is a faithful-class honest-OOF reconstruction of the fleongg branch (cells 23-33). The structural pipeline is reproduced exactly: 195 train.csv feats + likpf delta cols -> 5-booster ridge stack (3 LGB + 2 CB, cell 31 hyperparams bit-identical) -> GroupKFold(5) OOF -> Ridge(alpha=1.66, positive, intercept) meta -> PP (cell 32: alpha=1, tau=85, w_pf=0, w_sub1=0.60, sub2=likpf_scale_5 at 40%, per-well savgol 61/3). All training is leak-free GroupKFold OOF; the flat-persistence sanity check in the same harness matches the official 15.9099, so the aggregation is the official 773-CV.\\n\\nThree fidelity gaps, all on the LOW side (none can make the reconstruction optimistic vs the true fleongg): (a) FEATURES: faithful fleongg adds 5 likpf delta cols likpf_scale_{3,5,8,12}_d + likpf_mean_d; step5 adds only scale_{5,8,12}_d. likpf_scale_3_d IS in the exp137 cache (col 32, NOT 33 as the step3a comment implies -- 33/34/35 = s5/s8/s12) so its omission is a choice, recoverable. likpf_mean_d does NOT exist in the 56-ch SCA-U2Net cache at all and would require running the cell-27 kernel; it cannot be sourced from cache. (b) BOOSTERS: MODELS=lgb drops both CatBoost arms, leaving 3 LGB; full faithful needs 3 LGB + 2 CB. (c) likpf seed source: cache used seed_base=per-well-md5, cell-27 fleongg uses seed_base=0 -- same 128-seed kernel & PF params, a seed-draw difference only (negligible with 128 seeds).\\n\\nThe cache likpf IS the same 128-seed lik-PF as cell-27 lik_pf: identical kernel _pf_lik_allseeds, identical constants (PARTICLES=500, SEEDS=128, SCALES=(3,5,8,12), init_spr=4.5, MOM=.998, VN=.002, PN=.005, RP=.1, RR=.001, RESAMP=.5). exp140/exp143 confirmed this.\\n\\nDIRECT ANCHOR: exp143 measured the SAME design class (HGB + likpf_{s5,s8,s12}_d, the same 3 cache cols step5 uses) at honest 9.5355 (10.4142 base -> -0.8787 from likpf). Faithful fleongg (5-booster LGB+CB stack + the extra s3/mean likpf + 0.4*likpf blend PP) is expected slightly below that. Estimated honest CV for the faithful fleongg arm = ~9.3-9.6 ft; step5 as-written (3 LGB, 3 likpf cols) should land ~9.5-9.8 ft. Fidelity uncertainty ~ +/-0.3 ft.",
+   "findings": [
+    {
+     "issue": "likpf_mean_d feature is OMITTED and is NOT recoverable from the exp137 cache. Faithful fleongg (cell 33) keeps likpf_scale_{3,5,8,12}_d + likpf_mean_d. The exp137 56-ch SCA-U2Net cache (u2net_core FEATURE_NAMES) only ever computed likpf_s3/s5/s8/s12_d -- there is NO likpf_mean channel. So likpf_mean_d cannot be aligned from cache; it would require running the cell-27 lik_pf kernel (pf_mean = preds.mean(0)). step5 cannot reproduce this column at all.",
+     "severity": "minor",
+     "cv_impact_ft": "+0.0 to +0.1 (step5 slightly worse without it)",
+     "evidence": "cell 27 lik_pf returns out['pf_mean']=preds.mean(0); cell 30 _likpf_rows renames to likpf_mean, add_likpf_features makes likpf_mean_d; cell 33 feats keep likpf_mean_d. exp137 u2net_core.py:1184 FEATURE_NAMES has only likpf_s3/s5/s8/s12_d (no mean), assert len==56. Cache entry has features shape (n,56). step5_fleongg.py only stacks lp s5d/s8d/s12d."
+    },
+    {
+     "issue": "likpf_scale_3_d feature OMITTED though it IS available in the cache. step3a_align_likpf.py comment says cols 33/34/35 = s5/s8/s12 and treats s3 as unavailable, but cache col 32 = likpf_s3_d. Faithful fleongg includes likpf_scale_3_d; step5 drops it. Recoverable by adding col 32.",
+     "severity": "minor",
+     "cv_impact_ft": "+0.0 to +0.05 (s3~s5~s8 near-equivalent per cell 32 comment)",
+     "evidence": "u2net_core.py:1184 -> index 32=likpf_s3_d, 33=s5_d, 34=s8_d, 35=s12_d (verified by enumerating FEATURE_NAMES). step3a LIKPF_COLS=[33,34,35]; step5 feat_cols += [likpf_scale_5_d, _8_d, _12_d]. cell 33 feats include likpf_scale_*_d for all 4 scales."
+    },
+    {
+     "issue": "CatBoost arms droppable via MODELS=lgb. Full faithful stack = 3 LGB + 2 CB (cell 31). With MODELS=lgb the 2 CB boosters are removed, so the ridge stacks only 3 LGB OOF cols. CB adds gradient-boosting diversity to the ridge ensemble.",
+     "severity": "minor",
+     "cv_impact_ft": "+0.05 to +0.20 (lgb-only worse than 5-booster)",
+     "evidence": "step5 cb_configs/run_cb gated by `if MODELS == 'all'`; module docstring says 'CatBoost can be dropped via MODELS=lgb'. cell 31 train_stack always runs lgb_configs + cb_configs (3+2) then Ridge over all 5 OOF cols. RESUME/probe indicate CPU tractability concern."
+    },
+    {
+     "issue": "likpf provenance is a different seed draw than cell-27 fleongg, but same kernel/params. exp137 cache built likpf with seed_base=per-well-md5; cell-27/cell-30 fleongg uses seed_base=0. Same _pf_lik_allseeds kernel and identical PF constants, so the 128-seed lik-weighted ensemble is near-seed-invariant. Treated as the same feature by exp140/exp143.",
+     "severity": "note",
+     "cv_impact_ft": "~0.0 (seed draw only, 128 seeds)",
+     "evidence": "u2net_core.py:1318 lik_pf(hw,tw,seed_base=_well_seed) with _well_seed=md5(wid); cell 27 lik_pf default seed_base=0, cell 30 _likpf_rows calls lik_pf(hw,tw) default 0. Constants match: PARTICLES=500/SEEDS=128/SCALES=(3,5,8,12)/init_spr=4.5/MOM .998/VN .002/PN .005/RP .1/RR .001/RESAMP .5 in both cell 27 and u2net_core.py:113-122."
+    },
+    {
+     "issue": "PP and stack are reproduced exactly (positive confirmation). w_sub1=0.60 blend with likpf_scale_5 delta at 40%, alpha=1, tau=85 warmup, w_pf=0, sg_win=61/poly=3, Ridge alpha=1.66 positive intercept, GroupKFold(5). PP's lp=df['likpf_scale_5']-last equals step5 likpf_s5d (cache is already delta).",
+     "severity": "note",
+     "cv_impact_ft": "0.0",
+     "evidence": "step5 PP: sub1=1.0*warmup(md_since,85)*(model_delta*1.0); delta=0.6*sub1+0.4*lp_delta; per-well savgol(min(61,m) odd, 3). Matches cell 32 PP class + make_prediction. step5 lgb_configs/cb_configs match cell 31 exactly (num_leaves/reg/lr/seeds). Ridge(alpha=1.66, positive=True, fit_intercept=True) identical."
+    },
+    {
+     "issue": "Estimated honest CV range. Direct anchor exp143 (HGB + same 3 cache likpf cols s5/s8/s12) = 9.5355 honest on 773 full. Faithful fleongg upgrades to a 5-booster LGB+CB ridge stack, adds s3+mean likpf, and PP blends 40% likpf_scale_5 -> expect modestly below: ~9.3-9.6 ft. step5-as-written (3 LGB, 3 likpf, no CB/s3/mean) expected ~9.5-9.8 ft. Both are consistent with the RESUME claim 'faithful-class ~9.54'.",
+     "severity": "note",
+     "cv_impact_ft": "faithful ~9.3-9.6; step5 ~9.5-9.8; uncertainty +/-0.3",
+     "evidence": "exp143/README: base 10.4142 -> +likpf 9.5355 (-0.8787), within matches U2Net 6.1598. exp162 RESUME: '5 boosters standalone (dTVT RMSE) 10.47-10.77'; sp45 sub1 ridge-stack+PP sg = 10.3648. exp140 U2Net honest 10.18 / refined 9.30 bound the family."
+    }
+   ]
+  },
+  {
+   "component": "EXP/exp162/step6_final_blend.py (final-blend honest 773-CV assembly of pub_nb/rogii-lb7295-public-rebuild.ipynb)",
+   "faithful": "minor-gaps",
+   "summary": "step6's assembly logic is correct and faithful to the notebook: it computes final = 0.55*sp45 + 0.45*fleongg, matching cell 35 (_SELECTED_SP45_WEIGHT=0.55, out = w_sp45*tvt_sp45 + (1-w_sp45)*tvt_fleongg). The 'sp45' arm = A[\"proj\"] (step4 projection output = cell 20 projection = what cell 22 saves as sp45_projection_submission.csv); the 'fleongg' arm = B[\"pred\"] (step5 sg61-smoothed PP = cell 32/33 fleongg submission.csv). Arms are not swapped. ID alignment is robust: dict-remap from B-ids into A-id order, RMSE taken vs A[\"ytrue\"] (aligned to A-ids); verified the two id arrays are byte-identical in order (np.array_equal=True, 3,783,989 unique ids, 0 missing), so cell 35's inner-merge is reproduced exactly and the if-miss base fallback is a no-op. Persistence base RMSE = 15.9099 == exp001, confirming the aggregation equals the official 773 CV. The cell-17/cell-36 physical override (pure train↔test overlap leak, no-op on private) is correctly excluded — step4/step5 build leak-free GroupKFold OOF and never apply it. Gold (cell 38) is correctly omitted from the headline. No id-alignment or weighting bug that would bias the number. MATERIAL CAVEAT: step6 has not actually been run — fleongg_oof.npz does not exist (step5 was interrupted at the one-time feature-matrix read), so no honest final blend number has been produced yet; and the eventual number relies on step5's faithful-class (retrained) fleongg OOF, not the notebook's bit-exact pretrained-pkl inference arm.",
+   "findings": [
+    {
+     "issue": "step6 has never executed: required input fleongg_oof.npz is absent (step5/fleongg was interrupted right after the one-time train.csv feature-matrix read per step5_probe.log; final_blend_oof.npz also absent). The headline final honest-CV number does not exist yet — the script is correct but unrun.",
+     "severity": "major",
+     "cv_impact_ft": "unknown",
+     "evidence": "ls scratchpad: sp45_full_oof.npz present (9.3587) but fleongg_oof.npz and final_blend_oof.npz missing; step5_probe.log shows only 'reading full train.csv feature matrix (one-time)...'; orchestrate.log ends at GBDT timing probe; fleongg_feats.npy not cached."
+    },
+    {
+     "issue": "Blend order/weights are correct: final = 0.55*sp45 + 0.45*fle with sp45=A['proj'] (projection arm) and fle=fleongg, exactly matching cell 35 (_SELECTED_SP45_WEIGHT=0.55, out=w_sp45*tvt_sp45+(1-w_sp45)*tvt_fleongg) and cell 22's sp45=projection submission. No arm swap.",
+     "severity": "note",
+     "cv_impact_ft": "0",
+     "evidence": "step6 L30 final=0.55*sp45+0.45*fle; L15 sp45=A['proj']; cell35 L55-62 _weighted_submission; cell22 saves current submission (cell20 projection output) as sp45_projection_submission.csv; cell35 _INPUT_FILES sp45->that file, fleongg->submission.csv."
+    },
+    {
+     "issue": "ID alignment is correct and robust. step6 maps fleongg by id into sp45 id-order and scores vs A['ytrue'] (aligned to A ids, not B ids). Verified sp45 id order == fleongg(train_keycols) id order byte-for-byte (np.array_equal True), 3,783,989 unique ids, 0 missing — so cell35 how='inner' merge is reproduced exactly and the if-miss base fallback is a no-op. A shuffled-order surrogate test confirmed correct re-ordering and exact 0.55/0.45 arithmetic.",
+     "severity": "note",
+     "cv_impact_ft": "0",
+     "evidence": "step6 L16-21 dict-remap + base fallback; np.array_equal(sp45.id, train_keycols.id)=True; surrogate shuffle test: missing=0, fle matches in idA order, final==manual 0.55/0.45 True."
+    },
+    {
+     "issue": "Aggregation matches official 773 CV: persistence base pooled RMSE = 15.9099, exactly equal to exp001 — the CLAUDE.md-mandated check that the harness aggregation equals the public 773 CV. proj=9.3587 matches step4.log.",
+     "severity": "note",
+     "cv_impact_ft": "0",
+     "evidence": "loaded sp45_full_oof: rmse(ytrue,base)=15.9099, rmse(ytrue,proj)=9.3587; all arrays finite, 0 NaN."
+    },
+    {
+     "issue": "Override exclusion is correct and matches the leak_accounting verdict. Cell 17 pulls hw_tr['TVT_input'] / tvt_from_contacts only for wells in BOTH train and test (overlap), and cell 36 is the guarded variant; both are no-ops on private. step4/step5 build leak-free GroupKFold OOF and never apply either, and step6's docstring documents the exclusion. Gold (cell 38) omitted from headline.",
+     "severity": "note",
+     "cv_impact_ft": "0",
+     "evidence": "cell17 'if wid in train_wells: hw_te[TVT_input]=hw_tr[TVT_input].values; tvt_phys=tvt_from_contacts(hw_tr,tw_tr)'; cell36 train-copy override; step6 docstring L4-6; step4/step5 use only train OOF."
+    },
+    {
+     "issue": "Faithfulness gap (inherent, not a step6 bug): step6's fleongg arm relies on step5 retraining 3LGB+2CB GroupKFold OOF, whereas the deployed notebook fleongg runs INFERENCE mode on pretrained lgb*.pkl (cell 33 _find_models). So the eventual headline is faithful-class (RESUME notes exp143 measured this design at honest 9.54), not bit-exact to the shipped fleongg arm.",
+     "severity": "minor",
+     "cv_impact_ft": "unknown",
+     "evidence": "cell33 _find_models loads lgb*.pkl for inference; step5 run_lgb/run_cb retrain with GroupKFold; RESUME.md L28-29 'faithful-class (exp143 same design honest 9.54)'."
+    },
+    {
+     "issue": "Minor non-bug discrepancy: step6's weight sweep grid [0.0,0.3,0.45,0.5,0.55,0.6,0.7,1.0] differs from cell35's _BLEND_WEIGHTS_SP45=(0.50,0.52,0.55,0.58,0.60). This is only a reporting/probe grid; both include 0.55 and the headline uses 0.55, so it does not affect the final number. (step6's sweep is for diagnostics, not selection.)",
+     "severity": "note",
+     "cv_impact_ft": "0",
+     "evidence": "step6 L26 sweep list; cell35 L19 _BLEND_WEIGHTS_SP45; headline L30 fixed at 0.55."
+    }
+   ]
+  }
+ ],
+ "verdict": "The exp143 anchor is confirmed: HGB base 10.4142 → +likpf (s5/s8/s12) 9.5355 honest 773-CV (−0.8787). This is the SAME 3 likpf cols step5 uses. fleongg upgrades to a 5-booster LGB+CB ridge stack + extra s3 likpf + PP that blends 40% likpf_scale_5 — expected modestly below 9.5355.\n\nI have verified all the load-bearing claims. The audits are accurate and well-supported. Let me make my final assessment. I have enough to write the verdict.\n\n---\n\n# Lead Reviewer Verdict — exp162 honest-CV reconstruction of LB-7295\n\n## (1) Overall faithfulness verdict: SOUND — trust the produced numbers; one arm (fleongg) not yet run\n\nThe five already-produced honest-CV numbers are **trustworthy and independently reproduced from the saved artifacts**:\n\n| component | reported | I reproduced from npz | basis |\n|---|---|---|---|\n| persistence (checksum) | 15.9099 | **15.9099** | == exp001 → harness aggregation IS the official 773-pooled RMSE |\n| sub1 (sg) | 10.3648 (raw 10.3662) | **10.3648 / 10.3662** | ridge stack faithful to koolbox path |\n| sub2 (PF+beam+selector) | 10.4452 | **10.4452** | leak-free, override absent |\n| blend 0.3/0.7 | 9.547 | **9.547** | cell 19 weights |\n| sp45 FULL (projection) | 9.3587 | **9.3587** | cell 20 faithful, leak-free |\n\nThe reconstruction is leak-free where it matters: I grep'd step2 and confirmed there is **no `hw['TVT']`, no `tvt_from_contacts`, no contact/Geology column** read — the only \"TVT\" hits are path strings. Every train well goes through the selector/PF path on its own typewell-input + TVT_input prefix + GR/Z/MD. The audits' code-level checks (verbatim function copies, param-by-param matches to the notebook) are consistent with the numbers reproducing exactly.\n\nBottom line: the **sp45 arm (9.3587) is solid and can be reported as-is**. The headline final blend cannot yet be reported as a measured number.\n\n## (2) CRITICAL / MAJOR corrections required before reporting\n\n**MAJOR-1 — The final blend has never been computed; fleongg OOF does not exist.** This is the only thing blocking a final headline. Current state (confirmed live, beyond what the audits saw): `fleongg_feats.npy` (198 cols = 195 + likpf s5/s8/s12) is now cached, but **no `fleongg_oof_*.npy` booster OOFs and no `fleongg_oof.npz` exist**, so step6 cannot run. \n- **Fix:** run step5 to completion (`MODELS=all` for the faithful 3 LGB + 2 CB; `MODELS=lgb` is the tractable fallback), then step6. \n- **CV impact:** the final number is currently *unknown* — do not report \"Final ≈ 9.x\" as if measured. Report only the sp45 arm until step5/step6 finish.\n\n**MAJOR-2 — fleongg is faithful-CLASS, not bit-exact, and currently runs short of two real features. Disclose this and (cheaply) close the recoverable gap.** Two distinct issues:\n- **(a) `likpf_scale_3_d` is omitted but IS recoverable.** I verified against `EXP/exp137/u2net_core.py:1184`: index **32 = `likpf_s3_d`**, 33=s5, 34=s8, 35=s12. step3a's `LIKPF_COLS=[33,34,35]` correctly grabbed s5/s8/s12 (its labels match), but it never pulled index 32. **Fix:** add col 32 to `step3a_align_likpf.py`, re-export `likpf_aligned.npz` with an `s3d` key, and column-stack it in step5. Cheap and makes the feature set strictly closer. **CV impact:** ~ −0.0 to −0.05 ft (s3≈s5).\n- **(b) `likpf_mean_d` is NOT recoverable from cache** — I confirmed there is no `likpf_mean` channel in the 56-ch FEATURE_NAMES; it would require re-running the cell-27 lik-PF kernel (`pf_mean=preds.mean(0)`). **Fix:** either run it, or (recommended) accept its absence and **label the arm \"faithful-class\"**. **CV impact:** +0.0 to +0.1 ft (step5 slightly worse). \n- **(c) CatBoost:** if `MODELS=lgb` is used for tractability, that drops the 2 CB arms (3 LGB only), costing ~ +0.05 to +0.20 ft vs the full 5-booster stack. Run `MODELS=all` if you want the faithful number.\n\nNone of (a)/(b)/(c) can make the reconstruction *optimistic* — all push fleongg's CV slightly **higher** (worse) than true fleongg, so the honest final blend is, if anything, conservatively biased. That is the right direction for a private-expectation CV.\n\n**No CRITICAL corrections to the produced numbers.** The only \"critical\"-tagged items in the audits are the two override layers, which are correctly *excluded* (see §3) — exclusion is the right call, not a defect.\n\n## (3) Override = private-no-op leak (exclude ✓); Gold = small leak-free overlay (✓)\n\nBoth classifications are **correct and I endorse them**:\n\n- **Override (cell 17 in-loop + cell 36 guarded post-blend re-apply):** a genuine ground-truth leak. `tvt_from_contacts` fits a per-well DC offset using `hw_tr['TVT']` (the full train-copy answer, including eval-zone rows), then overwrites *all* eval rows of every train↔test **overlap** well with the near-oracle contact reconstruction. It is gated on `wid in train_wells` (cell 17) / `wid not in _train_wells: continue` (cell 36), so on a **disjoint private test set it never fires → exact no-op**. Excluding it for honest CV is correct; including it would spuriously deflate CV. This is the dominant component of the LB 7.295 vs honest ~9.x gap (consistent with the MEMORY note on lb7295 vs exp075). exp162 excludes it everywhere (step2/step4/step5 build leak-free GroupKFold OOF). **Confirmed in code.**\n- **Gold (cell 38):** the *nudge mechanism* is leak-free — it backtests candidates by masking `TVT_input` beyond a cutoff and scoring only against held-out **KNOWN-prefix** rows (never eval-zone TVT), then applies a tiny ramped alpha nudge. Correctly treated as small / non-transfer / omitted from the headline (consistent with exp094). **One nuance to keep flagged (not a misclassification):** cell 38 *as shipped* calls `_gold_reapply_guarded_contact_override`, which re-injects the cell-36 override leak on overlap wells. So \"cell 38 is leak-free\" is true only of the *nudge*, not the *shipped cell*. exp162 keeps them separated correctly — its accounting is unaffected.\n\n## (4) Expected honest final-blend CV range\n\nAnchored on the verified exp143 measurement of the *same design class* (HGB + the same 3 cache likpf cols s5/s8/s12): base 10.4142 → +likpf **9.5355** honest 773-CV.\n\n- **fleongg arm alone:** step5-as-written (3 LGB or 5 boosters, 3 likpf cols, no s3/mean) → **~9.5–9.8 ft**; a fully faithful fleongg (5-booster LGB+CB + s3 + mean + 40% likpf PP blend) → **~9.3–9.6 ft**. Use ~9.5 ± 0.3 as the working estimate.\n- **Final = 0.55·sp45(9.3587) + 0.45·fleongg:** the two arms are correlated (both lean on likpf), so expect only modest blend gain over the better arm. Plausible **final honest 773-CV ≈ 9.1–9.4 ft**, central estimate **~9.2–9.3 ft**, with ±0.3 ft of fidelity uncertainty driven entirely by fleongg.\n\nThis sits, as expected, **well above the public LB 7.295** — the gap is the (correctly excluded) override leak plus a favorable public draw, i.e. the honest CV ≈ private expectation is the number to steer by.\n\n---\n\n### Required actions before reporting a final number\n1. Run step5 to completion (prefer `MODELS=all`) → produce `fleongg_oof.npz`; then run step6 → `final_blend_oof.npz`. Re-verify the persistence checksum still prints 15.9099 in step6's harness.\n2. (Cheap, recommended) add index 32 `likpf_s3_d` to step3a and step5 to close the recoverable feature gap.\n3. Report the final arm explicitly as **\"faithful-class fleongg (no likpf_mean; CB included/dropped per run)\"**, not bit-exact.\n\nRelevant files: `/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp162/step5_fleongg.py`, `/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp162/step3a_align_likpf.py`, `/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp162/step6_final_blend.py`, `/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp137/u2net_core.py` (line 1184, likpf index map), and the saved artifacts in scratchpad (`sp45_full_oof.npz` reproduced 15.9099 / 9.3587; `fleongg_oof.npz` absent)."
+}

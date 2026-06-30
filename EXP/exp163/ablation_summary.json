@@ -1,0 +1,25 @@
+{
+  "wells": 773,
+  "npts": 3783989,
+  "n_seeds": 128,
+  "n_particles": 500,
+  "spread": 3.0,
+  "pooled": {
+    "pers": 15.909852870734554,
+    "scale8_global": 10.846841469459626,
+    "scale12_global": 10.877851504948538,
+    "beam_only": 15.697192454900355,
+    "scale_only": 10.757795282483045,
+    "hold_only": 10.528269575668512,
+    "no_beam": 10.44372255032147,
+    "full": 10.288433775210404
+  },
+  "decomposition": {
+    "routing_gain(scale8->scale_only)": 0.089,
+    "hold_gain(scale8->hold_only)": 0.3186,
+    "routing+hold(scale8->no_beam)": 0.4031,
+    "beam_gain(no_beam->full)": 0.1553,
+    "total_selector(scale8->full)": 0.5584
+  },
+  "time_s": 2015.879788160324
+}

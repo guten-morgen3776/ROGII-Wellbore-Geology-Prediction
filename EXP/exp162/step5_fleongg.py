@@ -32,19 +32,28 @@ y = z["target"].astype(np.float64); pf_ancc = z["pf_ancc"].astype(np.float64)
 ytrue = y + base
 N = len(y)
 
-# ---- full feature matrix (cache once) ----
+# ---- full feature matrix (cache once, MEMORY-SAFE chunked read on 16GB RAM) ----
 if not os.path.exists(FEATS_NPY):
-    print("reading full train.csv feature matrix (one-time)...", flush=True)
+    print("chunked-reading full train.csv feature matrix (one-time, 16GB-safe)...", flush=True)
     hdr = pd.read_csv(TRAIN_CSV, nrows=0)
     feat_cols = [c for c in hdr.columns if c not in {"well", "id", "target"}]
-    df = pd.read_csv(TRAIN_CSV, usecols=feat_cols,
-                     dtype={c: np.float32 for c in feat_cols})
-    X = df[feat_cols].values.astype(np.float32)
-    np.save(FEATS_NPY, X)
+    Xmm = np.lib.format.open_memmap(FEATS_NPY, mode="w+", dtype=np.float32, shape=(N, len(feat_cols)))
+    row = 0
+    for ci, chunk in enumerate(pd.read_csv(TRAIN_CSV, usecols=feat_cols,
+                                           dtype={c: np.float32 for c in feat_cols}, chunksize=250_000)):
+        a = chunk[feat_cols].to_numpy(dtype=np.float32)
+        Xmm[row:row+len(a)] = a
+        row += len(a)
+        if ci % 4 == 0:
+            print(f"  chunk {ci} rows={row} {time.time()-t0:.0f}s", flush=True)
+    assert row == N, (row, N)
+    Xmm.flush(); del Xmm
     json.dump(feat_cols, open(FEATNAMES, "w"))
-    print("cached feats %s %.0fs"%(str(X.shape), time.time()-t0), flush=True)
+    print("cached feats (N=%d, F=%d) %.0fs"%(N, len(feat_cols), time.time()-t0), flush=True)
+    feat_cols = json.load(open(FEATNAMES))
+    X = np.load(FEATS_NPY, mmap_mode="r")
 else:
-    X = np.load(FEATS_NPY, mmap_mode=None)
+    X = np.load(FEATS_NPY, mmap_mode="r")
     feat_cols = json.load(open(FEATNAMES))
     print("loaded feats", X.shape, "%.0fs"%(time.time()-t0), flush=True)
 
@@ -53,7 +62,11 @@ lp = np.load(f"{SCRATCH}/likpf_aligned.npz", allow_pickle=True)
 assert np.array_equal(lp["id"].astype(str), idc), "likpf id order mismatch"
 likpf_s5d = lp["s5d"].astype(np.float64)
 likpf_cols = np.column_stack([lp["s5d"], lp["s8d"], lp["s12d"]]).astype(np.float32)
-X = np.hstack([X, likpf_cols])
+F0 = X.shape[1]
+Xf = np.empty((N, F0 + 3), dtype=np.float32)  # single dense alloc (~3.0GB), 16GB-safe
+Xf[:, :F0] = X            # streams memmap into RAM
+Xf[:, F0:] = likpf_cols
+del X; X = Xf
 feat_cols = list(feat_cols) + ["likpf_scale_5_d", "likpf_scale_8_d", "likpf_scale_12_d"]
 print("feature matrix with likpf:", X.shape, flush=True)
 
@@ -98,7 +111,13 @@ if PROBE:
     raise SystemExit
 
 oof_cols = {}
+def _cache(name):
+    return f"{SCRATCH}/fleongg_oof_{name}.npy"
+
 def run_lgb(name, params):
+    if os.path.exists(_cache(name)):
+        oof = np.load(_cache(name)); oof_cols[name] = oof
+        print(f"  {name}: cached OOF RMSE={rmse(yf,oof):.4f}", flush=True); return
     oof = np.zeros(N)
     for k,(tr,va) in enumerate(folds):
         m = LGBMRegressor(**params)
@@ -106,10 +125,13 @@ def run_lgb(name, params):
               eval_metric="rmse", callbacks=[early_stopping(250, verbose=False), log_evaluation(0)])
         oof[va] = m.predict(X[va], num_iteration=m.best_iteration_)
         print(f"  {name} fold{k} best_iter={m.best_iteration_} {time.time()-t0:.0f}s", flush=True)
-    oof_cols[name] = oof
+    np.save(_cache(name), oof); oof_cols[name] = oof
     print(f"  {name}: OOF RMSE={rmse(yf,oof):.4f}", flush=True)
 
 def run_cb(name, params):
+    if os.path.exists(_cache(name)):
+        oof = np.load(_cache(name)); oof_cols[name] = oof
+        print(f"  {name}: cached OOF RMSE={rmse(yf,oof):.4f}", flush=True); return
     from catboost import CatBoostRegressor
     oof = np.zeros(N)
     for k,(tr,va) in enumerate(folds):
@@ -117,10 +139,11 @@ def run_cb(name, params):
         m.fit(X[tr], yf[tr], eval_set=[(X[va], yf[va])], early_stopping_rounds=250, use_best_model=True)
         oof[va] = m.predict(X[va])
         print(f"  {name} fold{k} {time.time()-t0:.0f}s", flush=True)
-    oof_cols[name] = oof
+    np.save(_cache(name), oof); oof_cols[name] = oof
     print(f"  {name}: OOF RMSE={rmse(yf,oof):.4f}", flush=True)
 
-for i,p in enumerate(lgb_configs()):
+N_LGB = int(os.environ.get("N_LGB", "3"))
+for i,p in enumerate(lgb_configs()[:N_LGB]):
     run_lgb(f"lgb{i}", p)
 if MODELS == "all":
     for i,p in enumerate(cb_configs()):

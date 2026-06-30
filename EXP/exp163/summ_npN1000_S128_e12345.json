@@ -1,0 +1,12 @@
+{
+  "npart": 1000,
+  "seeds": 128,
+  "entropy": 12345,
+  "boot": 10,
+  "wells": 773,
+  "npts": 3783989,
+  "n_cfg": 34,
+  "pooled_pf_fullS": 10.791042220052082,
+  "pooled_persist": 15.909852870734554,
+  "time_s": 2663.248493909836
+}
