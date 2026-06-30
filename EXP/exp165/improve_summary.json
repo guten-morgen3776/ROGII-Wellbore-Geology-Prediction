@@ -1,0 +1,20 @@
+{
+  "ref": {
+    "persistence": 15.909852870734554,
+    "selector(z_span/n_eval \u73fe\u884c)": 10.288433775210404,
+    "oracle_per_well": 9.110549290995387
+  },
+  "best_single_global": 10.402148691414357,
+  "best_single_treat": [
+    5.0,
+    0.2,
+    0.0
+  ],
+  "best_fixed_scale5": 10.402148691414357,
+  "routers": {
+    "scale5+hold/beam routed": 10.32781053082595,
+    "scale5+hold routed (beam0)": 10.42128503956376,
+    "free-scale routed (\u516832)": 10.27278019111941
+  },
+  "hold_vs_seedstd_spearman": 0.24067328498953922
+}

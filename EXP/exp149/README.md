@@ -60,3 +60,16 @@ kde_heavy vs baseline は per-well **median Δ=+0.003（≈0）・frac改善=49.
 🔴 **score NO-GO（thin-tail）→ 🔬 機序は実証**。論文のKDE提案PFはhonest CVで−0.45・重テール形が原因と確証できたが、
 利得は発散井（worst5%）限定で**LB非転移**。本命（[[exp093-blend-orthogonality-ceiling]] blend / [[exp144-kitchen-sink-u2net-860]]
 U2Net arm）は不変。再現: `extract_dist.py` → `NWELLS=0 NSEEDS=128 NCHUNK=6 ./run_cv.sh` → `analyze.py`。
+
+## 提出（LB実測）— [submission_exp149_kde_heavy_nb.ipynb](submission_exp149_kde_heavy_nb.ipynb)
+diffuse判定では thin-tail で NO-GO だが**未提出だったため LB を実測**する（[[feedback-thin-tail-is-variance-not-zero-expectation]]：
+public LB は favorable draw でもあり、判断軸は honest CV だが実測値は残す）。
+
+- **構成**: 可視井=物理モデル(exp011同一) / 隠し井=**kde_heavy**（full bank + データ較正AR(1)dip提案、init=build、fault無し）。
+  baseline との違いは**提案分布のみ**（尤度/リサンプ/読出しは exp011 deployed と同一）。seeds=128, scale=5.0, CPU。
+- **提案バンクは competition train 全773井からインライン再構築**（= `extract_dist.py` の global/f==−1 と同一ロジック、
+  fault不使用ゆえ faults.csv 不要 → **外部アタッチ不要の自己完結NB**）。dist_banks.npz をアタッチすれば 'g' を優先使用。
+- **検証済**: ① 再構築バンク = dist_summary.json global と完全一致（innov_std=0.0027345 / rate=[−0.09556,0.10556] / kurt=5062.01）、
+  ② PFループは CV ハーネス `run_pf_kde`(kde_heavy) と **ビット一致**（train井 max abs diff=0.0）、
+  ③ ローカル sample test で 14151行・id完全一致・NaN/inf無しを確認。
+- **LB**: ⏳ 提出待ち（結果は [docs/cv_lb_scores.md](../../docs/cv_lb_scores.md) に追記）。honest CV=10.6306（vs baseline 11.0791）。

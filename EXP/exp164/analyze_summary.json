@@ -1,0 +1,149 @@
+{
+  "W": 773,
+  "npts": 3783989,
+  "persist": 15.909852870734554,
+  "scale8": 10.846841469459626,
+  "best_single": 10.402148691414357,
+  "best_single_treat": [
+    5.0,
+    0.2,
+    0.0
+  ],
+  "selector": 10.288433775210404,
+  "oracle": 9.110549290995387,
+  "selector_captures_pct": 8.8,
+  "feature_power": [
+    {
+      "feat": "seed_std_mean",
+      "spearman_logMSE": 0.488,
+      "auc_div20": 0.763,
+      "auc_div15": 0.703,
+      "auc_oracle_hold": 0.538,
+      "auc_oracle_scaleCons": 0.611,
+      "auc_oracle_beam": 0.589
+    },
+    {
+      "feat": "seed_std_max",
+      "spearman_logMSE": 0.465,
+      "auc_div20": 0.738,
+      "auc_div15": 0.681,
+      "auc_oracle_hold": 0.538,
+      "auc_oracle_scaleCons": 0.58,
+      "auc_oracle_beam": 0.58
+    },
+    {
+      "feat": "lik_ess",
+      "spearman_logMSE": -0.305,
+      "auc_div20": 0.716,
+      "auc_div15": 0.653,
+      "auc_oracle_hold": 0.516,
+      "auc_oracle_scaleCons": 0.629,
+      "auc_oracle_beam": 0.537
+    },
+    {
+      "feat": "lik_top",
+      "spearman_logMSE": 0.302,
+      "auc_div20": 0.733,
+      "auc_div15": 0.66,
+      "auc_oracle_hold": 0.531,
+      "auc_oracle_scaleCons": 0.635,
+      "auc_oracle_beam": 0.534
+    },
+    {
+      "feat": "lik_std",
+      "spearman_logMSE": 0.244,
+      "auc_div20": 0.696,
+      "auc_div15": 0.622,
+      "auc_oracle_hold": 0.5,
+      "auc_oracle_scaleCons": 0.615,
+      "auc_oracle_beam": 0.522
+    },
+    {
+      "feat": "lik_range",
+      "spearman_logMSE": 0.225,
+      "auc_div20": 0.696,
+      "auc_div15": 0.62,
+      "auc_oracle_hold": 0.504,
+      "auc_oracle_scaleCons": 0.619,
+      "auc_oracle_beam": 0.517
+    },
+    {
+      "feat": "z_span",
+      "spearman_logMSE": 0.16,
+      "auc_div20": 0.508,
+      "auc_div15": 0.529,
+      "auc_oracle_hold": 0.519,
+      "auc_oracle_scaleCons": 0.506,
+      "auc_oracle_beam": 0.525
+    },
+    {
+      "feat": "z_total_var",
+      "spearman_logMSE": 0.158,
+      "auc_div20": 0.51,
+      "auc_div15": 0.53,
+      "auc_oracle_hold": 0.512,
+      "auc_oracle_scaleCons": 0.506,
+      "auc_oracle_beam": 0.516
+    },
+    {
+      "feat": "pred_drift",
+      "spearman_logMSE": 0.118,
+      "auc_div20": 0.596,
+      "auc_div15": 0.596,
+      "auc_oracle_hold": 0.505,
+      "auc_oracle_scaleCons": 0.504,
+      "auc_oracle_beam": 0.532
+    },
+    {
+      "feat": "ir_abs",
+      "spearman_logMSE": 0.114,
+      "auc_div20": 0.565,
+      "auc_div15": 0.567,
+      "auc_oracle_hold": 0.542,
+      "auc_oracle_scaleCons": 0.531,
+      "auc_oracle_beam": 0.53
+    },
+    {
+      "feat": "n_eval",
+      "spearman_logMSE": 0.082,
+      "auc_div20": 0.521,
+      "auc_div15": 0.523,
+      "auc_oracle_hold": 0.515,
+      "auc_oracle_scaleCons": 0.503,
+      "auc_oracle_beam": 0.504
+    },
+    {
+      "feat": "ps_md_span",
+      "spearman_logMSE": 0.082,
+      "auc_div20": 0.521,
+      "auc_div15": 0.523,
+      "auc_oracle_hold": 0.515,
+      "auc_oracle_scaleCons": 0.503,
+      "auc_oracle_beam": 0.504
+    },
+    {
+      "feat": "mean_loglik_step",
+      "spearman_logMSE": -0.064,
+      "auc_div20": 0.687,
+      "auc_div15": 0.611,
+      "auc_oracle_hold": 0.502,
+      "auc_oracle_scaleCons": 0.636,
+      "auc_oracle_beam": 0.504
+    },
+    {
+      "feat": "gs",
+      "spearman_logMSE": 0.021,
+      "auc_div20": 0.531,
+      "auc_div15": 0.505,
+      "auc_oracle_hold": 0.508,
+      "auc_oracle_scaleCons": 0.612,
+      "auc_oracle_beam": 0.543
+    }
+  ],
+  "routers": {
+    "zspan_neval": 10.481251901086852,
+    "confidence": 10.27278019111941,
+    "geom+gs": 10.525864373306726,
+    "all": 10.318161531604913
+  }
+}

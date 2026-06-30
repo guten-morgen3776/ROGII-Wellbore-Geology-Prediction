@@ -4,15 +4,30 @@
 > という認識だが、**部品(boosters)の CV しか測られておらず、全体としての CV が未測定**。全体の正確な CV を出す。
 > 学習済み重みは Kaggle 上にある(ローカルに無ければ言う)→ **すべてローカル/pip で入手でき、欠落なし**。
 
-## TL;DR ★結論: LB 7.295 はリーク膨張。**honest(=private相当) CV = 9.14 ft**（leak除外, 773井全）
+## TL;DR ★結論: **honest(=private相当) CV = 9.14 ft**、LB 7.24 との差 −1.9ft は **PF重テールの favorable public draw**（contact override リークではない=2026-06-30 実測で否定）
 
-- **最終 honest 773-CV = 9.136 ft** vs **public LB 7.295 → 差 +1.84 ft**。
-- 差の主因は **overlap-well の contact 上書きリーク**（cell17 + cell36)。これは train↔test で**同一 well が重複**する
-  public 部分集合でのみ near-oracle になり、**disjoint な private では完全 no-op**。よって honest CV では除外が正しい。
+- **最終 honest 773-CV = 9.136 ft** vs **public LB 7.244/7.295 → 差 −1.9 ft**。
 - **9.14 は当チームの自前ベスト(honest ~8.0–8.6: [[exp152]] 8.02 / [[exp093]] 8.24)より ~1ft 悪い**。
-  つまり LB 7.295 を追っても実体は private ~9.1 で、**既存ブレンドに負けている**。ユーザ仮説は的中。
+  つまり LB 7.2 を追っても実体は private ~9.1 で、**既存ブレンドに負けている**。ユーザ仮説「LBオーバーフィット」は的中。
 - 全再構成は**敵対的 faithfulness 監査(11エージェント workflow)で検証**済。sp45 系の数値は独立に bit 再現。
   persistence pooled = **15.9099**(=[[exp001]])で集計が公式773CVと同一であることを確認。
+
+### ★★訂正 (2026-06-30, 実測で確定): 差の主因は override リークでなく **favorable public draw**
+
+当初(下記§)は honest 9.14 vs LB 7.295 の差を **overlap-well contact 上書きリーク**(cell17/36/38)に帰属させ、
+監査も「public LB を +1.5〜2.5ft 膨張」と見積もった。**ユーザが contact 上書きを除いた版**
+([pub_nb/rogii-lb7295-public-rebuild-NO-OVERLAP-OVERRIDE.ipynb](../../pub_nb/rogii-lb7295-public-rebuild-NO-OVERLAP-OVERRIDE.ipynb), `make_no_override_nb.py` 生成・差分=元cell17/36/38のみ)
+**を提出 → public LB 7.244 ≈ 元 7.295(Δ−0.05=52井ノイズ内)**。
+
+→ **contact override は public LB の要因ではない**(public 52井に train-overlap 井が ~無く `wid in train_wells` がほぼ発火しなかった公算)。
+当初の「リーク膨張」帰属と監査の +1.5〜2.5ft 見積りは **過剰推論で誤り**(overlap井がpublicに在ると仮定したため)。
+**正しい主因 = PF/selector 重テールの favorable public draw**: 本NBは sub_2(PF+selector, sp45の0.7)+fleongg(likpf)が重く、
+**52井 public は失敗テールを取りこぼし honest/private へ転移しない**(プロジェクト既知の PF 系パターン:
+[[exp011]] LB−CV −1.93 / exp012 −1.63 / exp023 −1.59 / exp160 −1.80, [[exp135]] worst5%=SSEの51%)。
+honest 9.14(=private 148井 期待)は不変・正しく、**LB 7.2 は draw のミラージュ**で private で ~9-10 へ回帰見込み
+=既存の thin-tail ブレンド([[exp152]] 8.02 / [[exp075]] 8.640)に private で負ける。
+**教訓**: 「もっともらしいリーク量の推論」を実測なしに信じない。ユーザの「実際に override 抜いて出す」判断が正しかった。
+(override は private では確かに no-op なので honest CV から除外したこと自体は妥当。誤りは public 寄与の帰属のみ。)
 
 ![honest CV decomposition](fig_honest_cv.png)
 
