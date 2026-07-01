@@ -104,6 +104,16 @@ deploy も 3 arm の予測から計算可能。重い PF 再実行に見合う�
 → **2 本版が実質同値(むしろ僅かに良い)で kde を走らせない分 ~1/3 速く・kde の thin-tail リスクも排除**。時間制約優先なら 2 本版を推奨。
 9hr 超なら更に N_SEEDS を 64 等へ(gate 定数は 128 seed で確定)。2 本版 deploy 定数: [deploy_params2.json](deploy_params2.json)(μ=1.4844/σ=3.3104/α=0.15/τ=1.0/R=combined100%)、[final_gate2.py](final_gate2.py) で確定。
 
+### ★ public LB 結果(2026-07-01 提出, clean A/B vs exp160 base LB 8.929)
+| NB | honest OOF | **public LB** | vs base 8.929 |
+|---|---|---|---|
+| 3本(base+combined+kde) | 10.4641 | **8.901** | **−0.028** |
+| 2本(base+combined) | 10.4618 | **8.902** | **−0.027** |
+
+- **狙い通り: gate は LB でも base を割らず僅かに改善**(易井 no-harm 設計の downside-protection が public でも効いた。bootstrap 予測 P(改善)80%/p95+0.04 と整合)。
+- **3本 8.901 ≒ 2本 8.902(Δ0.001=タイ)= kde は LB でも上積みなし**(honest CV の −0.0023 と一致)→ **2 本版で十分**。
+- ⚠ 52井 public=高分散 draw ゆえ go/no-go は判断しない([[exp166]] 方針)。exp166 単体 arm(kde 8.867/selector 8.670)がこの draw では低いが、それらは honest CV が悪い(kde 10.69/selector は persistence 混合の別軸)= public の favorable draw。**主指標は honest CV(gate −0.26)=private 期待**で、gate が易井保護しつつ崩壊を削る設計は private で崩れにくい。
+
 ### parity / bankcheck / smoke([smoke_parity.py](smoke_parity.py))★
 - **(parity)** deploy エンジンの base/combined arm の per-well SSE が per_well.csv の Gram と **bit 一致(rel ~1e-9)**
   + g=0 井の gate SSE も bit 一致 → **deploy engine == 解析 engine、gate 機構(dis 算出・blend 式)が正しい**。

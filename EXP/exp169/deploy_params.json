@@ -1,0 +1,43 @@
+{
+  "blendA": {
+    "kind": "global_affine",
+    "arms": [
+      "base",
+      "combined",
+      "beam",
+      "selector",
+      "pers",
+      "uk"
+    ],
+    "weights": {
+      "base": -0.3971347479954236,
+      "combined": 0.3999220588587021,
+      "beam": -0.011326846539228188,
+      "selector": 0.6845775573036148,
+      "pers": -0.3330671917541769,
+      "uk": 0.6570291701265117
+    },
+    "cv_insample": 8.248085451062416,
+    "cv_twoof": 8.311579947500038,
+    "easy_harm_vs_base": 0.7579405095181002
+  },
+  "blendB": {
+    "kind": "pfblend_uk_rescue",
+    "pfblend": {
+      "mu": 1.4844,
+      "sigma": 3.3104,
+      "alpha": 0.15,
+      "tau": 1.0
+    },
+    "gate_signal": "dis_base_combined",
+    "rescue": "uk",
+    "alpha": 1.0,
+    "tau": 1.0,
+    "mu": 1.484404970195272,
+    "sigma": 3.3103785435826905,
+    "cv_deploy": 10.13297606773041,
+    "anchor_pfblend_cv": 10.469627976683388,
+    "n_fire": 52,
+    "p_improve": 1.0
+  }
+}
