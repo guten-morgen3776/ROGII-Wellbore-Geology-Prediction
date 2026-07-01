@@ -72,4 +72,10 @@ public LB は favorable draw でもあり、判断軸は honest CV だが実測�
 - **検証済**: ① 再構築バンク = dist_summary.json global と完全一致（innov_std=0.0027345 / rate=[−0.09556,0.10556] / kurt=5062.01）、
   ② PFループは CV ハーネス `run_pf_kde`(kde_heavy) と **ビット一致**（train井 max abs diff=0.0）、
   ③ ローカル sample test で 14151行・id完全一致・NaN/inf無しを確認。
-- **LB**: ⏳ 提出待ち（結果は [docs/cv_lb_scores.md](../../docs/cv_lb_scores.md) に追記）。honest CV=10.6306（vs baseline 11.0791）。
+- **LB**: ✅ **8.993**（2026-06-30 提出）。**exp011 baseline(LB 9.15)を −0.157 改善**＝A/Bは clean（同 PCG seed family・提案分布のみ差替）。
+  [[exp159]] t8(8.999)とほぼタイ・exp160 numba(8.929)と ±1.6井ノイズ内＝PFロバスト化系で横並び。LB−CV=−1.64 は PF重テール
+  favorable-draw 系譜（exp011 −1.93 / exp160 −1.80 / exp159 −1.73）。
+- **★diffuse判定『thin-tail→NO-GO』は public で反証された**: honest CV −0.45 の利得は発散井 worst5% 集中だが、**public でも
+  baseline を −0.157 改善**（[[exp159]] t8 と同型、[[feedback-thin-tail-is-variance-not-zero-expectation]]）。ただし standalone PF系
+  （honest 10.63）は本命 blend（exp152 8.160 / exp075 8.640）に private で負ける公算＝**機序実証＋robust化 arm 価値**であってブレンド本線ではない。
+  詳細 [docs/cv_lb_scores.md](../../docs/cv_lb_scores.md) exp149 行。

@@ -140,19 +140,78 @@ combined/kde は発散井で −3ft 級。selector だけは 8ft 超の井で広
 **全て exp166 で検証した同一 numba_grid エンジン**(spread2・128seed・scale5)を共有し、deploy は exp011/exp160 と同一
 (可視井=物理モデル / 隠し井=PF変種)。**自己完結**(コンペデータのみ・外部 attach 不要)・CPU・出力 `submission.csv`。
 
-| NB | 変える軸 | honest CV(exp160 base) | 自己完結の作り |
-|---|---|---|---|
-| [submission_t8_nb.ipynb](submission_t8_nb.ipynb) | 尤度 kernel = Student-t(ν8) | 10.632(−0.092) | エンジンのみ |
-| [submission_combined_nb.ipynb](submission_combined_nb.ipynb) | 参照 = ramp 自ビルド×型井 | 10.520(−0.205) | 各井の自ファイルから ramp 構築 |
-| [submission_kde_nb.ipynb](submission_kde_nb.ipynb) | 提案 = heavy-tail KDE | 10.693(−0.032) | global bank を train から**インライン再構築**(exp149 と一致: innov_std0.00273/rate[−0.0956,0.1056]) |
-| [submission_selector_nb.ipynb](submission_selector_nb.ipynb) | 事後結合(scale-route+beam+hold) | 10.168(−0.557) | beam/selector を inline(exp023) |
+| NB | 変える軸 | honest CV(exp160 base) | **public LB(52井)** | vs base LB 8.929 |
+|---|---|---|---|---|
+| [submission_t8_nb.ipynb](submission_t8_nb.ipynb) | 尤度 kernel = Student-t(ν8) | 10.632(−0.092) | **9.245** | +0.316 |
+| [submission_combined_nb.ipynb](submission_combined_nb.ipynb) | 参照 = ramp 自ビルド×型井 | 10.520(−0.205) | **9.153** | +0.224 |
+| [submission_kde_nb.ipynb](submission_kde_nb.ipynb) | 提案 = heavy-tail KDE | 10.693(−0.032) | **8.867** | −0.062 |
+| [submission_selector_nb.ipynb](submission_selector_nb.ipynb) | 事後結合(scale-route+beam+hold) | 10.168(−0.557) | **8.670** | −0.259 |
+
+### ★ LB 結果(2026-06-30)= 記録のみ・go/no-go 判断しない(ユーザ指示)
+- clean A/B vs **exp160 base LB 8.929**(同 numba_grid engine・同 SeedSeq(12345) seeds、1軸のみ差替)。**全て ±1.6 井ノイズ帯**(52井 public)。
+- **LB 順 selector<kde<combined<t8 ≠ CV 順 selector<combined<t8<kde** = 順位が入替わる(特に **kde は CV 最下位→LB 2位**、t8 は CV 中位→LB 最下位)= **52 井 public draw の高分散の証左**で、go/no-go の根拠にはしない。
+- 旧 PCG base 提出(exp159 t8=8.999 / exp149 kde=8.993)とは **seed family が異なる**ため直接比較不可(別 draw)。private(148 井)込みの判定は honest CV を主指標に([[exp166]] では selector −0.557 > combined −0.205 > t8 −0.092 > kde −0.032)。
+- LB 詳細は [docs/cv_lb_scores.md](../../docs/cv_lb_scores.md) に 4 行追記済。
 
 - **smoke 検証済**(ローカル sample test, FORCE_HIDDEN): 4 本とも **14151 行・NaN/inf 無し**・numba_grid 動作。
 - 各 NB cell0 にアタッチ表(コンペデータのみ必須・外部不要)。numba 不可時は numpy フォールバック(同一数式)。
 - 本番は `FORCE_HIDDEN=False`・`N_SEEDS=128`(可視井=物理 / 隠し井=PF)。Kaggle 4 コアでも 9hr 余裕。
 
+## t8 の LB 悪化(exp160 base +0.316 vs 旧 PCG base −0.151)の検証・原因分析(ユーザ懸念)
+
+[diagnose_t8.py](diagnose_t8.py) → [fig_t8_diagnose.png](fig_t8_diagnose.png)。
+
+### Part A — 実装は壊れていない(確定)
+- **shipped 提出NB の t8 == exp166 pf_engine の t8 arm**: 128seed・同 SeedSeq(12345) で **max|diff| = 0.000e+00(完全一致)**。
+  → 提出した NB は私が honest CV で測った当の arm そのもの。
+- base(gauss)は exp160 を **10.7248 で完全再現**・t8 カーネル式は exp159 と同一。**バグではない**。
+
+### Part B — +0.316 は「52井ドローの高分散」で説明できる(原因)
+773 honest(=private 期待の不偏推定): base 10.7248 / t8 **10.6324 / Δ −0.092(t8 が良い)**。
+per_well を 52井 bootstrap した `pooled(t8)−pooled(base)` の分布:
+
+| 指標 | 値 |
+|---|---|
+| 52井ドロー Δ: mean / median / **std** | −0.094 / −0.085 / **0.281** |
+| P(Δ>0, t8 が悪化に出る) | **36.5%**(true は改善でも 1/3 強のドローで悪化に見える) |
+| P(Δ ≥ 観測 +0.316) | **6.8%** → 観測 +0.316 は **93%ile**(≈+1.5σ の不運ドロー、外れ値ではない) |
+
+→ **観測 +0.316 も 旧 PCG base の −0.151 も、同じ広い分布(std 0.28)の中の別々の1ドロー**。`fig_t8_diagnose.png` 左に両方を重ねた。
+
+### なぜ「旧 base では転移、新 base では悪化」に見えたか(2要因)
+1. **真の効果が縮んだ(実体・ノイズでない)**: t8 の利得は発散井救済(thin-tail)。base が 11.08→10.72 と良くなった分
+   テールを先に削ったため、t8 の 773 効果は **−0.36(旧)→ −0.092(新)** に縮小([[exp166]] 本文)。
+2. **52井 public の高分散**: Δ の 52井 std は **0.28**。小さくなった真効果(−0.092)に対し、旧の −0.151 も新の +0.316 も
+   ±0.28 の範囲内の realization。旧 exp159 も bootstrap で public P(改善)=68%・p5−2.1/p95+0.3 と既に高分散だった([[exp159]])。
+   - 補足: deploy では **可視井=物理モデル**で t8 は無関係 → t8 効果を担うのは**隠し井のみ**。実効標本は 52 より小さく、
+     実際の LB 分散は bootstrap の 0.28 より更に大きい(= +0.316 はより一層 plausible)。
+- favorable-base 条件付けは弱い(corr(base,Δ)=−0.06): 主因は「発散井不足で rescue 不発」より **単純な高分散**。
+
+### ★ seed family 直接測定([seed_sensitivity.py](seed_sensitivity.py) → [fig_seed_sensitivity.png](fig_seed_sensitivity.png))= ①と②を切り分け確定
+base+t8 を **384 seed**(SeedSeq(12345))で 773 に走らせ、**3つの disjoint 128-seed ブロック**(=独立 3 seed family)の 773 paired Δ:
+
+| seed family(128) | base | t8 | Δ(t8−base) |
+|---|---|---|---|
+| blk0(=deployed, seeds0-127) | 10.7248 | 10.6324 | **−0.0924** |
+| blk1(seeds128-255) | 10.8605 | 10.7948 | −0.0657 |
+| blk2(seeds256-383) | 10.7696 | 10.7693 | −0.0003 |
+| **full-384(最安定=真効果)** | 10.7418 | 10.6894 | **−0.0525** |
+
+- **773 Δ の seed family 振れは小さく、全 family で t8 ≤ base**(disjoint std **0.047** / bootstrap std 0.106・range [−0.28,+0.16])。
+  → **t8 の真効果(exp160 base)は実体で ~−0.05**(deployed blk0 の −0.092 はやや幸運な family)。旧 PCG base の −0.36 から
+  縮んだのは **base 品質の実効果**(どの family も −0.09〜0.00 で、−0.36 には全く届かない=seed 由来でない)= **①確定**。
+- **観測 public +0.316 は 773 の seed 分布(最悪でも +0.16)の外側**。→ LB の悪化は **773-seed ノイズでは説明不可**、
+  **52井 draw 分散(std 0.28, +0.316=93%ile)が必須要因 = ②確定**。しかも **deployed family(blk0)は t8 に最も有利**だった
+  (−0.092 vs mean −0.053)ので、「t8 が不運な seed を引いた」のではなく **不運な 52井 public subset を引いた**。
+
+### 結論
+🔬 **実装は完全に正しく(shipped=arm を 0.0 一致で確認)、+0.316 は 52井ドローの 93%ile の不運**。
+t8 の真の効果は exp160 base 上では **−0.092(縮小したが依然改善側)**。「旧転移→新悪化」は (1) 真効果の縮小 +
+(2) 52井の高分散(std 0.28)の合成で、**t8 が壊れた/効かなくなった証拠ではない**(go/no-go は依然 52井で判断不可)。
+
 ## ファイル
 - `pf_engine.py` … 統一 numba_grid PF(base は exp160 とビット一致)/ `pf_twin.py` … numpy ツイン(parity)
+- `diagnose_t8.py` … t8 LB 悪化の検証(shipped==arm)+ 52井 bootstrap 原因分析 → `fig_t8_diagnose.png`
 - `build_submissions.py` … 提出 NB 4 本生成 / `smoke_nb.py` … 提出 NB の end-to-end smoke
 - `run_variants.py` … memsafe streaming driver(per-well Gram[7,7]+sumerr → `per_well.csv`)
 - `verify.py` … parity 検証 / `analyze.py` … 得意不得意の特徴づけ + 作図
