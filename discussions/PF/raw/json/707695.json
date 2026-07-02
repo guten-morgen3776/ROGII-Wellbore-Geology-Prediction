@@ -1,0 +1,47 @@
+{
+  "topic": {
+    "id": 707695,
+    "title": "Private Test Update and Rescore",
+    "authorName": "Ryan Holbrook",
+    "commentCount": 5,
+    "votes": 18,
+    "postDate": "2026-06-11T14:04:07.034000"
+  },
+  "comments": [
+    {
+      "id": 3471558,
+      "authorName": "Kanchana1990",
+      "votes": -1,
+      "postDate": "2026-06-11T20:11:12.377000",
+      "content": "<p><a href=\"https://www.kaggle.com/ryanholbrook\" target=\"_blank\">@ryanholbrook</a> 2 notebooks that lastly scored the best are know showing as an error, is it due to this? thanks for the info</p>"
+    },
+    {
+      "id": 3471718,
+      "authorName": "Ertu\u011frul Demir",
+      "votes": 0,
+      "postDate": "2026-06-12T07:50:47.473000",
+      "content": "<p>Same here my best scoring got an error, submit exact same notebook and it worked, weird\u2026</p>"
+    },
+    {
+      "id": 3471800,
+      "authorName": "Ryan Holbrook",
+      "votes": 2,
+      "postDate": "2026-06-12T13:32:21.387000",
+      "content": "<p>Apologies for the trouble. I've alerted the team. Have you noticed the error recur since yesterday?</p>"
+    },
+    {
+      "id": 3472092,
+      "authorName": "Ertu\u011frul Demir",
+      "votes": 0,
+      "postDate": "2026-06-13T09:28:13.143000",
+      "content": "<p>No worries! It's fine for new submissions on my side</p>"
+    },
+    {
+      "id": 3471706,
+      "authorName": "MasonLeSaint",
+      "votes": 0,
+      "postDate": "2026-06-12T07:31:04.060000",
+      "content": "<p>Hi <a href=\"https://www.kaggle.com/ryanholbrook\" target=\"_blank\">@ryanholbrook</a> \nMy submitted notebook run for 16582 seconds but scoring process is still run. So could you explain the way of scoring phase work? <img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F32853119%2F073129b206a03ab7aa0f129a4436c679%2FScreenshot%202026-06-12%20142948.png?generation=1781249429361561&amp;alt=media\" alt=\"\">\n<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F32853119%2Fefcbf16e521c218bf6ea8b3d7a303c7f%2FScreenshot%202026-06-12%20142929.png?generation=1781249461295848&amp;alt=media\" alt=\"\"></p>"
+    }
+  ]
+}

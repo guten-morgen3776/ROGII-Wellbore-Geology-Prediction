@@ -1,0 +1,23 @@
+Topic #709764: Look Ahead and Data Leakage on Horizontal Well Train and Test Data
+  Author: Tiago Soares
+  Posted: 2026-06-19 21:53:51.377000
+  Votes: 0  Comments: 6
+
+Hi organizers, apologies if this is a repeated question, would you be able to clarify if by making our model use feature data such GR and known future trajectory of the horizontal drill from rows that are ahead of the predicted row considered invalid/data leakage for the purpose of this competition?
+
+From what I've seen on other competitions and discussions on this one, I believe this is relevant topic for many of the competitors. Thank you for your time
+
+Comments:
+├─ Tiago Soares (2026-06-20 12:01:30.810000) [+0]
+│  At the end of the competition, in order to win the prize we'll need to justify the solution, I believe that it will be unlikely that the prize would be provided to someone who made a solution that ...
+  ├─ PatrickAIForFun (2026-06-20 12:20:08.203000) [+1]
+  │  As per my understanding there are actually two ways to use/apply this technique in a real world scenario:
+  │  1.) Live drilling - this would be such that you have to tell where you are in the geology p...
+    ├─ Tiago Soares (2026-06-20 12:42:48.477000) [+0]
+    │  I get your point, but putting aside the real-world scenario, this is ultimately still a test file that will have specific "test file rules" that will differ from the training file rules. I totally ...
+    ├─ PatrickAIForFun (2026-06-20 13:15:20.963000) [+0]
+    │  Traditionally in kaggle competitions doing everything with the data we are given is fair games UNLESS explicitly forbidden.
+├─ Tabish Shah Mohsin (2026-06-20 03:00:20.123000) [+0]
+│  Based on my understanding, as you are able to submit that, it serves as an acceptable solution.
+  ├─ Tiago Soares (2026-06-20 11:59:15.663000) [+0]
+  │  I've just updated the post to also include the test data at inference time. On my side I'm not so sure, especially because there are several different ways in which you may perform data leakage. Th...

@@ -1,0 +1,11 @@
+Topic #714022: submission file id column
+  Author: vijay thurimella
+  Posted: 2026-06-25 13:57:49.504000
+  Votes: 1  Comments: 1
+
+how is the row_idx generated for submission
+or should we be using the sample_submission.csv
+
+Comments:
+├─ PC Jimmmy (2026-06-26 13:01:50.943000) [+0]
+│  Most competitions the sample submission file is very useable - except for a recent one were it did not even exist during the private test.  Check out how all the shared notebooks are generating sub...

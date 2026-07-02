@@ -1,0 +1,15 @@
+Topic #707615: How to submit notebook for csv file
+  Author: MasonLeSaint
+  Posted: 2026-06-11 03:23:01.444000
+  Votes: 3  Comments: 1
+
+Hi everyone,
+I want to ask about how to submit notebook or submission.csv file. I can not select the notebook and choose submit as a image below
+
+Comments:
+├─ yuji y (2026-06-12 07:40:06.120000) [+0]
+│  This is a code competition, so you can't upload a CSV directly ? the submission is a notebook. The flow:
+│  
+│  
+│  
+│  Your notebook must be attached to this competition (create it from the competition's Code...

@@ -1,0 +1,12 @@
+Topic #703867: Notebook Timeout run
+  Author: Savas Papadopoulos
+  Posted: 2026-06-02 12:08:56.845000
+  Votes: 3  Comments: 2
+
+Why does my notebook run out of time if it runs for only a few minutes?
+
+Comments:
+├─ Chris Deotte (2026-06-02 12:40:26.413000) [+0]
+│  When we commit our notebook it only infers the 3 fake test wells. When we submit our notebook, the fake wells get replaced with 200 real test wells and our code sees and infers the 200 real test we...
+  ├─ Savas Papadopoulos (2026-06-03 10:45:11.307000) [+1]
+  │  Thank you so much, Chris. Regards from Athens, Greece, Savas

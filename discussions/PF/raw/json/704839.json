@@ -1,0 +1,47 @@
+{
+  "topic": {
+    "id": 704839,
+    "title": "When will Typewell data generated?",
+    "authorName": "doteeee",
+    "commentCount": 5,
+    "votes": 5,
+    "postDate": "2026-06-06T14:27:33.907000"
+  },
+  "comments": [
+    {
+      "id": 3467570,
+      "authorName": "PC Jimmmy",
+      "votes": 4,
+      "postDate": "2026-06-06T16:22:39.780000",
+      "content": "<p>Vertical type wells exist before the drilling starts - so full data set should be present at test when the scoring run starts.  </p>\n<p>There are a limited number of different vertical holes in the train data - I have found that 57 wells can represent all the typewells for the 773 horizontals.  Would not be surprising to me that the test wells will use these existing verticals, but have made no attempts to confirm that.  As I found the 57 number it was also apparent that the vertical hole locations will not be a consistent distance or direction from the horizontal well, so TVT quality will vary with that distance variation.</p>"
+    },
+    {
+      "id": 3467585,
+      "authorName": "doteeee",
+      "votes": 0,
+      "postDate": "2026-06-06T17:30:21.193000",
+      "content": "<p>thanks, <a href=\"https://www.kaggle.com/pcjimmmy\" target=\"_blank\">@pcjimmmy</a>. so the typewell are the vertical drilling happened somewhere near to horizontal well even before work starts to estimate the geology. is my understanding correct?</p>"
+    },
+    {
+      "id": 3467658,
+      "authorName": "PC Jimmmy",
+      "votes": 3,
+      "postDate": "2026-06-07T02:05:31.240000",
+      "content": "<p>Yes - some of them also would be capable of oil or gas if the layer thick enough or perhaps some lease issues preventing the folks from going horizontal, but generally low ROI to drill them.  So my finding only 57 unique seems reasonable, and probably on the high side.  I think the host has mentioned in a post someone that some might be synthetic  (not the word he used).</p>"
+    },
+    {
+      "id": 3467661,
+      "authorName": "PC Jimmmy",
+      "votes": 3,
+      "postDate": "2026-06-07T02:11:11.293000",
+      "content": "<p><a href=\"https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/discussion/698449#3455674\" target=\"_blank\">\"pseudo-typewells\"</a> is the term used rather than synthetic.</p>"
+    },
+    {
+      "id": 3467688,
+      "authorName": "doteeee",
+      "votes": 0,
+      "postDate": "2026-06-07T04:02:20.350000",
+      "content": "<p>thank <a href=\"https://www.kaggle.com/pcjimmmy\" target=\"_blank\">@pcjimmmy</a> , will go through refered post</p>"
+    }
+  ]
+}

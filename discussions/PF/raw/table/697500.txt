@@ -1,0 +1,21 @@
+Topic #697500: Coding platform
+  Author: David Ubuara
+  Posted: 2026-05-06 12:14:27.746000
+  Votes: 2  Comments: 3
+
+Hi everyone, 
+Please should I run my code locally on my PC or use the Kaggle Notebook for this competition. And do we have to submit the Notebook here if I run my code locally. Thank you
+
+Comments:
+├─ Aly Ayman (2026-06-08 20:03:47.997000) [+1]
+│  Hello David,
+│  
+│  I recommend Develop and train locally on your PC.
+│  
+│  By this you can write clean code in our shared repo (with Git, proper testing, and experiment tracking). Local is much better for ac...
+├─ PC Jimmmy (2026-05-07 01:31:29.283000) [+1]
+│  I am running all training local - I have lots of compute so it makes sense for me.  It does require that I save trained models in kaggle datasets for the prediction code.
+│  
+│  The prediction and genera...
+  ├─ David Ubuara (2026-05-07 10:07:05.687000) [+0]
+  │  Thank you Jimmmy for that clarification.

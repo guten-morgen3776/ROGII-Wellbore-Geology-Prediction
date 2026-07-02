@@ -1,0 +1,40 @@
+{
+  "topic": {
+    "id": 705417,
+    "title": "Notebook Threw Exception on submission despite successful local run",
+    "authorName": "Alexander Osorio",
+    "commentCount": 4,
+    "votes": 2,
+    "postDate": "2026-06-10T00:37:20.573000"
+  },
+  "comments": [
+    {
+      "id": 3468918,
+      "authorName": "OpPrime",
+      "votes": 1,
+      "postDate": "2026-06-10T07:45:38.033000",
+      "content": "<p>I would run it cell by cell, also make sure you have not muted warnings so you can see what pops up.</p>\n<p>Then also look at if you are using P100s, and if you are getting a torch sm_60 accelerator error (read and run <a href=\"https://www.kaggle.com/code/mauriciooffermann/kaggle-cuda-compat-probe-p100-torch\" target=\"_blank\">this</a> to understand the issue if that is your problem). </p>"
+    },
+    {
+      "id": 3469086,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-06-10T16:04:43.847000",
+      "content": "<p>If you cannot figure it out - best advice-  make the notebook public and put a link in this discussion.  It's very hard to troubleshoot code you cannot see :)</p>\n<p>Had there been a link it's likely someone as good a Chris could have taken a look and spotted the issue.</p>"
+    },
+    {
+      "id": 3468859,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-06-10T01:08:51.040000",
+      "content": "<p>More likely issue is that your getting a memory error or shape error when the real test data is used.   The 3 fake test wells supplied might not be enough to stress your code.  Once the full (200 maybe) set of test wells evaluated there's lots of errors that will show up as exceptions.</p>"
+    },
+    {
+      "id": 3469046,
+      "authorName": "Chris Deotte",
+      "votes": 1,
+      "postDate": "2026-06-10T14:56:39.287000",
+      "content": "<p>I agree. Probably a memory error. You can find it my using your inference notebook to infer 200 train wells. That will simulate what your inference notebook does during submit.</p>"
+    }
+  ]
+}

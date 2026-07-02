@@ -1,0 +1,96 @@
+{
+  "topic": {
+    "id": 705210,
+    "title": "PNG files don't match the data",
+    "authorName": "MichaelB",
+    "commentCount": 12,
+    "votes": 15,
+    "postDate": "2026-06-09T02:41:24.544000"
+  },
+  "comments": [
+    {
+      "id": 3468651,
+      "authorName": "PC Jimmmy",
+      "votes": 4,
+      "postDate": "2026-06-09T15:21:06.983000",
+      "content": "<p>Did you look at data values for the two wells in your first comment - 0dd99dc5 and 028d7b28 - I am betting that with a little lag (109 feet or so)  you can see they are the same hole.  </p>\n<p>I also wrote some code - I found I could fit all 773 typewells into the 57 listed on the presentation pages but did have some small gaps on over couple of dozen that might make them look unique. (and one with a huge gap that I accepted - 20028)</p>\n<p>I chose to stack all 27 files that claimed 20001 and than remove duplicates to get to my 20001 typewell.</p>"
+    },
+    {
+      "id": 3468658,
+      "authorName": "PC Jimmmy",
+      "votes": 2,
+      "postDate": "2026-06-09T15:48:40.457000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F1062256%2F7b8f15834b236e47ed987c369658dd9e%2F20001.png?generation=1781020345945652&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3468693,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-06-09T16:58:55.380000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F1062256%2F902abf134528dd1f98cc700141a29b43%2F20001_wellspng.png?generation=1781024326492653&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3468701,
+      "authorName": "PC Jimmmy",
+      "votes": 1,
+      "postDate": "2026-06-09T17:07:38.663000",
+      "content": "<p>If you plot the wells that tie to 20001 you might start getting nervous about the value of the type well depending on it's location.  For sure in the upper right corner of the plot there would be ZERO economic reasons to drill multiple type wells in that tight bunching of horizontals.</p>\n<p>The couple of wells in the lower left would seem to benefit from a type well.  </p>\n<p>I actually think that 57 typewells are more than what the real world drilling saw for this field and that a decent number of the typewells were created for this data set.</p>"
+    },
+    {
+      "id": 3468706,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-06-09T17:11:27.767000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F1062256%2F7f0ccb70975c5ebd7e3cc1de9d6cd60e%2F20016.png?generation=1781025085943588&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3468710,
+      "authorName": "PC Jimmmy",
+      "votes": 2,
+      "postDate": "2026-06-09T17:13:41.297000",
+      "content": "<p>This is my personal favorite - no way in heck that all these wells were drilled using the 20016 typewell.  IMO most would have been drilled using data from an older adjacent horizontal.</p>\n<p>The piece of missing data I would love to have is the start and end date of drilling for each of the 773 wells along with the typewell drill dates.</p>"
+    },
+    {
+      "id": 3468804,
+      "authorName": "MichaelB",
+      "votes": 1,
+      "postDate": "2026-06-09T20:11:35.530000",
+      "content": "<p>Thanks, these are good insights. I'll dig in more. I was just doing a naive comparison.</p>\n<blockquote>\n  <p>I actually think that 57 typewells are more than what the real world drilling saw for this field and that a decent number of the typewells were created for this data set.</p>\n</blockquote>\n<p>I agree there's likely some synthetic data here. For example, just plotting the overall post-PS TVT lag-1 differences (clipped) generates a perfectly symmetric Laplacian distribution, way cleaner than I'd expect from real data.</p>"
+    },
+    {
+      "id": 3468855,
+      "authorName": "Igor Kuvaev",
+      "votes": 5,
+      "postDate": "2026-06-10T00:40:33.120000",
+      "content": "<p>Great discussion, guys!</p>\n<p>All of the data is real-there's no synthetic data here.</p>\n<p>The selection of the type well for lateral steering is somewhat subjective and depends on the geologist. To make the competition easier for participants, we decided to keep it as originally chosen by the geologist during the well's steering process.</p>"
+    },
+    {
+      "id": 3469013,
+      "authorName": "Sandy",
+      "votes": 2,
+      "postDate": "2026-06-10T13:01:57.043000",
+      "content": "<p>Why do you say that it's not possible to drill multiple horizontal wells using a specific typewell?\nIn my limited knowledge, a typewell could be an exploratory well (I'm not aware of the actual details of the wells in this acreage) drilled, analysed using LWD tools, coring etc. If it holds value, developmental wells are drilled relying on the data provided by the vertical well for target fomation. Multiple Horizontal wells could be drilled the same well. The rig can be skidded and then the process could be repeated.\nOf course the more you drill, the more data you get about the geology of the field which can further increase the yield from the field.\nIn my humble opinion, it looks perfectly valid. </p>"
+    },
+    {
+      "id": 3471444,
+      "authorName": "",
+      "votes": 0,
+      "postDate": "2026-06-11T15:17:35.320000",
+      "content": ""
+    },
+    {
+      "id": 3468550,
+      "authorName": "OpPrime",
+      "votes": 1,
+      "postDate": "2026-06-09T08:49:22.020000",
+      "content": "<p>Good to know others are looking at the problem from the same lens, we started rendering from real data to avoid this.</p>"
+    },
+    {
+      "id": 3471315,
+      "authorName": "Navneet",
+      "votes": -2,
+      "postDate": "2026-06-11T08:08:46.780000",
+      "content": "<p>Thanks for the PNG files info <a href=\"https://www.kaggle.com/brundage\" target=\"_blank\">@brundage</a> </p>"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+Topic #702449: Does anyone randomly get really bad LB score (686)?
+  Author: Andrew Lukyanenko
+  Posted: 2026-05-23 15:19:28.528000
+  Votes: 3  Comments: 3
+
+Most of the time, my submissions produce reasonable scores. But sometimes, I get a score of ~686. I think that in these cases kaggle kernel fails for some reason and submits the baseline values.
+Does anyone else have this problem? How to deal with it?
+
+Comments:
+├─ Rustam Bazarbayev (2026-05-26 14:55:43.293000) [+0]
+│  I got huge - 14429.86 :)
+├─ hengck23 (2026-05-24 01:53:47.497000) [+0]
+│  did you predict unusually high values like NaN or very large numerics?
+  ├─ Andrew Lukyanenko (2026-05-24 11:17:01.870000) [+0]
+  │  No, I checked it.
+  │  I think it was due to OOM issues.

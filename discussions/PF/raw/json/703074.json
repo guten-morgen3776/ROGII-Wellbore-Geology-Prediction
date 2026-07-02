@@ -1,0 +1,47 @@
+{
+  "topic": {
+    "id": 703074,
+    "title": "Type-well and horizontal well Overlap.",
+    "authorName": "Shrey Gandhi",
+    "commentCount": 5,
+    "votes": 4,
+    "postDate": "2026-05-28T13:19:12.158000"
+  },
+  "comments": [
+    {
+      "id": 3464000,
+      "authorName": "Chris Deotte",
+      "votes": 4,
+      "postDate": "2026-05-28T14:53:51.270000",
+      "content": "<p>Well <code>000d7d20</code> has great correlation between GR horizontal and vertical well:\n<img src=\"https://raw.githubusercontent.com/cdeotte/Kaggle_Images/refs/heads/main/May-2026/well.png\" alt=\"\"></p>"
+    },
+    {
+      "id": 3464007,
+      "authorName": "Shrey Gandhi",
+      "votes": 1,
+      "postDate": "2026-05-28T15:14:25.547000",
+      "content": "<p>I see your plot is between TVT and GR. \nAlso, is vertical well same as typewell or ar these the values before PS.\nGreat analysis btw, could be used somewhere.</p>"
+    },
+    {
+      "id": 3464011,
+      "authorName": "Chris Deotte",
+      "votes": 1,
+      "postDate": "2026-05-28T15:20:22.300000",
+      "content": "<p>What i call \"vertical well\" is <code>typewell.csv</code>. And what i call \"horizontal well\" is the TVT before and after PS.</p>\n<p>I make this plot with <code>df.groupby('TVT').GR.mean()</code> applied to the two dataframes, <code>horizontal_well.csv</code> and <code>typewell.csv</code></p>"
+    },
+    {
+      "id": 3479905,
+      "authorName": "Shrey Gandhi",
+      "votes": 0,
+      "postDate": "2026-06-24T09:00:47.543000",
+      "content": "<p>Any geologist, that would like to comment here?</p>"
+    },
+    {
+      "id": 3471801,
+      "authorName": "really?",
+      "votes": 0,
+      "postDate": "2026-06-12T13:36:51.237000",
+      "content": "<p>excellent!</p>"
+    }
+  ]
+}

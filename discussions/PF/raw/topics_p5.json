@@ -1,0 +1,162 @@
+[
+  {
+    "id": 699289,
+    "title": "Paradigm Shift: Why pure Tabular Models might be hitting a wall (Spatial & Sequential Context)",
+    "authorName": "",
+    "commentCount": 4,
+    "votes": 24,
+    "postDate": "2026-05-13T12:22:48.528000"
+  },
+  {
+    "id": 699207,
+    "title": "Can a single model achieve LB/CV below 10.0?",
+    "authorName": "",
+    "commentCount": 11,
+    "votes": 13,
+    "postDate": "2026-05-13T05:11:56.953000"
+  },
+  {
+    "id": 699110,
+    "title": "Issue after submission file !! Need Help !",
+    "authorName": "",
+    "commentCount": 1,
+    "votes": 2,
+    "postDate": "2026-05-12T19:02:20.820000"
+  },
+  {
+    "id": 698925,
+    "title": "Sharing my CV and LB scores",
+    "authorName": "",
+    "commentCount": 1,
+    "votes": 10,
+    "postDate": "2026-05-12T06:12:22.910000"
+  },
+  {
+    "id": 698860,
+    "title": "rmse_vs_ssr_error",
+    "authorName": "",
+    "commentCount": 1,
+    "votes": 4,
+    "postDate": "2026-05-11T20:08:44.625000"
+  },
+  {
+    "id": 698825,
+    "title": "How Geologists Interpret Wells: Some Helpful Tips",
+    "authorName": "",
+    "commentCount": 3,
+    "votes": 61,
+    "postDate": "2026-05-11T18:36:29.863000"
+  },
+  {
+    "id": 698644,
+    "title": "Over fitting on well",
+    "authorName": "",
+    "commentCount": 2,
+    "votes": 4,
+    "postDate": "2026-05-11T02:35:11.309000"
+  },
+  {
+    "id": 698599,
+    "title": "Scoring times",
+    "authorName": "",
+    "commentCount": 1,
+    "votes": -1,
+    "postDate": "2026-05-10T19:34:31.996000"
+  },
+  {
+    "id": 698562,
+    "title": "got stuck at 9.944 score on lb how to improve further ??",
+    "authorName": "",
+    "commentCount": 2,
+    "votes": -6,
+    "postDate": "2026-05-10T14:42:17.598000"
+  },
+  {
+    "id": 698449,
+    "title": "Duplicate type wells for different horizontal wells",
+    "authorName": "",
+    "commentCount": 3,
+    "votes": 27,
+    "postDate": "2026-05-09T23:30:08.615000"
+  },
+  {
+    "id": 698282,
+    "title": "Defintion of tvt",
+    "authorName": "",
+    "commentCount": 13,
+    "votes": 19,
+    "postDate": "2026-05-09T06:29:46.065000"
+  },
+  {
+    "id": 698266,
+    "title": "Clarification on duplicate well IDs between train and sample_submission",
+    "authorName": "",
+    "commentCount": 1,
+    "votes": 2,
+    "postDate": "2026-05-09T03:42:44.614000"
+  },
+  {
+    "id": 698185,
+    "title": "Unable to submit my submission file",
+    "authorName": "",
+    "commentCount": 7,
+    "votes": 2,
+    "postDate": "2026-05-08T19:37:33.793000"
+  },
+  {
+    "id": 698002,
+    "title": "Is online learning / test-time fine-tuning allowed?",
+    "authorName": "",
+    "commentCount": 5,
+    "votes": 22,
+    "postDate": "2026-05-08T04:09:03.521000"
+  },
+  {
+    "id": 697857,
+    "title": "Is 'Geology' feature included in actual test set?",
+    "authorName": "",
+    "commentCount": 2,
+    "votes": 1,
+    "postDate": "2026-05-07T16:46:47.488000"
+  },
+  {
+    "id": 697552,
+    "title": "Submission time confimation",
+    "authorName": "",
+    "commentCount": 6,
+    "votes": 4,
+    "postDate": "2026-05-06T15:05:13.095000"
+  },
+  {
+    "id": 697507,
+    "title": "Test well 000d7d20 also exists in train/  (intentional?)",
+    "authorName": "",
+    "commentCount": 5,
+    "votes": 3,
+    "postDate": "2026-05-06T12:49:35.680000"
+  },
+  {
+    "id": 697506,
+    "title": "Starter guidance needed for this competition",
+    "authorName": "",
+    "commentCount": 2,
+    "votes": 3,
+    "postDate": "2026-05-06T12:44:22.769000"
+  },
+  {
+    "id": 697500,
+    "title": "Coding platform",
+    "authorName": "",
+    "commentCount": 3,
+    "votes": 2,
+    "postDate": "2026-05-06T12:14:27.746000"
+  },
+  {
+    "id": 697433,
+    "title": "I did a quick EDA for the well TVT competition",
+    "authorName": "",
+    "commentCount": 0,
+    "votes": 6,
+    "postDate": "2026-05-06T04:01:41.380000"
+  }
+]

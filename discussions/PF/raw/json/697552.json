@@ -1,0 +1,54 @@
+{
+  "topic": {
+    "id": 697552,
+    "title": "Submission time confimation",
+    "authorName": "HarshitKulkarni07",
+    "commentCount": 6,
+    "votes": 4,
+    "postDate": "2026-05-06T15:05:13.095000"
+  },
+  "comments": [
+    {
+      "id": 3468339,
+      "authorName": "Aly Ayman",
+      "votes": -2,
+      "postDate": "2026-06-08T20:17:28.657000",
+      "content": "<p>The most likely cause: the submission didn't actually go through, even if the notebook ran. Worth confirming:</p>\n<ul>\n<li>Did you click \"Submit to Competition\" itself? Committing the notebook is not the same as submitting. After the commit finishes, go to the notebook's Output tab and click the Submit button next to submission.csv. Just running/committing doesn't enter it.</li>\n<li>Check \"My Submissions\" on the competition page. If your entry is there, look at its status \u2014 it'll show Pending, Scored, or Error. If you don't see it at all, the submission wasn't registered.</li>\n<li>If it shows an error, the file likely has a format issue \u2014 wrong filename, missing id/tvt columns, wrong number of rows, or NaNs in the predictions. Compare against sample_submission.csv.</li>\n<li>Re-running the notebook on the hidden test set takes time. When you submit, Kaggle re-executes your notebook against the real hidden test data. If your notebook is slow, that rerun has to finish before scoring \u2014 but it still shouldn't take 5 hours unless you're near the run-time limit.</li>\n</ul>\n<p>What I'd do: Check My Submissions first. If it's stuck on Pending for hours with no error, try submitting once more from the Output tab. If it errored, the log will tell you which check failed.</p>\n<p>If you can share what status shows under My Submissions, I can help you pin it down. Good luck!</p>"
+    },
+    {
+      "id": 3455150,
+      "authorName": "Svanik Kolli",
+      "votes": 1,
+      "postDate": "2026-05-08T18:19:47.837000",
+      "content": "<p>It depends on how long your notebook takes to run. For example, I ran a notebook for 2 hours and 30 minutes; it was submitted 7 hours ago and is still running. However, when I ran a notebook that only took 30 minutes, I got my results within 2 hours. It really depends on the runtime. I would recommend keeping it under 3 hours to avoid a timeout.</p>"
+    },
+    {
+      "id": 3454476,
+      "authorName": "Andrew Lukyanenko",
+      "votes": 0,
+      "postDate": "2026-05-07T09:54:33.877000",
+      "content": "<p>My initial submission timed out. After I optimized it, the submissions take 4-5 hours.</p>"
+    },
+    {
+      "id": 3454791,
+      "authorName": "HarshitKulkarni07",
+      "votes": 0,
+      "postDate": "2026-05-07T22:34:25.540000",
+      "content": "<p>It was same for me but now it has been solved the submisssion are now happening fast!!</p>"
+    },
+    {
+      "id": 3454447,
+      "authorName": "Marco DG",
+      "votes": 0,
+      "postDate": "2026-05-07T06:58:52.430000",
+      "content": "<p>Same, one of my submisisons timed out after 11h or something</p>"
+    },
+    {
+      "id": 3454792,
+      "authorName": "HarshitKulkarni07",
+      "votes": 0,
+      "postDate": "2026-05-07T22:35:22.787000",
+      "content": "<p>Faced this but now it is solved ! As my second submission was done within few minutes </p>"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+Topic #697552: Submission time confimation
+  Author: HarshitKulkarni07
+  Posted: 2026-05-06 15:05:13.095000
+  Votes: 4  Comments: 6
+
+Have submittted the notebook and the submission.csv file 5hr ago still i m not able to see any public score or any status 
+how much time usally does it takes to submit?
+
+Comments:
+├─ Aly Ayman (2026-06-08 20:17:28.657000) [+-2]
+│  The most likely cause: the submission didn't actually go through, even if the notebook ran. Worth confirming:
+│  
+│  
+│  
+│  Did you click "Submit to Competition" itself? Committing the notebook is not the sam...
+├─ Svanik Kolli (2026-05-08 18:19:47.837000) [+1]
+│  It depends on how long your notebook takes to run. For example, I ran a notebook for 2 hours and 30 minutes; it was submitted 7 hours ago and is still running. However, when I ran a notebook that o...
+├─ Andrew Lukyanenko (2026-05-07 09:54:33.877000) [+0]
+│  My initial submission timed out. After I optimized it, the submissions take 4-5 hours.
+  ├─ HarshitKulkarni07 (2026-05-07 22:34:25.540000) [+0]
+  │  It was same for me but now it has been solved the submisssion are now happening fast!!
+├─ Marco DG (2026-05-07 06:58:52.430000) [+0]
+│  Same, one of my submisisons timed out after 11h or something
+  ├─ HarshitKulkarni07 (2026-05-07 22:35:22.787000) [+0]
+  │  Faced this but now it is solved ! As my second submission was done within few minutes

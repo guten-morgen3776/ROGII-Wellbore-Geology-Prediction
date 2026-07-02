@@ -1,0 +1,135 @@
+Topic #708367: Problem Breakdown
+  Author: Tabish Shah Mohsin
+  Posted: 2026-06-15 09:39:22.878000
+  Votes: 25  Comments: 28
+
+Original source: zacchaeus
+
+
+
+Modern drilling is a remote-controlled, blindfolded 3D underground navigation. Modern rigs use steerable drill bits.
+
+A "horizontal well" starts by drilling vertically, but then gets curved and is maintained horizontally into the most oil yielding layer. Keeping the TVT constant. (Z may change)
+
+Hence an L-Profile., also called as a Horizontal Well. Video on Profiles.
+
+Data is such that the layers including the ground surface are exactly parallel surfaces.
+
+
+Almost parallel planes.
+
+Goal: Maintaining TVT to be constant. (Geosteering)
+
+Current Objective: Making a model for predicting current TVT.
+
+The Drill Bit has a Gamma Ray (GR) tool/sensor. Different rocks naturally emit different amounts of radiation (Gamma Rays).
+
+
+For example, "Shale" (which holds oil) emits high gamma rays, while "Limestone" emits low gamma rays.
+
+A type well csv, is basically a lookup where GR vs TVT is mapped for a place.
+
+
+As found later, many wells share the sub sequence of a common type well.
+
+Everything meassured from sea level is -ve.
+
+Comments:
+├─ Rahul Mishra (2026-06-30 04:31:03.877000) [+-1]
+│  It's helpful but if someone can share their analysis code for a deeper understanding, that'd be great.
+  ├─ Georgy Mamarin (2026-06-30 12:11:53.513000) [+0]
+  │  The thing that helped me most here was splitting the error into two parts before modeling anything. There's a recoverable part: a per-well offset (pinned at the heel) plus a piecewise dip you read ...
+    ├─ Rahul Mishra (2026-06-30 13:18:41.493000) [+0]
+    │  Thanks George, I'll surely look into it and comment again incase I needed your sharp analysis.
+├─ Georgy Mamarin (2026-06-27 08:43:11.697000) [+0]
+│  Following up on the GR-rotation thread above (Shrey's catch that the sensor rotates, and MY0705's point that the FFT rotation frequency is a denoising lever). I tested whether the denoise actually ...
+├─ Shrey Gandhi (2026-06-17 15:34:31.283000) [+5]
+│  And I think the GR sensor is rotating too.
+  ├─ Tabish Shah Mohsin (2026-06-17 16:54:16.530000) [+4]
+  │  I would really like to understand and verify this. What specific observations made you believe that it could be rotating?
+  │  
+  │  Edit: You seem to be exactly right!
+    ├─ MY0705 (2026-06-19 02:06:09.757000) [+2]
+    │  Indeed, we can see that the values ​​are higher at low frequencies! If there is a layer with a high GR value below, and the upper layer is also high, the GR value will increase each time the GR rot...
+    ├─ Shrey Gandhi (2026-06-19 02:49:56.837000) [+0]
+    │  @tabishmohsin This is a good plot. How did you produce it?
+    ├─ Tabish Shah Mohsin (2026-06-19 08:22:51.930000) [+1]
+    │  The exact code @shreygandhi :
+    │  
+    │  import numpy as np
+    │  from scipy.fft import fft, fftfreq
+    │  
+    │  valid_gr = hw['GR'].interpolate().values 
+    │  
+    │  N = len(valid_gr)
+    │  spacing = 0.10
+    │  
+    │  yf = fft(valid_gr)
+    │  xf = fftfreq(N,...
+  ├─ Simon Beck (2026-06-18 23:32:46.780000) [+0]
+  │  @shreygandhi this is very powerful insight. Thx.
+    ├─ Shrey Gandhi (2026-06-19 02:44:08.707000) [+0]
+    │  Is it? How did you use it?
+├─ CoreyJamesLevinson (2026-06-20 20:03:39.753000) [+1]
+│  Can you help me understand? If we are given the well path X, Y, Z then why do we even need to predict TVT? Can't we just track it based on the difference of the Z-value from the last known Z-value ...
+  ├─ PatrickAIForFun (2026-06-21 04:23:12.907000) [+3]
+  │  TVT is somewhat of a misnomer here because it is not the "thickness" of a layer but rather the vertical distance to some geology layer border which is set as the reference. This competitions data a...
+├─ Tabish Shah Mohsin (2026-06-17 16:44:06.510000) [+3]
+│  Simply Submitting the last available input TVT gives 15.883 on Leader Board.
+├─ Tabish Shah Mohsin (2026-06-16 15:36:54.163000) [+3]
+│  Data Inconsistencies:
+│  
+│  
+│  
+│  
+│  Well Names
+│  Reason
+│  Remark
+│  
+│  
+│  
+│  
+│  059c8f24, 14ab73fb, eba6605e
+│  Δ TVT is abrupt
+│  Single row in each TW
+│  
+│  
+│  1b1eba53, d7eb0be8, 81bf5923, 4c2208f5, 03a935ae, 727a3a10, a8ed028a
+│  Empt...
+├─ Reda Mountassir (2026-06-17 14:54:39.590000) [+1]
+│  Thanks for sharing this explanation, it really helped!
+  ├─ Tabish Shah Mohsin (2026-06-17 16:42:28.077000) [+0]
+  │  You're welcome, glad I could help.
+├─ Tabish Shah Mohsin (2026-06-15 09:40:01.813000) [+3]
+│  Provided:
+│  
+│  
+│  
+│  Type Well: A master map of gamma-ray signals vs TVT.
+│  
+│  GR- Gamma Ray : Gamma Ray signal values sensed from the drill bit.
+│  
+│  WELLNAME - Unique identifier for the well.
+│  
+│  MD - Measured Dept...
+├─ Evdilos_Ikaria (2026-06-17 04:13:36.813000) [+2]
+│  You made perfectly clear what TVT means.!!
+  ├─ Tabish Shah Mohsin (2026-06-17 16:43:12.937000) [+0]
+  │  Happy to clarify!
+├─ Tabish Shah Mohsin (2026-06-15 10:00:24.467000) [+1]
+│  Type wells are divided into distinct groups, all of which are subsequences derived from a single master sequence.
+  ├─ Andrey Chankin (2026-06-17 21:09:55.030000) [+1]
+  │  hi @tabishmohsin , could you explain how did you find it?
+    ├─ Tabish Shah Mohsin (2026-06-18 05:05:32.563000) [+4]
+    │  The ks are same for these wells. Meaning if you get |ASTNL| + TVT - |Z| for a hw csv, you can see it to have the same value for the expression for the entirety of that hw. This value repeats over t...
+    ├─ Andrey Chankin (2026-06-18 20:29:58.867000) [+2]
+    │  The ks are same for these wells. Meaning if you get |ASTNL| + TVT - |Z| for a hw csv, you can see it to have the same value for the expression for the entirety of that hw. This value repeats over t...
+    ├─ Tabish Shah Mohsin (2026-06-19 08:34:16.803000) [+0]
+    │  The code might not be worth sharing, I used an LLM to produce it. I wrote that comment just to include it for those who are just starting and would like to read what I have been able to make out of...
+    ├─ Tabish Shah Mohsin (2026-06-19 09:40:15.337000) [+2]
+    │  It was also found that the png files share the name of the type wells and there are about 57 such type wells.
+├─ Tabish Shah Mohsin (2026-06-16 15:28:05.557000) [+0]
+│  Host's confirmation for "pseudo-typewells."
+│  
+│  You can find a bunch more confirmations here.
+├─  (2026-06-23 11:59:19.787000) [+0]

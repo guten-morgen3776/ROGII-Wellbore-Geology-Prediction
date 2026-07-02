@@ -1,0 +1,16 @@
+Topic #702539: Images in DataSets
+  Author: Lounis ALLANE
+  Posted: 2026-05-24 21:22:18.619000
+  Votes: 4  Comments: 4
+
+Hello, I have a question about the images in the dataset. What are they used for?
+
+Comments:
+├─ PatrickAIForFun (2026-05-25 10:16:07.367000) [+2]
+│  They are just visualizations of the given wells. They do not include any additional information but are rather there for you to cross-check your understanding and interpretation of the given data.
+  ├─ PC Jimmmy (2026-05-25 14:46:01.863000) [+3]
+  │  They do include one additional bit of information - the number of vertical type wells and which horizontal wells share that same typewell.  You need to scrape the images or just use some time and l...
+  ├─ PC Jimmmy (2026-05-25 15:15:51.573000) [+1]
+  │  There is another useful bit of information in the presentation file - very likely it shows the location of the real test wells on one of the slides.  HENGCK23 was the first to point this out in one...
+├─ Loong (2026-05-25 09:42:35.280000) [+-1]
+│  I'd also like to know.

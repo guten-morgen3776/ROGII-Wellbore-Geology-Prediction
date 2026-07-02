@@ -1,0 +1,33 @@
+{
+  "topic": {
+    "id": 700792,
+    "title": "What is difference between 'TVT' and 'TVT_input' ",
+    "authorName": "houzeyu2683",
+    "commentCount": 3,
+    "votes": 2,
+    "postDate": "2026-05-18T05:08:56.912000"
+  },
+  "comments": [
+    {
+      "id": 3459700,
+      "authorName": "PatrickAIForFun",
+      "votes": 1,
+      "postDate": "2026-05-18T06:30:45.483000",
+      "content": "<p>It is not a data leak - during inference on the actual hidden dataset you will be presented with wells which do not exist in the train set. Thus during inference you want be able to copy TVT and all you have is TVT_input.</p>"
+    },
+    {
+      "id": 3459731,
+      "authorName": "houzeyu2683",
+      "votes": 0,
+      "postDate": "2026-05-18T07:41:50.820000",
+      "content": "<p>Thanks, so the problem is training on a pool of wells, then infer on another wells.</p>"
+    },
+    {
+      "id": 3459669,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-05-18T05:42:03.850000",
+      "content": "<p>It was a big miss.  Read a number of the discussion posts.  It can be a tiny bit confusing - it's not a data leak.</p>"
+    }
+  ]
+}

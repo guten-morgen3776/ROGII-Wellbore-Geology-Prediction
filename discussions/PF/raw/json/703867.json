@@ -1,0 +1,26 @@
+{
+  "topic": {
+    "id": 703867,
+    "title": "Notebook Timeout run",
+    "authorName": "Savas Papadopoulos",
+    "commentCount": 2,
+    "votes": 3,
+    "postDate": "2026-06-02T12:08:56.845000"
+  },
+  "comments": [
+    {
+      "id": 3465593,
+      "authorName": "Chris Deotte",
+      "votes": 0,
+      "postDate": "2026-06-02T12:40:26.413000",
+      "content": "<p>When we commit our notebook it only infers the 3 fake test wells. When we submit our notebook, the fake wells get replaced with 200 real test wells and our code sees and infers the 200 real test wells. </p>\n<p>If you want to estimate how long your code takes (during a submit), then have your code infer 200 train wells as an example.</p>"
+    },
+    {
+      "id": 3466036,
+      "authorName": "Savas Papadopoulos",
+      "votes": 1,
+      "postDate": "2026-06-03T10:45:11.307000",
+      "content": "<p>Thank you so much, Chris. Regards from Athens, Greece, Savas</p>"
+    }
+  ]
+}

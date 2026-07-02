@@ -1,0 +1,54 @@
+{
+  "topic": {
+    "id": 709764,
+    "title": "Look Ahead and Data Leakage on Horizontal Well Train and Test Data",
+    "authorName": "Tiago Soares",
+    "commentCount": 6,
+    "votes": 0,
+    "postDate": "2026-06-19T21:53:51.377000"
+  },
+  "comments": [
+    {
+      "id": 3476225,
+      "authorName": "Tiago Soares",
+      "votes": 0,
+      "postDate": "2026-06-20T12:01:30.810000",
+      "content": "<p>At the end of the competition, in order to win the prize we'll need to justify the solution, I believe that it will be unlikely that the prize would be provided to someone who made a solution that follows a logic that doesn't hold water in a real drill scenario.</p>\n<p>If we use a custom look ahead feature with the GR signal to characterize the current row's layer I would assume it would be considered an invalid approach.</p>\n<p>The reason why I ask is because I believe this is ultimately a margin that can make a difference in the final scoring</p>"
+    },
+    {
+      "id": 3476242,
+      "authorName": "PatrickAIForFun",
+      "votes": 1,
+      "postDate": "2026-06-20T12:20:08.203000",
+      "content": "<p>As per my understanding there are actually two ways to use/apply this technique in a real world scenario:\n1.) Live drilling - this would be such that you have to tell where you are in the geology purely based on past observations and would thus suffer from data leakage as you described.\n2.) Post drilling analysis - this is what is shown in most geosteering tutorials and is done after the full well is drilled, thus using all available data is fair games. The main goal here is to get a better understanding of the locations geology to plan future wells. My guess  (based on the way this competition is set up - if the goal would be 1. then the code submission would be setup using a prediction server where we only ever get access to past data) is this is the primary goal and thus using all avaialable data is fair gamesl.</p>"
+    },
+    {
+      "id": 3476273,
+      "authorName": "Tiago Soares",
+      "votes": 0,
+      "postDate": "2026-06-20T12:42:48.477000",
+      "content": "<p>I get your point, but putting aside the real-world scenario, this is ultimately still a test file that will have specific \"test file rules\" that will differ from the training file rules. I totally agree that it seem logical that we can do any sort post drilling analysis on the train file, but what would then be allowed to transpose onto the test file, what kinds of feature engineering would be allowed on the test file in order to apply our final model\u2026 That's ultimately my point</p>"
+    },
+    {
+      "id": 3476314,
+      "authorName": "PatrickAIForFun",
+      "votes": 0,
+      "postDate": "2026-06-20T13:15:20.963000",
+      "content": "<p>Traditionally in kaggle competitions doing everything with the data we are given is fair games UNLESS explicitly forbidden.</p>"
+    },
+    {
+      "id": 3475533,
+      "authorName": "Tabish Shah Mohsin",
+      "votes": 0,
+      "postDate": "2026-06-20T03:00:20.123000",
+      "content": "<p>Based on my understanding, as you are able to submit that, it serves as an acceptable solution.</p>"
+    },
+    {
+      "id": 3476221,
+      "authorName": "Tiago Soares",
+      "votes": 0,
+      "postDate": "2026-06-20T11:59:15.663000",
+      "content": "<p>I've just updated the post to also include the test data at inference time. On my side I'm not so sure, especially because there are several different ways in which you may perform data leakage. The thing is, we're just guessing without confirmation</p>"
+    }
+  ]
+}

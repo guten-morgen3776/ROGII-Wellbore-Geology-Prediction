@@ -1,0 +1,26 @@
+{
+  "topic": {
+    "id": 703181,
+    "title": "Using test_df from my dataset, does it not work??",
+    "authorName": "Moonimonster",
+    "commentCount": 2,
+    "votes": 2,
+    "postDate": "2026-05-29T01:57:22.762000"
+  },
+  "comments": [
+    {
+      "id": 3464162,
+      "authorName": "Chris Deotte",
+      "votes": 3,
+      "postDate": "2026-05-29T02:31:04.683000",
+      "content": "<p>We cannot use our local test_df. When we submit our code, all the test data gets replaced with the real test data. This is done so that we cannot look at the test data with our human eyes. Only our submitted code gets access to the real test data. Because of this, our submit code must process the real test data during submit (i.e. we cannot do it ahead of time).</p>"
+    },
+    {
+      "id": 3464168,
+      "authorName": "Moonimonster",
+      "votes": 0,
+      "postDate": "2026-05-29T03:04:56.873000",
+      "content": "<p>Yeah that really makes sense!\nThank you!!</p>"
+    }
+  ]
+}

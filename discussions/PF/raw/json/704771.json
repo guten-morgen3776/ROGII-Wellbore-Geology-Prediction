@@ -1,0 +1,19 @@
+{
+  "topic": {
+    "id": 704771,
+    "title": "How are you using the lithology labels?",
+    "authorName": "yiyu0716",
+    "commentCount": 1,
+    "votes": 5,
+    "postDate": "2026-06-06T03:06:11.597000"
+  },
+  "comments": [
+    {
+      "id": 3467406,
+      "authorName": "Tucker Arrants",
+      "votes": 2,
+      "postDate": "2026-06-06T05:53:01.670000",
+      "content": "<p>The obvious thing to try is using them as an auxiliary training task, but so far it has provided zero benefit in my pipeline. </p>"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+Topic #697506: Starter guidance needed for this competition
+  Author: CS2C_URIARTE CLYDI JEAN
+  Posted: 2026-05-06 12:44:22.769000
+  Votes: 3  Comments: 2
+
+Hi, I’m new to this competition and still learning machine learning.
+
+I would like to ask:
+
+
+
+Which features are most important in the dataset?
+
+Is there a baseline model we can follow?
+
+Any recommended starting approach for beginners?
+
+
+Thank you!
+
+Comments:
+├─ Aly Ayman (2026-06-08 20:08:55.867000) [+-2]
+│  Hi, and welcome to the competition! These are great questions to start with. Here's how I'd approach each:
+│  
+│  1. Which features are most important?
+│  
+│  The strongest signal tends to come from the geolog...
+├─ Andrew Lukyanenko (2026-05-06 13:57:23.740000) [+2]
+│  https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/code check public notebooks.

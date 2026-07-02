@@ -1,0 +1,44 @@
+Topic #711878: The ±15 ft datum: why some wells are unsolvable
+  Author: souldrive
+  Posted: 2026-06-22 06:01:33.449000
+  Votes: 12  Comments: 14
+
+A quick look at this competition's error structure suggests a clean split: on roughly half the wells a GR-correlation / structural model is already near-solved (per-well RMSE under ~5 ft), while a heavy tail of wells carries most of the total error. It's worth understanding why that tail is so stubborn — it's geology, not (only) modeling.
+
+The Eagle Ford is a rhythmically bedded carbonate–marl system, and those rhythms are Milankovitch (orbital) cycles: bundles of limestone–marl couplets that repeat on roughly a 15–25 ft scale here. The catch for geosteering is that, over a long lateral, the horizontal GR signature can line up with the type well at TWO stratigraphic positions about one bundle apart. Both matches look about equally good, so the well's datum becomes bimodal — roughly ±15 ft, a near-coin-flip between two equally-plausible TVT solutions. A minority of wells add a second cause: small (sub-seismic) normal faults that step the section by 15–30 ft.
+
+Here is the part I find genuinely interesting (and a little humbling): when a well is truly ~50/50 between two datums, the RMSE-optimal prediction is the MIDPOINT, not either mode. Committing to one mode gives ~0 ft error half the time and ~30 ft the other half, so its expected RMSE is about 21 ft; predicting the midpoint gives a flat ~15 ft. So on the genuinely ambiguous wells, a smooth / averaged prediction is mathematically the best you can do, and chasing the "right" mode tends to make your score worse, not better. That is the wall a lot of robust pipelines seem to hit.
+
+I visualized the cyclicity and the bimodal residual structure in this notebook (CPU-only, runs top-to-bottom): https://www.kaggle.com/code/souldrive/decoding-eagle-ford-why-some-wells-are-hard
+
+None of this means the competition is unwinnable — the real gains live on the median / solvable wells and in clean structural smoothing. But it does explain the heavy tail, and why "just predict the mean of the two options" is often optimal rather than lazy. Curious whether others see the same bimodal split in their CV residuals.
+
+Comments:
+├─ Georgy Mamarin (2026-06-30 08:52:50.627000) [+-1]
+│  You read the rule exactly right, and Patrick's catch was the good kind — better flagged now than later. I'm with you: public discussion only, and I'll drop my offer to link our OOF. Nothing needs t...
+├─ Georgy Mamarin (2026-06-29 06:27:47.400000) [+0]
+│  Your joint-estimation point is the sharp version, and I think it's right. "Detect the tie, then hedge" isn't really a separate datum fix with its own operating regime. When the shape is tight the j...
+  ├─ souldrive (2026-06-29 07:42:18.320000) [+-1]
+  │  One calibration note on reading any cross-method comparison correctly: a joint GBM + structural projection (~8.9 pooled OOF) and a datum-only particle-filter selector (~15.1) are different classes ...
+    ├─ PatrickAIForFun (2026-06-29 09:48:53.563000) [+0]
+    │  Just a quick note from an outside observer of the discussion: Private sharing without forming a team is against kaggles competition rules.
+    ├─ souldrive (2026-06-29 10:30:02.507000) [+-1]
+    │  Good catch, and thank you — you're right, that's the private-sharing rule and I don't want to be anywhere near the wrong side of it. I've taken the shared dataset down. We'll keep this strictly to ...
+├─ souldrive (2026-06-29 10:43:36.940000) [+-1]
+│  Georgy — saying this directly to you and not just on the thread above: I'm going to keep us to the public discussion and skip the private OOF / hold-out swap now that the sharing rule has been flag...
+├─ Georgy Mamarin (2026-06-27 08:41:37.673000) [+0]
+│  Update from the measured side, since we'd left this as "same surface from two ends." I ran the hedge, then checked whether the datum is legally recoverable at all. On the tail, your midpoint genera...
+  ├─ souldrive (2026-06-27 09:00:54.060000) [+-3]
+  │  Beautiful update — and I read your v7 as sharpening the claim, not denting it. The reframing I’d underline is that once you fit the gain/offset on the legal heel, most of what looked like an irredu...
+├─ Georgy Mamarin (2026-06-27 09:23:42.950000) [+0]
+│  Good thing to stress-test, and the gap to the oracle is where I'd push too. So I ran the well-grouped CV you asked for. The heel calibration is per-well: each well's gain and offset are fit only on...
+├─ souldrive (2026-06-27 09:24:30.503000) [+-1]
+│  One update from the broader thread, since it changes the framing: Tucker’s ~5 ft single-model, per-well-only result is the most important number on the table — it sits below the per-well line oracl...
+├─ Georgy Mamarin (2026-06-23 14:54:23.217000) [+0]
+│  This matches what I see from the likelihood side, and your Milankovitch framing is the mechanism I was missing. On the tail wells I measured the GR misfit at the true TVT against the decoy zone, an...
+  ├─ souldrive (2026-06-23 16:37:52.030000) [+-1]
+  │  Thanks — and yes, I think we measured the same object from opposite ends. Your “GR misfit at the true TVT is flat or even worse than a match one bundle away” is the cleanest direct confirmation I’v...
+    ├─ Georgy Mamarin (2026-06-23 17:27:03.233000) [+0]
+    │  The thing I want to carry into the update is that your mechanism predicts the spacing, not just the scatter — and that makes the ambiguity detectable. If the twin sits about one bundle away, you ca...
+    ├─ souldrive (2026-06-28 10:58:18.960000) [+-1]
+    │  Thanks Georgy, and thank you again for the mention. Your “Stop Reforking — Where the Wall Is” framing keeps matching what we kept finding as we went deeper, and two independent paths landing on the...

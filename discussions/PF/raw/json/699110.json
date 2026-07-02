@@ -1,0 +1,19 @@
+{
+  "topic": {
+    "id": 699110,
+    "title": "Issue after submission file !! Need Help !",
+    "authorName": "Yash Kumar Saini",
+    "commentCount": 1,
+    "votes": 2,
+    "postDate": "2026-05-12T19:02:20.820000"
+  },
+  "comments": [
+    {
+      "id": 3468346,
+      "authorName": "Aly Ayman",
+      "votes": -1,
+      "postDate": "2026-06-08T20:25:14.890000",
+      "content": "<p>Hi! Good news first: based on what you've pasted, your code actually ran fine. The lines you're seeing are not the cause of the failure:</p>\n<ul>\n<li><code>submission.csv created successfully!</code> confirms your file was written correctly, with the right id/tvt format.</li>\n<li>The<code>SyntaxWarning: invalid escape sequence</code> messages from <code>mistune.py</code> and <code>nbconvert</code>are just harmless warnings from Kaggle's internal notebook-rendering tools (they're unrelated to your code). They never cause a submission to fail.</li>\n</ul>\n<p>So whatever made it \"fail\" is happening after these lines.</p>\n<p>What I'd do: scroll to the end of the full commit log and check My Submissions for the exact status. The actual error message will be further down.</p>\n<p>If you paste the last few lines of the log (or the status under My Submissions), I can pinpoint it for you. Good luck!</p>"
+    }
+  ]
+}

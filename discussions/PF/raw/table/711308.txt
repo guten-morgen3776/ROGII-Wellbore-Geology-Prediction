@@ -1,0 +1,36 @@
+Topic #711308: Cluster wells by dz offset
+  Author: Connor Tynan
+  Posted: 2026-06-21 09:58:35.245000
+  Votes: 3  Comments: 2
+
+See: https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/discussion/699853#3462934
+
+There is an observed relationship between dz / dMD and dTVT / dMD.
+
+For wells with little or no dip behaviour, these quantities are almost perfectly anti-correlated, i.e. corr(dz, dTVT) ≈ -1.
+
+However, this relationship begins to diverge as dip behaviour becomes more significant. A practical mitigation is to fit a least-squares mapping, such that dTVT ≈ a * dz + b, where a and b are estimated by least squares.
+
+
+
+If we perform this routine for all wells we can examine the distributions of a and b:
+
+
+
+So, we have a multi-modal distribution for B. Interestingly, if we visualise all train wells on the X-Y plane and colour by which peak they're closest to, we observe a pattern:
+
+
+
+It is also possible to cluster these wells using X-Y-Z and corresponding B-peak:
+
+
+
+I tried clustering test wells by X-Y-Z as well as last-300 TVT, etc., and fitting dz to dTVT using a and b parameters from local wells / cluster. Baseline result was LB ~ 12.8.
+
+Comments:
+├─ Georgy Mamarin (2026-06-30 11:29:18.450000) [+-2]
+│  This is a clean way to surface the structure — fitting dTVT ≈ a*dz + b per well and then looking at where b lives is a nice move, and the X-Y pattern in the b-peaks looks like real signal to me, no...
+├─ Connor Tynan (2026-06-21 10:03:10.910000) [+0]
+│  If we simulate h_GR using TVT and typewell (https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/discussion/699853#3465106) we can visualise how simulated h_GR varies by cluster:
+│  
+│  ...

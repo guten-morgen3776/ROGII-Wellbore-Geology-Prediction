@@ -1,0 +1,89 @@
+{
+  "topic": {
+    "id": 699207,
+    "title": "Can a single model achieve LB/CV below 10.0?",
+    "authorName": "NobelK",
+    "commentCount": 11,
+    "votes": 13,
+    "postDate": "2026-05-13T05:11:56.953000"
+  },
+  "comments": [
+    {
+      "id": 3482616,
+      "authorName": "SpeedSci",
+      "votes": 1,
+      "postDate": "2026-06-27T14:32:30.770000",
+      "content": "<p>LGB+5Fold\uff0cget 7.034</p>"
+    },
+    {
+      "id": 3462642,
+      "authorName": "Vishal Kishore",
+      "votes": 4,
+      "postDate": "2026-05-24T10:45:49.383000",
+      "content": "<p>Yeah it is possible, I scored 8.8 with a single dl model approach only. Only matters how you formulate it in your model </p>"
+    },
+    {
+      "id": 3462678,
+      "authorName": "NobelK",
+      "votes": 0,
+      "postDate": "2026-05-24T14:26:39.577000",
+      "content": "<p>That's a fantastic score!</p>\n<p>I have a basic question: what does it mean to \"formulate it in your model\"?</p>"
+    },
+    {
+      "id": 3461347,
+      "authorName": "Andrew Lukyanenko",
+      "votes": 2,
+      "postDate": "2026-05-20T09:54:33.780000",
+      "content": "<p>This is definitely possible. I got 9.463 with a single model.</p>"
+    },
+    {
+      "id": 3461348,
+      "authorName": "NobelK",
+      "votes": 0,
+      "postDate": "2026-05-20T10:02:44.883000",
+      "content": "<p>9.463 with a single model!? That's amazing!\nI'm very interested in your approach.\nI've run out of ideas right now\u2026</p>"
+    },
+    {
+      "id": 3459030,
+      "authorName": "Tom",
+      "votes": 1,
+      "postDate": "2026-05-17T08:12:29.687000",
+      "content": "<p>Current GBDTs are definitely not a good solution for this challenge. Based on my current EDA, there is still significant room for improvement. Ultimately, it depends on how the problem is reformulated. I'll post some new directions after I understand the data deeper.</p>"
+    },
+    {
+      "id": 3459042,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-05-17T08:46:35.987000",
+      "content": "<p>my experment results: upper bound 3.5 (due to ambigous annotation). i think a good model is about 4.5. \nGBDTs is ok if the input is good. </p>\n<p>but problem is not feature engineering, it is problem formulation. It is easier to work with CNN and transformer ( top k path query)</p>"
+    },
+    {
+      "id": 3459045,
+      "authorName": "NobelK",
+      "votes": 1,
+      "postDate": "2026-05-17T08:51:32.527000",
+      "content": "<p>I'd like to use CNNs and transformers, but I lack the knowledge to build a model properly.</p>\n<p>I would be grateful if you could share any helpful resources or resources you know of.</p>"
+    },
+    {
+      "id": 3457221,
+      "authorName": "Tucker Arrants",
+      "votes": 2,
+      "postDate": "2026-05-13T11:37:33.610000",
+      "content": "<p>Of course, the competition has only been live for a week. I have a simple LGB that scores 9.7 on the leaderboard - nothing fancy, just some feature engineering. I\u2019m sure the final scores will be much lower, maybe around 5 feet, but it is hard to tell. Look at the leaderboard\u2026there are some heavy hitters competing here and it has only just begun - it's going to be a good one.</p>"
+    },
+    {
+      "id": 3457236,
+      "authorName": "NobelK",
+      "votes": 1,
+      "postDate": "2026-05-13T12:12:38.163000",
+      "content": "<p>9.7\u2026 That's fantastic.</p>\n<p>I still seem to lack the fundamentals, so I'll do my best to catch up.</p>\n<p>Thank you for the helpful information; let's both do our best.</p>"
+    },
+    {
+      "id": 3457145,
+      "authorName": "Yang Wei Hao",
+      "votes": -1,
+      "postDate": "2026-05-13T07:45:38.477000",
+      "content": "<p>i think it must do that</p>"
+    }
+  ]
+}

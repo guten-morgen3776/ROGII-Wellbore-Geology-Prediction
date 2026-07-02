@@ -1,0 +1,26 @@
+{
+  "topic": {
+    "id": 704916,
+    "title": "submission file shape",
+    "authorName": "Iambruce",
+    "commentCount": 2,
+    "votes": 1,
+    "postDate": "2026-06-07T12:31:06.693000"
+  },
+  "comments": [
+    {
+      "id": 3467900,
+      "authorName": "Ayush Khaire",
+      "votes": 0,
+      "postDate": "2026-06-07T21:42:35.647000",
+      "content": "<p><a href=\"https://www.kaggle.com/mahboobbiswas\" target=\"_blank\">@mahboobbiswas</a> </p>\n<p>Currently , on public , the size was ( 14151 rows , 2 columns ) but on private it will vary , so just make sure you deliver the correct and robust structure .</p>"
+    },
+    {
+      "id": 3467872,
+      "authorName": "OpPrime",
+      "votes": 0,
+      "postDate": "2026-06-07T19:00:12.893000",
+      "content": "<p>sure: <a href=\"https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/data\" target=\"_blank\">https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/data</a> \nIt is a code submission but your code will provide a csv as described and exemplified in the above link.</p>"
+    }
+  ]
+}

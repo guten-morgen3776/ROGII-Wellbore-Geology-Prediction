@@ -1,0 +1,26 @@
+{
+  "topic": {
+    "id": 697857,
+    "title": "Is 'Geology' feature included in actual test set?",
+    "authorName": "NNMax",
+    "commentCount": 2,
+    "votes": 1,
+    "postDate": "2026-05-07T16:46:47.488000"
+  },
+  "comments": [
+    {
+      "id": 3455130,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-05-08T16:45:14.523000",
+      "content": "<p>not given. It could be that the ground truth is \"derived from them.\" </p>"
+    },
+    {
+      "id": 3454908,
+      "authorName": "Maksimilian Pavlov",
+      "votes": 1,
+      "postDate": "2026-05-08T06:57:39.873000",
+      "content": "<p>This feature is included in train dataset only</p>"
+    }
+  ]
+}

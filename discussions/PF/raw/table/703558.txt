@@ -1,0 +1,13 @@
+Topic #703558: Geology in typewell files in test
+  Author: Alchemist
+  Posted: 2026-06-01 06:28:04.759000
+  Votes: 1  Comments: 1
+
+Hi,
+
+I see in the test files that there is no column Geology in {WELLNAME}__typewell.csv files. It's not mentioned in the Data description that this column is in Train dataset  only.
+
+Could you please confirm that this column is in Train dataset only ?
+
+Comments:
+├─  (2026-06-01 09:22:50.077000) [+0]

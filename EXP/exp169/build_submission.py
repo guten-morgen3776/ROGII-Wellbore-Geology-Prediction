@@ -1,10 +1,10 @@
 """
-exp169 提出 NB 生成 — Blend B (rescue): PF-blend(exp168 2-blend, base+combined gate)を
-崩壊井でのみ offset-UK(exp029 K=4)へ救済。
+exp169 提出 NB 生成 — Blend A/B/C。UK = **exp117 augment_k4_a1**(ユーザ指定)。
 
 エンジン = exp166/build_submissions.py の共有セル(CELL_ENV/CELL_ENGINE/CELL_DEPLOY)を再利用
-(= honest CV を測った当の numba_grid PF と bit 一致)。UK は exp041 predict_gated.py の
-offset-UK(exp029 K=4, deploy 実績 LB8.907)を verbatim インライン。
+(= honest CV を測った当の numba_grid PF と bit 一致)。UK は exp117 make_submission_nb.py の
+deployable augment-UK(距離K=4 + 同 typewell-group 最近傍1本追加, honest CV 10.6217, test は
+typewell を train group プロファイルへ照合→未照合は exp029 fallback)を verbatim インライン。
 
 各隠し井:
   dis = RMS_eval(p_base - p_combined)                     # leak-free 崩壊信号
@@ -16,8 +16,10 @@ honest 773 CV: 10.4696(PF-blend) → 10.133(Δ-0.34, 易harm-0.04, P(improve)=1.
 deploy = 可視井=物理 / 隠し井=PF+UK 救済(exp011/exp160/exp166 と同一 deploy)。自己完結。
 """
 import os, json
+import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 EXP166 = os.path.abspath(os.path.join(HERE, '..', 'exp166'))
 
 _src = open(os.path.join(EXP166, 'build_submissions.py')).read()
@@ -31,24 +33,37 @@ make_nb = _ns['make_nb']
 P = json.load(open(os.path.join(HERE, 'deploy_params.json')))['blendB']
 assert P['gate_signal'] == 'dis_base_combined' and P['rescue'] == 'uk'
 
-# ---------------------------------------------------------------- offset-UK cell (exp041 verbatim)
-UK_CELL = r'''# ===== offset-UK (exp029 K=4) — exp041 predict_gated.py より verbatim(deploy 実績 LB8.907)=====
-from scipy.linalg import lu_factor, lu_solve
-FORMS = ["ANCC", "ASTNU", "ASTNL", "EGFDU", "EGFDL", "BUDA"]
-UK_K = 4; BLEND_L = 40000.0; STEP = 25; DRIFT_CAP = 100.0; MIN_NB_PTS = 10; N_CAP = 200; RIDGE = 1e-6
-VGM = {
-    "ANCC":  {"model": "exp", "c0": 62.889232, "c": 175.098117, "a": 2858.954402},
-    "ASTNU": {"model": "exp", "c0": 65.978939, "c": 183.665447, "a": 2858.849222},
-    "ASTNL": {"model": "exp", "c0": 63.259328, "c": 177.099509, "a": 2858.849222},
-    "EGFDU": {"model": "exp", "c0": 62.444611, "c": 179.956077, "a": 3036.522381},
-    "EGFDL": {"model": "exp", "c0": 61.662561, "c": 172.090096, "a": 2858.851041},
-    "BUDA":  {"model": "exp", "c0": 62.650281, "c": 174.280426, "a": 2858.849222},
-}
+# -------------------------------------------------- offset-UK cell = exp117 augment_k4_a1(ユーザ指定)
+# exp117 make_submission_nb.py の deployable augment-UK を verbatim。VGM/TRAIN_GROUPS は build 時に
+# exp029 partA_variogram.json / EDA/typewell_groups.csv から読み込んで埋め込む(self-contained)。
+_VGJSON = json.load(open(os.path.join(ROOT, 'EXP', 'exp029', 'partA_variogram.json')))
+UK_VGM = {c: _VGJSON['forms'][c]['resid_fit'] for c in ["ANCC", "ASTNU", "ASTNL", "EGFDU", "EGFDL", "BUDA"]}
+_gdf = pd.read_csv(os.path.join(ROOT, 'EDA', 'typewell_groups.csv'))
+_gdf = _gdf[_gdf.split == 'train'].drop_duplicates('case').set_index('case')['typewell_group'].astype(int)
+UK_TRAIN_GROUPS = _gdf.to_dict()
+
+
+def _dict_literal(d, per_line=10):
+    items = [f'"{k}":{v}' for k, v in d.items()]
+    lines = [", ".join(items[i:i + per_line]) for i in range(0, len(items), per_line)]
+    return "{\n  " + ",\n  ".join(lines) + ",\n}"
+
+
+UK_CELL = (
+    "# ===== offset-UK = exp117 augment_k4_a1(距離K=4 + 同typewell-group最近傍1本追加, honest CV 10.6217)=====\n"
+    "# test の typewell を train group プロファイルへ best-lag 照合(RMSE<2.0)→group確定=augment / 未照合=exp029 fallback。\n"
+    "from scipy.linalg import lu_factor, lu_solve\n"
+    'FORMS = ["ANCC", "ASTNU", "ASTNL", "EGFDU", "EGFDL", "BUDA"]\n'
+    "UK_K = 4; N_AUG = 1; BLEND_L = 40000.0; STEP = 25; DRIFT_CAP = 100.0; MIN_NB_PTS = 10; N_CAP = 200; RIDGE = 1e-6\n"
+    "RES = 0.5; MATCH_THRESH = 2.0; MATCH_MIN_OVERLAP = 400\n"
+    "VGM = " + json.dumps(UK_VGM, indent=1) + "\n"
+    "TRAIN_GROUPS = " + _dict_literal(UK_TRAIN_GROUPS) + "\n"
+    + r'''
 def _vgm_exp(h, c0, c, a):
-    h = np.asarray(h, float); g = c0 + c * (1.0 - np.exp(-h / max(a, 1e-9))); return np.where(h <= 0, 0.0, g)
+    h = np.asarray(h, float); return np.where(h <= 0, 0.0, c0 + c * (1.0 - np.exp(-h / max(a, 1e-9))))
 def _vgm_sph(h, c0, c, a):
     h = np.asarray(h, float); a = max(a, 1e-9); hr = np.clip(h / a, 0.0, 1.0)
-    g = c0 + c * (1.5 * hr - 0.5 * hr ** 3); g = np.where(h >= a, c0 + c, g); return np.where(h <= 0, 0.0, g)
+    gg = c0 + c * (1.5 * hr - 0.5 * hr ** 3); gg = np.where(h >= a, c0 + c, gg); return np.where(h <= 0, 0.0, gg)
 _MODELS = {"exp": _vgm_exp, "sph": _vgm_sph}
 def _rmse(a, b):
     a = np.asarray(a, float); b = np.asarray(b, float); return float(np.sqrt(np.mean((a - b) ** 2)))
@@ -65,15 +80,18 @@ def krige_uk(Xs, Ys, vs, Xt, Yt, vgm, ridge=RIDGE):
         lu, piv = lu_factor(A, check_finite=False); sol = lu_solve((lu, piv), rhs, check_finite=False)
     except Exception:
         sol, *_ = np.linalg.lstsq(A, rhs, rcond=None)
-    lam = sol[:n, :]; return (lam * vs[:, None]).sum(0)
+    return (sol[:n, :] * vs[:, None]).sum(0)
+def _cap_idx(idx_arr):
+    n = len(idx_arr)
+    return idx_arr if n <= N_CAP else idx_arr[::int(np.ceil(n / N_CAP))]
 def build_reference(files):
     recs, cX, cY, cW = [], [], [], []; cF = {c: [] for c in FORMS}
-    for f in files:
-        w = os.path.basename(f).split("__")[0]
+    for fpath in files:
+        w = os.path.basename(fpath).split("__")[0]
         try:
-            df = pd.read_csv(f, usecols=["X", "Y"] + FORMS)
+            df = pd.read_csv(fpath, usecols=["X", "Y"] + FORMS)
         except Exception:
-            continue                                       # 隠しテスト horizontal に FORMS 無 → skip(train のみ寄与)
+            continue                                       # FORMS 無(隠しテスト horizontal)→ skip=train のみ寄与
         rec = {"w": w, "mx": df.X.median(), "my": df.Y.median()}
         for c in FORMS: rec[c] = df[c].median()
         recs.append(rec); ds = df.iloc[::STEP]; n = len(ds)
@@ -81,36 +99,76 @@ def build_reference(files):
         for c in FORMS: cF[c].append(ds[c].values)
     if not recs: return None, None
     ref = pd.DataFrame(recs).set_index("w")
+    ref["grp"] = ref.index.map(lambda w: TRAIN_GROUPS.get(w, -1))
     cloud = {"X": np.concatenate(cX), "Y": np.concatenate(cY), "W": np.concatenate(cW)}
     for c in FORMS: cloud[c] = np.concatenate(cF[c])
     return ref, cloud
-def _cap_idx(idx_arr):
-    n = len(idx_arr)
-    return idx_arr if n <= N_CAP else idx_arr[::int(np.ceil(n / N_CAP))]
-def predict_uk(df, w, ref, cloud, k=UK_K, blend_l=BLEND_L):
+def _profile(tvt, gr):
+    b = np.round(tvt / RES) * RES; s = pd.Series(gr).groupby(b).mean()
+    return s.index.values.astype(float), s.values.astype(float)
+def build_group_profiles(train_files):
+    by_grp = {}
+    for fpath in train_files:
+        w = os.path.basename(fpath).split("__")[0]; grp = TRAIN_GROUPS.get(w, -1)
+        if grp < 0: continue
+        twp = fpath.replace("horizontal_well", "typewell")
+        if not os.path.exists(twp): continue
+        tw = pd.read_csv(twp, usecols=["TVT", "GR"]).dropna(); by_grp.setdefault(grp, []).append(tw)
+    return {grp: _profile(pd.concat(r).TVT.values, pd.concat(r).GR.values) for grp, r in by_grp.items()}
+def assign_test_group_tw(tw, gprof, lag_max=400.0):
+    """test typewell(DataFrame)→ best matching train group。RMSE<MATCH_THRESH かつ overlap十分なら group, 否なら -1。"""
+    tw = tw[["TVT", "GR"]].dropna()
+    if len(tw) < MATCH_MIN_OVERLAP: return -1
+    tvt, gr = _profile(tw.TVT.values, tw.GR.values); best = (1e18, -1)
+    for grp, (gt, gg) in gprof.items():
+        loc = 1e18
+        for lag in np.arange(-lag_max, lag_max + RES, RES):
+            y = np.interp(tvt + lag, gt, gg, left=np.nan, right=np.nan); m = ~np.isnan(y)
+            if m.sum() < MATCH_MIN_OVERLAP: continue
+            r = np.sqrt(np.mean((gr[m] - y[m]) ** 2)); loc = min(loc, r)
+        if loc < best[0]: best = (loc, grp)
+    return best[1] if best[0] < MATCH_THRESH else -1
+def _select_neighbors_augment(oth_names, d, same, k=UK_K, n_aug=N_AUG):
+    order = np.argsort(d); chosen = list(order[:k]); si = np.where(same)[0]; si = si[np.argsort(d[si])]
+    for ix in si[:n_aug]:
+        if int(ix) not in chosen: chosen.append(int(ix))
+    return set(oth_names[chosen])
+def predict_uk_aug(df, w, ref, cloud, tg, blend_l=BLEND_L):
+    """exp117 augment 予測。tg<0(未照合)→ 同group無し=exp029 と完全一致。返り full-length pred。"""
     kn = df.TVT_input.notna().values; ev = ~kn
     if ev.sum() == 0 or kn.sum() == 0: return None
     Xe = df.X.values; Ye = df.Y.values; Ze = df.Z.values; TVTin = df.TVT_input.values
     aidx = np.where(kn)[0][-1]; anchor = TVTin[aidx]; ax, ay = Xe[aidx], Ye[aidx]
     tx, ty = df.X.median(), df.Y.median()
-    oth = ref.drop(index=w, errors="ignore")               # 自坑井を除外(leak-free)
-    d = np.hypot(oth.mx.values - tx, oth.my.values - ty); nbw = set(oth.index.values[np.argsort(d)[:k]])
+    oth = ref.drop(index=w, errors="ignore")
+    d = np.hypot(oth.mx.values - tx, oth.my.values - ty)
+    same = (oth.grp.values == tg) if tg >= 0 else np.zeros(len(oth), bool)
+    nbw = _select_neighbors_augment(oth.index.values, d, same)
     mask = np.fromiter((ww in nbw for ww in cloud["W"]), bool, len(cloud["W"])); sel = _cap_idx(np.where(mask)[0])
     nX = cloud["X"][sel]; nY = cloud["Y"][sel]
-    if len(nX) < MIN_NB_PTS: return np.full(len(df), anchor)
+    if len(nX) < MIN_NB_PTS: return np.full(len(df), anchor), kn
     preds, knerr = [], []
     for c in FORMS:
-        fv = cloud[c][sel]; m = np.isfinite(fv)
-        if m.sum() < MIN_NB_PTS: continue
-        form_all = krige_uk(nX[m], nY[m], fv[m], Xe, Ye, VGM[c]); base = -Ze + form_all
+        fv = cloud[c][sel]; mm = np.isfinite(fv)
+        if mm.sum() < MIN_NB_PTS: continue
+        form_all = krige_uk(nX[mm], nY[mm], fv[mm], Xe, Ye, VGM[c]); base = -Ze + form_all
         p = anchor + base - base[aidx]; preds.append(p); knerr.append(_rmse(p[kn], TVTin[kn]))
-    if not preds: return np.full(len(df), anchor)
+    if not preds: return np.full(len(df), anchor), kn
     preds = np.array(preds); knerr = np.array(knerr); wts = 1.0 / (knerr + 1.0); wts /= wts.sum()
     pred = (preds * wts[:, None]).sum(0); drift = np.clip(pred - anchor, -DRIFT_CAP, DRIFT_CAP); pred = anchor + drift
     best_kn = knerr.min(); damp = float(np.clip(1.0 - (best_kn - 3.0) / 20.0, 0.2, 1.0))
     dist = np.hypot(Xe - ax, Ye - ay); wgt = damp * np.exp(-dist / blend_l)
-    return wgt * pred + (1.0 - wgt) * anchor
-'''
+    return wgt * pred + (1.0 - wgt) * anchor, kn
+def uk_eval(hw, tw, wid, ev_index, REF, CLOUD, GPROF):
+    """hw の eval 点に整合した UK 予測 (len(ev_index),) を返す(未整合/失敗は None)。"""
+    if REF is None: return None
+    tg = assign_test_group_tw(tw, GPROF)
+    dfp = hw.dropna(subset=["Z", "X", "Y"])
+    res = predict_uk_aug(dfp, wid, REF, CLOUD, tg)
+    if res is None: return None
+    pred, kn = res; pe = np.asarray(pred, float)[~kn]
+    return pe if len(pe) == len(ev_index) else None
+''')
 
 # ---------------------------------------------------------------- gate cell (Blend B)
 GATE_B = (
@@ -122,12 +180,13 @@ GATE_B = (
     f"GATE_TAU = {P['tau']:.4f}\n\n"
     + UK_CELL +
     r'''
-REF = None; CLOUD = None
+REF = None; CLOUD = None; GPROF = None
 def setup_globals():
-    global REF, CLOUD
+    global REF, CLOUD, GPROF
     files = sorted(glob.glob(os.path.join(TRAIN_DIR, '*__horizontal_well.csv')))
     REF, CLOUD = build_reference(files)                    # UK 参照雲 = train 全井(FORMS 有)
-    print(f'  [UK] reference wells={0 if REF is None else len(REF)}')
+    GPROF = build_group_profiles(files)                    # exp117 test-group 照合用
+    print(f'  [UK] reference wells={0 if REF is None else len(REF)}  group profiles={0 if GPROF is None else len(GPROF)}')
 
 def pf_predict(hw, tw, wid=None):
     """隠し井: PF-blend(base+combined gate)を崩壊信号 z が立つ井でのみ UK へ救済。"""
@@ -146,9 +205,9 @@ def pf_predict(hw, tw, wid=None):
     blend = pf_blend
     if g_r > 0.0 and REF is not None:                       # 崩壊井のみ UK を計算・救済
         try:
-            p_uk = predict_uk(hw, wid, REF, CLOUD)
+            p_uk = uk_eval(hw, tw, wid, S['ev_index'], REF, CLOUD, GPROF)   # exp117 augment UK
             if p_uk is not None:
-                blend = (1.0 - g_r) * pf_blend + g_r * np.asarray(p_uk, float)[S['ev_index']]
+                blend = (1.0 - g_r) * pf_blend + g_r * p_uk
         except Exception as e:
             print('  UK rescue failed', wid, repr(e))
     out[S['ev_index']] = blend
@@ -163,14 +222,14 @@ assert 'pf_predict(hw_te, tw_ref, wid)' in DEPLOY_B
 MD = (
     "# ROGII Wellbore — 提出: **Blend B (rescue)** = PF-blend(exp168 2-blend)⊕ 崩壊井 UK 救済\n\n"
     "**exp168 の 2-blend(base⊕combined gate)を anchor** にし、arm 不一致 `dis=RMS(p_base−p_comb)` が立つ\n"
-    "**崩壊井でのみ** offset-UK(exp029 K=4)へ救済ブレンド。易井(~93%)は PF-blend のまま=**悪化させない**。\n"
+    "**崩壊井でのみ** exp117 offset-UK(augment_k4_a1)へ救済ブレンド。易井(~93%)は PF-blend のまま=**悪化させない**。\n"
     "UK は PF と**異なる手法**(空間クリギング)なので、PF が発散する井で独立に効き、救済が thin-tail でなく頑健。\n\n"
     f"exp169 honest 773 CV: **{P['cv_deploy']:.4f}**(PF-blend {P['anchor_pfblend_cv']:.4f} から **{P['cv_deploy']-P['anchor_pfblend_cv']:+.4f}**)、"
     f"**易井 harm −0.04(=改善)**、発散層(18-30) **−1.84ft**、**bootstrap P(改善)={P['p_improve']:.2f}**(全ドロー改善=頑健)。\n\n"
     "## アタッチが必要な外部データセット\n"
     "| データ | Kaggle パス | 要否 |\n|---|---|---|\n"
     "| コンペデータ本体 | `/kaggle/input/rogii-wellbore-geology-prediction/`(sample_submission.csv, train/, test/) | **必須**(自動マウント) |\n"
-    "| 外部モデル/コード | — | **不要**(自己完結: PF は numba インライン、UK は exp041 verbatim インライン) |\n\n"
+    "| 外部モデル/コード | — | **不要**(自己完結: PF は numba インライン、UK は exp117 make_submission_nb の augment-UK verbatim(未照合=exp029 fallback)) |\n\n"
     "- **Accelerator**: **CPU**(numba `@njit`+`prange`) ・ **Internet**: Off 可 ・ **出力**: `submission.csv`\n"
     "- **deploy**: 可視井=物理モデル(exp011 tvt_from_contacts) / 隠し井=PF-blend + 崩壊時 UK 救済。\n"
     "- **UK 参照**: `setup_globals()` が **train 全井**(FORMS 有)から reference 雲を構築。隠しテスト井は自坑井を除外し k=4 近傍 train 井で kriging。\n"
@@ -193,12 +252,13 @@ GATE_A = (
     f"W_PERS, W_COMB, W_UK = {WA['pers']:.6f}, {WA['combined']:.6f}, {WA['uk']:.6f}\n\n"
     + UK_CELL +
     r'''
-REF = None; CLOUD = None
+REF = None; CLOUD = None; GPROF = None
 def setup_globals():
-    global REF, CLOUD
+    global REF, CLOUD, GPROF
     files = sorted(glob.glob(os.path.join(TRAIN_DIR, '*__horizontal_well.csv')))
     REF, CLOUD = build_reference(files)
-    print(f'  [UK] reference wells={0 if REF is None else len(REF)}')
+    GPROF = build_group_profiles(files)                    # exp117 test-group 照合用
+    print(f'  [UK] reference wells={0 if REF is None else len(REF)}  group profiles={0 if GPROF is None else len(GPROF)}')
 
 def pf_predict(hw, tw, wid=None):
     """隠し井: last(=persistence)・combined PF・UK の固定 affine ブレンド(min-CV)。"""
@@ -213,9 +273,9 @@ def pf_predict(hw, tw, wid=None):
     p_uk = np.full(len(ev), last)                          # UK 欠損時フォールバック(=last)
     if REF is not None:
         try:
-            u = predict_uk(hw, wid, REF, CLOUD)
+            u = uk_eval(hw, tw, wid, ev, REF, CLOUD, GPROF)   # exp117 augment UK
             if u is not None:
-                p_uk = np.asarray(u, float)[ev]
+                p_uk = u
         except Exception as e:
             print('  UK failed', wid, repr(e))
     out[ev] = W_PERS * last + W_COMB * p_comb + W_UK * p_uk
@@ -226,9 +286,9 @@ DEPLOY_A = DEPLOY_B  # 同じ wid 渡し版
 MDA = (
     "# ROGII Wellbore — 提出: **Blend A (min-CV)** = pers ⊕ combined ⊕ UK 固定 affine(exp041 後継)\n\n"
     "**exp041 の線形結合(pred=last+a·d_sel+b·d_uk)をパーツ最良化**: selector を **combined-PF**(exp132 ramp)へ、\n"
-    "UK は exp029 K=4。全隠し井に固定 affine 重みを適用: `pred = W_pers·last + W_comb·combined + W_uk·UK`(Σw=1)。\n\n"
-    f"exp169 honest 773 CV(tw-OOF)= **8.344**(exp041 旧 8.396 から −0.05、ALL6 版 8.312 は selector で更に −0.03)。\n"
-    "**注意**: UK 依存(重み 0.67)で **易井を +0.81 悪化**させる = CV<LB の転移リスク。CV 最小化を狙う攻めの提出。\n"
+    "UK は exp117 augment_k4_a1(10.6217, 未照合は exp029 fallback)。全隠し井に固定 affine 重みを適用: `pred = W_pers·last + W_comb·combined + W_uk·UK`(Σw=1)。\n\n"
+    f"exp169 honest 773 CV(tw-OOF)= **8.329**(exp041 旧 8.396 から −0.07、ALL6 版 8.297 は selector で更に −0.03)。UK=exp117 augment(10.6217)。\n"
+    "**注意**: UK 依存(重み 0.67)で **易井を +0.82 悪化**させる = CV<LB の転移リスク。CV 最小化を狙う攻めの提出。\n"
     "**崩壊を悪化させず easy を守る安全版は Blend B(rescue)を参照。**\n\n"
     "## アタッチが必要な外部データセット\n"
     "| データ | Kaggle パス | 要否 |\n|---|---|---|\n"
@@ -242,7 +302,7 @@ MDA = (
 
 # ================================================================ Blend C (selector + UK rescue) NB
 # anchor = selector-PF(exp166, base multi-scale + beam + persistence-hold, 単独最強 10.168)。
-# 崩壊井のみ UK 救済(同じ dis_base_combined gate)。honest tw-OOF 9.7725(selector から −0.40, Blend B から −0.36)。
+# 崩壊井のみ UK 救済(同じ dis_base_combined gate)。honest tw-OOF 9.7727(selector から −0.40, Blend B から −0.36)。
 # ★selector は hold で易井を base より僅か使う(易 5.25 vs base 4.79)→ 「PF の易井厳守」は Blend B、「CV 重視」は本版。
 VAR_SELECTOR = _ns['VAR_SELECTOR']
 _sel_header = VAR_SELECTOR.split('\ndef setup_globals')[0]                      # imports+consts+BEAM_CONFIGS
@@ -256,12 +316,13 @@ GATE_C = (
     f"RESCUE_ALPHA, GATE_TAU = {P['alpha']:.4f}, {P['tau']:.4f}\n\n"
     + SEL_MACHINERY + '\n' + UK_CELL +
     r'''
-REF = None; CLOUD = None
+REF = None; CLOUD = None; GPROF = None
 def setup_globals():
-    global REF, CLOUD
+    global REF, CLOUD, GPROF
     files = sorted(glob.glob(os.path.join(TRAIN_DIR, '*__horizontal_well.csv')))
     REF, CLOUD = build_reference(files)
-    print(f'  [UK] reference wells={0 if REF is None else len(REF)}')
+    GPROF = build_group_profiles(files)                    # exp117 test-group 照合用
+    print(f'  [UK] reference wells={0 if REF is None else len(REF)}  group profiles={0 if GPROF is None else len(GPROF)}')
 
 def pf_predict(hw, tw, wid=None):
     """隠し井: selector-PF anchor を崩壊信号が立つ井でのみ UK へ救済。"""
@@ -288,9 +349,9 @@ def pf_predict(hw, tw, wid=None):
     blend = selector
     if g_r > 0.0 and REF is not None:
         try:
-            p_uk = predict_uk(hw, wid, REF, CLOUD)
+            p_uk = uk_eval(hw, tw, wid, S['ev_index'], REF, CLOUD, GPROF)   # exp117 augment UK
             if p_uk is not None:
-                blend = (1.0 - g_r) * selector + g_r * np.asarray(p_uk, float)[S['ev_index']]
+                blend = (1.0 - g_r) * selector + g_r * p_uk
         except Exception as e:
             print('  UK rescue failed', wid, repr(e))
     out[S['ev_index']] = blend
@@ -300,15 +361,15 @@ def pf_predict(hw, tw, wid=None):
 MDC = (
     "# ROGII Wellbore — 提出: **Blend C (selector ⊕ UK rescue)** = 最強PF anchor + 崩壊井 UK 救済\n\n"
     "**anchor = selector-PF**(exp166: base multi-scale + beam + persistence-hold, 単独最強 honest 10.168)。\n"
-    "arm 不一致 `dis=RMS(p_base−p_comb)` が立つ **崩壊井でのみ** offset-UK(exp029 K=4)へ救済。\n\n"
-    "exp169 honest 773 CV(tw-OOF)= **9.7725**(selector 10.168 → **−0.40**、Blend B(PF-blend anchor)10.128 → **−0.36**)、\n"
+    "arm 不一致 `dis=RMS(p_base−p_comb)` が立つ **崩壊井でのみ** exp117 offset-UK(augment_k4_a1)へ救済。\n\n"
+    "exp169 honest 773 CV(tw-OOF)= **9.7727**(selector 10.168 → **−0.40**、Blend B(PF-blend anchor)10.128 → **−0.36**)、\n"
     "全fold 9.75〜9.78・**bootstrap P(改善)=1.00 / p95 −0.20**、全難易度層で改善(12-18 −0.47 / 18-30 −1.63 / >30 −1.87)。\n"
     "**★注意**: anchor の selector は hold で **易井を base より僅か使う**(易井 5.25 vs base/PF-blend 4.79)。\n"
     "「PF の易井を一切触らない」厳守は **Blend B**、CV を最優先するなら本 **Blend C**。UK の恩恵は両者で同じ(崩壊井 UK=11.4 vs PF=16)。\n\n"
     "## アタッチが必要な外部データセット\n"
     "| データ | Kaggle パス | 要否 |\n|---|---|---|\n"
     "| コンペデータ本体 | `/kaggle/input/rogii-wellbore-geology-prediction/`(sample_submission.csv, train/, test/) | **必須**(自動マウント) |\n"
-    "| 外部モデル/コード | — | **不要**(自己完結: PF/beam/selector は numba+numpy インライン、UK は exp041 verbatim) |\n\n"
+    "| 外部モデル/コード | — | **不要**(自己完結: PF/beam/selector は numba+numpy インライン、UK は exp117 augment-UK verbatim(未照合=exp029 fallback)) |\n\n"
     "- **Accelerator**: **CPU** ・ **Internet**: Off 可 ・ **出力**: `submission.csv`\n"
     "- **deploy**: 可視井=物理 / 隠し井 = selector-PF(base 128seed multi-scale + beam)+ 崩壊時 UK 救済。UK 参照は train 全井。\n"
     "- **コスト**: 隠し井あたり base+combined PF(各 128seed)+ beam(14 config)+ 崩壊井のみ UK。単一 arm NB の ~2 倍。\n"
@@ -327,14 +388,14 @@ def main():
     pathA = os.path.join(HERE, 'submission_blendA_nb.ipynb')
     json.dump(nbA, open(pathA, 'w'), ensure_ascii=False, indent=1)
     print('wrote', pathA, 'cells:', len(nbA['cells']))
-    print(f'  Blend A weights: W_PERS={WA["pers"]:.4f} W_COMB={WA["combined"]:.4f} W_UK={WA["uk"]:.4f}  CV(twOOF)=8.344')
+    print(f'  Blend A weights: W_PERS={WA["pers"]:.4f} W_COMB={WA["combined"]:.4f} W_UK={WA["uk"]:.4f}  CV(twOOF)=8.329')
 
     nbC = make_nb(MDC, [CELL_ENV, CELL_ENGINE, GATE_C, DEPLOY_B])
     pathC = os.path.join(HERE, 'submission_blendC_nb.ipynb')
     json.dump(nbC, open(pathC, 'w'), ensure_ascii=False, indent=1)
     print('wrote', pathC, 'cells:', len(nbC['cells']))
     print(f'  Blend C: selector anchor + UK rescue (MU={P["mu"]:.4f} SD={P["sigma"]:.4f} '
-          f'RESCUE_ALPHA={P["alpha"]} TAU={P["tau"]})  CV(twOOF)=9.7725')
+          f'RESCUE_ALPHA={P["alpha"]} TAU={P["tau"]})  CV(twOOF)=9.7727')
 
 
 if __name__ == '__main__':

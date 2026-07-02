@@ -1,0 +1,90 @@
+Topic #712037: Stop reforking — where the error actually lives
+  Author: Georgy Mamarin
+  Posted: 2026-06-22 10:03:21.921000
+  Votes: 15  Comments: 23
+
+Update (v2). Two corrections after a deeper follow-up. First, GR isn't legally unusable — a particle filter does turn it into real signal (~16→10 ft), it just can't pin the fine per-well slope; the honest within-field floor is ~10 ft, and the field-OOF result below stands as the conservative case. Second, I floated that the public board might be leaky (the example test wells are train copies) — that was wrong: the data page says those examples are replaced by the ~200 hidden test wells at scoring (thanks Ioannis M for the catch). No leak; the honest CV is the point.
+
+Most public notebooks here fork one strong pipeline and cluster around ~7.2. Instead of adding another fork, I measured how much of the remaining error is even recoverable from the data we are given — all on held-out wells.
+
+
+
+The per-row target reduces to one number per well, a drift slope (the surface is ~99% linear).
+
+That slope is not learnable from the legal features I tried on unseen fields (field-grouped OOF R² below zero, shuffle-controlled).
+
+Why: GR carries real coarse signal (a particle filter gets ~16 ft down to ~10), but it can't pin the fine per-well slope through a legal calibration — a measured degeneracy, not a property to chase.
+
+Plus two traps that look like progress: the CV→LB mirage and seed/refork variance.
+
+
+It comes with a fork-and-go harness (oracle_ceiling + wall_test): drop in your own OOF to read your ceiling and run the wall test on your features.
+
+Notebook: Stop reforking — where the ROGII error actually lives
+
+If you have found a field-grouped, leak-free signal that predicts the per-well drift, I would genuinely like to see it. I will run the harness on it.
+
+Comments:
+├─ wharekawa (2026-06-30 10:50:29.423000) [+-2]
+│  Thanks for the v2 -- the leak retraction caught us too. We'd independently concluded the public board was scored on the three visible example wells, and your correction -- example set != scoring se...
+├─ Georgy Mamarin (2026-06-25 20:09:54.793000) [+-1]
+│  Update: a couple of things moved since the rewrite, both in the notebook (§5, v7).
+│  
+│  I tested the bimodal-tail hedge pilkwang proposed in the comments: on a worst-decile well, read the mode weight f...
+├─ Tucker Arrants (2026-06-22 13:53:31.527000) [+10]
+│  Public notebooks CV are quite high and they are just overfitting the leaderboard with seed noise. You can get a CV ~5ft with a single model and maybe even under 4ft. No idea what you can do with en...
+  ├─ Rishikesh Jani (2026-06-22 14:33:57.407000) [+4]
+  │  Sounds just like what happened in the BirdCLEF+ competition towards the end.
+    ├─ Georgy Mamarin (2026-06-22 17:38:31.697000) [+-2]
+    │  Good analogy — BirdCLEF+ had the same end-game, where the blends just reshuffle on a noisy private split. That's the seed-variance half of trap #2.
+    ├─ Shrey Gandhi (2026-06-23 10:03:36.350000) [+0]
+    │  Hey @rishikeshjani &amp; @georgymamarin , What happened in BirdCLEF+, how can we prevent it? 😁
+    ├─ Georgy Mamarin (2026-06-23 12:18:48.633000) [+-2]
+    │  Good question. The short of BirdCLEF+ near the end: the private split was small and noisy, so late blends mostly reshuffled rank by seed luck — public position stopped predicting private, and a lot...
+  ├─ Georgy Mamarin (2026-06-22 17:07:13.790000) [+-1]
+  │  Thanks. The seed-noise point is the second trap in the notebook, so good to see it from the top of the board.
+  │  
+  │  The ~5ft single model is what interests me, because it sits below the per-well line or...
+    ├─ Tucker Arrants (2026-06-22 17:31:38.893000) [+5]
+    │  1) ~5ft on pooled per-row RMSE. 
+    │  
+    │  2) Only uses per well data (no cross well / spatial structure / external tops).
+    ├─  (2026-06-23 02:02:33.173000) [+0]
+    ├─ Georgy Mamarin (2026-06-23 02:07:25.533000) [+-1]
+    │  Thanks — that's the concrete answer I was hoping for, so I went and tried to reproduce it honestly.
+    │  
+    │  I set up a per-well holdout (train on some wells, predict the hidden tail of others) and threw m...
+    ├─ Shrey Gandhi (2026-06-23 10:01:20.063000) [+-2]
+    │  Very interesting converstation.
+    ├─ Georgy Mamarin (2026-06-23 12:16:03.287000) [+-1]
+    │  Walking back what I first wrote here. I thought the public board scored on three train-copy wells. It doesn't: the data page is clear those are example wells, replaced by the ~200 hidden test wells...
+    ├─ Ioannis M (2026-06-23 12:38:35.530000) [+1]
+    │  First of all, thanks for your report and the insights you are sharing.
+    │  Haven't gone through details but I think there is a misunderstanding: 
+    │  
+    │  
+    │    
+    │  
+    │    
+    │  The public test is three train wells
+    │    
+    │    
+    │  …
+    │   ...
+    ├─ tennogh (2026-06-23 12:54:13.870000) [+0]
+    │  It's just what Claude diagnoses if you let it run freely (same with the 7ft wall). @tuckerarrants already clarified that he was talking about 5ft CV.
+    ├─ Georgy Mamarin (2026-06-23 15:17:02.493000) [+-1]
+    │  You're right, thank you — I conflated the example test/ folder (those few train-derived wells) with the actual scoring set. The data page is explicit that the examples get replaced by the ~200 hidd...
+    ├─ Georgy Mamarin (2026-06-23 15:21:10.693000) [+-1]
+    │  Fair hit 😄 — though if you're going to pin it on a model running free, at least guess GPT. The real story is more mundane: I got attached to a nice-looking find and didn't re-read the data descript...
+    ├─  (2026-06-24 13:00:21.527000) [+0]
+  ├─ Cody_Null (2026-06-23 15:30:36.050000) [+3]
+  │  Yeah, seems kaggle is ignoring the problem - at least publicly. https://www.kaggle.com/competitions/birdclef-2026/discussion/704413 I have brought this up many times at this point. No comments from...
+    ├─ Georgy Mamarin (2026-06-23 17:29:04.113000) [+-1]
+    │  You've been carrying this one longer than most. The BirdCLEF and Santa examples in your thread make it hard to argue with. Fork-farming and the seed-noise reshuffle are the same coin: when a few-th...
+├─ lucian kucera (2026-06-22 12:37:52.547000) [+0]
+│  The simple reason why public plateus at 7.2 is that most of the solutions are not good, they just randomly blend others notebooks without trrying anything new.
+  ├─ Georgy Mamarin (2026-06-22 17:30:48.557000) [+-1]
+  │  Agreed that a lot of the cluster is blends of blends — that's the seed/refork trap in §5, and §6 says re-forking just keeps you there. One nuance: the notebook isn't claiming 7.2 is a fundamental w...
+    ├─ lucian kucera (2026-06-22 18:55:26.530000) [+0]
+    │  I think i have an idea how to get 5ms i will try that this week, might get even better. But not promossing anything.

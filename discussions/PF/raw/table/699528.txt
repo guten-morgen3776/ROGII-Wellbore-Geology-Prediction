@@ -1,0 +1,12 @@
+Topic #699528: The Significance of Missing Gamma Ray Values
+  Author: AlexFromIdaho
+  Posted: 2026-05-14 05:52:29.616000
+  Votes: 5  Comments: 2
+
+Good morning! I was having a first look at the data tonight, and I noticed that for some entries, the gamma ray column is actually blank. Is this because radiation was low/zero/insignificant, or simply because a measurement was not taken or recorded at that point?
+
+Comments:
+├─ Igor Kuvaev (2026-05-14 06:07:08.630000) [+4]
+│  Gamma is blank due to the nature of the drilling process, for some intervals Gamma cannot be measured
+  ├─ AlexFromIdaho (2026-05-14 19:21:02.620000) [+1]
+  │  That's interesting. Thank you! As an engineer, I'm a little curious: what's the constraint?

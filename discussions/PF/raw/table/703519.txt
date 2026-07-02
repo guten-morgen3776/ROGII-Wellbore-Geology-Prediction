@@ -1,0 +1,10 @@
+Topic #703519: GPU vs TPU
+  Author: parijit
+  Posted: 2026-05-31 22:38:12.990000
+  Votes: 2  Comments: 1
+
+In the description its mentioned about GPU and CPU timing of notebooks. Are we allowed to use TPU as well. I do have the option of using 5ve-8 ?
+
+Comments:
+├─ Chris Deotte (2026-05-31 23:20:18.240000) [+5]
+│  You can use whatever accelerator you want to train models and save their model weights. (You can also train and save models offline, i.e. not using Kaggle). But when you make a submission notebook,...

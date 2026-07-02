@@ -1,0 +1,19 @@
+{
+  "topic": {
+    "id": 704800,
+    "title": "About ML + Physics notebook.",
+    "authorName": "Ulrich G.",
+    "commentCount": 1,
+    "votes": 5,
+    "postDate": "2026-06-06T10:08:28.516000"
+  },
+  "comments": [
+    {
+      "id": 3467463,
+      "authorName": "Ogurtsov",
+      "votes": 0,
+      "postDate": "2026-06-06T10:27:24.270000",
+      "content": "<blockquote>\n  <p>If there is no common well between train and test</p>\n</blockquote>\n<p>between train and <strong>public</strong> test. Anyway it doesn't hurt.</p>"
+    }
+  ]
+}

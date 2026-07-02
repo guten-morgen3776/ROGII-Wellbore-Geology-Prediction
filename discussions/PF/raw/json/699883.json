@@ -1,0 +1,26 @@
+{
+  "topic": {
+    "id": 699883,
+    "title": "What transformations improve TVT RMSE without breaking TVT scale?",
+    "authorName": "POR160893",
+    "commentCount": 2,
+    "votes": 8,
+    "postDate": "2026-05-15T16:10:57.955000"
+  },
+  "comments": [
+    {
+      "id": 3458439,
+      "authorName": "hengck23",
+      "votes": 3,
+      "postDate": "2026-05-15T21:13:47.257000",
+      "content": "<p>code and lesson (lecture notes) <a href=\"https://github.com/geosteering-no/inversion_school_geosteering/tree/main\" target=\"_blank\">https://github.com/geosteering-no/inversion_school_geosteering/tree/main</a></p>\n<p>the above answers your questions.</p>\n<p>1) you need to find a solution without GR first (i suggest linear prior, some public code use knn on ancc plane, the lecture suggests piecewise linear or \"anything that is geologically correct\", the competition host mentions about nearby wells having the same dip)</p>\n<p>2) then fit GR such that the resulting TVT is close to the prior (see lecture slides). Here starsteer patent suggests choosing NCC stretching and windows from some pre-defined \"dips\" and \" large segment sizes\", which is a form of constraint too. </p>\n<p>in short, it is about lowest GR rmse  under what constraints?</p>\n<p>the CNN method in the lecture note did not explicitly mnimize GR loss nor do correlation NCC, becuase the loss they minimize is TVT mse </p>\n<p>The public solution did it slightly differently. instead of using these local results of GR NCC directly (or NCC-based PF/k-beams), these are fed into a model that uses them as features to predict TVT. </p>"
+    },
+    {
+      "id": 3458407,
+      "authorName": "hengck23",
+      "votes": 2,
+      "postDate": "2026-05-15T19:33:32.320000",
+      "content": "<p>You can still use GR for fitting, but the goal should be to fit the geological structure represented by the GR log, not merely the raw GR values.  </p>\n<p>For example, the peaks and valleys in a GR log may carry the most important geological information. They might make up only around 10% of the signal, but matching that 10% correctly can matter more than matching the other 90%.</p>"
+    }
+  ]
+}

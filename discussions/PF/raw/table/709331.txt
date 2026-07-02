@@ -1,0 +1,14 @@
+Topic #709331: who can help me submit the result
+  Author: huyuim
+  Posted: 2026-06-18 08:40:01.895000
+  Votes: 1  Comments: 3
+
+My account is having problems and my identity authentication is not passing, so I cannot submit predictions. Can a friend team up with me to help me submit predictions? I want to see how my grades are. Thanks
+
+Comments:
+├─ OpPrime (2026-06-18 21:02:24.130000) [+0]
+│  You need to submit your code as a notebook alongside the csv per here: under Code Requirements. Your code will run an unseen set of wells and generates its own CSV file which will get scored for th...
+├─ Connor Tynan (2026-06-18 09:08:06.153000) [+0]
+│  Have you tried contacting Kaggle support? I also had verification issues and the Support team were great – replied promptly and managed to get things sorted.
+  ├─ huyuim (2026-06-18 09:14:57.563000) [+0]
+  │  yes, I contact it, but they haven't reply me yet. Maybe I too hurried, I contact it some hours ago. Thank you

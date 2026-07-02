@@ -1,0 +1,33 @@
+{
+  "topic": {
+    "id": 709331,
+    "title": "who can help me submit the result",
+    "authorName": "huyuim",
+    "commentCount": 3,
+    "votes": 1,
+    "postDate": "2026-06-18T08:40:01.895000"
+  },
+  "comments": [
+    {
+      "id": 3474838,
+      "authorName": "OpPrime",
+      "votes": 0,
+      "postDate": "2026-06-18T21:02:24.130000",
+      "content": "<p>You need to submit your code as a notebook alongside the csv per <a href=\"https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction\" target=\"_blank\">here</a>: under Code Requirements. Your code will run an unseen set of wells and generates its own CSV file which will get scored for the leaderboard.</p>"
+    },
+    {
+      "id": 3474586,
+      "authorName": "Connor Tynan",
+      "votes": 0,
+      "postDate": "2026-06-18T09:08:06.153000",
+      "content": "<p>Have you tried contacting Kaggle support? I also had verification issues and the Support team were great \u2013 replied promptly and managed to get things sorted.</p>"
+    },
+    {
+      "id": 3474589,
+      "authorName": "huyuim",
+      "votes": 0,
+      "postDate": "2026-06-18T09:14:57.563000",
+      "content": "<p>yes, I contact it, but they haven't reply me yet. Maybe I too hurried, I contact it some hours ago. Thank you </p>"
+    }
+  ]
+}

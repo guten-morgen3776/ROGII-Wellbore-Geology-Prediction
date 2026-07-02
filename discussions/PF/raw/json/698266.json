@@ -1,0 +1,19 @@
+{
+  "topic": {
+    "id": 698266,
+    "title": "Clarification on duplicate well IDs between train and sample_submission",
+    "authorName": "Kristof Anderson",
+    "commentCount": 1,
+    "votes": 2,
+    "postDate": "2026-05-09T03:42:44.614000"
+  },
+  "comments": [
+    {
+      "id": 3455366,
+      "authorName": "Chris Deotte",
+      "votes": 5,
+      "postDate": "2026-05-09T08:21:52.967000",
+      "content": "<p>Hi. Read discussion <a href=\"https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/discussion/697507\" target=\"_blank\">here</a>. What we see isn't the real sample submission nor real test data. When we submit our code, the sample submission and test data gets replaced and our code sees the real ones.</p>"
+    }
+  ]
+}

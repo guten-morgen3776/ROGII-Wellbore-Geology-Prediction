@@ -1,0 +1,162 @@
+[
+  {
+    "id": 708084,
+    "title": "Horizontal well geology layers data",
+    "authorName": "",
+    "commentCount": 0,
+    "votes": 5,
+    "postDate": "2026-06-13T12:26:00.832000"
+  },
+  {
+    "id": 707915,
+    "title": "Are Public Notebooks Overfitting to the LB?",
+    "authorName": "",
+    "commentCount": 6,
+    "votes": 3,
+    "postDate": "2026-06-12T15:17:00.227000"
+  },
+  {
+    "id": 707913,
+    "title": "What is the relationship between Horizontal_well.csv and type well.csv?",
+    "authorName": "",
+    "commentCount": 0,
+    "votes": 2,
+    "postDate": "2026-06-12T14:53:53.442000"
+  },
+  {
+    "id": 707615,
+    "title": "How to submit notebook for csv file",
+    "authorName": "",
+    "commentCount": 1,
+    "votes": 3,
+    "postDate": "2026-06-11T03:23:01.444000"
+  },
+  {
+    "id": 707613,
+    "title": "PF baseline got LB 8.863 - any ideas to make it learnable with NN?",
+    "authorName": "",
+    "commentCount": 8,
+    "votes": 11,
+    "postDate": "2026-06-11T03:15:20.326000"
+  },
+  {
+    "id": 705417,
+    "title": "Notebook Threw Exception on submission despite successful local run",
+    "authorName": "",
+    "commentCount": 4,
+    "votes": 2,
+    "postDate": "2026-06-10T00:37:20.573000"
+  },
+  {
+    "id": 705210,
+    "title": "PNG files don't match the data",
+    "authorName": "",
+    "commentCount": 12,
+    "votes": 15,
+    "postDate": "2026-06-09T02:41:24.544000"
+  },
+  {
+    "id": 705042,
+    "title": "I want to join a team",
+    "authorName": "",
+    "commentCount": 1,
+    "votes": -8,
+    "postDate": "2026-06-08T14:11:37.857000"
+  },
+  {
+    "id": 704916,
+    "title": "submission file shape",
+    "authorName": "",
+    "commentCount": 2,
+    "votes": 1,
+    "postDate": "2026-06-07T12:31:06.693000"
+  },
+  {
+    "id": 704881,
+    "title": "I am a Geologist, participating in my first Kaggle competition.",
+    "authorName": "",
+    "commentCount": 11,
+    "votes": 5,
+    "postDate": "2026-06-07T03:59:24.607000"
+  },
+  {
+    "id": 704839,
+    "title": "When will Typewell data generated?",
+    "authorName": "",
+    "commentCount": 5,
+    "votes": 5,
+    "postDate": "2026-06-06T14:27:33.907000"
+  },
+  {
+    "id": 704800,
+    "title": "About ML + Physics notebook.",
+    "authorName": "",
+    "commentCount": 1,
+    "votes": 5,
+    "postDate": "2026-06-06T10:08:28.516000"
+  },
+  {
+    "id": 704771,
+    "title": "How are you using the lithology labels?",
+    "authorName": "",
+    "commentCount": 1,
+    "votes": 5,
+    "postDate": "2026-06-06T03:06:11.597000"
+  },
+  {
+    "id": 704707,
+    "title": "Can I trust public lb\uff1f",
+    "authorName": "",
+    "commentCount": 2,
+    "votes": 1,
+    "postDate": "2026-06-05T20:14:18.561000"
+  },
+  {
+    "id": 704663,
+    "title": "Like anyone please tell why my score keeps on varying even though I submit the same notebook?",
+    "authorName": "",
+    "commentCount": 6,
+    "votes": 8,
+    "postDate": "2026-06-05T17:00:25.712000"
+  },
+  {
+    "id": 704588,
+    "title": "Open literature / keywords for domain understanding?",
+    "authorName": "",
+    "commentCount": 0,
+    "votes": 6,
+    "postDate": "2026-06-05T09:56:24.581000"
+  },
+  {
+    "id": 704383,
+    "title": "Handling Rolling and Lag features for Testing data",
+    "authorName": "",
+    "commentCount": 7,
+    "votes": -1,
+    "postDate": "2026-06-04T10:18:13.945000"
+  },
+  {
+    "id": 704273,
+    "title": "How much should we trust the LB score?",
+    "authorName": "",
+    "commentCount": 6,
+    "votes": 17,
+    "postDate": "2026-06-04T04:06:20.449000"
+  },
+  {
+    "id": 704001,
+    "title": "EGFDU, ANCC, ASTNL, ASTNU, EGFDL, BUDA and Geology ?",
+    "authorName": "",
+    "commentCount": 2,
+    "votes": 2,
+    "postDate": "2026-06-02T20:37:33.220000"
+  },
+  {
+    "id": 703883,
+    "title": "[practical notes] from reproducing and stress-testing notebooks",
+    "authorName": "",
+    "commentCount": 0,
+    "votes": 4,
+    "postDate": "2026-06-02T14:15:15.987000"
+  }
+]

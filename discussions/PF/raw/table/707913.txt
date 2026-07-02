@@ -1,0 +1,8 @@
+Topic #707913: What is the relationship between Horizontal_well.csv and type well.csv?
+  Author: Ashutosh
+  Posted: 2026-06-12 14:53:53.442000
+  Votes: 2  Comments: 0
+
+Any idea how can we link both files data?
+
+No comments

@@ -1,0 +1,222 @@
+{
+  "thresholds": {
+    "E_LOCK": 2.0,
+    "E_LOST": 5.0,
+    "FAULT_THR": 1.5,
+    "GFLAT": 2.0,
+    "ALIAS_MARGIN": 2.0,
+    "WIN": 5
+  },
+  "pooled_rmse": 10.72482489868914,
+  "n_wells": 773,
+  "eval_points": 3783989,
+  "archetype_counts": {
+    "dip_drift": 241,
+    "gr_impotent": 224,
+    "locked": 144,
+    "mixed": 77,
+    "gr_alias": 60,
+    "level_offset": 13,
+    "seed_divergence": 11,
+    "fault_step": 3
+  },
+  "band_stats": {
+    "A_locked": {
+      "rmse_range": [
+        0,
+        2
+      ],
+      "n_wells": 46,
+      "eval_points": 206325,
+      "sse_share": 0.0012198115141514422,
+      "pooled_rmse": 1.6041152968485421,
+      "mean_frac_lost": 0.009215498920818415,
+      "mean_first_onset_dist": 1975.4583333333333,
+      "archetype_counts": {
+        "locked": 46
+      }
+    },
+    "B_good": {
+      "rmse_range": [
+        2,
+        4
+      ],
+      "n_wells": 208,
+      "eval_points": 990117,
+      "sse_share": 0.021688057782248166,
+      "pooled_rmse": 3.0876795050820673,
+      "mean_frac_lost": 0.11041326643544057,
+      "mean_first_onset_dist": 1463.4077669902913,
+      "archetype_counts": {
+        "locked": 98,
+        "gr_impotent": 49,
+        "dip_drift": 23,
+        "mixed": 23,
+        "gr_alias": 14,
+        "seed_divergence": 1
+      }
+    },
+    "C_moderate": {
+      "rmse_range": [
+        4,
+        7
+      ],
+      "n_wells": 211,
+      "eval_points": 1045088,
+      "sse_share": 0.0704435088696199,
+      "pooled_rmse": 5.416380958664544,
+      "mean_frac_lost": 0.3276414684816206,
+      "mean_first_onset_dist": 1068.5829383886255,
+      "archetype_counts": {
+        "gr_impotent": 89,
+        "dip_drift": 63,
+        "gr_alias": 33,
+        "mixed": 26
+      }
+    },
+    "D_poor": {
+      "rmse_range": [
+        7,
+        12
+      ],
+      "n_wells": 179,
+      "eval_points": 915744,
+      "sse_share": 0.17340748436246795,
+      "pooled_rmse": 9.078456583926856,
+      "mean_frac_lost": 0.5320800861791221,
+      "mean_first_onset_dist": 723.8212290502794,
+      "archetype_counts": {
+        "dip_drift": 78,
+        "gr_impotent": 60,
+        "mixed": 24,
+        "gr_alias": 9,
+        "seed_divergence": 5,
+        "fault_step": 2,
+        "level_offset": 1
+      }
+    },
+    "E_bad": {
+      "rmse_range": [
+        12,
+        25
+      ],
+      "n_wells": 101,
+      "eval_points": 482466,
+      "sse_share": 0.30568145760782467,
+      "pooled_rmse": 16.606049722828,
+      "mean_frac_lost": 0.7114346733294676,
+      "mean_first_onset_dist": 719.7227722772277,
+      "archetype_counts": {
+        "dip_drift": 63,
+        "gr_impotent": 21,
+        "level_offset": 6,
+        "seed_divergence": 4,
+        "mixed": 3,
+        "gr_alias": 3,
+        "fault_step": 1
+      }
+    },
+    "F_catastrophic": {
+      "rmse_range": [
+        25,
+        1000000000.0
+      ],
+      "n_wells": 28,
+      "eval_points": 144249,
+      "sse_share": 0.42755967986368787,
+      "pooled_rmse": 35.91758341019736,
+      "mean_frac_lost": 0.8447461739763561,
+      "mean_first_onset_dist": 535.5714285714286,
+      "archetype_counts": {
+        "dip_drift": 14,
+        "level_offset": 6,
+        "gr_impotent": 5,
+        "seed_divergence": 1,
+        "mixed": 1,
+        "gr_alias": 1
+      }
+    }
+  },
+  "episode_stats_by_band": {
+    "A_locked": {
+      "n_episodes": 47,
+      "recovered_rate": 0.5957446808510638,
+      "ran_to_end_rate": 0.0425531914893617,
+      "from_lock_rate": 0.0,
+      "trig_fault": 0.02127659574468085,
+      "trig_flat": 0.0,
+      "trig_alias": 0.23404255319148937,
+      "trig_drift": 0.5106382978723404,
+      "trig_seed": 0.5531914893617021,
+      "median_length": 32.0,
+      "median_peak_err": 5.816660404205322
+    },
+    "B_good": {
+      "n_episodes": 945,
+      "recovered_rate": 0.28994708994708995,
+      "ran_to_end_rate": 0.047619047619047616,
+      "from_lock_rate": 0.0021164021164021165,
+      "trig_fault": 0.010582010582010581,
+      "trig_flat": 0.04973544973544974,
+      "trig_alias": 0.23703703703703705,
+      "trig_drift": 0.5195767195767196,
+      "trig_seed": 0.33121693121693124,
+      "median_length": 58.0,
+      "median_peak_err": 6.162988662719727
+    },
+    "C_moderate": {
+      "n_episodes": 1318,
+      "recovered_rate": 0.20637329286798178,
+      "ran_to_end_rate": 0.07663125948406677,
+      "from_lock_rate": 0.0037936267071320183,
+      "trig_fault": 0.021244309559939303,
+      "trig_flat": 0.036418816388467376,
+      "trig_alias": 0.24051593323216997,
+      "trig_drift": 0.5053110773899848,
+      "trig_seed": 0.2314112291350531,
+      "median_length": 105.5,
+      "median_peak_err": 6.734890460968018
+    },
+    "D_poor": {
+      "n_episodes": 1000,
+      "recovered_rate": 0.228,
+      "ran_to_end_rate": 0.129,
+      "from_lock_rate": 0.007,
+      "trig_fault": 0.057,
+      "trig_flat": 0.04,
+      "trig_alias": 0.232,
+      "trig_drift": 0.445,
+      "trig_seed": 0.131,
+      "median_length": 127.0,
+      "median_peak_err": 7.4141685962677
+    },
+    "E_bad": {
+      "n_episodes": 325,
+      "recovered_rate": 0.18769230769230769,
+      "ran_to_end_rate": 0.28615384615384615,
+      "from_lock_rate": 0.006153846153846154,
+      "trig_fault": 0.07692307692307693,
+      "trig_flat": 0.03076923076923077,
+      "trig_alias": 0.19692307692307692,
+      "trig_drift": 0.49230769230769234,
+      "trig_seed": 0.08615384615384615,
+      "median_length": 241.0,
+      "median_peak_err": 9.34107780456543
+    },
+    "F_catastrophic": {
+      "n_episodes": 62,
+      "recovered_rate": 0.20967741935483872,
+      "ran_to_end_rate": 0.43548387096774194,
+      "from_lock_rate": 0.03225806451612903,
+      "trig_fault": 0.1935483870967742,
+      "trig_flat": 0.0,
+      "trig_alias": 0.22580645161290322,
+      "trig_drift": 0.5645161290322581,
+      "trig_seed": 0.08064516129032258,
+      "median_length": 876.5,
+      "median_peak_err": 20.824925422668457
+    }
+  },
+  "recovered_overall": 0.23694887746821747,
+  "ran_to_end_overall": 0.10738436570192048
+}

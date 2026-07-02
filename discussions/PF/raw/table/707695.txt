@@ -1,0 +1,23 @@
+Topic #707695: Private Test Update and Rescore
+  Author: Ryan Holbrook
+  Posted: 2026-06-11 14:04:07.034000
+  Votes: 18  Comments: 5
+
+Hi everyone,
+
+There is an outlier well in the private test set that we've decided to exclude from scoring. I will be beginning a rescore shortly. Since this only affects the private set, you won't notice any change in the leaderboard. And, since the data for this well is still a part of the test set, the change shouldn't affect submission runtimes either.
+
+Basically, this should be an invisible update except you might notice your existing submissions briefly have a score "pending" and this is why.
+
+Comments:
+├─ Kanchana1990 (2026-06-11 20:11:12.377000) [+-1]
+│  @ryanholbrook 2 notebooks that lastly scored the best are know showing as an error, is it due to this? thanks for the info
+  ├─ Ertuğrul Demir (2026-06-12 07:50:47.473000) [+0]
+  │  Same here my best scoring got an error, submit exact same notebook and it worked, weird…
+  ├─ Ryan Holbrook (2026-06-12 13:32:21.387000) [+2]
+  │  Apologies for the trouble. I've alerted the team. Have you noticed the error recur since yesterday?
+    ├─ Ertuğrul Demir (2026-06-13 09:28:13.143000) [+0]
+    │  No worries! It's fine for new submissions on my side
+├─ MasonLeSaint (2026-06-12 07:31:04.060000) [+0]
+│  Hi @ryanholbrook 
+│  My submitted notebook run for 16582 seconds but scoring process is still run. So could you explain the way of scoring phase work?

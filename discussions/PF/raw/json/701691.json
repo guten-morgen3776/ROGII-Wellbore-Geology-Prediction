@@ -1,0 +1,124 @@
+{
+  "topic": {
+    "id": 701691,
+    "title": "cv and lb correlations .....",
+    "authorName": "Gaurav Rawat",
+    "commentCount": 16,
+    "votes": 15,
+    "postDate": "2026-05-19T01:24:38.821000"
+  },
+  "comments": [
+    {
+      "id": 3468148,
+      "authorName": "Ruby",
+      "votes": 6,
+      "postDate": "2026-06-08T14:30:58.543000",
+      "content": "<p>recent two experiments:\nCV 6.74 LB 6.48\nCV 6.22 LB 7.18\nI guess it is dominated by some bad cases</p>"
+    },
+    {
+      "id": 3468143,
+      "authorName": "Tucker Arrants",
+      "votes": 4,
+      "postDate": "2026-06-08T14:23:48.600000",
+      "content": "<p>LB feels noisy to me. I often observe CV improvements of 0.7 feet or more, leading to regressions in LB. I think some of my submissions were \"lucky\" e.g. CV around 8 scoring 6.6 on LB.</p>\n<p>Latest results:</p>\n<p>CV 6.7, LB 6.3 -&gt; the \"lucky gap\" between CV and LB I previously observed (and can be observed on all the public notebooks) is starting to shrink. Think we need to be careful with LB here. Small number of public test set wells and heavy tail problem\u2026</p>"
+    },
+    {
+      "id": 3468317,
+      "authorName": "Jack",
+      "votes": 0,
+      "postDate": "2026-06-08T19:34:22.513000",
+      "content": "<p>I'd be questioning where those CV improvements are coming from in relation to past runs - might be insightful. I'm still trying to figure out what the heck you're doing for 2 mins inference.. well, that and orbit wars lol</p>"
+    },
+    {
+      "id": 3468326,
+      "authorName": "Gaurav Rawat",
+      "votes": 0,
+      "postDate": "2026-06-08T19:49:29.430000",
+      "content": "<p>I dunno CV strategy needs to be alteare in one I got cv 7.4 but LB is like 9 . maybe need to have cv mixed with hard wells vs easy ones per fold or some custom way </p>"
+    },
+    {
+      "id": 3468336,
+      "authorName": "Jack",
+      "votes": 0,
+      "postDate": "2026-06-08T20:10:27.660000",
+      "content": "<p>But how would you define hard vs easy wells? I can think of some more direct ways of balancing folds</p>"
+    },
+    {
+      "id": 3464167,
+      "authorName": "Tucker Arrants",
+      "votes": 6,
+      "postDate": "2026-05-29T02:50:39.137000",
+      "content": "<p>Single model NN update:</p>\n<p>CV 8.5, LB 7.5</p>\n<p>Inference in 2 minutes lol</p>"
+    },
+    {
+      "id": 3464172,
+      "authorName": "Gaurav Rawat",
+      "votes": 1,
+      "postDate": "2026-05-29T03:31:37.767000",
+      "content": "<p>awesome ya I see NN infer like 2-3 mins .. :) maybe u framed the right Arch .. my cv not going down </p>"
+    },
+    {
+      "id": 3464047,
+      "authorName": "Gaurav Rawat",
+      "votes": 1,
+      "postDate": "2026-05-28T17:01:38.753000",
+      "content": "<p><strong>Adding NN experiments now , just baselines now</strong></p>\n<ul>\n<li>CV 14.4 LB 17</li>\n<li>cv 8 lb 9</li>\n</ul>"
+    },
+    {
+      "id": 3460777,
+      "authorName": "Tucker Arrants",
+      "votes": 6,
+      "postDate": "2026-05-19T02:03:43.993000",
+      "content": "<p>With the plain jane GBDT models, CV around 11.00 split on well ID and leaderboard around 9.6</p>\n<p>Large gap, but very stable -&gt; all CV improvements have led to LB improvements (so far).</p>\n<p>A lot of the public notebooks have leakage which leads to a smaller CV-LB gap, but is not as trustworthy.</p>"
+    },
+    {
+      "id": 3460780,
+      "authorName": "Gaurav Rawat",
+      "votes": 1,
+      "postDate": "2026-05-19T02:07:19.763000",
+      "content": "<p>feel need to beat the 10 mark in cv to see marked improvements for my experiments . NN so far for me havent been doign that great maybe need to dive deep to design them better . </p>"
+    },
+    {
+      "id": 3461673,
+      "authorName": "shanzhong8",
+      "votes": 1,
+      "postDate": "2026-05-21T05:32:43.863000",
+      "content": "<p>CV 10.7  , LB 9.9</p>"
+    },
+    {
+      "id": 3462054,
+      "authorName": "Gaurav Rawat",
+      "votes": 0,
+      "postDate": "2026-05-22T03:03:57.753000",
+      "content": "<p>nice GBDT or NN .. was wondering how much folks are gettign with NN CV</p>"
+    },
+    {
+      "id": 3462428,
+      "authorName": "shanzhong8",
+      "votes": 2,
+      "postDate": "2026-05-23T08:53:31.673000",
+      "content": "<p>Transformer</p>"
+    },
+    {
+      "id": 3461301,
+      "authorName": "Hassan Gasim",
+      "votes": -3,
+      "postDate": "2026-05-20T06:22:27.067000",
+      "content": "<p>Outstanding progress so far. Regarding your note on Neural Networks underperforming: standard MLPs usually struggle with the spatial, sequential nature of wellbore data compared to GBDTs. Since well logs are essentially depth-series data, have you considered a hybrid architecture? Implementing a 1D-CNN or a light Transformer backbone (like TabNet or FT-Transformer) grouped by Well ID can capture the vertical stratigraphy layers much better than vanilla NNs. Looking forward to seeing how your NN experiments evolve once the architecture matches the geological domain!</p>"
+    },
+    {
+      "id": 3460997,
+      "authorName": "Durga Kumari",
+      "votes": -4,
+      "postDate": "2026-05-19T15:09:56.927000",
+      "content": "<p>Interesting that v2.10 had slightly worse CV but matched LB almost perfectly. Usually a good sign the model is generalizing more consistently rather than optimizing fold-specific patterns.</p>"
+    },
+    {
+      "id": 3468434,
+      "authorName": "YYH",
+      "votes": 0,
+      "postDate": "2026-06-09T01:26:58.327000",
+      "content": "<p>Are the top-ranked solutions currently all based on physics models combined with machine learning? It seems that some physics models have performed quite well in this competition.It is easy to find numerous hard samples in the dataset that cannot be predicted accurately by conventional physical models, which drives up the RMSE score. I am currently working to address this issue.</p>"
+    }
+  ]
+}

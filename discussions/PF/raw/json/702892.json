@@ -1,0 +1,19 @@
+{
+  "topic": {
+    "id": 702892,
+    "title": "LOOKING FOR TEAMATE",
+    "authorName": "KHUSHI MALIK",
+    "commentCount": 1,
+    "votes": -1,
+    "postDate": "2026-05-27T13:03:51.366000"
+  },
+  "comments": [
+    {
+      "id": 3464539,
+      "authorName": "Wafiq Razy38",
+      "votes": 0,
+      "postDate": "2026-05-30T08:06:44.550000",
+      "content": "<p>Hi Khushi, I'm interested in teaming up. I'm an AI Engineer specializing in Transformer Encoders for time-series modeling and architecture optimization. I can build and fine-tune the core model pipeline. Since I focus entirely on architecture and logic, I'm looking for a partner who can manage the heavy infrastructure/training runs on their end. Let me know if you want to collaborate!</p>"
+    }
+  ]
+}

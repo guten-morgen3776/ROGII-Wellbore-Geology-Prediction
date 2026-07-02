@@ -1,0 +1,26 @@
+{
+  "topic": {
+    "id": 699835,
+    "title": "I have one year experience in Data Science",
+    "authorName": "Lounis ALLANE",
+    "commentCount": 2,
+    "votes": 2,
+    "postDate": "2026-05-15T12:16:19.974000"
+  },
+  "comments": [
+    {
+      "id": 3468350,
+      "authorName": "Aly Ayman",
+      "votes": -2,
+      "postDate": "2026-06-08T20:29:30.407000",
+      "content": "<p>yes, this is an excellent competition for your stage  and one of the more valuable ones to learn from, precisely because it's not a generic tabular problem.</p>\n<p>Beacuse: It is a real, domain-grounded problem &amp; it provokes proper ML thinking</p>"
+    },
+    {
+      "id": 3458304,
+      "authorName": "JJ",
+      "votes": 0,
+      "postDate": "2026-05-15T15:34:02.070000",
+      "content": "<p>Yes, if you are doing the work and not depending on AI, then you will always make progress. If you are only using AI then your mile may vary. Just my humble opinion.</p>"
+    }
+  ]
+}

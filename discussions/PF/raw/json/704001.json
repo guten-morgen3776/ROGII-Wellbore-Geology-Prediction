@@ -1,0 +1,26 @@
+{
+  "topic": {
+    "id": 704001,
+    "title": "EGFDU, ANCC, ASTNL, ASTNU, EGFDL, BUDA and Geology ?",
+    "authorName": "Big Boss",
+    "commentCount": 2,
+    "votes": 2,
+    "postDate": "2026-06-02T20:37:33.220000"
+  },
+  "comments": [
+    {
+      "id": 3465804,
+      "authorName": "Chris Deotte",
+      "votes": 3,
+      "postDate": "2026-06-02T20:43:31.863000",
+      "content": "<p>No, they are not. They are only available in the train data. As said on the data page <a href=\"https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/data\" target=\"_blank\">here</a></p>\n<blockquote>\n  <p>ANCC, ASTNU, ASTNL, EGFDU, EGFDL, BUDA - Predicted depth of various geological formations (Training only).</p>\n</blockquote>"
+    },
+    {
+      "id": 3465881,
+      "authorName": "Big Boss",
+      "votes": 0,
+      "postDate": "2026-06-03T00:21:18.763000",
+      "content": "<p>Thank you!</p>"
+    }
+  ]
+}

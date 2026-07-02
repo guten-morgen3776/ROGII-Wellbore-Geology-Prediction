@@ -1,0 +1,10 @@
+Topic #710044: Question on Acellerators
+  Author: Darren Amadeus Martin
+  Posted: 2026-06-20 04:32:22.841000
+  Votes: 1  Comments: 1
+
+Can TPU be used when submitting a notebook in this competition?
+
+Comments:
+├─ steubk (2026-06-20 04:55:52.247000) [+0]
+│  No because to run a TPU notebook, you need to have internet access enabled.

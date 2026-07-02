@@ -1,0 +1,110 @@
+{
+  "topic": {
+    "id": 697416,
+    "title": "Welcome to ROGII - Wellbore Geology Prediction!",
+    "authorName": "Igor Kuvaev",
+    "commentCount": 14,
+    "votes": 32,
+    "postDate": "2026-05-06T00:04:21.663000"
+  },
+  "comments": [
+    {
+      "id": 3466924,
+      "authorName": "Tiago Soares",
+      "votes": 10,
+      "postDate": "2026-06-04T23:54:37.957000",
+      "content": "<p>Hi <a href=\"https://www.kaggle.com/igorakuvaev\" target=\"_blank\">@igorakuvaev</a> the youtube video is private, can't access it</p>"
+    },
+    {
+      "id": 3468835,
+      "authorName": "Igor Kuvaev",
+      "votes": 1,
+      "postDate": "2026-06-09T21:56:25.080000",
+      "content": "<p>Appologies, the link in the original post has been updated.</p>"
+    },
+    {
+      "id": 3462577,
+      "authorName": "Sharmi Nisha",
+      "votes": 1,
+      "postDate": "2026-05-24T00:47:37.340000",
+      "content": "<p>Hi <a href=\"https://www.kaggle.com/igorakuvaev\" target=\"_blank\">@igorakuvaev</a>, How should we use typewell GR to predict TVT after PS point? Is DTW the right approach or something else?\"</p>"
+    },
+    {
+      "id": 3468836,
+      "authorName": "Igor Kuvaev",
+      "votes": 0,
+      "postDate": "2026-06-09T21:56:47.693000",
+      "content": "<p>the answer to this question is the goal of the competition</p>"
+    },
+    {
+      "id": 3459151,
+      "authorName": "Tom",
+      "votes": 2,
+      "postDate": "2026-05-17T11:45:44.230000",
+      "content": "<p>Hi <a href=\"https://www.kaggle.com/igorakuvaev\" target=\"_blank\">@igorakuvaev</a>, do we allow to access starsteer software?</p>"
+    },
+    {
+      "id": 3468837,
+      "authorName": "Igor Kuvaev",
+      "votes": 0,
+      "postDate": "2026-06-09T21:57:50.867000",
+      "content": "<p>no, StarSteer will not help you much as it just manually projects GR onto TVT scale based on human interpretation. You can quickly code this by yourself with the training dataset.</p>"
+    },
+    {
+      "id": 3456095,
+      "authorName": "Surena",
+      "votes": 1,
+      "postDate": "2026-05-11T07:52:13.477000",
+      "content": "<p>Hi <a href=\"https://www.kaggle.com/igorakuvaev\" target=\"_blank\">@igorakuvaev</a> and <a href=\"https://www.kaggle.com/macruzbar\" target=\"_blank\">@macruzbar</a>,</p>\n<p>I have a question regarding the competition eligibility rules.</p>\n<p>If a team wins a prize, but one of the team members is not eligible to receive prizes (for example, due to being under 18 or residing in a restricted country), while the team leader and other members are eligible, how would the prize distribution and eligibility be handled in that case?</p>\n<p>Would the ineligible participant simply be excluded from receiving the prize, or could this affect the eligibility of the entire team?</p>\n<p>Thank you!</p>"
+    },
+    {
+      "id": 3463463,
+      "authorName": "Mar\u00eda Cruz",
+      "votes": 3,
+      "postDate": "2026-05-26T23:41:23.593000",
+      "content": "<p>Hi <a href=\"https://www.kaggle.com/surenasarvari\" target=\"_blank\">@surenasarvari</a> -- it depends on why the participant may not be eligible. If it is a restricted country, the individual is excluded, and the prize is split among the remaining team members. If it is a rule-based ineligibility, for example, an employee of the competition entity, etc, the entire team is ineligible. If the participant is under 18 years old, they need to submit a form where their parents give consent to the participant joining the competition. </p>\n<p>Let me know if you need more information for participants under 18 years old. Happy to help, and good luck!</p>\n<p>Mar\u00eda</p>"
+    },
+    {
+      "id": 3468467,
+      "authorName": "Iambruce",
+      "votes": 0,
+      "postDate": "2026-06-09T04:49:55.103000",
+      "content": "<p>Hello <a href=\"https://www.kaggle.com/igorakuvaev\" target=\"_blank\">@igorakuvaev</a> Youtube video is private, how can we get the video access?</p>"
+    },
+    {
+      "id": 3468834,
+      "authorName": "Igor Kuvaev",
+      "votes": 1,
+      "postDate": "2026-06-09T21:55:39.213000",
+      "content": "<p>Appologies, the youtube link was corrupted. Updated the link in the original post.\nThank you</p>"
+    },
+    {
+      "id": 3463528,
+      "authorName": "",
+      "votes": 0,
+      "postDate": "2026-05-27T06:28:38.787000",
+      "content": ""
+    },
+    {
+      "id": 3463530,
+      "authorName": "PatrickAIForFun",
+      "votes": 1,
+      "postDate": "2026-05-27T06:33:54.280000",
+      "content": "<p>Remember that the test data you download is just a partial copy of the training set to test your inference code. The true hidden test set is only provided to your code after submitting and does not have any overlap with the training et (except for the typewells -&gt; which is known and to be expected)</p>"
+    },
+    {
+      "id": 3462575,
+      "authorName": "",
+      "votes": 0,
+      "postDate": "2026-05-24T00:40:14.500000",
+      "content": ""
+    },
+    {
+      "id": 3467685,
+      "authorName": "Aditi Chatterjee",
+      "votes": 2,
+      "postDate": "2026-06-07T04:00:49.780000",
+      "content": "<p>Thanks for creating this challenge!</p>"
+    }
+  ]
+}

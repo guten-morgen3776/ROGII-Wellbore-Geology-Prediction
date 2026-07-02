@@ -1,0 +1,26 @@
+{
+  "topic": {
+    "id": 711308,
+    "title": "Cluster wells by dz offset",
+    "authorName": "Connor Tynan",
+    "commentCount": 2,
+    "votes": 3,
+    "postDate": "2026-06-21T09:58:35.245000"
+  },
+  "comments": [
+    {
+      "id": 3484435,
+      "authorName": "Georgy Mamarin",
+      "votes": -2,
+      "postDate": "2026-06-30T11:29:18.450000",
+      "content": "<p>This is a clean way to surface the structure \u2014 fitting dTVT \u2248 a*dz + b per well and then looking at where b lives is a nice move, and the X-Y pattern in the b-peaks looks like real signal to me, not an artifact.</p>\n<p>Here's why I think it behaves that way, from some train-side measurements. The TVT <em>level</em> is strongly coherent in space: a well's last-known TVT predicts its nearest neighbour's at correlation ~0.98 (on 265 wells). That's the signal your X-Y clustering of b is picking up \u2014 neighbours share a base surface. But the thing you actually have to predict on the tail, the in-zone drift (the dip away from flat), has nearest-neighbour correlation near zero \u2014 structureless from one well to the next. So a cluster hands you the offset but not the dip, which I'd guess is why the cluster-transfer lands around your ~12.8 rather than down with the GR-matching heads: it pins the level and misses the slope.</p>\n<p>On your second point \u2014 \"GR too noisy to establish a relationship between clustered wells\" \u2014 I think it's worse than noise, and more interesting. GR(TVT) is self-similar here: the Eagle Ford is rhythmically bedded (souldrive's \u00b115 ft datum thread has the Milankovitch story), so the horizontal GR lines up with the typewell at two positions about one bundle apart. I measured that even an oracle registration allowed to see the true eval GR recovers the eval slope at essentially zero correlation, and souldrive found from the cost side that when there's a second minimum, the margin between the two carries no information about which is right (r \u2248 +0.05). So denoising won't rescue it \u2014 the ambiguity is structural, not sensor noise.</p>\n<p>If it's useful, I worked the level-vs-drift split and the bimodal datum out in more detail here: <a href=\"https://www.kaggle.com/code/georgymamarin/stop-reforking-where-the-error-actually-lives\" target=\"_blank\">Stop reforking</a>. Your a,b decomposition and my offset-vs-dip split feel like the same cut from two directions.</p>"
+    },
+    {
+      "id": 3477158,
+      "authorName": "Connor Tynan",
+      "votes": 0,
+      "postDate": "2026-06-21T10:03:10.910000",
+      "content": "<p>If we simulate h_GR using TVT and typewell (<a href=\"https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/discussion/699853#3465106\" target=\"_blank\">https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/discussion/699853#3465106</a>) we can visualise how simulated h_GR varies by cluster:</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F8859571%2Fc8d7874f964cb9a0ea0b1c56a4520c4d%2Fhgr_cluster_similarity_cluster_overlays.png?generation=1782036155581548&amp;alt=media\" alt=\"\"></p>\n<p>GR is too noisy to establish whether there is any meaningful relationship between clustered wells.</p>"
+    }
+  ]
+}

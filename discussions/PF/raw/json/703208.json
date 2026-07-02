@@ -1,0 +1,19 @@
+{
+  "topic": {
+    "id": 703208,
+    "title": "Submission timeout after successful Notebook run",
+    "authorName": "wqi876",
+    "commentCount": 1,
+    "votes": 0,
+    "postDate": "2026-05-29T07:03:52.332000"
+  },
+  "comments": [
+    {
+      "id": 3464216,
+      "authorName": "PatrickAIForFun",
+      "votes": 0,
+      "postDate": "2026-05-29T07:13:23.463000",
+      "content": "<p>This is a code submission - you cannot simple upload a submission.csv file. You have to submit your inference code notebook which is then fully rerun on new (and larger) test data. Thus if your code also includes training, this is also rerun and thus might take longer than the 9h maximum.</p>"
+    }
+  ]
+}

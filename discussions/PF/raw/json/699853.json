@@ -1,0 +1,663 @@
+{
+  "topic": {
+    "id": 699853,
+    "title": "multi-trajectory prediction (MTP) with deep CNN for welllog inversion",
+    "authorName": "hengck23",
+    "commentCount": 93,
+    "votes": 53,
+    "postDate": "2026-05-15T13:49:18.283000"
+  },
+  "comments": [
+    {
+      "id": 3467614,
+      "authorName": "hengck23",
+      "votes": 3,
+      "postDate": "2026-06-06T20:20:17.057000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F6c066e98586dd0273891bb4c0e4ba460%2FSelection_3906.png?generation=1780777215271692&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3467727,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-06-07T07:25:49.107000",
+      "content": "<p>CNN+SDF +MTP:   </p>\n<ul>\n<li>top3 prob path and last one is mean of top4+5   </li>\n</ul>\n<p>for the first time, we have correct prediction inside the top 3. \ninput is 512 window of h tvt (compression=2) and 64 window of t tvt   </p>\n<pre><code>        #add features-------------------------------------\n        history  = (\n            t_tvt.reshape(B, 1, 1, T).expand(B, 1, H, T)\n            - h_tvt_history.reshape(B, 1, H, 1).expand(B, 1, H, T)\n        )\n        mask = h_tvt_mask.reshape(B, 1, H, 1).expand(B, 1, H, T)\n        history = history*mask\n\n        #-----------------------------------------\n\n        image = torch.concat([\n            t_gr.reshape(B,1,1,T).expand(B,1,H,T),\n            h_gr.reshape(B,1,H,1).expand(B,1,H,T),\n            t_gr.reshape(B,1,1,T).expand(B,1,H,T)-h_gr.reshape(B,1,H,1).expand(B,1,H,T),\n            history,\n            mask,\n        ], dim=1)\n        image   = self.norm(image)\n        feature = self.backbone(image)\n</code></pre>\n<p>`</p>\n<p>no x,y,z  information. so i am sure the CNN is learning something useful from the gr data.\nmy transformer cannot learn from gr which i don't know why (i suspect it is a normalisation issue?)</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Faae7b5453d76333fa66317e0385a568a%2FSelection_3909.png?generation=1780816807102864&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3467728,
+      "authorName": "hengck23",
+      "votes": 0,
+      "postDate": "2026-06-07T07:29:55.810000",
+      "content": "<p>results of training mixture</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Fa5f61ac8fef7ac912d93448075e76aab%2FSelection_3910.png?generation=1780817322600678&amp;alt=media\" alt=\"\"></p>\n<p>i think it has to be a mixture model because I can see the prediction hopping around a few modes </p>"
+    },
+    {
+      "id": 3467797,
+      "authorName": "Tom",
+      "votes": 0,
+      "postDate": "2026-06-07T12:42:31.467000",
+      "content": "<p>They look more like some basis</p>"
+    },
+    {
+      "id": 3467823,
+      "authorName": "hengck23",
+      "votes": 2,
+      "postDate": "2026-06-07T15:03:27.597000",
+      "content": "<p>validation results for full length  tvt (by probing, all hidden test well has kength &lt;12_000). h tvt  window = 384, h tvt window 768 (at compression =16)  </p>\n<p>you can see  sdf is bending correctly, i.e. it indeed learned the steering. the magic is adding well dip tangent feature (sin and cos of dmd/dz) and well direction tagent feature (sin and cos of dx/dy, i.e. geology dip) + gr heatmap </p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F116b6d71ae10aa112ffa2cac3b9512a5%2FSelection_3916.png?generation=1780844328779967&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3467916,
+      "authorName": "hengck23",
+      "votes": 0,
+      "postDate": "2026-06-07T23:28:50.513000",
+      "content": "<p><a href=\"https://www.kaggle.com/tom99763\" target=\"_blank\">@tom99763</a> </p>\n<p>they are less primitive after plotting at the recovered TVT<br>\nsdf = t_tvt - h_tvt, hence h_tvt = t_tvt - sdf  for sdf.abs()&lt;2 </p>\n<p>instead of generating more K per model, it is better to save a few models at different iterations and run them at inference</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Fa6884624231284d7819468c3e3528620%2FSelection_3920.png?generation=1780874906661462&amp;alt=media\" alt=\"\"></p>\n<p>different iteration</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F27ab0fbe2d10d46e9040fd9efca4069a%2FSelection_3919.png?generation=1780874926438715&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3468049,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-06-08T10:14:32.910000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Fd6968b6a7459c0658a59f9d74cbbe43f%2FSelection_3931.png?generation=1780913667286478&amp;alt=media\" alt=\"\"></p>\n<p>i think rmse error is some how biased (e.g. increases with length due to error accumulation. post processing your results may help)</p>"
+    },
+    {
+      "id": 3465013,
+      "authorName": "hengck23",
+      "votes": 3,
+      "postDate": "2026-06-01T05:29:45.583000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F273a4ff880f68393b18cd7616bff9799%2FSelection_3816.png?generation=1780291755847831&amp;alt=media\" alt=\"\"></p>\n<p>transformer MTP of the previous post. I just need a good verifier</p>"
+    },
+    {
+      "id": 3465021,
+      "authorName": "hengck23",
+      "votes": 0,
+      "postDate": "2026-06-01T06:03:26.827000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Feabb38ebc179e42f8e422a636e5acbe0%2FSelection_3817.png?generation=1780293803969071&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3465080,
+      "authorName": "sleep3r",
+      "votes": 1,
+      "postDate": "2026-06-01T10:44:00.597000",
+      "content": "<p>gr matching is ill-conditioned: even at the true tvt horizontal &lt;--&gt; typewell gr only corr ~0.7, and offset error compounds</p>"
+    },
+    {
+      "id": 3465106,
+      "authorName": "hengck23",
+      "votes": 0,
+      "postDate": "2026-06-01T12:16:28.557000",
+      "content": "<p>The best way is to make a model that can recover h tvt from h gr = interp( h tvt, tw gr, tw tvt). This is perfect correlation but has multiple fp matches. If that works, you can introduce gausssian noise, offset noise, scale noise, simplifcation noise, etc as </p>"
+    },
+    {
+      "id": 3465107,
+      "authorName": "hengck23",
+      "votes": 0,
+      "postDate": "2026-06-01T12:18:13.850000",
+      "content": "<p>My feeling is that we need to train a ranker or scorer rather than rely on generic correlation </p>"
+    },
+    {
+      "id": 3465111,
+      "authorName": "sleep3r",
+      "votes": 0,
+      "postDate": "2026-06-01T12:26:55.423000",
+      "content": "<p>been down exactly this road</p>\n<p>mtp heatmap net + a learned catboost ranker over the modes (pairwise yetirank) + the h_tvt-from-h_gr recovery + gaussian/offset/scale/simplification aug</p>\n<p>two walls i couldn't pass: gr is barely discriminative for selection - no_gr \u2248 shuffled_gr \u2248 real_gr on top1, the net basically ignores it. and the ranker looks amazing in-window (spearman score &lt;-&gt; error ~\u22120.92, top3 rate .92) but it does NOT convert row-level once you go strict well-grouped oof - my best honest gain over gbm was ~+0.03ft, the big in-sample numbers were pure ranker leakage</p>\n<p>on top of that ~23% of wells have no good candidate at all, so the scorer is capped no matter how good it is</p>"
+    },
+    {
+      "id": 3465159,
+      "authorName": "hengck23",
+      "votes": 0,
+      "postDate": "2026-06-01T14:15:47.917000",
+      "content": "<p>we do not need to match all GR. we have good dtvt estimate. we just need a few anchor points to push the whole tvt curve to correct the pace.</p>"
+    },
+    {
+      "id": 3465161,
+      "authorName": "sleep3r",
+      "votes": 1,
+      "postDate": "2026-06-01T14:29:27.077000",
+      "content": "<p>agreed a few anchors is all you need - with oracle anchors i get k\u224810 down to ~4ft, k\u224820 to ~1.7ft, so your pace-correction framing is right</p>\n<p>the catch is placing them: a local gr shift-search around an anchor just can't localize it. the typewell gr repeats, so sliding the curve +-tens of ft fits the log about equally well </p>\n<p>my gr-picked anchors gave basically zero gain over no correction, even after gating to only high-corr anchors. so imo the wall isn't \"match all gr vs a few anchors\", it's getting even one trustworthy anchor out of gr. how are you deciding which anchors to trust?</p>"
+    },
+    {
+      "id": 3465649,
+      "authorName": "hengck23",
+      "votes": 3,
+      "postDate": "2026-06-02T15:30:41.990000",
+      "content": "<p><a href=\"https://www.kaggle.com/sleep3r\" target=\"_blank\">@sleep3r</a> </p>\n<p>my suggestion is that you start with the native PF method from <a href=\"https://www.kaggle.com/code/sunnywu27/rogii-wellbore-tvt-physical-model\" target=\"_blank\">https://www.kaggle.com/code/sunnywu27/rogii-wellbore-tvt-physical-model</a>  </p>\n<p>then replace the likelihood scorer with a learned local CNN one</p>\n<pre><code>        #initialisation\n        # tvt = geo_z - z + bias\n        # geo_z+bias = tvt + z\n        w = np.ones(num_particle) / num_particle\n        pos = last_tvt + last_z + 2.0 * rng.standard_normal(num_particle)\n        vel = last_vel + 0.01 * rng.standard_normal(num_particle)\n\n        cum_log_likelihood = 0.0\n        output = h['TVT_input'].values\n        for i in range(h_ps+1, len(h)):\n            dm = h_md[i] - h_md[i-1]\n\n            #create particle\n            vel = 0.998 * vel + 0.002 * rng.standard_normal(num_particle) #chnage this to torch tensor\n            pos = pos + vel*dm + 0.005 * rng.standard_normal(num_particle)\n\n            tvt = pos - h_z[i]\n            tvt = np.clip(tvt, t_tvt[0] - 100, t_tvt[-1] + 100)\n            pos = tvt + h_z[i]\n\n\n\n            #---\n\n\n            ##--- change this to CNN learned likelhood score ---------------\n            #gr  = np.interp(tvt, t_tvt, t_gr)\n            #gr_error = gr - h_gr[i]\n            #gr_std = 30\n            #gr_likelihood = np.exp(-0.5 * np.minimum((gr_error / gr_std) ** 2, 600.))\n            ##--- change this to CNN learned likelhood score ---------------\n            #e.g.\n            t_win_gr = extract a window from t_gr (refrence well)\n            h_win_gr = extract a window from h_gr (horizontal well)\n            gr_likelihood = net(t_win_gr, h_win_gr)\n\n            image = torch.cat((t_win_gr.unsqueze(1), h_win_gr.unsqueze(2)), dim=0)\n            feature = cnn(image)\n            --&gt; learn to match sdf = t_win_tvt - h_win_tvt\n\n\n            likelihood = gr_likelihood\n            likelihood = np.maximum(likelihood, 1e-300)\n            avg = float((w * likelihood).sum())\n            cum_log_likelihood += np.log(max(avg, 1e-300))\n\n            #updte weight\n            w = w * likelihood\n            if w.sum() == 0:\n                w = np.ones(num_particle) / num_particle\n            else:\n                w = w / w.sum()\n\n            #resample\n            effective = 1.0 / np.sum(w ** 2)\n            if effective&lt; 0.5 * num_particle:\n                idx = rng.choice(num_particle, size=num_particle, replace=True, p=w)\n                pos = pos[idx] + 0.1 * rng.standard_normal(num_particle)\n                vel = vel[idx] + 0.001 * rng.standard_normal(num_particle)\n                w = np.ones(num_particle) / num_particle\n\n            #prediction\n            predict = (w*pos).sum() - h_z[i]\n            output[i] = predict\n</code></pre>"
+    },
+    {
+      "id": 3465758,
+      "authorName": "sleep3r",
+      "votes": 0,
+      "postDate": "2026-06-02T19:25:44.183000",
+      "content": "<p>tried your cnn-likelihood idea pretty hard</p>\n<p>window matcher (h_gr vs typewell, learn the sdf) + noise aug, fold-safe. couldn't get it to beat the plain point-gr likelihood</p>\n<p>matcher's peak sits ~200ft off the true tvt and AUC caps ~0.7, the gr just repeats too much to localize a window</p>\n<hr>\n<p>what I did confirm though:</p>\n<p>pf framework itself is great - drop in an oracle likelihood and even at alpha=30ft it nails ~1ft, so the whole game is purely likelihood centering and gr alone can't give it</p>\n<p>the thing that actually moved my score was blending the pf with a gbm - their error tails are decorrelated, big drop</p>\n<p>does your cnn ever beat point-sr on a strict well-grouped oof? that's where mine died</p>"
+    },
+    {
+      "id": 3465763,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-06-02T19:30:28.297000",
+      "content": "<p>Cnn does improve on specific cases and but general cases.</p>"
+    },
+    {
+      "id": 3465869,
+      "authorName": "hengck23",
+      "votes": 0,
+      "postDate": "2026-06-02T23:54:24.810000",
+      "content": "<p>examples of different methods<br>\nCNN+sdf (using gr) : global gr waveform pattern</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F032ab3969a45e90ee2a8550cf1b56060%2FSelection_3828.png?generation=1780444354405051&amp;alt=media\" alt=\"\"></p>\n<p>transformer on dz (not using gr) : dz prior<br>\n<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Fdceca7fac2a4b00782ce8925f43aeecf%2FSelection_3824.png?generation=1780444415007630&amp;alt=media\" alt=\"\"></p>\n<p>PF on single value GR :  local  gr match based on local stste (velocity + pos) \n<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F528ac14031f416233593579c70efad9d%2FSelection_3829.png?generation=1780444463192312&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3466618,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-06-04T11:04:28.190000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Fd32d36628bf6945c3f5f3142b2eedbc7%2FSelection_3878.png?generation=1780571032978090&amp;alt=media\" alt=\"\"></p>\n<p>plot of tvt max - tvt min verus tvt length\n<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F22b04f6875317dee0ec9cb30ce29bbc8%2FSelection_3879.png?generation=1780571048071952&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3466626,
+      "authorName": "hengck23",
+      "votes": 0,
+      "postDate": "2026-06-04T11:14:49.710000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Fa6fba4a916b4948c06263aa01ff80031%2FSelection_3880.png?generation=1780571670031828&amp;alt=media\" alt=\"\"></p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Fb822aac1c542535cfa09be1caedb99b0%2FSelection_3881.png?generation=1780571688085476&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3465975,
+      "authorName": "hengck23",
+      "votes": 2,
+      "postDate": "2026-06-03T07:12:22.640000",
+      "content": "<p>The PF code uses lookup geo plane for training wells. what if we model the geo surface using grid interpolation? a validation rmse of 11.09 (non optimized)</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F55ea900509c0b2fedd3cbbce2c6669a3%2FSelection_3846.png?generation=1780470740954921&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3466045,
+      "authorName": "PatrickAIForFun",
+      "votes": 0,
+      "postDate": "2026-06-03T11:24:17.303000",
+      "content": "<p>Yes, I can confirm - basic / non optimized kriging of geology layers gave a local RMSE ~11 and test rmse ~13.5 for me.</p>"
+    },
+    {
+      "id": 3466050,
+      "authorName": "hengck23",
+      "votes": 0,
+      "postDate": "2026-06-03T11:50:26.133000",
+      "content": "<p>Try better offset adjustment. Plot the graphs. Validation rmse should be near 11. Use the tvt input, geo predict and given well z near ps to determine best offset</p>"
+    },
+    {
+      "id": 3462931,
+      "authorName": "hengck23",
+      "votes": 5,
+      "postDate": "2026-05-25T11:16:58.867000",
+      "content": "<p>i discover a hack!</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Fcbec65ca59cef57ac8e87cda01a89638%2FSelection_3770.png?generation=1779707786411769&amp;alt=media\" alt=\"\"></p>\n<p>first fig: dz<br>\nsecond fig: dtvt<br>\nwhy? annotation leak!  (that is how starsteer works)</p>"
+    },
+    {
+      "id": 3462934,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-05-25T11:21:05.803000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F7a3e5b34d2d39a46578bbc0612432d7a%2FSelection_3772.png?generation=1779708063963239&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3462940,
+      "authorName": "Tom",
+      "votes": 2,
+      "postDate": "2026-05-25T11:41:34.557000",
+      "content": "<p>The red/blue = direction segments sign(dtvt). My test just confirmed the structure underneath it: ANCC (formation top) is ~piecewise-linear with ~15 control points per well (~323 rows apart). That is the sparse StarSteer dip annotation. LOL</p>"
+    },
+    {
+      "id": 3462946,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-05-25T12:05:10.733000",
+      "content": "<p>maybe just prediction dtvt = a(dz)*dz. i.e. your network predict dtvt and use both local dtvt loss and global cumsum tvt loss</p>"
+    },
+    {
+      "id": 3462951,
+      "authorName": "sleep3r",
+      "votes": 1,
+      "postDate": "2026-05-25T12:23:26.710000",
+      "content": "<p>yeah, this seems real. I tried using ANCC only as a train-time teacher:</p>\n<p>target: sign(dANCC) = down/flat/up\nfeatures: test-safe MD/X/Y/Z/GR/TVT_input only</p>\n<p>5-fold OOF hidden direction accuracy is ~0.927. so formation-top annotation seems distillable into a test-safe state model. now checking if this state helps chunk/DP path selection</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F2776455%2F3b867a232864f3e27d0ec194472fdce5%2Ftop%20state%20confusion.png?generation=1779711803375834&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3462954,
+      "authorName": "hengck23",
+      "votes": 3,
+      "postDate": "2026-05-25T12:42:52.793000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F2e33fe9a6792e3c2cf6a0bec380f83b1%2FSelection_3774.png?generation=1779712938987344&amp;alt=media\" alt=\"\"></p>\n<p>i plot dz and dtvt on the same plot. they are the same scale !!!!  maybe competition will reset</p>"
+    },
+    {
+      "id": 3462957,
+      "authorName": "hengck23",
+      "votes": 3,
+      "postDate": "2026-05-25T12:50:52.837000",
+      "content": "<pre><code>    h_tvt = h[\"TVT\"].values\n    h_z = h[\"Z\"].values\n    h_md = h[\"MD\"].values\n    h_dtvt = np.gradient(h_tvt)\n    h_dz   = np.gradient(h_z)\n\n    plt.plot(h_md, -h_dz)\n    plt.plot(h_md,  h_dtvt)\n    plt.axvline(x=h_md[h_ps], color='red', alpha=1)\n    #plt.plot(dz_smooth)\n    plt.show()\n</code></pre>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F9c7fa4aecce837ad1c9555fd58260894%2FSelection_3776.png?generation=1779713436118745&amp;alt=media\" alt=\"\"></p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F0f7c1cba4a69dfe468bdab179848576f%2FSelection_3775.png?generation=1779713451250997&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3462961,
+      "authorName": "Tom",
+      "votes": 2,
+      "postDate": "2026-05-25T12:58:20.330000",
+      "content": "<p>\u2212dz and dtvt being the same scale and overlapping in long stretches means: wherever the formation is flat, dtvt = \u2212dz exactly (dANCC=0 \u2192 TVT = \u2212Z + C). They only diverge at dip events (your ~15 control points), and the parallel-offset stretches in your middle plot are exactly those flat segments where TVT = \u2212Z + a constant</p>"
+    },
+    {
+      "id": 3462962,
+      "authorName": "Tom",
+      "votes": 1,
+      "postDate": "2026-05-25T12:59:37.323000",
+      "content": "<p>time to reset now</p>"
+    },
+    {
+      "id": 3462966,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-05-25T13:10:10.143000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F74c2ea8b52185f4e7271635bc13f4406%2FSelection_3777.png?generation=1779714564807668&amp;alt=media\" alt=\"\"></p>\n<pre><code>   h_dtvt = np.gradient(h_tvt)\n    h_dz   = np.gradient(h_z)\n\n    H_unknown = len(h_tvt) - h_ps\n    truth_tvt = h_tvt[h_ps:]\n    ##---\n    #find offset\n    offset = h_dtvt[h_ps-500:]+h_dz[h_ps-500:]\n    offset = np.median(offset)  #use ML to learn offset\n\n    predict_dtvt = -h_dz[h_ps:]+offset\n    predict_tvt = np.zeros((H_unknown,))\n    predict_tvt[0] = h_tvt[h_ps]\n    for i in range(1, H_unknown):\n        predict_tvt[i] = predict_tvt[i-1] + predict_dtvt[i]\n    #\n    print(len(predict_tvt), len(truth_tvt)) #additional point at h_ps\n    rmse = np.sqrt(np.nanmean((predict_tvt - truth_tvt)**2))\n\n    plt.plot(predict_tvt, label=f\"predict_tvt {rmse:0.2f}\")\n    plt.plot(h_tvt[h_ps:], label=\"h_tvt\")\n</code></pre>"
+    },
+    {
+      "id": 3462969,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-05-25T13:24:11.323000",
+      "content": "<p>i think the offset could be fixed values. my experiments seems to suggest they are limited to set of values</p>"
+    },
+    {
+      "id": 3465053,
+      "authorName": "wqi876",
+      "votes": 2,
+      "postDate": "2026-06-01T08:22:53.033000",
+      "content": "<p>Thank you very much for your discussion. It has been very helpful to me. And your profile picture is so cute!</p>"
+    },
+    {
+      "id": 3464967,
+      "authorName": "hengck23",
+      "votes": 2,
+      "postDate": "2026-06-01T02:29:59.483000",
+      "content": "<p>effects of hacks  </p>\n<p>no GR features are used.<br>\ninput only use x,y,z,dz,dtvt history, tvt history   </p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F5cbe8ff0043173577783c4f8888a0072%2FSelection_3815.png?generation=1780280656032761&amp;alt=media\" alt=\"\">  </p>\n<p>left: validation, right: train<br>\nred: predict, blackL ground truth<br>\n(do note the scale of the y axis when interpreting results)   </p>\n<p>predict task: dtvt<br>\nhistory = 256, future horizon = 1024 (2048 shows smiliar results)<br>\nmodel: just normal transformer   </p>\n<p>there are some dift, if i can solve those using GR, maybe good results.<br>\ni am thinking of estimate dift = oberserved GR - interp(predict tvt, typewell_tvt, typewell_gr) at some fixed intervals/anchors (maybe CNN is useful here)</p>"
+    },
+    {
+      "id": 3464968,
+      "authorName": "hengck23",
+      "votes": 0,
+      "postDate": "2026-06-01T02:34:15.850000",
+      "content": "<pre><code>        seq = torch.cat([\n           h_dtvt_history.reshape(B,H,1),\n           h_tvt_mask.reshape(B,H,1),\n           h_dz.reshape(B,H,1),\n           h_x.reshape(B,H,1),\n           h_y.reshape(B,H,1),\n           h_cos.reshape(B,H,1),\n           h_sin.reshape(B,H,1),\n        ], dim=2)\n        #print(seq.shape)\n\n        seq = self.to_seq(seq) #project to dmodel\n        h_idx = torch.arange(H, device=device)\n\n        seq = seq + self.h_idx_emb(h_idx).reshape(1,H,-1) #pos encode\n        seq = torch.concat([\n            self.cls.reshape(1,1,-1).repeat(B,1,1),\n            seq,\n        ], dim=1)\n\n        padding_mask = h_padding&gt;0.5 #convert to bool (B,H)\n        padding_mask = F.pad(padding_mask, (1,0), value=False) # add cls (B,1+H)\n        hidden = self.tx_encoder(seq, src_key_padding_mask=padding_mask)#src_key_padding_mask include cls\n        cls, hidden = hidden[:,0], hidden[:,1:]\n\n        dtrajectory = self.dtrajectory(hidden)\n        dtrajectory = dtrajectory.permute(0,2,1) + h_dtvt_history.permute(0,2,1) #B,K,H\n</code></pre>"
+    },
+    {
+      "id": 3462344,
+      "authorName": "hengck23",
+      "votes": 6,
+      "postDate": "2026-05-22T23:54:38.270000",
+      "content": "<p>update on cnn+sdf:</p>\n<ul>\n<li>some backbone and decoder architecture  are better</li>\n<li>augmention using flip + different stretch improve results</li>\n<li>time to spend on generator to generate more possible train data: create path --&gt; sample from typewell --&gt; add oise (actually we can do it in test-time or better still offline since, we have the hidden testwell location in host slides)</li>\n</ul>"
+    },
+    {
+      "id": 3463129,
+      "authorName": "hengck23",
+      "votes": 4,
+      "postDate": "2026-05-26T01:20:45.760000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Fcc3444aeeff0e19ed1c4c96eca54ea6d%2FSelection_3781.png?generation=1779758427853890&amp;alt=media\" alt=\"\"></p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F38f6ef9c3f549066e8ccf0ffb6ea0559%2FSelection_3782.png?generation=1779758442569126&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3463137,
+      "authorName": "Tom",
+      "votes": 1,
+      "postDate": "2026-05-26T01:56:35.577000",
+      "content": "<p>cumsum(\u2212dz \u2212 offset) with a discrete offset  =&gt; 7.7 rmse</p>"
+    },
+    {
+      "id": 3463139,
+      "authorName": "hengck23",
+      "votes": 0,
+      "postDate": "2026-05-26T02:06:20.040000",
+      "content": "<p>Just need a classifier to choose global offset</p>"
+    },
+    {
+      "id": 3463219,
+      "authorName": "sleep3r",
+      "votes": 1,
+      "postDate": "2026-05-26T08:53:48.643000",
+      "content": "<p>a fine offset-grid oracle gives ~7.64 RMSE on train hidden rows for me</p>\n<p>but choosing the offset is the hard part: known-prefix offset gives ~37-39 RMSE, and my fold-safe selector only gets ~14.8. So I think the next step is not direct TVT regression, but learning the offset/state with cumulative TVT loss</p>\n<p>I started a no-prior model around this idea: predict residual dC / offset-state from test-safe MD/X/Y/Z/GR/TVT_input, then reconstruct TVT by cumsum</p>\n<p>still early, but this formulation feels much closer to the leak than my previous GR/MTP attempts</p>"
+    },
+    {
+      "id": 3463221,
+      "authorName": "Tom",
+      "votes": 0,
+      "postDate": "2026-05-26T09:01:18.850000",
+      "content": "<p>Fuzzy inference or mixture desnity network would help</p>"
+    },
+    {
+      "id": 3463317,
+      "authorName": "hengck23",
+      "votes": 0,
+      "postDate": "2026-05-26T15:24:48.587000",
+      "content": "<p>The first try should be :</p>\n<pre><code>1) given current location s\n2) given a list of offset = -0.1 to 1.0\n3) given a list of  future location s1 = 25,50,75, 100, ... 300\n4) compute tvt rmse for each candidate pair (offset,s1) above :   tvt rmse = rmse (true tvt[s0:s1], tvt derived from dz and offset)\n5) train a regressor : score = model( h_gr_smooth[s0:s1], sampled gr using dz and offset, aux input)\n6) score from (5) must correlate with  tvt rmse from (4). or at least the min point should coincide\n</code></pre>"
+    },
+    {
+      "id": 3463320,
+      "authorName": "hengck23",
+      "votes": 0,
+      "postDate": "2026-05-26T15:30:35.663000",
+      "content": "<p>brute force search is  12.18 for one fold</p>\n<pre><code>    t = pd.read_csv(f\"{KAGGLE_DIR}/train/{sample_id}__typewell.csv\")\n    h = pd.read_csv(f\"{KAGGLE_DIR}/train/{sample_id}__horizontal_well.csv\")\n    h_ps = int(np.flatnonzero(h[\"TVT_input\"].notna().values)[-1])\n\n    h_gr_filled = h[\"GR\"].interpolate().bfill().ffill().values\n    h_gr_smooth = savgol_filter(h_gr_filled, 100, 3)\n    h_tvt = h[\"TVT\"].values\n    h_z = h[\"Z\"].values\n    h_md = h[\"MD\"].values\n    h_ancc  = h[\"ANCC\"].values\n    h_dtvt  = np.gradient(h_tvt)\n    h_dz    = np.gradient(h_z)\n    h_dancc = np.gradient(h_ancc)  #ground truth offset\n\n\n    span = [100]  # let's try one\n    offset =  np.linspace(-0.8, 0.8, 201)  # covers 90% of cases\n\n\n    rmse_tvt = []\n    rmse_gr  = [] \n    rmse_tvt_score = np.zeros((len(span), len(offset)))\n    rmse_gr_score = np.zeros((len(span), len(offset)))\n\n    predict = []\n    s0=h_ps\n    while s0&lt;len(h_tvt):\n        best_tvt = None\n        best_tvt_rmse = np.inf\n        best_gr = None\n        best_gr_rmse = np.inf\n        for si, sp in enumerate(span):\n            s1 = s0+sp\n            s1 = min(s1,len(h_tvt))\n            for j in range(len(offset)):\n\n                sm_tvt = last + (h_dz[s0:s1]-offset[j]).cumsum()\n                sm_gr  = np.interp(sm_tvt, t[\"TVT\"].values, t[\"GR\"].values)\n                r_tvt =  do_rmse(sm_tvt,h_tvt[s0:s1])\n                r_gr  =  do_rmse(sm_gr,h_gr_smooth[s0:s1]) #- si*0.5\n\n                rmse_gr_score[si,j] = r_gr\n                rmse_tvt_score[si,j] = r_tvt\n                if r_gr&lt;best_gr_rmse:\n                    best_gr_rmse = r_gr\n                    best_gr = [s0,s1,sp,j,offset[j], r_tvt]\n\n                if r_tvt &lt; best_tvt_rmse:\n                    best_tvt_rmse = r_tvt\n                    best_tvt = [s0, s1, sp, j, offset[j], r_gr]\n\n        rmse_tvt.append(best_tvt_rmse)\n        rmse_gr.append(best_gr_rmse)\n\n        # plt.imshow(np.hstack([stats.zscore(rmse_tvt_score),stats.zscore(rmse_gr_score)]))\n        # plt.waitforbuttonpress()\n\n        s0, s1,_, j, _, r_tvt = best_gr\n        s1 = int(0.8*s0+0.2*s1)  #back track ... don't trust it\n        if s0==s1: s1=s0+1  \n\n        p_gr  = last + (h_dz[s0:s1]-offset[j]).cumsum()\n        predict.append(p_gr)\n        print(s0, s1-s0, offset[j], r_tvt, best_gr_rmse)\n        s0=s1\n\n    predict = np.concatenate(predict)\n    r = do_rmse(predict,truth)\n    print('***',r)  #rmse for one\n    all.append(r)\n\nprint(\"-------------------------------------\")\nprint(np.mean(all)) #12.18 (not the same as lb metric with mean over all rows (not sample wise)\nexit(0)\n</code></pre>"
+    },
+    {
+      "id": 3463322,
+      "authorName": "hengck23",
+      "votes": 2,
+      "postDate": "2026-05-26T15:34:45.773000",
+      "content": "<p>there is a mxiture/DP transformer that chatgpt recommend:</p>\n<p>Lattice Deduction Transformers\n<a href=\"https://arxiv.org/html/2605.08605v1\" target=\"_blank\">https://arxiv.org/html/2605.08605v1</a></p>\n<pre><code>class RogiiLatticeTransformer(nn.Module):\n    \"\"\"\n    Simple lattice transformer for trajectory prediction.\n\n    Input:\n        h_seg:       (B, S, L) horizontal GR split into S segments, each length L\n        t_gr_bins:   (B, N, L) typewell/reference GR windows for each TVT bin\n        alive:       (B, S, N) current lattice candidates, 1=alive, 0=removed\n\n    Output:\n        keep_logits: (B, S, N) logits saying whether candidate TVT bin should remain alive\n        move_logits: (B, S-1, A) optional movement logits between segments\n    \"\"\"\n</code></pre>"
+    },
+    {
+      "id": 3464169,
+      "authorName": "Tucker Arrants",
+      "votes": -1,
+      "postDate": "2026-05-29T03:05:08.587000",
+      "content": "<p>I think they need to reset. Surely providing the post-PS trajectory (X/Y/Z) is a problem? It's causally downstream of the answer - the driller steered based on where the formation actually was, so the trajectory ahead of the bit already encodes what we're supposed to be predicting. Feels like it should be masked.</p>"
+    },
+    {
+      "id": 3464170,
+      "authorName": "hengck23",
+      "votes": 2,
+      "postDate": "2026-05-29T03:11:07.863000",
+      "content": "<p>Not direct nor obvious answer. Still needs some clever hack to work. But does make getting answer easier.</p>"
+    },
+    {
+      "id": 3464209,
+      "authorName": "PatrickAIForFun",
+      "votes": 2,
+      "postDate": "2026-05-29T06:46:09.960000",
+      "content": "<p>I don't think a reset is necessary. If you look at all training videos and resources by ROGII one can clearly see that there are two types of geosteering which are done in the real world:</p>\n<ul>\n<li>live geosteering: get the data from the current bore-head and give it directions to stay in the oil. Here you are also given XYZ and GR up to the current position and can't change previous decisions.</li>\n<li>post-drilling steering: Here you are also given the full XYZ trajectory amd the full GR log and now have to determine the rock structure you are drilling through. This is exactly what our task is and what is shown in most StarSteer-Geosteering training videos. In the real world you are also given the true XYZ and can assume thag during live-steering it followed the rock formation. I guess the goal here is to get a post-hoc understanding of the rock for future well planning.</li>\n</ul>\n<p>Either way, in the real world application we are also given this exact same data.</p>"
+    },
+    {
+      "id": 3462815,
+      "authorName": "hengck23",
+      "votes": 3,
+      "postDate": "2026-05-25T05:22:30.283000",
+      "content": "<p>i can do some fast match from visual inspection if i segment the direction of the well\n<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F432b163cebebbc135cc5dd172f30bd81%2FSelection_3768.png?generation=1779686548582667&amp;alt=media\" alt=\"\"></p>\n<ul>\n<li>look for highest and lowest point</li>\n<li>check neighbourhood values from that point</li>\n<li>then you can find large segment and you can almost get find min/max of well tvt  </li>\n</ul>\n<hr>\n<p>it seems to me the logic is:</p>\n<ul>\n<li>if you are lost, continue to move in a direction when you find a prominent GR pattern (usually high or low values), so that you can reset to a known position.</li>\n<li>then back track to where you are lost.</li>\n</ul>"
+    },
+    {
+      "id": 3462838,
+      "authorName": "Tom",
+      "votes": 2,
+      "postDate": "2026-05-25T07:25:45.937000",
+      "content": "<p>Developing a \u201cTrace Back\u201d mechanism could further improve the score. One possible approach is to build a dictionary (or bag-of-signals) that serves as a strong reference for matching</p>"
+    },
+    {
+      "id": 3462912,
+      "authorName": "hengck23",
+      "votes": 5,
+      "postDate": "2026-05-25T10:38:02.067000",
+      "content": "<p>i suddenly have a cheat method.</p>\n<p>1) you are at typewell location s at PS.   </p>\n<p>2) we are not interested in tracinig the well trajetory. rather we are interested in detecting the max and min offset values, where TW_GR( a*tvt + offset) can be matched in horizontal well.   </p>\n<p>3) so we can create many templates of TW_GR(a*tvt + offset) with different values a and scale.  </p>\n<p>4) once we have this, just predict trajectory = (max tvt + min tvt)/2. if you do this correctly, you get rmse about 8.5  </p>"
+    },
+    {
+      "id": 3462930,
+      "authorName": "sleep3r",
+      "votes": 1,
+      "postDate": "2026-05-25T11:11:55.463000",
+      "content": "<p>i tried a similar direction: instead of trusting one global GR heatmap, i build local GR-event candidates and then use a chunk-level DP policy to stitch/select a smooth path</p>\n<p>early result: this does add useful candidate space. on an 80-well diagnostic, oracle use of these traceback bands improved baseline rmse from ~9.99 to ~8.76 on covered rows. a small chunk-DP smoke test also improved ~9.47 \u2192 ~9.24</p>\n<p>but the caveat is important: shuffled/zero-GR sanity is still not clean, so the current signal is not pure GR matching yet. it seems useful as sparse reset anchors / candidate bands, but needs full OOF validation before trusting it</p>"
+    },
+    {
+      "id": 3462044,
+      "authorName": "hengck23",
+      "votes": 4,
+      "postDate": "2026-05-22T02:24:40.230000",
+      "content": "<p>one challenge of the competition is to find good representation. Here is using cnn + sdf (signed distance function)  </p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F82addc9995928668d4d83a594a3aba6d%2FSelection_3707.png?generation=1779416645785838&amp;alt=media\" alt=\"\">\n<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F021757f49164af8ba6d54ff2eda88ba2%2FSelection_3708.png?generation=1779416678139291&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3462047,
+      "authorName": "Tom",
+      "votes": 2,
+      "postDate": "2026-05-22T02:30:02.903000",
+      "content": "<p>SDF seems like a solid option. This also reminds me of the Vesuvius Challenge, might be able to transfer some tricks from there.</p>"
+    },
+    {
+      "id": 3462066,
+      "authorName": "hengck23",
+      "votes": 5,
+      "postDate": "2026-05-22T04:19:41.070000",
+      "content": "<p><a href=\"https://www.kaggle.com/tom99763\" target=\"_blank\">@tom99763</a> </p>\n<p>demo inference and training code are up:<br>\n<a href=\"https://www.kaggle.com/code/hengck23/cnn-sdf-example\" target=\"_blank\">https://www.kaggle.com/code/hengck23/cnn-sdf-example</a><br>\n<a href=\"https://www.kaggle.com/datasets/hengck23/hengck23-rogii-cnn-mtp-demo\" target=\"_blank\">https://www.kaggle.com/datasets/hengck23/hengck23-rogii-cnn-mtp-demo</a>  (training py file)</p>"
+    },
+    {
+      "id": 3462067,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-05-22T04:32:09.797000",
+      "content": "<p>The fact that CNN can detect micro 2d pattern makes me think that the data are probably synthetic or the signal modelling in geology is really good?</p>"
+    },
+    {
+      "id": 3462070,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-05-22T04:36:33.553000",
+      "content": "<p>i am thinking of predicting the geology plane, eg ANCC = tvt -z instead. such planes are more linear and benefit from sdf (natural smoothness and planar regularisation from ground truth!)</p>"
+    },
+    {
+      "id": 3462197,
+      "authorName": "Tom",
+      "votes": 1,
+      "postDate": "2026-05-22T12:53:40.013000",
+      "content": "<p>Tvt - z can work better than directly predicting tvt.</p>"
+    },
+    {
+      "id": 3462225,
+      "authorName": "hengck23",
+      "votes": 2,
+      "postDate": "2026-05-22T14:54:09.883000",
+      "content": "<p>instead of</p>\n<pre><code>mistfit_gr = t_gr-h_gr\n</code></pre>\n<p>use</p>\n<pre><code>mistfit_gr = t_gr- interpolate( h_tvt-well_z, h_tvt, h_gr)\n</code></pre>\n<p>maybe you can see a linear zero line (matched gr)</p>"
+    },
+    {
+      "id": 3462243,
+      "authorName": "Tom",
+      "votes": 2,
+      "postDate": "2026-05-22T15:22:53.963000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F4310004%2F186f7cae20c4672192ec571a8ca4a0a6%2F555.png?generation=1779463372319471&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3462253,
+      "authorName": "hengck23",
+      "votes": 3,
+      "postDate": "2026-05-22T15:41:25.333000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Fb2173b1873b283eaa3fe6f29ff3b27ca%2FSelection_3719.png?generation=1779464474310165&amp;alt=media\" alt=\"\"></p>\n<p>i tried some toy data</p>"
+    },
+    {
+      "id": 3462259,
+      "authorName": "hengck23",
+      "votes": 2,
+      "postDate": "2026-05-22T15:58:11.203000",
+      "content": "<p>So the pf, k-beam, dp, viterbi etc searches are just detecting lines or multi ple lines hypothesis.</p>\n<p>But there is an issue, ancc plane anchoring means the range of tvt is very small if the geological plane is horizontal, ie no gr pattern to match. Need to modify the anchoring</p>"
+    },
+    {
+      "id": 3459046,
+      "authorName": "hengck23",
+      "votes": 5,
+      "postDate": "2026-05-17T08:52:10.707000",
+      "content": "<p>results is good at least for short-term forecast of 8 future interval steps. (each interval uses average of 32 GR values).\nhere are validation resuits. black is truth, orange is probability weighted average, red are top 8 paths (shade = probability)</p>\n<p>maybe top 6 is enough, becuase the last 2 never get activated</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F932e196fe4095e6f4f55da8c97a3c6ec%2FSelection_3639.png?generation=1779007928439707&amp;alt=media\" alt=\"\"></p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Ff8a5f84ff4a1d2c074772ae3a6c7f5ab%2FSelection_3636.png?generation=1779008072963874&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3459062,
+      "authorName": "hengck23",
+      "votes": 5,
+      "postDate": "2026-05-17T09:37:13.173000",
+      "content": "<p>try a longer horizon of future steps=16, history=9. as expected, prediction starts to diverge. but good news is that the truth  path is still predicted as a lower score candiate, eg top-6 solution \u2026. maybe it can be saved.</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F3d1618fab3daa67de8f8b21dffc2195d%2FSelection_3645.png?generation=1779010588953513&amp;alt=media\" alt=\"\"></p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F704e7019425783c99183719b432ab9b5%2FSelection_3646.png?generation=1779010631239305&amp;alt=media\" alt=\"\"></p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F4bdab51b7e1e45d5e54a6e3bf2c33d0b%2FSelection_3644.png?generation=1779010684140700&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3459225,
+      "authorName": "hengck23",
+      "votes": 6,
+      "postDate": "2026-05-17T14:22:01.793000",
+      "content": "<p>example notebook\n<a href=\"https://www.kaggle.com/code/hengck23/cnn-mtp-example?scriptVersionId=320093395\" target=\"_blank\">https://www.kaggle.com/code/hengck23/cnn-mtp-example?scriptVersionId=320093395</a></p>"
+    },
+    {
+      "id": 3461380,
+      "authorName": "hengck23",
+      "votes": 4,
+      "postDate": "2026-05-20T12:39:39.033000",
+      "content": "<p>what you get if you use unet and do \"blood vessel\" segmentation</p>\n<p>validtation\n<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F1644b9d462a6dc335c4524519b9f0fc4%2FSelection_3697.png?generation=1779280718291901&amp;alt=media\" alt=\"\"></p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Fa1374e43674b9a496d943f24c69b25f6%2FSelection_3696.png?generation=1779280730592253&amp;alt=media\" alt=\"\">\ntraining\n<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Ff2f50ae71956df1388063a8347bf0ae8%2FSelection_3693.png?generation=1779280617582300&amp;alt=media\" alt=\"\"></p>\n<pre><code>    def forward(self, typewell, horizontal, hint):\n\n        #todo raw signal channel\n        B,T = typewell.shape\n        B,H = horizontal.shape\n\n        image = torch.concat([\n            typewell.reshape(B,1,T,1).expand(B,1,T,H),\n            horizontal.reshape(B,1,1,H).expand(B,1,T,H),\n            hint,  #input tvt\n        ], dim=1)\n</code></pre>"
+    },
+    {
+      "id": 3461383,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-05-20T12:47:29.917000",
+      "content": "<p>i am surprised that some results are perfect and it is bidirectional and needs not to be continuous (e.g. match can happen in the middle of image and propagate out)</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F60655737a6b91ca7dbf19120c99679af%2FSelection_3698.png?generation=1779281129246499&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3461423,
+      "authorName": "Tom",
+      "votes": 2,
+      "postDate": "2026-05-20T14:40:26.917000",
+      "content": "<p>might can consider problem as iterative image inpainting I think. </p>"
+    },
+    {
+      "id": 3461450,
+      "authorName": "hengck23",
+      "votes": 2,
+      "postDate": "2026-05-20T15:53:58.387000",
+      "content": "<p>I am surprised there is no multiple paths. I only use bce loss. Some paths diverted from the truth with high confidence. It means that if we use gr information, we can very similar train labels that \u201cdiverge\u201d from the validation labels. I have no ideas how to correct these</p>"
+    },
+    {
+      "id": 3464155,
+      "authorName": "hsiaosuan",
+      "votes": 1,
+      "postDate": "2026-05-29T01:37:32.887000",
+      "content": "<p>Reminds me of Vesuvius!!</p>"
+    },
+    {
+      "id": 3462538,
+      "authorName": "sleep3r",
+      "votes": 1,
+      "postDate": "2026-05-23T18:35:23.623000",
+      "content": "<p>Tried a sliding-window CNN that predicts TVD corrections over the base prior, using horizontal GR + typewell correlation. Added synthetic pretraining to teach the correlation - worked great on synthetic data (93% accuracy), completely failed to transfer to real wells. Spent way too long on that</p>\n<p>Net result: ~+0.03 ft over baseline. Looking at the leaderboard that's basically nothing</p>"
+    },
+    {
+      "id": 3462629,
+      "authorName": "sleep3r",
+      "votes": 2,
+      "postDate": "2026-05-24T09:55:54.517000",
+      "content": "<p>I rechecked with real train-well panels. The issue seems not only CNN/MTP capacity: the true TVT path often is not a reliable high-score ridge in the GR/typewell heatmap. In our localized/stretch panel, normal GR top10 coverage is 25.6%, shuffled GR is 26.1%. The first thing that strongly changes the search is stratigraphic/zone restriction, but direct Geology/formation labels are not available in test</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F2776455%2Fb8c348c0d1b8f1e0b36cd00cec46f10b%2Freal_heatmap_failure_cases_verified.png?generation=1779616479104845&amp;alt=media\" alt=\"\"></p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F2776455%2Fb025a627679711185317634b5568525d%2Freal_zone_restriction_case_verified.png?generation=1779616493930764&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3462675,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-05-24T14:09:20.130000",
+      "content": "<p>how about let GR = concate (gr values, location values). then each GR value is diiferent. correlation is match of values and distance</p>"
+    },
+    {
+      "id": 3462692,
+      "authorName": "sleep3r",
+      "votes": 1,
+      "postDate": "2026-05-24T15:56:22.933000",
+      "content": "<p>I tested this exact idea: combine GR matching with a test-safe location prior</p>\n<p>Concatenating / combining location with GR absolutely helps remove global false ridges\nBut the effect seems to come from the location prior, not from GR itself</p>\n<p>When I keep the exact same location prior and replace lateral GR with shuffled GR, the heatmap still looks very similar and the top1 path behaves similarly. So the problem is not just \u201cGR needs location\u201d; the remaining GR/typewell likelihood still does not pass shuffled-GR sanity</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F2776455%2F3de4d88a923923400a084ecba04d9e50%2FConditional%20heatmap%20story.png?generation=1779638149048668&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3462771,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-05-24T23:53:06.373000",
+      "content": "<p>The problem of geosteering is actually \"move the wellbore between the target top and bottom geology region.\" Hence, here the inversion is localised, where is the wellbore within the layers? You can estimate the limits first</p>"
+    },
+    {
+      "id": 3462777,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-05-25T00:19:28.800000",
+      "content": "<p>check 10a1281a.png in the train dataset <img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Fe010a894530d74bdcaf984b63dd75a87%2FSelection_3756.png?generation=1779668181982385&amp;alt=media\" alt=\"\"></p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F23efbd5535f7f5a5ada87119166bd94c%2FSelection_3757.png?generation=1779668326819854&amp;alt=media\" alt=\"\"></p>\n<p>the reference TW GR signal for matching is only \"so short\". many of the horziontal GR \"windows\" are not useful at all except for the peaks</p>"
+    },
+    {
+      "id": 3459745,
+      "authorName": "hengck23",
+      "votes": 3,
+      "postDate": "2026-05-18T08:06:52.470000",
+      "content": "<p>Take-home message: mathematical correlation versus machine-learned correlation.</p>\n<p>So anything that is imperfect can be made perfect by learning. eg, we have our DTW needs to take care of reverse indexing. Although i found a paper on drop-DTW (dropping invalid segments), it didn't work well because of noise. maybe i should learn the dropping and wraping i instead (of using DP)</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Ffc738ccfc225df547faa141545164e56%2FSelection_3665.png?generation=1779091598108732&amp;alt=media\" alt=\"\"></p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F6764f6c760325974da37aeef6fc5ccaf%2FSelection_3666.png?generation=1779091874834092&amp;alt=media\" alt=\"\"></p>\n<p>ROGII used another kind of feature image</p>"
+    },
+    {
+      "id": 3459764,
+      "authorName": "hengck23",
+      "votes": 2,
+      "postDate": "2026-05-18T08:41:32.733000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F6b3c30814618336c2f27b192da981e59%2FSelection_3667.png?generation=1779093686204434&amp;alt=media\" alt=\"\"></p>\n<p>cnn should be very good to capture these micro box patterns (pairs of 2d signal). these are just like 2d tokens. But i need to recreate ROGII segment endpoints annotations.</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Fe2b9ca5e21d0b0824f07e6bf5f7fb51e%2FSelection_3669.png?generation=1779094329932256&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3459776,
+      "authorName": "Tom",
+      "votes": 1,
+      "postDate": "2026-05-18T09:08:40.227000",
+      "content": "<p>Thanks, this is very useful info</p>"
+    },
+    {
+      "id": 3458284,
+      "authorName": "hengck23",
+      "votes": 5,
+      "postDate": "2026-05-15T14:25:59.273000",
+      "content": "<p>code and lesson (lecture notes)\n<a href=\"https://github.com/geosteering-no/inversion_school_geosteering/tree/main\" target=\"_blank\">https://github.com/geosteering-no/inversion_school_geosteering/tree/main</a></p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F65b2005e96e40dd4d414b3dfdd85433e%2FSelection_3558.png?generation=1778855698254751&amp;alt=media\" alt=\"\"></p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F0adbab27e641d3a2aac5b4068661f0ef%2FSelection_3559.png?generation=1778855723413707&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3458598,
+      "authorName": "hengck23",
+      "votes": 4,
+      "postDate": "2026-05-16T08:33:05.993000",
+      "content": "<p>i make some plots. i think the formulation is not the issue. the issue is that the data is really noisy. It is difficult for human to match if we only see a window segment of vertical and horizontal GR signals.</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F367117bf4943a3dfbe13c65d2610ee58%2FSelection_3581.png?generation=1778920361496093&amp;alt=media\" alt=\"\"></p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F96e77a4ed1f167b5e6cd3db115f6b957%2FSelection_3580.png?generation=1778920371424682&amp;alt=media\" alt=\"\"></p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Fddc8ba9331ae0027d8867fb7ece5dc64%2FSelection_3579.png?generation=1778920384125737&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3459711,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-05-18T06:58:50.437000",
+      "content": "<p>learning distance fields</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F8fd810720da6c9bb43a459af4c00d881%2FSelection_3663.png?generation=1779087516149628&amp;alt=media\" alt=\"\"></p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F7b979c9dbe6b996c6622453815b34dc6%2FSelection_3664.png?generation=1779087502905288&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3458642,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-05-16T10:27:37.610000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Fe45e674897cadfc1c911fe41a001025e%2FSelection_3590.png?generation=1778927255860736&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3458635,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-05-16T10:10:03.043000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F012dfe2b736f40de81808fb3b159e91f%2FSelection_3587.png?generation=1778926195189495&amp;alt=media\" alt=\"\">\nanother example</p>"
+    },
+    {
+      "id": 3458633,
+      "authorName": "hengck23",
+      "votes": 2,
+      "postDate": "2026-05-16T09:56:52.223000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F3286e32576b8ff4b0475bfc587e82d03%2FSelection_3583.png?generation=1778925410203832&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3472604,
+      "authorName": "Pratyaksh",
+      "votes": 0,
+      "postDate": "2026-06-14T16:55:15.380000",
+      "content": "<p>The Problem \u2014 Compounding Error In Sliding Window Inference\nSome test wells have 5000+ unknown rows but my model only predicts H_FWD * S = 512 rows per pass. So I use a sliding window at inference:\nPass 1: anchor = last known TVT_input  \u2192 predict 512 rows\nPass 2: anchor = last predicted TVT    \u2192 predict next 512 rows\nPass 3: anchor = last predicted TVT    \u2192 predict next 512 rows\n\u2026\nThe issue is obvious \u2014 each pass inherits the error from the previous one. If pass 1 drifts by 5 TVT units, pass 2 starts from that wrong position and compounds further.\nMy partial mitigation is that the GR signal is always real and known for all rows \u2014 so the heatmap is built from true GR regardless of anchor TVT accuracy. The anchor mainly affects which typewell rows get cropped, and with a wide enough crop the model can self-correct via GR alignment. But it's imperfect.</p>"
+    },
+    {
+      "id": 3466084,
+      "authorName": "hengck23",
+      "votes": 0,
+      "postDate": "2026-06-03T13:33:52.007000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Ff10355233099636bce19b6866d936faf%2FSelection_3867.png?generation=1780493446006634&amp;alt=media\" alt=\"\"></p>\n<p>i show the same solution in two different visualisations. \nz prior is much stronger than gr prior. </p>"
+    },
+    {
+      "id": 3466086,
+      "authorName": "hengck23",
+      "votes": 0,
+      "postDate": "2026-06-03T13:39:17.153000",
+      "content": "<p>eg, it is \"easy\" to correct this error?</p>\n<p>the initial offset before PS tells a lot about the distance between well z and geo z</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2F8bfe84f62101ba0e71d74fd91cc5e7aa%2FSelection_3868.png?generation=1780493955235969&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3466057,
+      "authorName": "hengck23",
+      "votes": 0,
+      "postDate": "2026-06-03T12:17:33.370000",
+      "content": "<p>maybe this is helpful\n<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F113660%2Fb98b9842eb587b380ecfe9bed6792695%2FSelection_3849.png?generation=1780489051202374&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3463364,
+      "authorName": "",
+      "votes": 0,
+      "postDate": "2026-05-26T18:01:38.883000",
+      "content": ""
+    },
+    {
+      "id": 3458271,
+      "authorName": "",
+      "votes": 0,
+      "postDate": "2026-05-15T14:14:38.087000",
+      "content": ""
+    }
+  ]
+}

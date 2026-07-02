@@ -246,7 +246,7 @@ def build_e70(query_wells, cloud_wells):
     res = pd.concat(out_rows, ignore_index=True)
     # NaN を中央値で埋め(build_exp070_feats と同様; tw_anom 等)
     for c in [c for c in res.columns if c.startswith("e70_")]:
-        v = res[c].values; nf = ~np.isfinite(v)
+        v = res[c].to_numpy(copy=True); nf = ~np.isfinite(v)   # copy: pandas>=3 CoW で .values は read-only
         if nf.any():
             med = np.nanmedian(v[np.isfinite(v)]) if np.isfinite(v).any() else 0.0
             v[nf] = med; res[c] = v

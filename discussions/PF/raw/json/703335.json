@@ -1,0 +1,19 @@
+{
+  "topic": {
+    "id": 703335,
+    "title": "Notebook libraries",
+    "authorName": "Alchemist",
+    "commentCount": 1,
+    "votes": 2,
+    "postDate": "2026-05-29T23:49:20.073000"
+  },
+  "comments": [
+    {
+      "id": 3464533,
+      "authorName": "PatrickAIForFun",
+      "votes": 1,
+      "postDate": "2026-05-30T07:35:00.147000",
+      "content": "<p>The environment during submission is the same as in the kaggle notebook session. Thus, if it works there, it will also work in the submission. If wamt a list of these, just run <code>!pip freeze</code> in a notebook.\nIf you need additional libraries, there is button/menu where you can add dependencies in the notebook editor (right side, near he submission button). This will then create dependencies which are also installed duri g submission.</p>"
+    }
+  ]
+}

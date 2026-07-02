@@ -18,10 +18,11 @@ cross 項が要り、per-point PF 残差が要る(exp166 は Gram のみ保存)�
 **exp166 の pf_engine を bit 一致で再利用**して 6 arm の per-point 残差を well ごとに計算し、
 **6-arm 残差 Gram** `per_well6.csv` を作る。
 
-- **UK arm** = exp034 の `uk_delta`(= **offset-UK K=4 = 10.6414 = exp117 の素 UK**)。exp117 の augment は
-  境界 19 井のみの −0.02(ノイズ・LB 非転移)なので実体は同一。**method 非依存の `target=true−last` で per-well 点順を厳密照合**(alignment 保証)。
-- **parity(全 773)**: base 10.7248 / combined 10.5195 / beam 15.6972 / selector 10.1683 / pers 15.9099 / uk 10.6414 が
-  **exp166/exp029 と完全一致**(0 誤差、alignment max 9.4e-4)。
+- **UK arm** = **exp117 `augment_k4_a1`**(ユーザ指定: 距離 K=4 近傍 + 同 typewell-group 最近傍 1 本追加, honest CV **10.6217**)。
+  build_gram6.py が exp117 `group_uk.py` の harness を LOO honest CV でそのまま呼び、eval 点を PF arm と同順に整合させて計算。
+  **検証**: distance-k4 変種は exp034 uk_delta(=exp029 K=4=10.6414)を **max\|Δ\|=1.9e-6 で再現**、augment は境界井のみ差(exp117: 19/773)。
+- **parity(全 773)**: base 10.7248 / combined 10.5195 / beam 15.6972 / selector 10.1683 / pers 15.9099(全て exp166 と 0 誤差)、
+  **uk 10.6217 = exp117 augment_k4_a1 と完全一致**(alignment max 9.4e-4)。
 - **枠組の独立検証**: exp034 配列から {pers,sel,uk} の Gram を組み、exp041 の lin2(a=.627,b=.707)を
   **8.5676 で厳密再現**・大域最適が a\*=.627/b\*=.707 を復元([verify_parity.py](verify_parity.py))= affine-Gram は exp041 実装と数式一致。
 
@@ -32,13 +33,13 @@ cross 項が要り、per-point PF 残差が要る(exp166 は Gram のみ保存)�
 | 大域 affine 最適(Σw=1, box[-0.5,1.5]) | in-sample | tw-OOF | weights |
 |---|---|---|---|
 | pers+uk | 10.576 | — | uk が単独では last と反相関せず伸びない |
-| **pers+selector+uk(exp041 analog)** | 8.365 | 8.404 | pers −0.34 / selector +0.67 / uk +0.67(exp041 と同型) |
-| **pers+combined+uk** | 8.306 | **8.344** | pers −0.20 / combined +0.53 / uk +0.67 |
-| **pers+base+combined+beam+uk** | 8.298 | 8.360 | — |
-| **ALL6** | **8.248** | **8.312** | base −0.40 / combined +0.40 / selector +0.68 / pers −0.33 / uk +0.66 |
+| **pers+selector+uk(exp041 analog)** | 8.350 | 8.389 | pers −0.34 / selector +0.67 / uk +0.67(exp041 と同型) |
+| **pers+combined+uk** | 8.290 | **8.329** | pers −0.20 / combined +0.53 / uk +0.67 |
+| **pers+base+combined+beam+uk** | 8.283 | 8.345 | — |
+| **ALL6** | **8.233** | **8.297** | base −0.40 / combined +0.40 / selector +0.68 / pers −0.34 / uk +0.66 |
 
 - **UK が主役**(どの構成でも重み ~0.67)。exp041 と同じく last を負係数の shrink アンカーにして PF と UK を足す。
-- exp041 の 8.5676(旧 selector 10.586)→ **パーツ最良化で 8.31**(−0.26)。upgraded selector(exp166 10.168)/ combined が効く。
+- exp041 の 8.5676(旧 selector 10.586)→ **パーツ最良化で 8.30**(−0.27)。upgraded selector(exp166 10.168)/ combined / exp117 UK が効く。
 
 **leak-free 不一致信号(AUC)**: PF vs UK 不一致 `dis_base_uk` / `dis_selector_uk` は
 **崩壊(base>18)を AUC 0.85、UK が救済するかを AUC 0.86** で当てる。54 崩壊井 / 49 井で UK が実際に救済。
@@ -53,8 +54,8 @@ upgraded parts で再構築。**大域 affine が既に最良**で per-well 学�
 | 版 | honest tw-OOF | 易井(<8)harm | 備考 |
 |---|---|---|---|
 | exp041(旧 parts, LB 既知) | 8.396 | — | LB **8.907** |
-| **ALL6 大域 affine** | **8.312**(well 8.307 / bank 8.342 で安定) | **+0.76** | 解析上の最良 |
-| pers+combined+uk 大域 affine(**deploy 版**) | 8.344 | +0.81 | combined PF+UK のみ = クリーン |
+| **ALL6 大域 affine** | **8.297**(well 8.293 / bank 8.328 で安定) | **+0.76** | 解析上の最良 |
+| pers+combined+uk 大域 affine(**deploy 版**) | 8.329 | +0.82 | combined PF+UK のみ = クリーン |
 | pers+selector+uk 学習 λ0.3(exp041 faithful) | 8.337 | +0.79 | exp041 と同型 |
 
 - **CV は exp041 を −0.05〜−0.09 更新**。しかし **易井(527 井=68%)を +0.76〜0.81 悪化**させる
@@ -103,7 +104,7 @@ g_r  = clip(1.00·(z−1), 0, 1)  → pred = (1−g_r)·PF_blend + g_r·UK      
 | **Blend C = selector + UK rescue** | honest CV | 易(<8) | 8-12 | 12-18 | 18-30 | >30 | bootstrap |
 |---|---|---|---|---|---|---|---|
 | selector(anchor) | 10.168 | 5.247 | 9.29 | 13.46 | 20.73 | 40.11 | — |
-| **Blend C(α=1.0)** | **9.7725**(well 9.778/tw 9.772/bank 9.754) | 5.228 | 9.21 | 12.98 | 19.10 | 38.24 | **P(改善)=1.00 / p95 −0.20** |
+| **Blend C(α=1.0)** | **9.7727**(well 9.778/tw 9.772/bank 9.754) | 5.228 | 9.21 | 12.98 | 19.10 | 38.24 | **P(改善)=1.00 / p95 −0.20** |
 
 **全難易度層で改善**(vs selector: 12-18 −0.47 / 18-30 −1.63 / >30 −1.87)。Blend B(10.128)から **−0.36**、selector から **−0.40**。
 **★ただし selector は hold で易井を base より僅か使う**(易 5.25 vs base/PF-blend **4.79**)= 「PF の易井を一切触らない」厳守からは外れる
@@ -113,8 +114,8 @@ g_r  = clip(1.00·(z−1), 0, 1)  → pred = (1−g_r)·PF_blend + g_r·UK      
 
 blend_lib6 を**一切 import せず** per_well6.csv から再実装した 4 エージェントが全数値を機械精度で再現:
 
-- **Blend A** tw-OOF 8.31158 / in-sample 8.24809、単一 arm parity 完全一致、UK alignment(exp034)一致。
-- **Blend B** anchor 10.4696(厳密)/ rescue 10.1277 / 易 harm −0.0377 / 発火 54 井 — 全一致。
+- **Blend A**(exp117-UK Gram) tw-OOF **8.2971** / in-sample 8.2329、単一 arm parity 完全一致、uk=10.6217 一致。
+- **Blend B** anchor 10.4696(厳密)/ rescue **10.1278** / 易 harm −0.037 / 発火 54 井 — 全一致。
 - **leak-free 確認**: gate 信号 `dis_base_combined` は不一致(D_ab=Σ(p_a−p_b)²≥0, min=−1.16e-10=丸め)で truth 相殺。
   truth 依存の self-SSE `g_aa` は Blend A の train 重み fit と easy-harm **レポート**にのみ登場し、**test 予測経路には一切入らない**。
 - **転移 stress**: P(改善)=0.9995〜1.000(well-iid/group bootstrap × seed 1/7/42/2026/123)。thin-tail は既知の exp168 系リスクで defect でない。
@@ -122,14 +123,15 @@ blend_lib6 を**一切 import せず** per_well6.csv から再実装した 4 エ
 
 ## 提出 NB(自己完結・CPU・出力 `submission.csv`, [build_submission.py](build_submission.py))
 
-エンジンは exp166 build_submissions.py の共有セル(numba_grid PF)を再利用、UK は exp041 predict_gated.py の
-offset-UK(exp029 K=4, LB8.907 実績)を verbatim インライン。deploy=可視井 物理 / 隠し井 PF(+UK)。
+エンジンは exp166 build_submissions.py の共有セル(numba_grid PF)を再利用、UK は **exp117 make_submission_nb.py の
+deployable augment-UK**(exp117 augment_k4_a1, test は typewell を train group プロファイルへ照合→未照合は exp029 fallback)を
+verbatim インライン。deploy=可視井 物理 / 隠し井 PF(+UK)。全 NB で **UK 参照 773 井 + group profiles 54** を構築。
 
 | NB | 内容 | honest CV | コスト | 位置づけ |
 |---|---|---|---|---|
-| [submission_blendA_nb.ipynb](submission_blendA_nb.ipynb) | `W_pers·last + W_comb·combined + W_uk·UK`(固定 affine) | tw-OOF **8.344** | combined PF 1本 + UK | **攻め**(CV 最小・易井犠牲・UK 転移リスク) |
+| [submission_blendA_nb.ipynb](submission_blendA_nb.ipynb) | `W_pers·last + W_comb·combined + W_uk·UK`(固定 affine) | tw-OOF **8.329** | combined PF 1本 + UK | **攻め**(CV 最小・易井犠牲・UK 転移リスク) |
 | [submission_blendB_nb.ipynb](submission_blendB_nb.ipynb) | PF-blend + dis_base_combined→UK 救済 gate | **10.128** | base/combined PF 2本 + 崩壊井のみ UK | **守り**(易 no-harm 厳守・崩壊救済・P(改善)=1.00) |
-| [submission_blendC_nb.ipynb](submission_blendC_nb.ipynb) ★CV重視 | selector-PF + dis_base_combined→UK 救済 gate | **9.7725** | base/combined PF 2本 + beam + 崩壊井のみ UK | **バランス**(selector 最強 anchor に UK 救済・易井は selector hold で僅か使う) |
+| [submission_blendC_nb.ipynb](submission_blendC_nb.ipynb) ★CV重視 | selector-PF + dis_base_combined→UK 救済 gate | **9.7727** | base/combined PF 2本 + beam + 崩壊井のみ UK | **バランス**(selector 最強 anchor に UK 救済・易井は selector hold で僅か使う) |
 
 **smoke(FORCE_HIDDEN, ローカル sample)**: 3 NB とも 14151 行・NaN/inf 無し・UK 参照 773 井構築・numba_grid 動作。
 **parity**: Blend B は g_r=0 で `pf_predict == exp168 2-blend`(max|Δ|=0)、Blend C は g_r=0 で `== exp166 selector`(max|Δ|=0)、両者強制 g_r=1 で `== UK`(max|Δ|=0)= anchor 保持と救済経路を構造保証。
@@ -138,17 +140,29 @@ offset-UK(exp029 K=4, LB8.907 実績)を verbatim インライン。deploy=可�
 
 ユーザの 2 方針を両方 deliver した:
 
-1. **Blend A(CV最小)**= exp041 のパーツ最良化。honest CV **8.31**(exp041 8.396 → −0.09)。**だが UK 依存で易井 +0.76 = CV<LB 転移リスク**。
+1. **Blend A(CV最小)**= exp041 のパーツ最良化。honest CV **8.30**(exp041 8.396 → −0.10)。**だが UK 依存で易井 +0.76 = CV<LB 転移リスク**。
    exp041(LB 8.907)から CV は僅か改善だが、易井犠牲の性質は同じ → LB も exp041 近辺(~8.8)と推定、劇的更新は見込み薄。
 2. **Blend B(崩壊救済)**= exp168 2-blend(LB 8.902 実績)を **崩壊井のみ UK で救済**。honest CV **10.128(−0.34)**、
    **易 harm −0.04**、**P(改善)=1.00**。**PF の CV>LB favorable gap を保ちつつ独立手法 UK で頑健に崩壊救済** → private で崩れにくい。
 
-3. **Blend C(selector + UK 救済)**= 最強 PF anchor(selector 10.168)に同じ UK 救済 → honest **9.7725**(Blend B −0.36 / selector −0.40)、
+3. **Blend C(selector + UK 救済)**= 最強 PF anchor(selector 10.168)に同じ UK 救済 → honest **9.7727**(Blend B −0.36 / selector −0.40)、
    全層改善・P(改善)=1.00。**UK の恩恵が最も出る版**。ただし selector は hold で易井を base より僅か使う(易 5.25 vs 4.79)。
 
 → **易井厳守なら Blend B / CV を優先するなら Blend C**(UK 救済は同一・anchor の差)。Blend A は CV 最小の攻め筋(UK 全面依存=転移リスク大)。
 3 本とも提出可・public 高分散ゆえ go/no-go は honest CV=private 期待で判断([[exp166]]/[[exp168]] 方針)。
-**筆者推奨順(private 期待)**: Blend C(9.77, 最良CV+頑健救済)> Blend B(10.13, 易厳守)> Blend A(8.31 だが易+0.76 で LB 転移不安)。
+**筆者推奨順(private 期待)**: Blend C(9.77, 最良CV+頑健救済)> Blend B(10.13, 易厳守)> Blend A(8.30 だが易+0.76 で LB 転移不安)。
+
+## ★public LB 結果(2026-07-01/02 提出)= 2方針テーゼを実LBで確定・Blend C が最良
+
+| NB | honest CV | **public LB** | LB−CV | 読み |
+|---|---|---|---|---|
+| **Blend A(min-CV)**(UK=exp029K4) | 8.344 | **9.185** | **+0.84** | ★**転移リスク的中**: CV は exp041(8.396)より良いのに LB は exp041(8.907)より **+0.28 悪化**。min-CV が UK(CV<LB 楽観)に寄った代償 |
+| **Blend B(rescue)** | 10.128 | **8.892** | −1.24 | ★exp168 2本 gate(LB 8.902)を **−0.010 改善**。exp029K4 版 / exp117 augment 版とも **LB 8.892 で同値**(augment は境界19井=LB でも noise) |
+| **Blend C(selector+UK rescue)**(UK=exp117)★最良 | 9.773 | **8.593** | −1.18 | ★★**exp169 3方針で最良・全 PF系提出を総なめ**(selector 8.670/exp168 8.901-8.902/Blend B 8.892/exp170 8.853 を全て下回る)。B と同 rescue 設計+強 anchor(selector)が両軸で効いた |
+
+- **実LBで C(8.593)< B(8.892)< A(9.185)= 事前推奨順(C>B>A)を確定**。しかも **CV 順(A 8.33<C 9.77<B 10.13)と LB 順が逆転** = 「CV最小化(A)は UK 楽観で LB悪化、PF主役+UK崩壊救済(C/B)が転移安全」という exp169 核心テーゼが public で裏付いた。
+- **Blend C 8.593** は当チーム PF系で最良、本命 blend(exp094 blend+proj 8.545)にも肉薄。**selector を anchor にした rescue が「UK の恩恵を最大化しつつ PF の CV>LB draw を保つ」最良点**。
+- ⚠ public 52井は高分散 draw ゆえ private の主指標は honest CV。C(9.77)は B(10.13)より CV も良く、LB も最良 → **private でも C が本命**。
 
 ## ファイル
 

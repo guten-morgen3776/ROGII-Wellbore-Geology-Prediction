@@ -1,0 +1,33 @@
+{
+  "topic": {
+    "id": 697300,
+    "title": "Some question",
+    "authorName": "YePing Lin",
+    "commentCount": 3,
+    "votes": 6,
+    "postDate": "2026-05-05T18:18:55.055000"
+  },
+  "comments": [
+    {
+      "id": 3453996,
+      "authorName": "hengck23",
+      "votes": 2,
+      "postDate": "2026-05-06T12:01:51.690000",
+      "content": "<p>interpolate nearby wells? you have to imagine you are subsampling from a big 3d geological structure. augmentation here means creating more samples (possibly virtual ones) from this big structure</p>"
+    },
+    {
+      "id": 3453673,
+      "authorName": "Abdessamed Zetroni",
+      "votes": 1,
+      "postDate": "2026-05-05T19:25:21.987000",
+      "content": "<p>Data augmentation has limited use here because of the nature of the problem.</p>\n<p>What could work: adding small noise to GR logs, or randomly shortening the known zone during training to simulate different eval lengths.</p>\n<p>What probably won't help: flipping/rotating trajectories (wellbores have a physical direction) or standard image augmentation (this is sequential tabular data, not images).</p>\n<p>The bigger insight for this competition is that TVT barely changes in horizontal wells since the drill is moving laterally through the same formation. Feature engineering around the trajectory and typewell reference will likely matter more than augmentation.</p>\n<p>Good luck!</p>"
+    },
+    {
+      "id": 3453998,
+      "authorName": "hengck23",
+      "votes": 4,
+      "postDate": "2026-05-06T12:06:47.123000",
+      "content": "<p>warp the GR data for both reference and input  \u2026 like linear elastic transform.</p>\n<p>make aligned pairs reference and input to decide what kinds of noise, deformation to add</p>"
+    }
+  ]
+}

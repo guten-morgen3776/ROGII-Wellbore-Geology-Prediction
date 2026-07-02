@@ -1,0 +1,10 @@
+Topic #711758: Notebooks have been running for 6 hours
+  Author: CurveCowboy
+  Posted: 2026-06-22 01:14:05.366000
+  Votes: 2  Comments: 1
+
+Submitted two notebooks, it's been 6 hours and still running. No error log. How do I get it to score?
+
+Comments:
+├─ cx (2026-06-27 14:33:41.923000) [+0]
+│  I've been scoring it for 6 hours now too. How did you fix it?

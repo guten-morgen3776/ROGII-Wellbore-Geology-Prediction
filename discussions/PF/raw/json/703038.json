@@ -1,0 +1,89 @@
+{
+  "topic": {
+    "id": 703038,
+    "title": "The battle for LB9.0\u2193",
+    "authorName": "NobelK",
+    "commentCount": 11,
+    "votes": 5,
+    "postDate": "2026-05-28T05:15:58.278000"
+  },
+  "comments": [
+    {
+      "id": 3465555,
+      "authorName": "Tim Krige",
+      "votes": 3,
+      "postDate": "2026-06-02T10:14:35.197000",
+      "content": "<p>My first question is always: do I understand the question? Do I understand the data? </p>\n<p>From there: how would I (as a human) learn to make this prediction? then, how can I combine this with code? Is it logic that I need, maths, patterns, etc\u2026 </p>\n<p>Do you understand the data and have you played with it enough? I know there is a lot in this data that took me AGES to wrap my head around. Talk to a LLM about some EDA, explore your ideas, nothing is wrong if you learn even one thing from it.</p>"
+    },
+    {
+      "id": 3465938,
+      "authorName": "NobelK",
+      "votes": 0,
+      "postDate": "2026-06-03T04:41:23.353000",
+      "content": "<p>Thank you for your encouraging words!!</p>\n<p>I'm still inexperienced, so I'll review my EDA (Electronic Data Analysis) process.</p>"
+    },
+    {
+      "id": 3465985,
+      "authorName": "Tom",
+      "votes": 1,
+      "postDate": "2026-06-03T07:41:09.557000",
+      "content": "<p>Probably final score would be 3.5 rmse</p>"
+    },
+    {
+      "id": 3466007,
+      "authorName": "NobelK",
+      "votes": 0,
+      "postDate": "2026-06-03T08:40:06.953000",
+      "content": "<p>3.5\u2026 that's a very frightening score.</p>\n<p>By the way, is there any basis for that predicted score?</p>"
+    },
+    {
+      "id": 3466010,
+      "authorName": "Tom",
+      "votes": 1,
+      "postDate": "2026-06-03T08:54:22.877000",
+      "content": "<p>that's oracle score. You can do mock test, it would give you similar score.</p>"
+    },
+    {
+      "id": 3466012,
+      "authorName": "Tim Krige",
+      "votes": 0,
+      "postDate": "2026-06-03T08:58:51.197000",
+      "content": "<p>That's quite a lot better than we currently have\u2026 It is not linear effort to reduce a RMSE score linearly\u2026</p>"
+    },
+    {
+      "id": 3466016,
+      "authorName": "Tom",
+      "votes": 3,
+      "postDate": "2026-06-03T09:11:34.093000",
+      "content": "<p>Who knows. Maybe EDA god <a href=\"https://www.kaggle.com/cdeotte\" target=\"_blank\">@cdeotte</a> will release a secret to reach 3.5 next week and tell you that's logarithm effort.</p>"
+    },
+    {
+      "id": 3466026,
+      "authorName": "theredbluepill",
+      "votes": 1,
+      "postDate": "2026-06-03T09:34:24.090000",
+      "content": "<p>My oracle gives me <code>&lt;1.0</code> score \ud83d\ude05</p>"
+    },
+    {
+      "id": 3464128,
+      "authorName": "Mattias Fagerlund",
+      "votes": 2,
+      "postDate": "2026-05-28T20:48:56.527000",
+      "content": "<p>It's LB8.0\u2193 now :/</p>"
+    },
+    {
+      "id": 3463928,
+      "authorName": "Andrew Lukyanenko",
+      "votes": 2,
+      "postDate": "2026-05-28T10:47:24.373000",
+      "content": "<p>We created some features, trained models, blended some approaches.\nAnd like 80-90% of my ideas don't work. It is important to not give up and pursue different ideas.</p>"
+    },
+    {
+      "id": 3465933,
+      "authorName": "TheOneTheOnly",
+      "votes": 0,
+      "postDate": "2026-06-03T04:30:57.433000",
+      "content": "<p>do you think there is a data leakage ? or people just push the boundary really well ? </p>"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+Topic #709495: New: Working Note Awards! Submit by July 6
+  Author: María Cruz
+  Posted: 2026-06-18 23:29:46.734000
+  Votes: 12  Comments: 9
+
+Hi everyone, 
+I'm pleased to announce that the competition host has decided to incorporate two additional prizes. The Working Note Award will be given to 2 (two) teams who share their notes by July 6, 2026. Details to note:
+
+
+
+These prizes are optional, and they are in addition to the leaderboard prizes
+
+Each prize is $2,500
+
+Eligibility: teams must be in the Medal Zone in the public leaderboard to be eligible for a Working Note Award.
+
+Please refer to the Evaluation section in the Overview tab to find the evaluation criteria for this award. 
+
+The deadline to submit a working note is July 6, 2026, at 11:59pm UTC.
+
+
+Good luck!
+
+María
+
+Comments:
+├─ steubk (2026-06-19 05:44:04.047000) [+3]
+│  @macruzbar  I would appreciate some clarification regarding a potential typos in the timeline.
+│  
+│  The deadline for submitting Working Notes is July 6, while the competition itself does not end until ...
+  ├─ María Cruz (2026-06-22 17:30:56.723000) [+2]
+  │  Hi @steubk -- the early deadline is intentional. The idea is to encourage participants to share their method early with others. Good luck!
+├─ Rishikesh Jani (2026-06-19 03:55:43.970000) [+4]
+│  Will the Working Notes be made public?
+  ├─ SpeedSci (2026-06-24 17:07:38.560000) [+-5]
+  │  I think you could just write up the method, but without a strong score on the leaderboard, it's hard to get people's attention. Also, I'd like to ask — did you use any additional datasets for augme...
+  ├─ María Cruz (2026-06-29 22:14:54.227000) [+1]
+  │  @rishikeshjani -- yes, they will!
+├─ Bernardus (2026-06-23 06:08:13.573000) [+-3]
+│  @macruzbar  Hi, I recently made a public notebook submission and it is in the medal section. Can you confirm if that is sufficient or if I need to do anything else? Happy Tuesday to you. 
+│  
+│  I added ...
+  ├─ María Cruz (2026-06-30 21:26:57.283000) [+0]
+  │  Hi @bernubritz -- Thank you for bringing this to my attention. I created the instructions on how to submit your writeup for this award here. You would have to transfer the note you created on the c...
+├─ ありま こうせい (2026-06-28 08:43:58.743000) [+0]
+│  Hello, I would like to ask: if I am in the medal zone, but I open-sourced a method that could potentially improve model performance, and the score is not that high, would I still have a chance to w...
+  ├─ María Cruz (2026-06-30 21:31:43.763000) [+0]
+  │  Hi @theunforgiven7 -- the working note is evaluated based on the criteria shared in the Evaluation section in the Overview tab. It's independent of the score you get on the leaderboard. The only th...

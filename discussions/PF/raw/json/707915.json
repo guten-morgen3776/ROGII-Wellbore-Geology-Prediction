@@ -1,0 +1,54 @@
+{
+  "topic": {
+    "id": 707915,
+    "title": "Are Public Notebooks Overfitting to the LB?",
+    "authorName": "k256.dev",
+    "commentCount": 6,
+    "votes": 3,
+    "postDate": "2026-06-12T15:17:00.227000"
+  },
+  "comments": [
+    {
+      "id": 3482429,
+      "authorName": "Georgy Mamarin",
+      "votes": 0,
+      "postDate": "2026-06-27T08:39:48.027000",
+      "content": "<p>Late to this, but there's a number on it now. pilkwang put one on the seed band: six byte-identical notebooks of his scored 7.201\u20137.286 on the public board purely from particle-filter reseeding, nothing changed in the code (a wider near-identical set stretches to 7.168). So a ~0.03 gain over a parent could sit inside that band \u2014 worth checking whether it's a real method change or just a better seed before trusting it. The useful corollary for your silver/bronze point: you can self-check. Run your model under a few seeds and on a field-grouped hold-out; if the gain doesn't clear the seed band, it probably won't survive the private split. I have a small seed/hold-out check set up for exactly that if it's useful to anyone. This isn't about calling out anyone's score. It just lets you tell a real gain from seed luck before the reveal.</p>"
+    },
+    {
+      "id": 3472016,
+      "authorName": "hengck23",
+      "votes": 4,
+      "postDate": "2026-06-13T04:22:04.993000",
+      "content": "<p>note that some public notebooks may give different results if you submit multiple times due to \"random seeding\".  This is already a warning sign that public/private score may be different</p>"
+    },
+    {
+      "id": 3472195,
+      "authorName": "ImperfectKitto",
+      "votes": 1,
+      "postDate": "2026-06-13T14:26:39.027000",
+      "content": "<p>That's true. One should fix seeds for experiments so noise doesn't get mistaken for genuine improvement </p>"
+    },
+    {
+      "id": 3471855,
+      "authorName": "ImperfectKitto",
+      "votes": 2,
+      "postDate": "2026-06-12T16:46:58.103000",
+      "content": "<p>For me, every LB improvement was prefaced by CV improvement. And I didn't rely on public notebooks much (or those public solutions blending ideas).</p>\n<p>I would expect that's the case for other LB leaders, so I don't think there's much overfitting</p>"
+    },
+    {
+      "id": 3471874,
+      "authorName": "k256.dev",
+      "votes": 2,
+      "postDate": "2026-06-12T17:35:10.503000",
+      "content": "<p>I can imagine that your score is not overfitted. I also agree that prioritizing CV is the most important thing.</p>\n<p>I think the higher-ranking participants, especially those around the gold medal range, are less likely to be overfitting. That was also the case in the previous competition.</p>\n<p>However, I suspect that many participants around the silver/bronze medal range, whose scores are close to those of the public notebooks, are likely overfitting.</p>"
+    },
+    {
+      "id": 3479207,
+      "authorName": "",
+      "votes": -3,
+      "postDate": "2026-06-23T14:33:23.607000",
+      "content": ""
+    }
+  ]
+}

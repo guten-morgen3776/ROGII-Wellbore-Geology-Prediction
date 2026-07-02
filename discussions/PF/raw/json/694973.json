@@ -1,0 +1,138 @@
+{
+  "topic": {
+    "id": 694973,
+    "title": "How to get started + Competition's Official Discord",
+    "authorName": "Mar\u00eda Cruz",
+    "commentCount": 18,
+    "votes": 13,
+    "postDate": "2026-04-27T21:33:19.370000"
+  },
+  "comments": [
+    {
+      "id": 3461549,
+      "authorName": "Luis Diambra",
+      "votes": 1,
+      "postDate": "2026-05-20T19:54:01.800000",
+      "content": "<p>Hi Team. This is my first time participating in Kaggle. I've submitted file, but but I'm getting a \"submission score error\" message, even though the file has the correct format. When I check the log file, I don't see any reports of what's wrong. How can I find out what's wrong with the scoring?</p>"
+    },
+    {
+      "id": 3461604,
+      "authorName": "PC Jimmmy",
+      "votes": 1,
+      "postDate": "2026-05-20T23:27:07.833000",
+      "content": "<p>The log files of no value for a submission error, assuming the the save and run worked ok.</p>\n<p>The best way to get help is to make your notebook public and than add a link here in the discussion post.  It's pretty hard to trouble shoot without it.</p>"
+    },
+    {
+      "id": 3461758,
+      "authorName": "Luis Diambra",
+      "votes": 0,
+      "postDate": "2026-05-21T13:14:28.377000",
+      "content": "<p>Thank you very much Jimmy, I made public my notebook:\n<a href=\"https://www.kaggle.com/code/luisdiambra/notebookb7f2cbd34e\" target=\"_blank\">https://www.kaggle.com/code/luisdiambra/notebookb7f2cbd34e</a>\nI am becoming crazy; now the systems says \"This Competition requires a submission file named submission.csv and the selected Notebook Version does not output this file. \u2026\" I can see the correct file generated! In other opportunity the problem was a scoring error. I can not understand this environmemt. Please can you see what I am doing wrong in my code?</p>"
+    },
+    {
+      "id": 3461790,
+      "authorName": "PC Jimmmy",
+      "votes": 1,
+      "postDate": "2026-05-21T14:12:09.900000",
+      "content": "<p>playing with it now - will hollar if I figure out anything </p>"
+    },
+    {
+      "id": 3461800,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-05-21T14:35:27.470000",
+      "content": "<p>I agree the file exists.  But you need to remember that the submission.csv file you see is generated using only a couple of wells.  The real submission works on a larger count of files.  Pretty common that you have a shape error somewhere that results in no submission file being created\n.  Still looking\u2026\u2026</p>"
+    },
+    {
+      "id": 3461801,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-05-21T14:37:57.297000",
+      "content": "<p>Found this issue - trying to revise the code - the error output when we do a submission is always pretty NOT useful :)  Past practice from years ago - skilled folks could use error messages to \"cheat\".</p>\n<p>If a hidden test well fails for any reason during the loop in Cell 2, its _predicted.csv file is never written. When Cell 3 tries to merge everything, it hits a FileNotFoundError and the entire notebook crashes, resulting in no submission.csv being written.</p>"
+    },
+    {
+      "id": 3461803,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-05-21T14:41:40.440000",
+      "content": "<p>The first submission I made with no changes - this is the error output that you should share when seeking help rather than just submission score error.</p>\n<p>*Your notebook generated a submission file with incorrect format. Some examples causing this are: wrong number of rows or columns, empty values, an incorrect data type for a value, or invalid submission values from what is expected. *</p>"
+    },
+    {
+      "id": 3461811,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-05-21T14:50:57.787000",
+      "content": "<p>My attempt to fix the first issue did not work - I got the exact same full error message.</p>\n<p>I have run out of submissions for the day - will look again later when a new kaggle day starts.  Found a second issue before I did the submit.</p>\n<p>When you sort the DataFrame df_h by 'MD', the indices are shuffled. Calling idxmax() returns the label of the index, not the integer position. If you use start_idx - 5 to slice, pandas can misinterpret this as a positional slice on a shuffled index, pulling the wrong rows entirely (or negative slicing, which grabs from the bottom of the data frame instead of the top.</p>\n<p>This is the <a href=\"https://www.kaggle.com/code/pcjimmmy/notebookb7f2cbd34e\" target=\"_blank\">changed notebook</a> I tried in cell 2 that fixed two issues I ended up finding - but they are not the killers of the submission.csv :)  They might have just resulted in poor predictions</p>"
+    },
+    {
+      "id": 3461812,
+      "authorName": "PC Jimmmy",
+      "votes": 1,
+      "postDate": "2026-05-21T14:57:53.677000",
+      "content": "<p>I made a mistake in cell 3 attempting to fix the index issue.  The link above should take you to a \"better fix\" :)  Will do the submission in around 12 hours.</p>"
+    },
+    {
+      "id": 3461834,
+      "authorName": "",
+      "votes": 0,
+      "postDate": "2026-05-21T15:48:49.390000",
+      "content": ""
+    },
+    {
+      "id": 3461838,
+      "authorName": "Luis Diambra",
+      "votes": 0,
+      "postDate": "2026-05-21T16:01:09.203000",
+      "content": "<p>This comment is valuable; I've never seen it before. I don't know how you got it or how to access it. Even so, it wasn't helpful in determining the problem because the submission files I sent have 2 columns and 14,151 rows (not counting the header row). There are no missing values \u200b\u200beither. It should be OK.</p>"
+    },
+    {
+      "id": 3461840,
+      "authorName": "Luis Diambra",
+      "votes": 0,
+      "postDate": "2026-05-21T16:03:48.140000",
+      "content": "<p>Many thanks for the comments. That is my first doubt. There are 3 wells in the test set. Should the submission file only contain the prediction for these 3 wells, as indicated in the sample_submission.csv file? Or are there more wells to predict ?</p>"
+    },
+    {
+      "id": 3462025,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-05-22T00:32:03.553000",
+      "content": "<p>If you click on the words Submission Scoring Error just below the notebook name on the submissions tab it would take you to the additional comments.</p>\n<p>What you can only see are the 3 wells in the test set that kaggle provides to catch some of the errors that might be made.  For the actual scoring a folder with larger number of test wells is used that we are never able to view.</p>"
+    },
+    {
+      "id": 3462027,
+      "authorName": "PC Jimmmy",
+      "votes": 1,
+      "postDate": "2026-05-22T00:39:20.673000",
+      "content": "<p>My attempt has same error.  Don't think I can figure it out.  Sorry</p>"
+    },
+    {
+      "id": 3461861,
+      "authorName": "Jos\u00e9 Luiz Luna-Xavier",
+      "votes": 0,
+      "postDate": "2026-05-21T16:51:13.620000",
+      "content": "<p>Hi Luis, I checked your notebook and logs. The notebook seems to run until the end: the logs do not show a fatal Python crash, only pandas warnings. The issue is most likely with the generated submission.csv file.</p>\n<p>Please make sure that submission.csv has exactly the required columns: id,tvt, the same number of rows as sample_submission.csv, the same ID order, no duplicated IDs, no missing NaN values, and no infinite values.</p>\n<p>In your code, some missing GR gaps may leave NaN values in TVT_predicted, which can then propagate into the final tvt column. I suggest adding a strict validation cell right after creating submission.csv, and filling/interpolating any missing predictions before exporting the final file.</p>\n<p>The priority is not improving the model yet; first make sure the submission file is 100% valid for Kaggle.</p>"
+    },
+    {
+      "id": 3461887,
+      "authorName": "Luis Diambra",
+      "votes": 0,
+      "postDate": "2026-05-21T17:54:22.257000",
+      "content": "<p>Thank you so much for looking at my code. I've already addressed the NAN in GR, filling in the gaps. I've added a quality control check to the end of my notebook for my submission.csv file, checking for various potential issues (NAN, inf, incomplete, etc.), but I still haven't found the problem with the submission file.</p>"
+    },
+    {
+      "id": 3461910,
+      "authorName": "Jos\u00e9 Luiz Luna-Xavier",
+      "votes": 0,
+      "postDate": "2026-05-21T18:35:26.737000",
+      "content": "<p>I checked the CSV file you shared. The file itself looks structurally valid: it has exactly the columns id,tvt, 14,151 rows, 14,151 unique IDs, no duplicates, no NaN values, no infinite values, and the three expected test wells with continuous row indices.</p>\n<p>So the issue is probably not the CSV content. Please make sure the notebook saves the file exactly as /kaggle/working/submission.csv, then run Save Version and confirm that submission.csv appears in the notebook outputs.</p>\n<p>Some TVT predictions have large jumps, especially in well 000d7d20, which may affect RMSE, but this should not cause a Kaggle submission-format error. Go to \"Submit to competition\" section and good luck, Luis!</p>"
+    },
+    {
+      "id": 3461926,
+      "authorName": "Luis Diambra",
+      "votes": 0,
+      "postDate": "2026-05-21T19:12:51.697000",
+      "content": "<p>Thanks for your efforts in helping me. Unfortunately, it still gives the same problem. My output is generated in the /kaggle/working/ subdir as submission.csv. I tested again with this new public notebook: \n<a href=\"https://www.kaggle.com/code/luisdiambra/notebook02efe0e09d\" target=\"_blank\">https://www.kaggle.com/code/luisdiambra/notebook02efe0e09d</a>\nIt is a pity, but this is the second day with the same problem. I have no more submissions for today (5/5), very frustrating.</p>"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+Topic #708084: Horizontal well geology layers data
+  Author: Andrey Chankin
+  Posted: 2026-06-13 12:26:00.832000
+  Votes: 5  Comments: 0
+
+Hi, kagglers!
+
+Does anyone know if the layers coordinates are measured or extrapolated?
+
+If they are measured, how is it done?
+
+If extrapolated, what were the ground truth values?
+
+I just want to know how reliable those layer coordinates.
+
+Thanks
+
+No comments

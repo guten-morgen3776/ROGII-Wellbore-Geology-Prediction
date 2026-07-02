@@ -1,0 +1,19 @@
+{
+  "topic": {
+    "id": 702859,
+    "title": "Does the submission need gpu quota from my account?",
+    "authorName": "Yield Smarter",
+    "commentCount": 1,
+    "votes": 2,
+    "postDate": "2026-05-27T06:39:35.659000"
+  },
+  "comments": [
+    {
+      "id": 3463535,
+      "authorName": "PatrickAIForFun",
+      "votes": 0,
+      "postDate": "2026-05-27T07:22:27.183000",
+      "content": "<p>The submission scoring itself does not take GPU quota. However when submitting it does run the submission beforehand on your own quota with the dummy test set to check whether it prodcues a valid submission.csv.\nOne way to go around this would be to check whether there are more than 3 test cases and only then run the full code, otherwise just submit a dummy submission.</p>"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "topic": {
+    "id": 704881,
+    "title": "I am a Geologist, participating in my first Kaggle competition.",
+    "authorName": "Aditi Chatterjee",
+    "commentCount": 11,
+    "votes": 5,
+    "postDate": "2026-06-07T03:59:24.607000"
+  },
+  "comments": [
+    {
+      "id": 3468593,
+      "authorName": "Maryna Klo",
+      "votes": 0,
+      "postDate": "2026-06-09T11:16:44.393000",
+      "content": "<p>The geology background makes a lot of sense here. Reading stratigraphy trains you to extract signal from noisy, layered patterns, which is essentially what ARC grids demand. The shift from descriptive to structural thinking is also how most experienced competitors approach it. You got there faster than most. Would be great to see a write-up of how you frame the tasks visually.</p>"
+    },
+    {
+      "id": 3473200,
+      "authorName": "Aditi Chatterjee",
+      "votes": 0,
+      "postDate": "2026-06-16T02:30:13.260000",
+      "content": "<p>Hi <a href=\"https://www.kaggle.com/marynaklo\" target=\"_blank\">@marynaklo</a>, Thanks a lot for the comment. When I started working on this problem, I had assumed that maybe everyone understands the concept of stratigraphy because in my mind I had seen and read it so many times that it was easy and normal for me. However, now as I approach the problem, meet with more people, I can begin to realise that it's a part of my domain knowledge, and also appreciate the multidisciplinary nature of the kaggle teams. </p>\n<p>Are you a geologist too? How are you approaching this problem? </p>"
+    },
+    {
+      "id": 3467824,
+      "authorName": "Mar\u00edlia Prata",
+      "votes": 1,
+      "postDate": "2026-06-07T15:08:50.780000",
+      "content": "<p>We're glad to have you here Aditi.<br>\nWe hope to read some approach (Geologist point-of-view code) from you till the end of the ROGII - Wellbore Geology Prediction.</p>\n<p>Good luck,</p>\n<p>Mar\u00edlia.</p>"
+    },
+    {
+      "id": 3467897,
+      "authorName": "Ayush Khaire",
+      "votes": 1,
+      "postDate": "2026-06-07T21:33:19.713000",
+      "content": "<p><a href=\"https://www.kaggle.com/mpwolke\" target=\"_blank\">@mpwolke</a> </p>\n<p>Hello ! how's it going ?</p>\n<p>Can you please share your inseights over this competition , specifically the data ?</p>"
+    },
+    {
+      "id": 3467919,
+      "authorName": "Mar\u00edlia Prata",
+      "votes": 1,
+      "postDate": "2026-06-08T00:33:06.503000",
+      "content": "<p>Hi Ayush,</p>\n<p>I've already share one Kaggle Notebook one month ago. When this competition started, at its very 1st  day (as usual: )</p>\n<p>Thank you for asking Khaire.</p>"
+    },
+    {
+      "id": 3467922,
+      "authorName": "Ayush Khaire",
+      "votes": 1,
+      "postDate": "2026-06-08T01:00:15.470000",
+      "content": "<p><a href=\"https://www.kaggle.com/mpwolke\" target=\"_blank\">@mpwolke</a> </p>\n<p>This competition and mr . Market have one common trait .</p>\n<p>Both are unpredictable .</p>\n<p>In my opinion,  this competition results might look very very different,  it will for sure test ones design knowledge. </p>"
+    },
+    {
+      "id": 3473196,
+      "authorName": "Aditi Chatterjee",
+      "votes": 1,
+      "postDate": "2026-06-16T02:19:50.177000",
+      "content": "<p>Hi <a href=\"https://www.kaggle.com/mpwolke\" target=\"_blank\">@mpwolke</a>, Many thanks for your comment. I will surely share my point-of-view as I keep working more on the problem.  Apologies for the late response, I was a bit caught up at work. </p>"
+    },
+    {
+      "id": 3468142,
+      "authorName": "Shrey Gandhi",
+      "votes": 0,
+      "postDate": "2026-06-08T14:21:07.557000",
+      "content": "<p>Some wells have bad overlap, How does a decide in that case? </p>"
+    },
+    {
+      "id": 3473201,
+      "authorName": "Aditi Chatterjee",
+      "votes": 0,
+      "postDate": "2026-06-16T02:32:09.350000",
+      "content": "<p>Hi <a href=\"https://www.kaggle.com/shreygandhi\" target=\"_blank\">@shreygandhi</a>, thanks for your comment. I haven't gone that far yet, but I will surely try to answer this if I figure it out. </p>"
+    },
+    {
+      "id": 3467896,
+      "authorName": "Ayush Khaire",
+      "votes": 0,
+      "postDate": "2026-06-07T21:32:13.893000",
+      "content": "<p><a href=\"https://www.kaggle.com/aditigeo\" target=\"_blank\">@aditigeo</a> </p>\n<p>Hello ! Welcome to kaggle ! </p>\n<p>Can you please share your point of view about this competition and data ? As per my research till today the real life senerio is way different then what competition is presenting .</p>"
+    },
+    {
+      "id": 3473205,
+      "authorName": "Aditi Chatterjee",
+      "votes": 1,
+      "postDate": "2026-06-16T02:42:47.427000",
+      "content": "<p>Hi <a href=\"https://www.kaggle.com/ayushkhaire\" target=\"_blank\">@ayushkhaire</a>, Many thanks for your comment. I haven't gone that far in kaggle yet to comment on the comparison between the competition problem and real life scenario. I think kaggle is a platform for professionals and beginners with a wide range of expertise, so I guess the problem would be testing more on the ability to critically think and problem-solving approach which can be later used in real life scenarios. Even as a geologist when we get the training it's always in a more controlled environment with lesser parameters as compared to real life scenarios. Later we keep gathering experience, get feedbacks, work with several teams and gather the expertise to lead projects to solve real life scenarios. </p>"
+    }
+  ]
+}

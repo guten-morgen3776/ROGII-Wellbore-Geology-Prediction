@@ -1,0 +1,68 @@
+{
+  "topic": {
+    "id": 707613,
+    "title": "PF baseline got LB 8.863 - any ideas to make it learnable with NN?",
+    "authorName": "NobelK",
+    "commentCount": 8,
+    "votes": 11,
+    "postDate": "2026-06-11T03:15:20.326000"
+  },
+  "comments": [
+    {
+      "id": 3479226,
+      "authorName": "Georgy Mamarin",
+      "votes": -2,
+      "postDate": "2026-06-23T14:56:10.343000",
+      "content": "<p>On the NN angle \u2014 we went down it (CNN, GRU, GBM, even a typewell cross-attention seq2seq) and none beat a well-tuned multi-scale PF on an honest well-grouped CV; the learned models landed ~13-14 vs the PF's ~10. So the win, at least for us, was upstream of the model \u2014 measure the generator and scorer first, exactly like hengck23 said.</p>\n<p>On the bad-GR-overlap wells Shrey asked about (most of the error for us too): the GR misfit at the true TVT is flat or even worse than a decoy one bundle away on the worst wells, so no legal test-time trigger separates \"converged\" from \"stuck in a self-similar decoy.\" That's a ceiling on those wells, not a tuning bug \u2014 GR pulls ~16 down to ~10 but can't pin the fine slope where it overlaps.</p>\n<p>I wrote the limits up with a fork-and-go harness for measuring a PF's ceiling (it's on my profile) \u2014 happy to run it on your OOF if you share it.</p>"
+    },
+    {
+      "id": 3471295,
+      "authorName": "Tom",
+      "votes": 6,
+      "postDate": "2026-06-11T06:36:19.363000",
+      "content": "<p>There are a lot of options you can do:</p>\n<ul>\n<li>sub sampling N particles, expand a window then train a network to do N-way classification. This way switching the problem from regression to block-wise inference. </li>\n<li>recording particle vectors then predicting the offset to calibrate them, impacting the PF process. </li>\n<li>For each particle step, train a generative models. </li>\n</ul>"
+    },
+    {
+      "id": 3471263,
+      "authorName": "hengck23",
+      "votes": 4,
+      "postDate": "2026-06-11T04:10:39.210000",
+      "content": "<p>first you need to \"measure\" the performance of your current PF method:<br>\n1) probability of generating  the \"truth trajectory tvt\" (or close to it)<br>\ne.g. you always get at least  30  \"truth trajectory tvt with rmse&lt;10\" for 100% of the validation data, given at least 500 particles.    </p>\n<p>you always get at least  3  \"truth trajectory tvt with rmse&lt;4\" for 90% of the validation data, given at least 500 particles.  </p>\n<p>2) rank error of your scorer.<br>\nhow good your score correlates to tvt rmse? (gr rmse is not a good correlator of tvt rmse)</p>\n<hr>\n<p>then you can decide what to improve. here are the strategies:\n1) improve generator probability\n2) improve scorer ranking/correlation \n3) if you cannot improve your scorer, then improve your generator so that FP are not generated</p>"
+    },
+    {
+      "id": 3471265,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-06-11T04:20:44.013000",
+      "content": "<p>\" I tried asking LLMs for implementation ideas, but the answers were honestly too generic and not very actionable.\"</p>\n<hr>\n<p>hello chatgpt, here is my current PF performance:</p>\n<ul>\n<li>probability of generating the \"truth trajectory tvt\"<br><ul>\n<li>30 \"truth trajectory tvt with rmse&lt;10\" for 100% of the validation data, given at least 500 particles.  </li>\n<li>3 \"truth trajectory tvt with rmse&lt;4\" for 50% of the validation data, given at least 500 particles.  </li>\n<li>also i find that only 50% follows the physics constraint under the equation : \u2026.</li>\n<li>i show you show plots of results </li></ul></li>\n</ul>\n<p>(1) i want to increase \"rmse&lt;4\" for 80%, is it feasible?\n(2) how to use  physics constraint for general improvement?</p>\n<p>waht is the estimate of gain in LB if (1) is achieved. how to test the data if (1) is achivable? \u2026.</p>"
+    },
+    {
+      "id": 3471267,
+      "authorName": "NobelK",
+      "votes": 1,
+      "postDate": "2026-06-11T04:33:56.073000",
+      "content": "<p>Thank you so much for the very specific and helpful advice.</p>\n<p>I will re-examine it. Thank you so much.</p>"
+    },
+    {
+      "id": 3471967,
+      "authorName": "Shrey Gandhi",
+      "votes": 0,
+      "postDate": "2026-06-12T21:53:42.930000",
+      "content": "<p>Hey hengck, have u tried any strategy to deal with bad GR overlap wells?</p>"
+    },
+    {
+      "id": 3471307,
+      "authorName": "",
+      "votes": -1,
+      "postDate": "2026-06-11T07:33:17.437000",
+      "content": ""
+    },
+    {
+      "id": 3471308,
+      "authorName": "",
+      "votes": -1,
+      "postDate": "2026-06-11T07:34:30.347000",
+      "content": ""
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+Topic #697857: Is 'Geology' feature included in actual test set?
+  Author: NNMax
+  Posted: 2026-05-07 16:46:47.488000
+  Votes: 1  Comments: 2
+
+I noticed that provided sample test sets doesn't have the feature Geology.
+
+I don't see any relevant information regarding this feature as well. Can somebody clarify?
+
+Comments:
+├─ hengck23 (2026-05-08 16:45:14.523000) [+1]
+│  not given. It could be that the ground truth is "derived from them."
+├─ Maksimilian Pavlov (2026-05-08 06:57:39.873000) [+1]
+│  This feature is included in train dataset only

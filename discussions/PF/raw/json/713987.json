@@ -1,0 +1,26 @@
+{
+  "topic": {
+    "id": 713987,
+    "title": "Clarification on X,Y coordinate system and potential transformation to geographic coordinates",
+    "authorName": "Tahar HAMDAOUI",
+    "commentCount": 2,
+    "votes": 1,
+    "postDate": "2026-06-25T12:39:51.162000"
+  },
+  "comments": [
+    {
+      "id": 3481800,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-06-26T12:57:55.627000",
+      "content": "<p>Don't think there is much chance you will be able to find the 773 wells - that would be a pretty leak as you would also be finding the test wells.  Its very common for kaggle to make changes to keep the data normalized in some fashion to keep folks with great google skills from finding more info than provided.</p>"
+    },
+    {
+      "id": 3481453,
+      "authorName": "Ayush Khaire",
+      "votes": 0,
+      "postDate": "2026-06-26T03:50:17.037000",
+      "content": "<p><a href=\"https://www.kaggle.com/taharhamdaoui\" target=\"_blank\">@taharhamdaoui</a> </p>\n<p>Did you get anything ? Please ping me if you find something aaround it :)</p>"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "topic": {
+    "id": 698185,
+    "title": "Unable to submit my submission file",
+    "authorName": "Chesang Irine",
+    "commentCount": 7,
+    "votes": 2,
+    "postDate": "2026-05-08T19:37:33.793000"
+  },
+  "comments": [
+    {
+      "id": 3468338,
+      "authorName": "Aly Ayman",
+      "votes": -2,
+      "postDate": "2026-06-08T20:15:02.013000",
+      "content": "<p>Direct CSV upload is disabled for this competition by design. Submissions must come from a committed notebook that produces a file named exactly <code>submission.csv</code>. So instead of uploading, you'll submit from a notebook.</p>\n<p>A quick tip: if a full commit keeps failing and you're not sure why, open the failed version and read the log \u2014 it usually points to the exact cell that errored.\nIf you share the error message from the commit log, I'm happy to help narrow it down further. Good luck!</p>"
+    },
+    {
+      "id": 3468850,
+      "authorName": "Olena Arshynnikova",
+      "votes": 0,
+      "postDate": "2026-06-09T23:35:18.043000",
+      "content": "<p>I can not submit my submission file (submit button is inactive). My notebook is turned off from the internet, it has a submission file (csv format). When I re-run all cells of my notebook, everything ok. Please explain to me how you could upload your submission file</p>"
+    },
+    {
+      "id": 3468860,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-06-10T01:16:21.897000",
+      "content": "<ol>\n<li>Save Version - close the notebook.   Depending on your code it should be done in a few minutes as it's only predicting on the 3 fake wells.</li>\n<li>Go back to the notebook - Output tab - IF you only have saved a single file than the submission.csv would be selected and the submit button should be alive.  If you happen to have saved any files besides the submission than you would need to click on the submission.csv to activate the button.</li>\n</ol>"
+    },
+    {
+      "id": 3455483,
+      "authorName": "PatrickAIForFun",
+      "votes": 0,
+      "postDate": "2026-05-09T14:39:54.433000",
+      "content": "<p>This is a code competition. Thus you must submit the notebook itself and not the csv.\nThis notebook is then re-run automatically with many more and different files in the test folder -&gt; this ensures the test set stays hidden.</p>"
+    },
+    {
+      "id": 3455262,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-05-09T00:01:40.583000",
+      "content": "<p>The words \"downloaded csv file\" - you must generate the csv file in a kaggle notebook.   Where did you create the file?</p>"
+    },
+    {
+      "id": 3455457,
+      "authorName": "Chesang Irine",
+      "votes": 0,
+      "postDate": "2026-05-09T12:52:01.540000",
+      "content": "<p>from my kaggle notebook\u2026tried saving it many times  /saving the version but kept failing so i decided to download from the kaggle output files with intentions of uploading it manually only to realize the upload button is inactive</p>"
+    },
+    {
+      "id": 3455516,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-05-09T15:28:46.763000",
+      "content": "<p>You cannot upload it manually for this type of competition.<br>\nWhen you run your kaggle notebook does the submission.csv file that was created look similar to what has been shared on all the code notebooks?   </p>\n<p>After I run my notebook I go to the output and select the submission.csv file (I create some extra files so kaggle would not be certain which is my submission).   Once I have selected the file and it looks ok - than I hit the Submit to Completion button.</p>"
+    }
+  ]
+}

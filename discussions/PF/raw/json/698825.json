@@ -1,0 +1,33 @@
+{
+  "topic": {
+    "id": 698825,
+    "title": "How Geologists Interpret Wells: Some Helpful Tips",
+    "authorName": "Igor Kuvaev",
+    "commentCount": 3,
+    "votes": 61,
+    "postDate": "2026-05-11T18:36:29.863000"
+  },
+  "comments": [
+    {
+      "id": 3456391,
+      "authorName": "Igor Kuvaev",
+      "votes": 6,
+      "postDate": "2026-05-11T19:36:50.590000",
+      "content": "<p>Formation Dip (angle of the formation) from the nearby wells should be similar</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F31464355%2Fb97c90e99c362fd73a782c25dbffeae1%2FOffset%20dip.png?generation=1778528201656306&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3456388,
+      "authorName": "Igor Kuvaev",
+      "votes": 6,
+      "postDate": "2026-05-11T19:32:38.860000",
+      "content": "<p>Lateral Well GR correlates on itself. Lateral Well GR has better resolution than Typewell GR</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F31464355%2Ff59c00700a6b51b1fc2ab4022683a215%2FGR_correlates%20on%20itself.png?generation=1778527935587790&amp;alt=media\" alt=\"\"></p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F31464355%2F6b596aa59019f6963745c2d1a90c18c4%2FGR_correlates%20on%20itself%202.png?generation=1778527957181745&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3456361,
+      "authorName": "Igor Kuvaev",
+      "votes": 3,
+      "postDate": "2026-05-11T18:44:20.690000",
+      "content": "<p>GR from the lateral before the Prediction Start point has better resolution than the GR from the type well.</p>\n<p>If the well is going in the negative direction in the TVT domain from the Prediction Start point, then the correlation with the GR from the lateral will be better. Therefore, it is better to use the GR from the lateral before the Prediction Start point for the lateral GR correlation. </p>\n<p>In my image, the red curve correlates better with the green curve than the type well (gray).</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F31464355%2F33faa3899bb47175c4a0b2edb5eb3661%2FGR_before_PS.png?generation=1778525111769053&amp;alt=media\" alt=\"\"></p>"
+    }
+  ]
+}

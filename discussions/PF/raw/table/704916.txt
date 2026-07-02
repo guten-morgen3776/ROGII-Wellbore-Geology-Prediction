@@ -1,0 +1,15 @@
+Topic #704916: submission file shape
+  Author: Iambruce
+  Posted: 2026-06-07 12:31:06.693000
+  Votes: 1  Comments: 2
+
+Can anyyou tell what will be the submission.csv file shape?
+
+Comments:
+├─ Ayush Khaire (2026-06-07 21:42:35.647000) [+0]
+│  @mahboobbiswas 
+│  
+│  Currently , on public , the size was ( 14151 rows , 2 columns ) but on private it will vary , so just make sure you deliver the correct and robust structure .
+├─ OpPrime (2026-06-07 19:00:12.893000) [+0]
+│  sure: https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/data 
+│  It is a code submission but your code will provide a csv as described and exemplified in the above link.

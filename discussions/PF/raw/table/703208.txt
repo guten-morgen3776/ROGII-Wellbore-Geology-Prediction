@@ -1,0 +1,16 @@
+Topic #703208: Submission timeout after successful Notebook run
+  Author: wqi876
+  Posted: 2026-05-29 07:03:52.332000
+  Votes: 0  Comments: 1
+
+Hi everyone,
+
+I'm experiencing a persistent timeout issue when submitting to this competition.
+After uploading submission.csv and clicking "Submit", the status shows "Scoring…"
+It stays like this for several hours, then eventually shows "Timeout"
+I've tried submitting the same file many times at different hours, all resulted in timeout
+Thank you!
+
+Comments:
+├─ PatrickAIForFun (2026-05-29 07:13:23.463000) [+0]
+│  This is a code submission - you cannot simple upload a submission.csv file. You have to submit your inference code notebook which is then fully rerun on new (and larger) test data. Thus if your cod...

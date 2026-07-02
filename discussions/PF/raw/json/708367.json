@@ -1,0 +1,208 @@
+{
+  "topic": {
+    "id": 708367,
+    "title": "Problem Breakdown",
+    "authorName": "Tabish Shah Mohsin",
+    "commentCount": 28,
+    "votes": 25,
+    "postDate": "2026-06-15T09:39:22.878000"
+  },
+  "comments": [
+    {
+      "id": 3484137,
+      "authorName": "Rahul Mishra",
+      "votes": -1,
+      "postDate": "2026-06-30T04:31:03.877000",
+      "content": "<p>It's helpful but if someone can share their analysis code for a deeper understanding, that'd be great. </p>"
+    },
+    {
+      "id": 3484459,
+      "authorName": "Georgy Mamarin",
+      "votes": 0,
+      "postDate": "2026-06-30T12:11:53.513000",
+      "content": "<p>The thing that helped me most here was splitting the error into two parts before modeling anything. There's a recoverable part: a per-well offset (pinned at the heel) plus a piecewise dip you read off the typewell by matching GR \u2014 that's most wells, and it gets you a long way. Then there's an irreducible part: on a minority of wells the datum is bimodal (the rhythmic bedding lets the GR line up at two depths a bundle apart), and there the best you can do is hedge, not commit. Tabish's breakdown above \u2014 the typewell-as-lookup and the piecewise \"parallel jagged lines\" \u2014 is exactly where that recoverable/irreducible split falls out.</p>\n<p>I worked it through end to end with the measurement cells left visible if you want to audit each step: <a href=\"https://www.kaggle.com/code/georgymamarin/stop-reforking-where-the-error-actually-lives\" target=\"_blank\">where the ROGII error is recoverable vs irreducible</a>.</p>"
+    },
+    {
+      "id": 3484500,
+      "authorName": "Rahul Mishra",
+      "votes": 0,
+      "postDate": "2026-06-30T13:18:41.493000",
+      "content": "<p>Thanks George, I'll surely look into it and comment again incase I needed your sharp analysis.</p>"
+    },
+    {
+      "id": 3482433,
+      "authorName": "Georgy Mamarin",
+      "votes": 0,
+      "postDate": "2026-06-27T08:43:11.697000",
+      "content": "<p>Following up on the GR-rotation thread above (Shrey's catch that the sensor rotates, and MY0705's point that the FFT rotation frequency is a denoising lever). I tested whether the denoise actually helps downstream. It does, but only a little: on a datum-localization check (does the GR/typewell misfit put its global minimum at the true TVT?), a plain rolling-median low-pass on GR (a crude stand-in for a proper rotation notch) moves localization from ~80% to ~84%. So MY0705's noise-reduction point shows up in the numbers, not just in theory. I haven't run a real FFT notch; it might do a bit more, or that +4 points may be most of what's there. The GR/typewell + piecewise-dip framing is what the rest of this rests on.</p>"
+    },
+    {
+      "id": 3474176,
+      "authorName": "Shrey Gandhi",
+      "votes": 5,
+      "postDate": "2026-06-17T15:34:31.283000",
+      "content": "<p>And I think the GR sensor is rotating too.</p>"
+    },
+    {
+      "id": 3474223,
+      "authorName": "Tabish Shah Mohsin",
+      "votes": 4,
+      "postDate": "2026-06-17T16:54:16.530000",
+      "content": "<p>I would really like to understand and verify this. What specific observations made you believe that it could be rotating?</p>\n<p>Edit: You seem to be exactly right!\n<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F28339484%2F50da8b780bb5994bb9ebca4e77c33b8a%2FFFT.png?generation=1781715723678588&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3474890,
+      "authorName": "MY0705",
+      "votes": 2,
+      "postDate": "2026-06-19T02:06:09.757000",
+      "content": "<p>Indeed, we can see that the values \u200b\u200bare higher at low frequencies! If there is a layer with a high GR value below, and the upper layer is also high, the GR value will increase each time the GR rotates, and this will be reflected as the frequency of the sensor's rotation. This might possibly be useful for noise reduction in the GR.</p>"
+    },
+    {
+      "id": 3474906,
+      "authorName": "Shrey Gandhi",
+      "votes": 0,
+      "postDate": "2026-06-19T02:49:56.837000",
+      "content": "<p><a href=\"https://www.kaggle.com/tabishmohsin\" target=\"_blank\">@tabishmohsin</a> This is a good plot. How did you produce it?</p>"
+    },
+    {
+      "id": 3475047,
+      "authorName": "Tabish Shah Mohsin",
+      "votes": 1,
+      "postDate": "2026-06-19T08:22:51.930000",
+      "content": "<p>The exact code <a href=\"https://www.kaggle.com/shreygandhi\" target=\"_blank\">@shreygandhi</a> :</p>\n<pre><code>import numpy as np\nfrom scipy.fft import fft, fftfreq\n\nvalid_gr = hw['GR'].interpolate().values \n\nN = len(valid_gr)\nspacing = 0.10\n\nyf = fft(valid_gr)\nxf = fftfreq(N, spacing)[:N//2]\n\nplt.figure(figsize=(10, 4))\nplt.plot(xf[10:], np.abs(yf[10:N//2])) \nplt.title(\"FFT of Gamma Ray Signal\")\nplt.xlabel(\"Frequency (Cycles per Foot)\")\nplt.ylabel(\"Amplitude\")\nplt.grid(True)\nplt.show()\n</code></pre>"
+    },
+    {
+      "id": 3474867,
+      "authorName": "Simon Beck",
+      "votes": 0,
+      "postDate": "2026-06-18T23:32:46.780000",
+      "content": "<p><a href=\"https://www.kaggle.com/shreygandhi\" target=\"_blank\">@shreygandhi</a> this is very powerful insight. Thx.</p>"
+    },
+    {
+      "id": 3474904,
+      "authorName": "Shrey Gandhi",
+      "votes": 0,
+      "postDate": "2026-06-19T02:44:08.707000",
+      "content": "<p>Is it? How did you use it? </p>"
+    },
+    {
+      "id": 3476702,
+      "authorName": "CoreyJamesLevinson",
+      "votes": 1,
+      "postDate": "2026-06-20T20:03:39.753000",
+      "content": "<p>Can you help me understand? If we are given the well path X, Y, Z then why do we even need to predict TVT? Can't we just track it based on the difference of the Z-value from the last known Z-value and from that measure TVT? Or is it because the thickness of the target layer changes as we drill through it?</p>"
+    },
+    {
+      "id": 3476868,
+      "authorName": "PatrickAIForFun",
+      "votes": 3,
+      "postDate": "2026-06-21T04:23:12.907000",
+      "content": "<p>TVT is somewhat of a misnomer here because it is not the \"thickness\" of a layer but rather the vertical distance to some geology layer border which is set as the reference. This competitions data assumes that then all layers beneath are parallel and constant thickness per well. Thus the goal is more or less to predict the geological layer strucutre/dip.</p>"
+    },
+    {
+      "id": 3474218,
+      "authorName": "Tabish Shah Mohsin",
+      "votes": 3,
+      "postDate": "2026-06-17T16:44:06.510000",
+      "content": "<p>Simply Submitting the last available input TVT gives <a href=\"https://www.kaggle.com/code/titericz/last-value-baseline/notebook\" target=\"_blank\">15.883 on <strong>L</strong>eader <strong>B</strong>oard.</a></p>"
+    },
+    {
+      "id": 3473448,
+      "authorName": "Tabish Shah Mohsin",
+      "votes": 3,
+      "postDate": "2026-06-16T15:36:54.163000",
+      "content": "<p>Data Inconsistencies:</p>\n<table>\n<thead>\n<tr>\n<th>Well Names</th>\n<th>Reason</th>\n<th>Remark</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>059c8f24, 14ab73fb, eba6605e</td>\n<td>\u0394 TVT is abrupt</td>\n<td>Single row in each TW</td>\n</tr>\n<tr>\n<td>1b1eba53, d7eb0be8, 81bf5923, 4c2208f5, 03a935ae, 727a3a10, a8ed028a</td>\n<td>Empty ANCC</td>\n<td>Whole column in HW</td>\n</tr>\n<tr>\n<td>9dfff011</td>\n<td>Empty EGFDL</td>\n<td>Whole Column in HW</td>\n</tr>\n<tr>\n<td>03a935ae, 1b1eba53, 4c2208f5, 4f3eb9e9, 727a3a10, 78a4a386, 81bf5923, a8ed028a, d7eb0be8, 5d7198fd, 6e9ccd38</td>\n<td>Missing ANCC</td>\n<td>in TW</td>\n</tr>\n<tr>\n<td>86454a6f</td>\n<td>Missing ANCC, ASTNU</td>\n<td>in TW</td>\n</tr>\n<tr>\n<td>0bbf5e67, 2cee0cba, 353e5502, 4f4ac5ce, 5aef5c6c, 5eae34a8, 99529c45, a87433c9, d60430e6, d00e7eb9, d90aa14c</td>\n<td>Missing BUDA</td>\n<td>in TW</td>\n</tr>\n</tbody>\n</table>"
+    },
+    {
+      "id": 3474153,
+      "authorName": "Reda Mountassir",
+      "votes": 1,
+      "postDate": "2026-06-17T14:54:39.590000",
+      "content": "<p>Thanks for sharing this explanation, it really helped!</p>"
+    },
+    {
+      "id": 3474215,
+      "authorName": "Tabish Shah Mohsin",
+      "votes": 0,
+      "postDate": "2026-06-17T16:42:28.077000",
+      "content": "<p>You're welcome, glad I could help.</p>"
+    },
+    {
+      "id": 3472837,
+      "authorName": "Tabish Shah Mohsin",
+      "votes": 3,
+      "postDate": "2026-06-15T09:40:01.813000",
+      "content": "<p>Provided:</p>\n<ul>\n<li>Type Well: A master map of gamma-ray signals vs TVT.</li>\n<li><code>GR</code>- Gamma Ray : Gamma Ray signal values sensed from the drill bit.</li>\n<li><code>WELLNAME</code> - Unique identifier for the well.</li>\n<li><code>MD</code> - Measured Depth (ft): Total length of all the pipe currently in the hole (Curve's Perimeter).</li>\n<li><code>X</code>, <code>Y</code>, <code>Z</code> - Treat them as standard 3D Cartesian coordinates (ft). (Global Reference)</li>\n<li><code>ANCC</code>, <code>ASTNU</code>, <code>ASTNL</code>, <code>EGFDU</code>, <code>EGFDL</code>, <code>BUDA</code> - Predicted depth of different types of layers.<ul>\n<li>For the XYZ at what depth is the depth of the directly above <code>ANCC</code>: Check the value of <code>ANCC</code> for that row.</li>\n<li>Only in the training data.</li></ul></li>\n<li><code>TVT_input</code> - Some initial values of TVT.</li>\n</ul>\n<p>To Predict:</p>\n<ul>\n<li><code>TVT</code>: True Vertical Thickness<ul>\n<li>Vertical: Along Gravity.</li>\n<li>A loosely used term in the oil industry. Doesn't mean <a href=\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx0VWc2QpBTAH6y6KrZlkB9v8hVtXKXfd29w&amp;s\" target=\"_blank\">this.</a></li>\n<li>Here, it means the depth of the drill bit from the ground surface.</li>\n<li>Know that ground surface isn't perpendicular to Z.</li></ul></li>\n</ul>\n<p>Nothing to do with TVT but <a href=\"https://www.youtube.com/watch?v=ygIIC4XNAX4\" target=\"_blank\">a video on  horizontal well.</a></p>"
+    },
+    {
+      "id": 3473783,
+      "authorName": "Evdilos_Ikaria",
+      "votes": 2,
+      "postDate": "2026-06-17T04:13:36.813000",
+      "content": "<p>You made perfectly clear what TVT means.!!</p>"
+    },
+    {
+      "id": 3474216,
+      "authorName": "Tabish Shah Mohsin",
+      "votes": 0,
+      "postDate": "2026-06-17T16:43:12.937000",
+      "content": "<p>Happy to clarify!</p>"
+    },
+    {
+      "id": 3472848,
+      "authorName": "Tabish Shah Mohsin",
+      "votes": 1,
+      "postDate": "2026-06-15T10:00:24.467000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F28339484%2F7161173957e5bc8583c72b49431a32ee%2Fclass_instances.png?generation=1781517461321744&amp;alt=media\" alt=\"Class Distribution\">\nType wells are divided into distinct groups, all of which are subsequences derived from a single master sequence.</p>"
+    },
+    {
+      "id": 3474348,
+      "authorName": "Andrey Chankin",
+      "votes": 1,
+      "postDate": "2026-06-17T21:09:55.030000",
+      "content": "<p>hi <a href=\"https://www.kaggle.com/tabishmohsin\" target=\"_blank\">@tabishmohsin</a> , could you explain how did you find it?</p>"
+    },
+    {
+      "id": 3474506,
+      "authorName": "Tabish Shah Mohsin",
+      "votes": 4,
+      "postDate": "2026-06-18T05:05:32.563000",
+      "content": "<p>The ks are same for these wells. Meaning if you get |ASTNL| + TVT - |Z| for a hw csv, you can see it to have the same value for the expression for the entirety of that hw. This value repeats over these wells.</p>\n<p>Also you can do sequence/signal matching in tw to obtain this. You can also consider that TVTs have different intervals in tw.</p>"
+    },
+    {
+      "id": 3474831,
+      "authorName": "Andrey Chankin",
+      "votes": 2,
+      "postDate": "2026-06-18T20:29:58.867000",
+      "content": "<blockquote>\n  <p>The ks are same for these wells. Meaning if you get |ASTNL| + TVT - |Z| for a hw csv, you can see it to have the same value for the expression for the entirety of that hw. This value repeats over these wells.</p>\n  <p>Also you can do sequence/signal matching in tw to obtain this. You can also consider that TVTs have different intervals in tw.</p>\n</blockquote>\n<p>do you mind sharing the code?</p>"
+    },
+    {
+      "id": 3475050,
+      "authorName": "Tabish Shah Mohsin",
+      "votes": 0,
+      "postDate": "2026-06-19T08:34:16.803000",
+      "content": "<p>The code might not be worth sharing, I used an LLM to produce it. I wrote that comment just to include it for those who are just starting and would like to read what I have been able to make out of the problem.\nMoreover others have reported in their discussions that they have been able to reduce type wells in less than 72 classes.</p>\n<p>Thank You for the comment!</p>"
+    },
+    {
+      "id": 3475071,
+      "authorName": "Tabish Shah Mohsin",
+      "votes": 2,
+      "postDate": "2026-06-19T09:40:15.337000",
+      "content": "<p>It was also found that the png files share the name of the type wells and there are about <a href=\"https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/discussion/705210\" target=\"_blank\">57</a> such type wells.</p>"
+    },
+    {
+      "id": 3473436,
+      "authorName": "Tabish Shah Mohsin",
+      "votes": 0,
+      "postDate": "2026-06-16T15:28:05.557000",
+      "content": "<p><a href=\"https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/discussion/698449#3455674\" target=\"_blank\">Host's confirmation for \"pseudo-typewells.\"</a></p>\n<p>You can find a bunch more confirmations <a href=\"https://www.kaggle.com/igorakuvaev/discussion\" target=\"_blank\">here.</a></p>"
+    },
+    {
+      "id": 3479124,
+      "authorName": "",
+      "votes": 0,
+      "postDate": "2026-06-23T11:59:19.787000",
+      "content": ""
+    }
+  ]
+}

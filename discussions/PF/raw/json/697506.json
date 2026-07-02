@@ -1,0 +1,26 @@
+{
+  "topic": {
+    "id": 697506,
+    "title": "Starter guidance needed for this competition",
+    "authorName": "CS2C_URIARTE CLYDI JEAN",
+    "commentCount": 2,
+    "votes": 3,
+    "postDate": "2026-05-06T12:44:22.769000"
+  },
+  "comments": [
+    {
+      "id": 3468335,
+      "authorName": "Aly Ayman",
+      "votes": -2,
+      "postDate": "2026-06-08T20:08:55.867000",
+      "content": "<p>Hi, and welcome to the competition! These are great questions to start with. Here's how I'd approach each:</p>\n<h1>1. Which features are most important?</h1>\n<p>The strongest signal tends to come from the geological context rather than any single raw column. A few that are worth engineering early:</p>\n<ul>\n<li>Formation-relative features \u2014 the distance from the wellbore's vertical depth (Z) to each formation top (ANCC, ASTNU, \u2026 BUDA). These tell the model where the bit sits within the rock column, which is closely tied to the target.</li>\n<li>The relationship between TVT and Z \u2014 TVT correlates strongly with physical depth, but not perfectly. The gap between them (you can think of it as TVT + Z) is where the real difficulty lives, and modeling that gap is often more productive than predicting TVT directly.</li>\n<li>Gamma Ray (GR) rolling statistics \u2014 rolling mean/std over several window sizes capture the rock signature at different scales. GR also has some missing values, so any GR feature should handle gaps gracefully.</li>\n<li>Typewell correlation \u2014 the typewell GR (indexed by TVT) is essentially a reference signature for the geology. Aligning the horizontal GR against it is one of the highest-value directions, though it's a bit more advanced.</li>\n</ul>\n<p>you can also look at this great repo:\n<a href=\"https://github.com/mycarta/rogii-geosteering-toolkit\" target=\"_blank\">https://github.com/mycarta/rogii-geosteering-toolkit</a></p>\n<h1>2. Is there a baseline model to follow?</h1>\n<p>A solid, beginner-friendly baseline:\nit is recommend you start with LightGBM though we got better results from GRU in the start.\nSo, you can explore and try freely any suitable model and learn.</p>\n<h1>3. Recommended starting approach for beginners?</h1>\n<ul>\n<li>Understand the target first. Spend time on EDA \u2014 plot a few wells, look at how TVT behaves along the wellbore and how it relates to depth and the formation tops. The competition's PNG visualizations are very helpful for this.</li>\n<li>Get a full pipeline working before optimizing. A simple model that produces a valid submission.csv is worth more early on than a complex model that doesn't run.</li>\n<li>Use a careful validation scheme. Avoid random row splits \u2014 rows within the same well are highly correlated, so split by well (e.g. GroupKFold grouped on the well) to get an honest estimate of your score.\nIterate. Add one feature group at a time and check whether your cross-validation score improves.</li>\n</ul>\n<p>Hope this helps you get started \u2014 good luck, and enjoy the competition!</p>"
+    },
+    {
+      "id": 3454051,
+      "authorName": "Andrew Lukyanenko",
+      "votes": 2,
+      "postDate": "2026-05-06T13:57:23.740000",
+      "content": "<p><a href=\"https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/code\" target=\"_blank\">https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/code</a> check public notebooks.</p>"
+    }
+  ]
+}

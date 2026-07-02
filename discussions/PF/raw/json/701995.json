@@ -1,0 +1,103 @@
+{
+  "topic": {
+    "id": 701995,
+    "title": "Is the public LB test set (26%) fixed? ",
+    "authorName": "Alhasan Abdellatif",
+    "commentCount": 13,
+    "votes": 9,
+    "postDate": "2026-05-20T15:55:07.098000"
+  },
+  "comments": [
+    {
+      "id": 3467298,
+      "authorName": "Chris Deotte",
+      "votes": 5,
+      "postDate": "2026-06-05T21:11:38.093000",
+      "content": "<p>The test data does not change.</p>\n<p>The reason our scores change is because many feature engineering are stochastic in this competition. Feature engineering is the process of us making new columns on the train and test data. So every time we submit our notebook, the train.csv will be different and the test.csv will be different because when we add our features they are different (stochastic) each time.</p>\n<p>(And train.csv affects the trained model and test.csv affects the inference of the model)</p>"
+    },
+    {
+      "id": 3461757,
+      "authorName": "Zhenyu Zhang",
+      "votes": -1,
+      "postDate": "2026-05-21T13:13:24.200000",
+      "content": "<p>I think it is not fixed</p>"
+    },
+    {
+      "id": 3462446,
+      "authorName": "Hamza",
+      "votes": 0,
+      "postDate": "2026-05-23T10:56:46.810000",
+      "content": "<p>I run my same LGB Baseline 2 times, 1st time I got score of 9.964 and Second time I got the score 9.477</p>"
+    },
+    {
+      "id": 3462108,
+      "authorName": "YtLiu",
+      "votes": 0,
+      "postDate": "2026-05-22T06:51:17.183000",
+      "content": "<p>The test set should be fixed. The score discrepancy you\u2019re experiencing is most likely due to randomness in your code not being fully controlled. Multi-process parallelism and GPU usage can both introduce randomness. Additionally, if you\u2019re using Numba for acceleration, the seed set at the Python level won\u2019t be propagated to the functions compiled by Numba. When I tried to completely control the randomness, the scores for the two submissions were consistent.</p>"
+    },
+    {
+      "id": 3461502,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-05-20T17:48:37.077000",
+      "content": "<p>As noted by <a href=\"https://www.kaggle.com/patrickaiforfun\" target=\"_blank\">PatrickAIForFun</a> - the test has never varied in the 8 years I have been here.</p>\n<p>Not sure I understood your difference value - what is the smallest and largest score you have for what you believe was the exact same notebook?</p>"
+    },
+    {
+      "id": 3461536,
+      "authorName": "Alhasan Abdellatif",
+      "votes": 0,
+      "postDate": "2026-05-20T19:11:28.777000",
+      "content": "<p>For example, copying and re-submitting this top scored public notebook <a href=\"https://www.kaggle.com/code/nihilisticneuralnet/9-251-rogii-wellbore-geology-prediction-dwt-based/notebook\" target=\"_blank\">https://www.kaggle.com/code/nihilisticneuralnet/9-251-rogii-wellbore-geology-prediction-dwt-based/notebook</a> led to a 9.724 which is around 0.5 ft difference than its recorded score 9.251, also another submission scored 9.962. This also happens with some of my own notebooks. I will double check the randomness and see. Thanks!</p>"
+    },
+    {
+      "id": 3461752,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-05-21T12:30:01.137000",
+      "content": "<p>Copied and re-submitted the notebook and will let you know in few hours how it scored for me.  But as noted results do vary even with a very detailed seed, but 0.5 does seem a bit on the high side.  I would assume that kaggle might be running your code on different data center than mine.  </p>"
+    },
+    {
+      "id": 3461814,
+      "authorName": "PC Jimmmy",
+      "votes": 1,
+      "postDate": "2026-05-21T15:00:40.743000",
+      "content": "<p>WOW - I did even worse at 10.146.   </p>"
+    },
+    {
+      "id": 3461818,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-05-21T15:09:17.487000",
+      "content": "<p>My LGB model rmse values match the posted original code.\nMy Catboost values also match the posted orginal code.\nMy Running Hill Climbing values match.\nMy predicted values for the fake test data don't match - \n11747.366412 vs 11747.366702 for the very first for example.</p>\n<p>This seems more like a code error/omission rather than a seeding issue.</p>"
+    },
+    {
+      "id": 3462218,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-05-22T14:42:33.990000",
+      "content": "<p>In the original notebook that you forked the code from there is a comment from at least one other person who got a different value despite using the exact code.</p>"
+    },
+    {
+      "id": 3461464,
+      "authorName": "PatrickAIForFun",
+      "votes": 0,
+      "postDate": "2026-05-20T16:15:43.110000",
+      "content": "<p>This most likely means that not all randomness is fixed within your notebook (sometimes, even fixing all random seeds is not deterministic when using the GPU).\nThe 26% public split is fixed (not a host - thus can't confirm 100% but it wouldn't make sense to vary it and I don't know of any competition where this would have been the case).</p>"
+    },
+    {
+      "id": 3461533,
+      "authorName": "Alhasan Abdellatif",
+      "votes": 0,
+      "postDate": "2026-05-20T19:06:18.230000",
+      "content": "<p>Completely agree. It does not make sense if it vaires. I will double check the randomness in the notebook. Thanks!</p>"
+    },
+    {
+      "id": 3461763,
+      "authorName": "Radmir Zosimov",
+      "votes": 0,
+      "postDate": "2026-05-21T13:28:41.353000",
+      "content": "<p>I had the same issue, it\u2019s most likely your feature generation includes randomness, fix your seed. Also if you use numba seed has to be set inside a function </p>"
+    }
+  ]
+}

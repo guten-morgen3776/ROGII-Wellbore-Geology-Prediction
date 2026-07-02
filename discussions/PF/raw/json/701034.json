@@ -1,0 +1,26 @@
+{
+  "topic": {
+    "id": 701034,
+    "title": "Surface columns (ANCC, ASTNU, etc.) are in TVD (Z), NOT in TVT",
+    "authorName": "Nicolas Bridelance",
+    "commentCount": 2,
+    "votes": 12,
+    "postDate": "2026-05-18T14:37:17.928000"
+  },
+  "comments": [
+    {
+      "id": 3460850,
+      "authorName": "shanzhong8",
+      "votes": 0,
+      "postDate": "2026-05-19T07:04:28.703000",
+      "content": "<p>Does this preprocessing strategy result in information leakage?</p>"
+    },
+    {
+      "id": 3461909,
+      "authorName": "Nicolas Bridelance",
+      "votes": 0,
+      "postDate": "2026-05-21T18:34:59.290000",
+      "content": "<p>Good question. The mapping doesn't introduce leakage because:</p>\n<p>Z (TVD) is fully provided for all wells including test \u2014 it's the borehole trajectory, independent of the TVT target\nThe interpolator uses Z \u2194 TVT_input pairs from the known (non-masked) portion of the well\nThe geological surface depths (ANCC etc.) are formation tops in the vertical section, well within the range covered by TVT_input\nThe transformation is purely geometric (coordinate conversion), not predictive. The TVT values you're actually predicting are at intermediate MD positions along the lateral, not at the surface depths.</p>"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "topic": {
+    "id": 699289,
+    "title": "Paradigm Shift: Why pure Tabular Models might be hitting a wall (Spatial & Sequential Context)",
+    "authorName": "Amged Alfaqih",
+    "commentCount": 4,
+    "votes": 24,
+    "postDate": "2026-05-13T12:22:48.528000"
+  },
+  "comments": [
+    {
+      "id": 3457539,
+      "authorName": "hengck23",
+      "votes": 11,
+      "postDate": "2026-05-13T22:32:03.703000",
+      "content": "<p>Check rogii patent on its product startsteer. Its viterbi/ beam search includes using dip equation<br>\nUS20190106974A1 \u2014 \u201cSystems and methods for horizontal well geosteering\u201d<br>\nUS20230019126A1 \u2014 \u201cMethods for Assisted and Automated Horizontal Well Geosteering\u201d    </p>\n<ul>\n<li>select big segment size. </li>\n<li>select dip range. </li>\n<li>select big segment. </li>\n<li>select basic algorithm. </li>\n<li>run through segment with identified dip. </li>\n<li>calculate accuracy by K-value. </li>\n<li>select best algorithm / best K-value. </li>\n<li>repeat over segment sizes and dip ranges. </li>\n</ul>\n<pre><code>for segment_size in choices:\n    for dip_model in choices:\n        for algorithm in choices:\n            project lateral log into TVT\n            compare with typewell log\n            score by similarity K\nchoose best-scoring interpretation\n</code></pre>\n<p>These are the same as shown in the YouTube video the competition host introduced. The state transversal is not point by point but rather in hierarchical order: match big segments first, then reiterating by breaking big segments to smaller ones to increase matching accuracy </p>"
+    },
+    {
+      "id": 3457966,
+      "authorName": "faizan",
+      "votes": 2,
+      "postDate": "2026-05-14T18:01:55.147000",
+      "content": "<p>Really well-articulated post, and I think you've put your finger on something a lot of people are quietly running into but haven't named this clearly.\nThe point about sequential context is especially underrated. Most people's first instinct with lag features is a fixed rolling window (last 3\u20135 rows of GR or MD delta), but that's essentially a flat prior \u2014 it treats all neighbors equally regardless of geological consistency. A Kalman Filter or even a lightweight Particle Filter changes that entirely by letting the model track state and weight recent observations by how well they fit the expected trajectory. The signal quality improvement on noisy GR readings alone makes it worth the implementation effort.\nOn the spatial imputation side, I've had good results with a similar cKDTree approach, but one thing worth experimenting with is distance-weighted interpolation (IDW) instead of a flat median \u2014 nearby wells in the same formation should contribute proportionally more than outliers at the edge of your search radius. Also, if the competition data has any formation labels or lithology markers, conditioning the spatial neighborhood on those (rather than raw Euclidean XY distance) tends to produce much cleaner consensus features.\nOne thing I'd add to your framework: azimuth and inclination derived from the trajectory (X, Y, Z, MD) can be reconstructed and used to estimate the wellbore's entry angle into each formation. That angular context, combined with your spatial neighborhood TVT, gives the gradient boosting model a much richer \"where am I and where am I headed\" signal rather than just \"what are the raw coordinates.\"\nFully agree that hyperparameter chasing on a feature-poor dataset has heavily diminishing returns. The ceiling you're describing is real \u2014 the delta comes from feature engineering, not from squeezing one more tree out of XGBoost.</p>"
+    },
+    {
+      "id": 3458622,
+      "authorName": "\u60f3\u53bb\u770b\u6d77",
+      "votes": -2,
+      "postDate": "2026-05-16T09:35:19.390000",
+      "content": "<p>\u4f60\u597d\uff0c\u6211\u662f\u521d\u5165\u673a\u5668\u5b66\u4e60\u7684\u5c0f\u767d\u9009\u624b\uff0c\u5bf9\u4e8e\u60a8\u7684\u201c\u4f46\u503c\u5f97\u5c1d\u8bd5\u7684\u4e00\u4ef6\u4e8b\u662f\u8ddd\u79bb\u52a0\u6743\u63d2\u503c\uff08IDW\uff09\u800c\u4e0d\u662f\u5e73\u5766\u7684\u4e2d\u503c\u548cmdash;\u201d\u8fd9\u4e00\u89c2\u70b9\u5341\u5206\u8d5e\u540c\uff0c\u4f46\u6211\u8fd8\u6709\u4e00\u4e2a\u5c0f\u5c0f\u7684\u7591\u95ee\uff0c\u6211\u8be5\u600e\u4e48\u5bfb\u627e\u9644\u8fd1\u7684\u4e95\uff1f\u662f\u6839\u636e\u6bcf\u4e2a\u6837\u672c\u7684xyz\u503c\u5417\uff1f\u8fd9\u6837\u7684\u8bdd\u662f\u4e0d\u662f\u8981\u5c06train\u4e2d\u6240\u6709\u7684\u6837\u672c\u6570\u636e\u7efc\u5408\u8d77\u6765\u5206\u6790\uff1f</p>"
+    },
+    {
+      "id": 3458841,
+      "authorName": "Durga Kumari",
+      "votes": -2,
+      "postDate": "2026-05-16T18:59:08.737000",
+      "content": "<p>Really good point. I think many people are treating this as a pure tabular problem while the data is clearly sequential + spatial. The idea of combining trajectory-aware features with spatial neighborhood information makes a lot of sense, especially for stabilizing predictions across nearby wells.</p>"
+    }
+  ]
+}

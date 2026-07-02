@@ -1,25 +1,31 @@
 {
   "blendA": {
-    "kind": "global_affine",
+    "kind": "global_affine_deployed",
     "arms": [
-      "base",
-      "combined",
-      "beam",
-      "selector",
       "pers",
+      "combined",
       "uk"
     ],
     "weights": {
-      "base": -0.3971347479954236,
-      "combined": 0.3999220588587021,
-      "beam": -0.011326846539228188,
-      "selector": 0.6845775573036148,
-      "pers": -0.3330671917541769,
-      "uk": 0.6570291701265117
+      "pers": -0.20363894444704395,
+      "combined": 0.5336325611693391,
+      "uk": 0.6700063832777049
     },
-    "cv_insample": 8.248085451062416,
-    "cv_twoof": 8.311579947500038,
-    "easy_harm_vs_base": 0.7579405095181002
+    "cv_twoof": 8.328505712025617,
+    "note": "shipped NB uses pers+combined+uk (UK=exp117 augment); ALL6 ceiling below",
+    "all6_ceiling": {
+      "weights": {
+        "base": -0.3946931813893159,
+        "combined": 0.3992324342524351,
+        "beam": -0.008561037543592075,
+        "selector": 0.6808134253256133,
+        "pers": -0.33565182940673205,
+        "uk": 0.6588601887615917
+      },
+      "cv_insample": 8.232902666809014,
+      "cv_twoof": 8.297105688231618,
+      "easy_harm_vs_base": 0.7628842736398909
+    }
   },
   "blendB": {
     "kind": "pfblend_uk_rescue",
@@ -35,7 +41,7 @@
     "tau": 1.0,
     "mu": 1.484404970195272,
     "sigma": 3.3103785435826905,
-    "cv_deploy": 10.13297606773041,
+    "cv_deploy": 10.133071498667903,
     "anchor_pfblend_cv": 10.469627976683388,
     "n_fire": 52,
     "p_improve": 1.0

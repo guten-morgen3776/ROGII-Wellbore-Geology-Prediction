@@ -1,0 +1,26 @@
+{
+  "topic": {
+    "id": 703532,
+    "title": "Difference in train and test files",
+    "authorName": "Navya Bhat",
+    "commentCount": 2,
+    "votes": 1,
+    "postDate": "2026-06-01T02:03:21.316000"
+  },
+  "comments": [
+    {
+      "id": 3464964,
+      "authorName": "Tucker Arrants",
+      "votes": 1,
+      "postDate": "2026-06-01T02:08:44.097000",
+      "content": "<p>Correct, they are training only</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F4379159%2F6815f6dd03b57a39d2db4d4889091b93%2FScreenshot%202026-05-31%20220830.png?generation=1780279723236619&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3465065,
+      "authorName": "",
+      "votes": -1,
+      "postDate": "2026-06-01T09:21:07.723000",
+      "content": ""
+    }
+  ]
+}

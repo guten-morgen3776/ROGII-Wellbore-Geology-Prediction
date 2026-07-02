@@ -1,0 +1,10 @@
+Topic #702859: Does the submission need gpu quota from my account?
+  Author: Yield Smarter
+  Posted: 2026-05-27 06:39:35.659000
+  Votes: 2  Comments: 1
+
+Just a quick question, as I blew through my quota in no time with 3 submission without even noticing, or did i do something wrong?
+
+Comments:
+├─ PatrickAIForFun (2026-05-27 07:22:27.183000) [+0]
+│  The submission scoring itself does not take GPU quota. However when submitting it does run the submission beforehand on your own quota with the dummy test set to check whether it prodcues a valid s...

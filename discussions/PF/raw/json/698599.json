@@ -1,0 +1,19 @@
+{
+  "topic": {
+    "id": 698599,
+    "title": "Scoring times",
+    "authorName": "Kanchana1990",
+    "commentCount": 1,
+    "votes": -1,
+    "postDate": "2026-05-10T19:34:31.996000"
+  },
+  "comments": [
+    {
+      "id": 3456270,
+      "authorName": "PC Jimmmy",
+      "votes": 3,
+      "postDate": "2026-05-11T15:57:27.030000",
+      "content": "<p>Catboost with close to 300 features around 20 minutes for the prediction code only and models in a dataset.  </p>\n<p>Training done local.</p>"
+    }
+  ]
+}

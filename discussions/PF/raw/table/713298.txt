@@ -1,0 +1,10 @@
+Topic #713298: About submitting the prediction files.
+  Author: Ankit Bhagavat Raut
+  Posted: 2026-06-24 09:22:56.599000
+  Votes: 1  Comments: 1
+
+Hi all, I have a question regarding the submission process. Do we need to submit all four test files after populating them with our predicted values, or is only a specific file required? Any clarification would be appreciated. Thank you.
+
+Comments:
+├─ PatrickAIForFun (2026-06-24 14:16:31.013000) [+0]
+│  You do not need to submit any "submission file". You need to submit a notebook which reads the test files and creates the submission.csv, this notebool is then again run on a new set of test files.

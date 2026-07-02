@@ -1,0 +1,26 @@
+Topic #697400: [EDIT] Dataset issue - Fixed!
+  Author: María Cruz
+  Posted: 2026-05-05 22:46:46.774000
+  Votes: 15  Comments: 5
+
+UPDATE
+We were able to fix the issues with the dataset and submissions are back on. Good luck everyone!
+
+
+
+Hi everyone, 
+we temporarily disabled submissions because there is a rerun dataset issue that we're resolving. We'll update the forum as soon as we have an update. Thank you for your patience!
+
+María
+
+Comments:
+├─ Rustam Bazarbayev (2026-05-27 17:24:44.590000) [+-2]
+│  @ryanholbrook Why all my last submissions got same high score 11429.285?
+  ├─ SOUMYA (2026-06-01 05:47:43.613000) [+0]
+  │  did you find any reason for that ?
+├─ Ryan Holbrook (2026-05-05 22:57:36.010000) [+0]
+│  The issue has been resolved. Apologies everyone for the disruption! Please let us know if anything else comes up.
+  ├─ geeknik (2026-05-05 23:04:10.450000) [+0]
+  │  Do we need to re-download any files? Or was this an issue on your side?
+    ├─ Ryan Holbrook (2026-05-05 23:06:58.550000) [+0]
+    │  This was just on the backend. No need to redownload anything.

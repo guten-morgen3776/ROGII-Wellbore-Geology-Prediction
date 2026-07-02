@@ -1,0 +1,19 @@
+{
+  "topic": {
+    "id": 714022,
+    "title": "submission file id column",
+    "authorName": "vijay thurimella",
+    "commentCount": 1,
+    "votes": 1,
+    "postDate": "2026-06-25T13:57:49.504000"
+  },
+  "comments": [
+    {
+      "id": 3481804,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-06-26T13:01:50.943000",
+      "content": "<p>Most competitions the sample submission file is very useable - except for a recent one were it did not even exist during the private test.  Check out how all the shared notebooks are generating submissions.</p>"
+    }
+  ]
+}

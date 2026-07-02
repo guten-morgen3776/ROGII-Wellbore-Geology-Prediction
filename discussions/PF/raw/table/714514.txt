@@ -1,0 +1,64 @@
+Topic #714514: What wrong with TVT
+  Author: Sangram Patil
+  Posted: 2026-06-26 12:56:52.763000
+  Votes: 15  Comments: 10
+
+How are the top players consistently achieving 6.5+ TVT scores? I still can't even reach 8.0. Whenever I achieve a decent validation score, the leaderboard shows a clear domain shift. Sometimes my model also overfits. I'm struggling to figure out what's actually wrong with the TVT target.
+
+So far, I've tried these approaches:
+
+lgb: [Lb: 13.]
+
+https://www.kaggle.com/code/sangrampatil5150/lb-13-741-lightgbm-only-24-features
+
+phy model: [Lb: 8.7]
+
+https://www.kaggle.com/code/sangrampatil5150/lb8-781-rogii-sel15-spread3
+
+2DUnet [Lb: 15.]
+
+https://www.kaggle.com/code/sangrampatil5150/lb-15-481-cnn-sdf-train
+
+1dunet [Lb: 9.130] 1DUnet 
+
+https://www.kaggle.com/code/sangrampatil5150/lb-9-130-1dunet
+
+Imptur Formation Phy [LB: 27.0]
+
+https://www.kaggle.com/code/sangrampatil5150/fork-of-notebookd466c9dfe5
+
+Despite trying these different approaches, I'm still struggling to understand what I'm missing.
+
+Could any of the top players share some insights into what made the biggest difference for them? I'm clearly missing something, and I'd really appreciate any guidance.
+
+Comments:
+├─ Georgy Mamarin (2026-06-29 06:29:39.863000) [+2]
+│  Building on Tucker's CV-vs-LB point with one thing that helped me here. I spent a while convinced there was a magic feature I was missing too. What got me unstuck was splitting the error into a rec...
+├─ Ryo Takaki (2026-06-27 11:34:39.913000) [+11]
+│  I’m sure my own LB score may also be overfit to the public LB to some extent, but I still wanted to share my thoughts in case they are helpful to the community.
+│  
+│  I’m also trying to earn my first go...
+  ├─ Sangram Patil (2026-06-27 15:58:16.537000) [+0]
+  │  Thanks @ryotakaki appreciated
+├─ Tucker Arrants (2026-06-26 18:07:09.177000) [+11]
+│  When you say your model overfits, how do you mean? If you mean it does not generalize well, that can be solved with augmentation and other regularization (weight decay, stochastic dropout, etc). Ov...
+  ├─ Sangram Patil (2026-06-27 15:57:19.433000) [+1]
+  │  Thanks @tuckerarrants
+  ├─ Andrey Chankin (2026-06-28 18:24:13.653000) [+0]
+  │  how do you know the quantity of test wells?
+    ├─ lightsource<3 (2026-06-28 18:30:51.953000) [+2]
+    │  https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/data
+    │  
+    │  
+    │    
+    │  test/ Contains the evaluation data for about 200 wells.
+├─ lucian kucera (2026-06-27 15:46:10.820000) [+0]
+│  Idk i just looked at ur 1dunet [Lb: 9.130] 1DUnet and it looks very, good it imo has good potential.
+│  
+│  I will try improve this architecture. 
+│  
+│  So far what i see u only have: 397941, which might be t...
+  ├─ Sangram Patil (2026-06-27 15:56:48.827000) [+0]
+  │  This approach has its limits, and I think I've already reached them. You can try adding more features, but unless you create features that capture everything or derive a formula that can accurately...
+    ├─ lucian kucera (2026-06-27 15:57:42.517000) [+0]
+    │  idk i will try to create some unet + conv1d aproach lets see how it goes, so far imo the most promissing.

@@ -1,0 +1,19 @@
+{
+  "topic": {
+    "id": 703344,
+    "title": "be careful if you are using transformer and bfloat16",
+    "authorName": "hengck23",
+    "commentCount": 1,
+    "votes": 17,
+    "postDate": "2026-05-30T05:26:30.043000"
+  },
+  "comments": [
+    {
+      "id": 3468108,
+      "authorName": "water joe",
+      "votes": 0,
+      "postDate": "2026-06-08T13:01:59.630000",
+      "content": "<p>Could you please tell me why this is the case? The performance of bfloat16 is very poor here.</p>"
+    }
+  ]
+}

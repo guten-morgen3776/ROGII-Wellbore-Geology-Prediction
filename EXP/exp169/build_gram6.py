@@ -35,12 +35,15 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 EXP160 = os.path.join(ROOT, 'EXP', 'exp160')
 EXP166 = os.path.join(ROOT, 'EXP', 'exp166')
 EXP023 = os.path.join(ROOT, 'EXP', 'exp023')
+EXP117 = os.path.join(ROOT, 'EXP', 'exp117')
 EXP034 = os.path.join(ROOT, 'EXP', 'exp034', 'exp034_components.npz')
 sys.path.insert(0, EXP166); sys.path.insert(0, EXP160); sys.path.insert(0, EXP023)
+sys.path.insert(0, EXP117)
 
 import pf_engine as eng
 from pf_common import prep_well, list_train_wells, load_well, train_dir
 import exp023_cv as sel
+import group_uk as guk   # exp117 offset-UK(group-aware); UK arm = augment_k4_a1(ユーザ指定)
 
 N_SEEDS = int(os.environ.get('NSEEDS', '128'))
 N_PART = int(os.environ.get('NPART', '500'))
@@ -59,6 +62,32 @@ _E34 = np.load(EXP034, allow_pickle=True)
 _UKD = _E34['uk_delta'].astype(np.float64)      # UK delta from last (signed)
 _TGT = _E34['target'].astype(np.float64)        # true - last (method-independent anchor)
 _W34 = _E34['well'].astype(str)
+# ---- exp117 offset-UK setup (UK arm = augment_k4_a1; ユーザ指定の exp117 UK) ----
+import glob as _glob
+_UK_FILES = sorted(_glob.glob(os.path.join(guk.INPUT, 'train', '*__horizontal_well.csv')))
+print(f'[UK] exp117 reference/variogram/groups from {len(_UK_FILES)} wells ...', flush=True)
+_REF, _CLOUD, _CLOUDS = guk.build_reference(_UK_FILES)
+_VGM = guk.fit_global_variograms(_REF, _CLOUDS, verbose=True)
+_GRPS = guk.load_groups()
+_REF['grp'] = _REF.index.map(lambda w: _GRPS.get(w, -999))
+_SP_AUG = dict(name='augment_k4_a1', mode='augment', k=4, n_aug=1)   # exp117 最良 config
+
+
+def _uk_augment(hw, wid, true, n):
+    """exp117 augment_k4_a1 UK を eval 点で計算し、build_gram6 の ev 順に整合させて返す (n,)。"""
+    df = hw.dropna(subset=['TVT', 'Z', 'X', 'Y']).reset_index(drop=True)   # exp117 と同一前処理
+    res = guk.predict_well_grp(df, wid, _REF, _CLOUD, _VGM, _SP_AUG)
+    if res is None:
+        return None
+    p_full, anchor, kn = res
+    ev = ~kn
+    p_ev = np.asarray(p_full, float)[ev]
+    true_ev = df['TVT'].values[ev]
+    if len(p_ev) != n or float(np.max(np.abs(true_ev - true))) > 1e-4:
+        return None                      # ev 集合/順が PF arm と不一致 → 井をスキップ(alignment guard)
+    return p_ev
+
+
 # per-well [start,end) contiguous slices (exp034 well array is grouped per well)
 _SLICE = {}
 _i = 0
@@ -133,7 +162,10 @@ def process_well(wid):
     amax = float(np.max(np.abs(tgt_mine - tgt34)))
     if amax > 5e-2:   # float32 cancellation in exp034 target ~1e-3; gross misalign would be many ft
         raise RuntimeError(f'{wid} target misaligned max|d|={amax:.3e}')
-    ukd = _UKD[a:b]                      # UK delta from last (pred_uk = last + ukd)
+    # ---- UK arm = exp117 augment_k4_a1(ユーザ指定)を eval 点で計算(ev 順 = PF arm と整合) ----
+    p_uk = _uk_augment(hw, wid, true, n)
+    if p_uk is None:
+        return None                      # UK alignment 失敗井はスキップ(=集計から除外, まず起きない)
 
     # ---- PF arms (exp166 engine, bit-identical) ----
     S["gg"], S["vmin"], S["step"] = eng._build_grid(S["tw_tvt"], S["tw_gr"])
@@ -151,7 +183,7 @@ def process_well(wid):
     selector = (1 - hold_w) * ((1 - beam_w) * base_s + beam_w * beam) + hold_w * pers
 
     preds = np.stack([base, combined, beam, selector,
-                      np.full(n, pers), pers + ukd], axis=0)   # (6, n) predictions
+                      np.full(n, pers), p_uk], axis=0)         # (6, n) predictions; uk=exp117 augment
     R = preds - true                                          # (6, n) residuals
     gram = R @ R.T
     sumerr = R.sum(axis=1)
@@ -238,7 +270,7 @@ def main():
     for i, a in enumerate(ARMS):
         print(f'  {a:>9} pooled = {pooled(i):.4f}')
     print('expect: base 10.7248 / combined 10.5195 / beam 15.6972 / selector 10.1683 / '
-          'pers 15.9099 / uk 10.6414')
+          'pers 15.9099 / uk 10.6217 (exp117 augment_k4_a1)')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,14 @@
+Topic #699835: I have one year experience in Data Science
+  Author: Lounis ALLANE
+  Posted: 2026-05-15 12:16:19.974000
+  Votes: 2  Comments: 2
+
+Hello. I have a question, I have one year expérience of Data Science, And i did 3-4 projects in Data Science, This competition are good for progress and learning in Data Science or not?
+
+Comments:
+├─ Aly Ayman (2026-06-08 20:29:30.407000) [+-2]
+│  yes, this is an excellent competition for your stage  and one of the more valuable ones to learn from, precisely because it's not a generic tabular problem.
+│  
+│  Beacuse: It is a real, domain-grounded ...
+├─ JJ (2026-05-15 15:34:02.070000) [+0]
+│  Yes, if you are doing the work and not depending on AI, then you will always make progress. If you are only using AI then your mile may vary. Just my humble opinion.

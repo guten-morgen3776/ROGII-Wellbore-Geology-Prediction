@@ -1,0 +1,47 @@
+{
+  "topic": {
+    "id": 697507,
+    "title": "Test well 000d7d20 also exists in train/  (intentional?)",
+    "authorName": "Maher el Ouahabi",
+    "commentCount": 5,
+    "votes": 3,
+    "postDate": "2026-05-06T12:49:35.680000"
+  },
+  "comments": [
+    {
+      "id": 3454052,
+      "authorName": "Ryan Holbrook",
+      "votes": 5,
+      "postDate": "2026-05-06T14:00:02.230000",
+      "content": "<p>Hi <a href=\"https://www.kaggle.com/maherelouahabi\" target=\"_blank\">@maherelouahabi</a>,</p>\n<p>The wells you see in <code>test/</code> are are just example data to help you author your submissions. When you submit your notebook, the example test data will be replaced with the actual test data, which does not contain wells in the training set.</p>"
+    },
+    {
+      "id": 3471639,
+      "authorName": "MasonLeSaint",
+      "votes": 0,
+      "postDate": "2026-06-12T02:56:49.123000",
+      "content": "<p>Hi <a href=\"https://www.kaggle.com/ryanholbrook\" target=\"_blank\">@ryanholbrook</a>!\nCould you share how many well in the actual test dataset will run? If I know that information I can optimize my scoring code because now I see that scoring time is more than 2 hours but it still doesnt finish. I want to investigate where is problem.\nThank you.</p>"
+    },
+    {
+      "id": 3471641,
+      "authorName": "MasonLeSaint",
+      "votes": 0,
+      "postDate": "2026-06-12T03:00:37.497000",
+      "content": "<p>I created some function in .py file, upload it and use it to run notebook. So it is acceptable when I run the submission?</p>"
+    },
+    {
+      "id": 3474692,
+      "authorName": "Houngnibo Jaouen",
+      "votes": 0,
+      "postDate": "2026-06-18T14:32:11.053000",
+      "content": "<p>Environ 200 puits</p>"
+    },
+    {
+      "id": 3454020,
+      "authorName": "lingyu07",
+      "votes": 0,
+      "postDate": "2026-05-06T12:51:29.767000",
+      "content": "<p>3 wells :</p>\n<p>000d7d20: 3836 hidden rows</p>\n<p>00bbac68: 6014 hidden rows</p>\n<p>00e12e8b: 4301 hidden rows</p>"
+    }
+  ]
+}

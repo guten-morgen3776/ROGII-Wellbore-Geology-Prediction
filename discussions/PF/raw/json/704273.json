@@ -1,0 +1,54 @@
+{
+  "topic": {
+    "id": 704273,
+    "title": "How much should we trust the LB score?",
+    "authorName": "\u5bff!",
+    "commentCount": 6,
+    "votes": 17,
+    "postDate": "2026-06-04T04:06:20.449000"
+  },
+  "comments": [
+    {
+      "id": 3466561,
+      "authorName": "Ulrich G.",
+      "votes": 1,
+      "postDate": "2026-06-04T09:01:19.163000",
+      "content": "<p>I think we could trust, for the time being there is a line-up between CV and LB for me</p>"
+    },
+    {
+      "id": 3466640,
+      "authorName": "\u5bff!",
+      "votes": 1,
+      "postDate": "2026-06-04T12:11:39.080000",
+      "content": "<p>That makes sense. I also feel like there tends to be a trend where LB improves when CV improves, though the ranges seem to be on different scales.</p>"
+    },
+    {
+      "id": 3466722,
+      "authorName": "Tucker Arrants",
+      "votes": 0,
+      "postDate": "2026-06-04T15:50:34.567000",
+      "content": "<p>Yes, when I make larger pipeline changes, my CV-LB correlation \"resets.\"</p>\n<p>LB is quite noisy\u2026trust your CV</p>"
+    },
+    {
+      "id": 3466904,
+      "authorName": "Jack",
+      "votes": 2,
+      "postDate": "2026-06-04T22:08:41.320000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F21922722%2F780d4fa058448626816e8d6a0864ab3e%2Fdfa08573-5a0e-4345-bab0-b752fa2e3dc5.png?generation=1780610842567617&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3466624,
+      "authorName": "Tim Krige",
+      "votes": 2,
+      "postDate": "2026-06-04T11:13:10.277000",
+      "content": "<p>In my opinion, both are important. I think that leaderboard probing is a real risk here, and your comment of trusting local CV therefore has some merit, however, dataleaks are of critical importance. I think an honest take would be to consider estimated confidence scores based on the population size of the test set. I.e., determine the confidence of the local CV being similar or different to the LB score with something like a null hypothesis test. This may help to determine if the lb score is true or fake, but requires honest engineering of the model too.</p>\n<p>Hope this helps! </p>"
+    },
+    {
+      "id": 3466643,
+      "authorName": "\u5bff!",
+      "votes": 1,
+      "postDate": "2026-06-04T12:15:39.953000",
+      "content": "<p>Thank you for the insightful advice! You're right that a statistically-grounded approach seems to be key here.</p>"
+    }
+  ]
+}

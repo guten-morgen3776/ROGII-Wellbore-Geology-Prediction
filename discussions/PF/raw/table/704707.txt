@@ -1,0 +1,14 @@
+Topic #704707: Can I trust public lb？
+  Author: Kuni05
+  Posted: 2026-06-05 20:14:18.561000
+  Votes: 1  Comments: 2
+
+I consider this the best approach (it significantly outperforms others in terms of public test RMSE, and I find the trick very clever).
+However, on the public leaderboard, it trails my best-performing model by 0.2 to 0.3.
+So, should I trust the public leaderboard?
+
+Comments:
+├─ Ricardo.M.Zhang (2026-06-06 10:50:19.737000) [+1]
+│  Nah, check this then you can understand why:https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/discussion/704663#3467297
+├─ Kuni05 (2026-06-05 20:15:37.053000) [+-4]
+│  Also, does anyone have any good ideas? I'm stuck right now and feel like I can't climb any higher.

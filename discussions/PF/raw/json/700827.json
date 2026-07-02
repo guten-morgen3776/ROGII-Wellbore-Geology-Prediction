@@ -1,0 +1,33 @@
+{
+  "topic": {
+    "id": 700827,
+    "title": "Any Advice on Cross-Validation Strategy?",
+    "authorName": "NobelK",
+    "commentCount": 3,
+    "votes": 4,
+    "postDate": "2026-05-18T06:48:51.684000"
+  },
+  "comments": [
+    {
+      "id": 3460182,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-05-18T17:08:08.527000",
+      "content": "<p>The split I would recommend depends on your use of typewells.  A discussion <a href=\"https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction/discussion/698449\" target=\"_blank\">post</a> reported that a number of the typewells were duplicates.  </p>\n<p>That analysis was partially correct (assuming I did not screw up).  </p>\n<p>I have found that there are only 57 unique typewells in the full field.  If you called them Supertypes - than you would not want to have the same Supertype in both train and validation - again dependent on how your using typewells to build features.</p>"
+    },
+    {
+      "id": 3460374,
+      "authorName": "hengck23",
+      "votes": 1,
+      "postDate": "2026-05-18T19:42:54.390000",
+      "content": "<p>Since you can see location and number of the hidden test wells from host explanation slides, create similar validation split based on that, mimicking the test distribution </p>"
+    },
+    {
+      "id": 3459716,
+      "authorName": "PatrickAIForFun",
+      "votes": 0,
+      "postDate": "2026-05-18T07:07:26",
+      "content": "<p>I would just go with standard Grouped K-Fold CV where the well id is the group. As per my understanding the hidden test set has wells very close to existing wells and also includes some typewells which are already present in the train set, thus there is no real value in trying to group the wells by location or duplicate typewells.\nHowever, if your model is small enough / you can afford it: Leave-One-Well-Out would certainly be the best CV strategy.</p>"
+    }
+  ]
+}

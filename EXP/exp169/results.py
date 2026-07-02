@@ -67,12 +67,18 @@ def main():
           f'p5={tr["p5"]:+.3f} p95={tr["p95"]:+.3f}')
 
     # ------------- save deploy params -------------
+    # deployed Blend A = pers+combined+uk(submission_blendA_nb.ipynb が使う版)。ALL6 は解析上の天井。
+    subA_dep = ['pers', 'combined', 'uk']
+    wA_dep = L.global_affine(G, subset=subA_dep, lo=-0.5, hi=1.5)
     cfg = dict(
-        blendA=dict(kind='global_affine', arms=L.ARMS,
-                    weights={a: float(wA[L.IDX[a]]) for a in L.ARMS},
-                    cv_insample=float(L.pooled(G, n, wA)),
-                    cv_twoof=float(A.eval_global_oof(D, subA, folds['tw'])[0]),
-                    easy_harm_vs_base=float(ehA)),
+        blendA=dict(kind='global_affine_deployed', arms=subA_dep,
+                    weights={a: float(wA_dep[L.IDX[a]]) for a in subA_dep},
+                    cv_twoof=float(A.eval_global_oof(D, subA_dep, folds['tw'])[0]),
+                    note='shipped NB uses pers+combined+uk (UK=exp117 augment); ALL6 ceiling below',
+                    all6_ceiling=dict(weights={a: float(wA[L.IDX[a]]) for a in L.ARMS},
+                                      cv_insample=float(L.pooled(G, n, wA)),
+                                      cv_twoof=float(A.eval_global_oof(D, subA, folds['tw'])[0]),
+                                      easy_harm_vs_base=float(ehA))),
         blendB=dict(kind='pfblend_uk_rescue',
                     pfblend=L.PFBLEND, gate_signal='dis_base_combined', rescue='uk',
                     alpha=1.0, tau=1.0, mu=mu, sigma=sd,

@@ -1,0 +1,19 @@
+{
+  "topic": {
+    "id": 710044,
+    "title": "Question on Acellerators",
+    "authorName": "Darren Amadeus Martin",
+    "commentCount": 1,
+    "votes": 1,
+    "postDate": "2026-06-20T04:32:22.841000"
+  },
+  "comments": [
+    {
+      "id": 3475692,
+      "authorName": "steubk",
+      "votes": 0,
+      "postDate": "2026-06-20T04:55:52.247000",
+      "content": "<p>No because to run a TPU notebook, you need to have internet access enabled.</p>"
+    }
+  ]
+}

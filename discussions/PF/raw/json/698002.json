@@ -1,0 +1,47 @@
+{
+  "topic": {
+    "id": 698002,
+    "title": "Is online learning / test-time fine-tuning allowed?",
+    "authorName": "Kh0a",
+    "commentCount": 5,
+    "votes": 22,
+    "postDate": "2026-05-08T04:09:03.521000"
+  },
+  "comments": [
+    {
+      "id": 3458029,
+      "authorName": "Tucker Arrants",
+      "votes": 2,
+      "postDate": "2026-05-14T20:37:59.090000",
+      "content": "<p>Thank you for sharing your augmentation + online training technique. I consistently get about a 0.15 - 0.2 improvement from it. </p>\n<p>Most recent training run:</p>\n<p>5 fold LGB without -&gt; 9.812</p>\n<p>5 fold LGB, n_aug_splits = 1, online_training = True -&gt; 9.649</p>\n<p>5 fold CatBoost without -&gt; 9.869</p>\n<p>5 fold CatBoost, n_aug_splits = 1, online_training = True -&gt; 9.713</p>"
+    },
+    {
+      "id": 3458074,
+      "authorName": "Kh0a",
+      "votes": 1,
+      "postDate": "2026-05-15T02:01:06.993000",
+      "content": "<p>Well done, although i am not sure if this is allowed yet. </p>"
+    },
+    {
+      "id": 3455094,
+      "authorName": "Kh0a",
+      "votes": 2,
+      "postDate": "2026-05-08T15:49:55.707000",
+      "content": "<p>I have tested with same training setup:</p>\n<p><a href=\"https://www.kaggle.com/code/llkh0a/rogii-lgbm-aug-online-training\" target=\"_blank\">online training</a>: 10.953</p>\n<p><a href=\"https://www.kaggle.com/code/llkh0a/rogii-lgbm-aug\" target=\"_blank\">no online training</a>: 11.323 </p>\n<p>The features processing idea was from <a href=\"https://www.kaggle.com/code/shinyanagai123/triple-signal-beam-search-dual-pf-lightgbm\" target=\"_blank\">https://www.kaggle.com/code/shinyanagai123/triple-signal-beam-search-dual-pf-lightgbm</a></p>"
+    },
+    {
+      "id": 3458816,
+      "authorName": "hengck23",
+      "votes": 0,
+      "postDate": "2026-05-16T17:55:59.460000",
+      "content": "<p>it should be allowed. Such methods had been used in previous kaggle competitions before.<br>\nit also includes things like</p>\n<ul>\n<li>finding statistic  like mean, std of test data  </li>\n<li>creating multiple window templates for matching  </li>\n<li>self-supervsied learning or fine-tuning or adaptation etc  </li>\n</ul>"
+    },
+    {
+      "id": 3458763,
+      "authorName": "PC Jimmmy",
+      "votes": 0,
+      "postDate": "2026-05-16T15:42:41.920000",
+      "content": "<p>Test time learning has been an acceptable method for all the years I have been on kaggle.  The only issue I ever had was the compute time limit - in some past competitions my methods were too slow for the compute/time that was available.</p>"
+    }
+  ]
+}

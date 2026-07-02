@@ -1,0 +1,33 @@
+{
+  "topic": {
+    "id": 698449,
+    "title": "Duplicate type wells for different horizontal wells",
+    "authorName": "RMorrison",
+    "commentCount": 3,
+    "votes": 27,
+    "postDate": "2026-05-09T23:30:08.615000"
+  },
+  "comments": [
+    {
+      "id": 3455674,
+      "authorName": "Igor Kuvaev",
+      "votes": 10,
+      "postDate": "2026-05-10T03:57:30.960000",
+      "content": "<p>Good catch!</p>\n<p>Typically typewell selection is a manual process, the geologist picks the one that is close to the lateral and available at the time.\nWells in the project were drilled over 10 years and when you were drilling certain lateral the closest typewell (the one the is close now) could not be available.</p>\n<p>Additionally the geologist may take TVT GR data from the nearby interpreted lateral to interpret the next lateral. Sometimes this helps a lot and this approach is called \"pseudo-typewell\". Some of the typewells in the project are actually \"pseudo-typewells\" - interpretations from nearby laterals drilled prior to the current one.</p>"
+    },
+    {
+      "id": 3455892,
+      "authorName": "Matthew Degtyar",
+      "votes": 1,
+      "postDate": "2026-05-10T15:45:31.637000",
+      "content": "<p>Very clutch</p>"
+    },
+    {
+      "id": 3455652,
+      "authorName": "PC Jimmmy",
+      "votes": 1,
+      "postDate": "2026-05-10T00:35:24.093000",
+      "content": "<p>Nice catch!</p>"
+    }
+  ]
+}

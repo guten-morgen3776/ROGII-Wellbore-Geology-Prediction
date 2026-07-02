@@ -1,0 +1,26 @@
+{
+  "topic": {
+    "id": 699528,
+    "title": "The Significance of Missing Gamma Ray Values",
+    "authorName": "AlexFromIdaho",
+    "commentCount": 2,
+    "votes": 5,
+    "postDate": "2026-05-14T05:52:29.616000"
+  },
+  "comments": [
+    {
+      "id": 3457679,
+      "authorName": "Igor Kuvaev",
+      "votes": 4,
+      "postDate": "2026-05-14T06:07:08.630000",
+      "content": "<p>Gamma is blank due to the nature of the drilling process, for some intervals Gamma cannot be measured</p>"
+    },
+    {
+      "id": 3458004,
+      "authorName": "AlexFromIdaho",
+      "votes": 1,
+      "postDate": "2026-05-14T19:21:02.620000",
+      "content": "<p>That's interesting. Thank you! As an engineer, I'm a little curious: what's the constraint?</p>"
+    }
+  ]
+}
