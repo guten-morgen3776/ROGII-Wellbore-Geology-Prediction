@@ -101,3 +101,7 @@ gpuコア     × 10個
 - PyTorchなどを使う場合はMPSバックエンドを優先すること
 - `torch.backends.mps.is_available()`で確認してからdeviceを設定すること
 - CPUへのフォールバックも必ず書くこと
+
+## kaggle環境でのデータパス
+- コンペデータ　/kaggle/input/competitions/rogii-wellbore-geology-prediction
+提出用のipynbファイルを作成する際は必ずこのパスに合わせて下さい

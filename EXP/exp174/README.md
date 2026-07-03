@@ -79,52 +79,83 @@ $PY EXP/exp174/cv_online.py                      # 2×2 factorial CV + bootstrap
 - **CV harness sanity**: `base` arm = **8.4275**(exp170 と厳密一致)/ exp041 OOF = 8.3492(fold map 一致)。
 - full build: 773井全てで k=20 打ち切り augmented **1,292,806 行**(NEW/target NaN=0)。
 
-### honest tw-fold OOF pooled RMSE(2×2 factorial, apply_pp α1/τ85/w_pf.09)
+### RUN 1 — 著者設定 忠実再現(k=min_known=20 打ち切り, cal-zone aug 1,292,806行)= NO-GO
+
+| arm | pooled | vs base |
+|---|---|---|
+| **base**(exp170) | **8.4275** | — |
+| +aug | 9.8346 | **+1.41(悪化)** |
+| +online | 8.7774 | +0.35 |
+| +aug+online | 9.4151 | +0.99 |
+
+- online 効果(+aug+online − +aug)= **−0.42ft**(aug 上では改善方向=公開NBと同じ)だが、**aug の土台が有害**で net 負。
+- **★根本原因(RUN 1 の失敗理由)**: k=20 打ち切りは cal zone の **垂直/ビルド区間**([[data-preps-includes-build-and-lateral]]:
+  pre-PS 中央値1702ft=ビルド丸ごと+水平ラテラル630ft)に当たり、合成 eval の target が **|Δ| mean 546.7ft**
+  (実 eval=水平ラテラルは **|Δ| mean 11.2ft**)= **50倍の off-distribution ラベル**で HGB を汚染。
+  cf. 実 eval は全て水平内([[data-preps-includes-build-and-lateral]])。公開 LightGBM(弱ベース CV9.8/n_aug=3 で near-PS 打ち切りも含む)は
+  この汚染を薄めつつ許容していたが、強い exp170 では致命的。**これは "online が効かない" のではなく "augmentation の作り方のバグ"**。
+
+### RUN 2 — ★lateral 修正(水平ラテラル部分のみで打ち切り, `--lateral`, 348,764行)= online 機能
+
+打ち切りを **incl≥85° の水平ラテラル cal zone のみ**に限定 → 合成 eval が実 eval と同レジーム(**aug |Δ| mean 4.93ft**, target NaN0)。
 
 | arm | pooled | between | within | vs base |
 |---|---|---|---|---|
 | **base**(exp170) | **8.4275** | 6.285 | 5.614 | — |
-| +aug | 9.8346 | 7.214 | 6.685 | **+1.41(悪化)** |
-| +online | 8.7774 | 6.633 | 5.749 | **+0.35(悪化)** |
-| +aug+online | 9.4151 | 7.158 | 6.116 | **+0.99(悪化)** |
+| +aug(lateral) | 8.4878 | 6.362 | 5.618 | +0.060 |
+| +online(lateral) | 8.4431 | 6.335 | 5.581 | +0.016 |
+| **+aug+online(lateral)** | **8.4192** | 6.291 | 5.595 | **−0.008(僅かに改善)** |
 
-- augmentation(+aug−base)= **+1.41ft 悪化** / online 単体(+online−base)= **+0.35ft 悪化** /
-  公開NB相当(+aug+online−base)= **+0.99ft 悪化**。
-- online 効果(+aug+online − +aug)= **−0.42ft**(online は aug 上では改善方向=公開NBと同じ向き)だが、
-  **aug の土台が exp170 では有害すぎ**て net は clean baseline より +0.99 悪い。
-- bootstrap P(+aug+online<+aug)=0.637, Δpp mean −0.41[p5 −2.02, p95 +0.82](ノイジー)。
-- **between/within ともに悪化**(base 6.285/5.614 → +aug 7.21/6.68)= augmented サンプルが井別レベル offct 学習も井内も劣化させる。
+- augmentation の害が **+1.41 → +0.06 に消滅**(ビルド汚染除去)。
+- **online 効果(+aug+online − +aug)= −0.069ft, bootstrap P(改善)=0.911**[Δ mean −0.065, p5 −0.15, p95 +0.017]= **頑健**・公開NBと同じ向き。
+- **+aug+online 8.4192 が clean baseline 8.4275 を僅かに下回る(−0.008)** = online training は exp170 でも **net で効く**(ただし n_splits=1 では利得は微小)。
 
-### 機序(なぜ公開NBで効いたのに exp170 では有害か)
-
-- **構造的**: cal zone は MD で ~2372ft と短く(aug md_since: median 837 / max 2372)、一方 **eval zone は ~10000ft**
-  (base md_since: median 2458 / max 10052)。cal-zone augmentation は **構造的に短距離レジームに限定**され、
-  20-known-point から組んだ **ノイジーな特徴**を持つ → exp170 が最適化されている**長距離 eval レジームを一切代表できず**、
-  学習分布を off-task にずらして劣化させる(min_known を上げても cal zone 自体が短いので本質は変わらない)。
-- **モデル差**: 公開 LightGBM NB は augmentation を**前提に設計・調整**された弱いベース(CV 9.8)で、aug が正則化として効いた。
-  exp170 は既に強い(8.43)= off-distribution 注入は劣化しか生まない([[exp093]] 直交性天井/well-fit モデルへのノイズ注入)。
-- **online の価値は既に特徴に内包**: 井別レベル offset(支配的 irreducible 誤差 [[exp105]]/[[exp154]])は exp170 の
-  **PS-anchor 済み特徴(uk117_d は PS 既知 anchor / PF は last-known anchor)が既に捕捉**。cal-zone サンプルを足しても
-  anchored 特徴が持つ以上の offset 情報は増えず、分布ずれの害だけが残る。
-
-図: `fig_exp174_online.png`(左=4 arm の pooled RMSE, 右=group bootstrap Δ 分布)。
+図: `fig_exp174_online_lat.png`(lateral 4 arm + bootstrap)。RUN1(k=20)の数値は `cv_online_results_k20build.csv`。
 
 ## 結論
 
-- 🔴 **online training / cal-zone augmentation は exp170 HGB に NO-GO**(honest CV, leak-free, harness 検証済)。
-  discussion 著者の設定(n_aug_splits=1/min_known=20)を**忠実再現**して測定: augmentation 単体 +1.41ft・online 単体 +0.35ft・
-  公開NB相当 +0.99ft、いずれも clean baseline 8.4275 を**悪化**。提出は不要(gain 無し)。
-- 🟢 **online 効果の"向き"は再現**(+aug 上で −0.42ft)= 手法自体は機能するが、**exp170 という強いベース + 長距離 eval レジーム**では
-  augmentation の土台が有害で net 負。公開NB(弱いベース + aug 前提設計)からの**非転移**。
-- ⚠ 上振れレバー(**未検証・低確率**): min_known を大きく/near-PS 中心の n_splits=3 で「よりテスト的な」打ち切りにする案。
-  ただし **cal zone が構造的に短い(~2372ft)**ため long-eval レジームは代表できず、機序上は好転しにくい。再ビルド ~2-3h。
-- 教訓: 公開NB で効いた手法も**ベースモデルの強さ・特徴の tuning レジーム**に依存する。exp170 の anchored 特徴は
-  online の狙い(per-well 較正)を既に内包しており、サンプル水増しは直交情報を足さない。
+- 🟢 **online training は exp170 HGB でも機能する(あなたの疑問が実装バグを炙り出した)**。当初 RUN1 で「NO-GO」と報告したのは誤りで、
+  真因は **k=20 打ち切りがビルド区間を合成 eval にして target を 50倍汚染**していたこと(online の失敗ではない)。
+  **lateral 修正**(水平部分のみ打ち切り=[[data-preps-includes-build-and-lateral]] と整合)で augmentation の害が消え、
+  **online 効果 −0.069ft(P=0.911 頑健)/ +aug+online が base を −0.008 下回る**。公開NB の報告(online 改善)と**向き・機序が一致**。
+- 🟡 **ただし net 利得は微小**(n_splits=1 lateral で −0.008ft)。online が効く土台の +aug 自体がまだ +0.06 で、強い exp170 では伸びしろが小さい。
+  公開NB の −0.16 は弱ベース基準の値で、絶対 RMSE では exp170(8.43)に遠く及ばない。
+- ⚠ **上振れレバー(次手)**: **n_splits=2-3 の lateral**(near-PS 含む複数打ち切りで adaptation サンプル増)。公開NB の default は n_aug=3。
+  RUN2 は 1 点のみ → 複数点で online 効果が増幅する可能性(~2-3h 再ビルド)。もう一つは **実 test への LB 実測**(domain adaptation は
+  CV 시뮬より実 test で効きうる=discussion の一貫報告、[[feedback-thin-tail-is-variance-not-zero-expectation]])。
+- 教訓: **「公開NBで効いた」を移植する時は augmentation の合成 eval が本物の eval と同レジームか必ず検証せよ**。
+  この競技の cal zone はビルド+短い水平([[data-preps-includes-build-and-lateral]])で、素朴な打ち切りはビルドを掴む。target 分布の照合が gate。
+
+## ★提出NB(`submission_online_nb.ipynb`)— aug+online training 版(lateral)
+
+RUN2(lateral n_splits=1)の **+aug+online**(honest CV 8.4192)を **ノート内で 学習→推論→submission.csv**。
+生成元 = `build_online_submission_nb.py`(検証済み `submission_aug50_nb.ipynb` のセルを verbatim 再利用 + 追加3セル:
+train-aug parquet ロード / test-online-aug 生成(水平ラテラル打切り)/ HGB を base+train-aug+online-aug で学習)。
+
+- **アタッチ**: ①コンペデータ ②`exp170_train_aug50.parquet`(base train, ~490MB, 必須) ③**`aug_lat_si0_ns1_mk20.parquet`(train-aug lateral, ~75MB, 必須)**。koolbox/LGB/CB/torch/ネット不要・CPU。
+- **ローカル端到端 smoke(3井sample, `_smoke_online.py`/`smoke_online.log`)= PASS**(118s): 全10コードセル実行、
+  online-aug 3/3井 1,189行 **|target| mean 3.84**(水平=汚染なし)、pool=base3.78M+train-aug348k+online-aug=4.13M で HGB refit、
+  submission.csv 14151行=sample一致・id集合一致・NaN無し・tvt∈[11598,12240]。→ `smoke_submission_online.csv`。
+- **静的監査 PASS**: 禁止依存なし(LGB/CB/torch/koolbox/ネット)、`cache=True` なし、UK は `ref.drop(index=w)` LOO、
+  online-aug は既知 `TVT_input` のみ target 化(隠しゾーン真値不使用=leak-free)、temp は cwd(`_tmp_online_aug`)。
+- ⚠ **コスト**: 隠し井あたり (real-eval 特徴 + online-aug 特徴)= exp170 提出の **~2倍**(PF を2回)。9h 逼迫時は `N_SEEDS`=64。
+  online-aug は水平ラテラルのみ(short cal-tail)なので real-eval より軽め。
+- **★LB 実測(2026-07-03)= public LB 8.831**(honest CV 8.4192, LB−CV=+0.41)。
+  - **online training が LB で機能**: exp170 standalone(CV 8.4275 / LB 8.853)から **LB −0.022 改善**。
+  - honest CV の予測(+aug+online − base = −0.008)を **LB 改善(−0.022)が上回った** = **domain adaptation は CV 시뮬より実 test で効く**
+    (discussion 勢の「online で一貫改善」報告と一致・[[feedback-thin-tail-is-variance-not-zero-expectation]] の「実 test で効きうる」を裏付け)。
+  - LB−CV=+0.41 は exp170(+0.43)の uk117 spatial 楽観をほぼ継承(online 追加では殆ど変わらず)。
+  - ただし利得は微小(LB −0.022)で **本命 blend(exp094 8.545)には及ばず**、standalone 単一HGB としては exp170 8.853 を更新。
+  - **結論の確定**: online training は exp170 でも(小さく)効き、**LB へ転移する**。当初 RUN1 の NO-GO は online の失敗でなく
+    「素朴 k=20 打ち切りがビルド区間を掴む」実装バグだった、という exp174 の核心が LB でも裏付いた。
 
 ## ファイル
 
 - `online_training.md` — discussion 原文(online training の説明 + 著者 CV)。
 - `rogii-lgbm-aug.ipynb` / `rogii-lgbm-aug-online-training.ipynb` — 公開 LightGBM 実装例(online OFF / ON、差分は cell12 の test-well augmentation)。
-- `build_aug_feats.py` — 打ち切り augmented cal-zone 特徴ビルダー(50特徴, parity/augment 両モード, per-well npz cache)。
-- `cv_online.py` — 2×2 factorial CV 시뮬레이션 + bootstrap + 図。
-- (予定)`build_online_submission_nb.py` / `submission_online_nb.ipynb` — online training 版提出 NB。
+- `build_aug_feats.py` — 打ち切り augmented cal-zone 特徴ビルダー(50特徴, `--parity`/augment/`--lateral` モード, chunk cache)。
+- `cv_online.py` — 2×2 factorial CV 시뮬레이션 + bootstrap + 図(env `AUG_LAT=1` で lateral scheme を読む)。
+- `wf_aug/aug_si0_ns1_mk20.parquet`(RUN1 k=20, 1.29M行)/ `wf_aug/aug_lat_si0_ns1_mk20.parquet`(RUN2 lateral, 348k行, **提出アタッチ**)。
+- `cv_online_results_lat.csv` / `fig_exp174_online_lat.png`(RUN2)/ `cv_online_results_k20build.csv`(RUN1)。
+- `build_online_submission_nb.py` → `submission_online_nb.ipynb` — aug+online 提出NB(生成器 / 提出NB)。
+- `_smoke_online.py` / `smoke_online.log` / `smoke_submission_online.csv` — 提出NB のローカル端到端 smoke。

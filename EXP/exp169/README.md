@@ -156,11 +156,11 @@ verbatim インライン。deploy=可視井 物理 / 隠し井 PF(+UK)。全 NB 
 
 | NB | honest CV | **public LB** | LB−CV | 読み |
 |---|---|---|---|---|
-| **Blend A(min-CV)**(UK=exp029K4) | 8.344 | **9.185** | **+0.84** | ★**転移リスク的中**: CV は exp041(8.396)より良いのに LB は exp041(8.907)より **+0.28 悪化**。min-CV が UK(CV<LB 楽観)に寄った代償 |
+| **Blend A(min-CV)** | 8.344/8.329 | **9.185**(exp029K4)/ **8.966**(exp117) | +0.84/+0.64 | ★**転移リスク的中**: CV は exp041(8.396)より良いのに LB は exp041(8.907)より悪化(+0.28/+0.06)。min-CV が UK(CV<LB 楽観)に寄った代償。exp117 augment で LB −0.22 改善するも依然 exp169 内最下位 |
 | **Blend B(rescue)** | 10.128 | **8.892** | −1.24 | ★exp168 2本 gate(LB 8.902)を **−0.010 改善**。exp029K4 版 / exp117 augment 版とも **LB 8.892 で同値**(augment は境界19井=LB でも noise) |
 | **Blend C(selector+UK rescue)**(UK=exp117)★最良 | 9.773 | **8.593** | −1.18 | ★★**exp169 3方針で最良・全 PF系提出を総なめ**(selector 8.670/exp168 8.901-8.902/Blend B 8.892/exp170 8.853 を全て下回る)。B と同 rescue 設計+強 anchor(selector)が両軸で効いた |
 
-- **実LBで C(8.593)< B(8.892)< A(9.185)= 事前推奨順(C>B>A)を確定**。しかも **CV 順(A 8.33<C 9.77<B 10.13)と LB 順が逆転** = 「CV最小化(A)は UK 楽観で LB悪化、PF主役+UK崩壊救済(C/B)が転移安全」という exp169 核心テーゼが public で裏付いた。
+- **実LBで C(8.593)< B(8.892)< A(8.966, exp117 / exp029版 9.185)= 事前推奨順(C>B>A)を確定**。しかも **CV 順(A 8.33<C 9.77<B 10.13)と LB 順が逆転** = 「CV最小化(A)は UK 楽観で LB悪化、PF主役+UK崩壊救済(C/B)が転移安全」という exp169 核心テーゼが public で裏付いた。
 - **Blend C 8.593** は当チーム PF系で最良、本命 blend(exp094 blend+proj 8.545)にも肉薄。**selector を anchor にした rescue が「UK の恩恵を最大化しつつ PF の CV>LB draw を保つ」最良点**。
 - ⚠ public 52井は高分散 draw ゆえ private の主指標は honest CV。C(9.77)は B(10.13)より CV も良く、LB も最良 → **private でも C が本命**。
 

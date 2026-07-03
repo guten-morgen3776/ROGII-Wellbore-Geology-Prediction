@@ -1,0 +1,18 @@
+{
+  "tag": "pool5_pf160",
+  "arch": "5-stage (deepest pool removed)",
+  "pf_source": "exp160 canonical (128x500, spread2.0, grid)",
+  "honest_cv_tvt": 8.458290100097656,
+  "exp147_5stage_oldpf_cv": 8.5021,
+  "exp144_6stage_cv": 8.6005,
+  "delta_vs_exp147": -0.043809899902344185,
+  "delta_vs_exp144": -0.142209899902344,
+  "persistence": 15.909865379333496,
+  "fold_rmse_delta": [
+    8.19895076751709,
+    8.653891563415527,
+    8.28696346282959,
+    7.937920093536377,
+    9.169353485107422
+  ]
+}
