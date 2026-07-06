@@ -1,0 +1,36 @@
+=== 代表 ladder(pooled 全773)===
+  oracle: exp188 井greedy(参照)        :  6.7529 (Δbase -3.888)
+  oracle: 12候補内 単一井                 :  8.0835 (Δbase -2.558)
+  base dist_k4(現行)                  : 10.6414 (Δbase +0.000)
+  pool12(=K12固定)                    : 10.8740 (Δbase +0.233)
+  hetero-nugget α=0.5(最良α)          : 10.8885 (Δbase +0.247)
+  swap(top4最悪↔圏外最良knerr)            : 11.1514 (Δbase +0.510)
+  学習top3(HGB OOF)                   : 11.6602 (Δbase +1.019)
+  top4 by backtest                  : 12.3712 (Δbase +1.730)
+  top4 by knerr                     : 12.5135 (Δbase +1.872)
+  学習top2(HGB OOF)                   : 12.3936 (Δbase +1.752)
+  random 4本(対照)                     : 13.0984 (Δbase +2.457)
+  学習softmax重み                       : 13.3144 (Δbase +2.673)
+  最近傍単独(rank0)                      : 13.7599 (Δbase +3.119)
+  median(12arm)                     : 13.7982 (Δbase +3.157)
+  学習argmin単一                        : 14.2760 (Δbase +3.635)
+  flat(persistence)                 : 15.9099 (Δbase +5.268)
+  greedy leak-free(knerr)           : 17.8383 (Δbase +7.197)
+  random 単一(対照)                     : 18.0097 (Δbase +7.368)
+  argmin knerr 単一                   : 18.5909 (Δbase +7.950)
+  argmin backtest 単一                : 19.4201 (Δbase +8.779)
+
+=== 選択関数の品質診断 ===
+rho(kn_lat→真品質): mean=0.200 / median=0.252
+rho(backtest): mean=0.158 / median=0.217
+rho(距離rank): mean=0.258  ← 距離order自体が最強の並べ替え
+rho(学習HGB OOF): median=0.273
+argmin一致率: kn_lat=0.124 / bt=0.153 / 学習=0.175 / random=0.083
+regret(argmin knerr単一 − oracle単一): median=3.89ft mean=7.50ft
+
+=== bootstrap(2000, well resample): Δ vs base ===
+  pool12        : +0.233 [+0.022, +0.455] (有意に悪化)
+  het_a0.5      : +0.247 [+0.004, +0.511] (有意に悪化)
+  swap_kn       : +0.510 [+0.222, +0.839] (有意に悪化)
+  top4_bt_mean  : +1.730 [+1.158, +2.335] (有意に悪化)
+  L_top3        : +1.019 [+0.672, +1.411] (有意に悪化)

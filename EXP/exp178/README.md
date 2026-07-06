@@ -69,7 +69,19 @@
 ### 提出NB(3変種、各30セル、full merged smoke PASS 222s)
 3アームを1回計算 → 最終セルで delta ブレンド + projection。3変種 `submission_exp178_{public_max,balanced,private_safe}_nb.ipynb`。
 アタッチ: コンペデータ + `exp170_train_aug50.parquet` + `sca-u2net-r31-pf160` 重み。Accelerator=GPU 推奨。
-- ★**LB は Kaggle 提出後に [docs/cv_lb_scores.md](../../docs/cv_lb_scores.md) へ追記**(現時点は推定値)。
+
+### ★★public LB 実測(2026-07-03 提出)= 狙い通り exp152(8.160)更新・2軸テーゼ実証
+
+| NB | CV(blend+proj) | **public LB** | LB−CV | 読み |
+|---|---|---|---|---|
+| **balanced ★team public 最良** | 8.078 | **8.014** | −0.064 | ★**exp152 8.160 を −0.146 更新**。素直な転移(−0.064)。3操作点で public 最良 |
+| public_max | 8.252 | **8.050** | **−0.202** | exp152 −0.110 更新。**最も favorable な gap**=pf(favorable draw)寄せが public で最も効いた |
+| private_safe | **7.987**(CV最良) | 8.342 | **+0.355** | ⚠ public 最悪(CV最良なのに)。**unfavorable gap=hgb(UK楽観)寄せが public で顕在** |
+
+- ★**balanced(8.014)が team public LB 最良を更新**(exp152 8.160 → −0.146)。**狙い(LB更新)を実 LB で達成**。
+- ★**2軸(exp175)を実 LB で実証**: LB−CV は public_max −0.202(pf=favorable)→ balanced −0.064 → private_safe **+0.355**(hgb=UK unfavorable)と、pf寄せほど favorable / hgb寄せほど unfavorable。private_safe が CV 最良(7.987)なのに public 最悪(8.342)=**UK spatial 楽観が public で顕在**。
+- **モデル較正**: 推定 public(balanced 7.81 / public_max 7.73 / private_safe 7.95)に対し実測は +0.20〜+0.39 楽観。=[[exp178]] 検証が予告した「public ρ<full-773 で多様性利得が縮む」通り(**方向・「8.160 更新」・private_safe=public最悪 は的中、magnitude が ~0.2-0.4 楽観**)。anchored-correlation は順位・符号は当てるが絶対値は楽観に出る。
+- **private 示唆(未確定)**: public で最も沈んだ private_safe が、2軸では private で最も強い設計。最終 private まで不明だが、public 好成績の public_max/balanced は favorable-draw 依存ゆえ private 回帰リスク大([[exp175]] 軸1)。**最終2枠の一方に private_safe(or exp152)を残す価値**。
 
 ## ★敵対検証(4エージェント workflow, `wf exp178-verify`)= FIX_FIRST → 修正済み
 

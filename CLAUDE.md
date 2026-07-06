@@ -85,7 +85,7 @@ EXP/
   の cell0(アタッチ必須表)+ `EXP/exp124/patch_paths.py`(明示パスをファインダ先頭へ注入)。
 
 ## ローカルに存在する/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/input/testについて
-これはあくまで提出確認用のsampleです　従ってコレはtestの一部でもなければtestの分布推定などに使うことはできません　
+これはあくまで提出確認用のsampleです　従ってコレはtestの一部でもなければtestの分布推定などに使うことはできません　public test, private testとも関係ありません　testデータの与えられ方を示しているだけです
 
 ## ローカルマシンのスペックについて
 このpcはmacbook pro M5で具体的なコアの構成は以下のようです

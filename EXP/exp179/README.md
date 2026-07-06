@@ -48,10 +48,17 @@ lb7295(7.244)/ exp169C(8.593)/ selector(8.670)/ hgb(8.853)/ base(8.929)/ cnn(9.1
 
 土台は公開NB lb7295(no-override, LB 7.244)。**アタッチは公開NB lb7295 と同一**(koolbox 等=あなたが 7.244 を出した時と同じ)+ 追加なし。
 
-| NB | 内容 | 推定 public LB | CV | 重さ |
-|---|---|---|---|---|
-| `submission_exp179_light_nb.ipynb`(44セル) | 公開NB + **α=1.10 de-shrink + projection(deg4/raw_w0.40)** 後処理1セル | **~7.02** | 9.06 | 公開NB+後処理のみ(軽) |
-| `submission_exp179_aggressive_nb.ipynb`(50セル) | 公開NB + exp169 engine(selector 露出, FORCE_HIDDEN)+ `1.2·lb7295+0.13·exp169C−0.2·selector` + proj | **~6.91** | 9.00 | 公開NB(~2-3h)+PF/UK(~30-45min)=~4-6h |
+| NB | 内容 | 推定 public LB | CV | 重さ | 提出 |
+|---|---|---|---|---|---|
+| `submission_exp179_light_nb.ipynb`(44セル) | 公開NB + **α=1.10 de-shrink + projection(deg4/raw_w0.40)** 後処理1セル | **~7.02** | 9.06 | 公開NB+後処理のみ(秒) | ✅ 実行可(後処理はほぼ0秒) |
+| `submission_exp179_aggressive_nb.ipynb`(50セル) | 公開NB + exp169 engine(selector 露出, FORCE_HIDDEN)+ `1.2·lb7295+0.13·exp169C−0.2·selector` + proj | **~6.91** | 9.00 | 公開NB + PF/UK(~30-45min) | 🔴 **TIME OVER(>9h, 2026-07-04 実測)** |
+
+### ⚠ ② aggressive = 9h 制限超過(2026-07-04 実測)
+
+**元の公開NB lb7295 単体が既に 9h 近く**(2-3h 見積りは過小=full hidden test での PF/GBDT/likpf は重い)。そこに exp169 の PF/UK deploy(~30-45min)を足した ② は **9h を超過して time-over で失敗**。
+- code competition(test 隠し・≤9h)ゆえ **lb7295 と exp169 を同一NB内で回すしかなく**、lb7295 が上限に張り付いている以上 ② は追加計算を載せられない(test 予測の事前計算=不可)。
+- ★**① light は追加が numpy/pandas 後処理のみ(~0秒)なので実行可**。② を成立させるには (a) lb7295 側を軽量化(sub_2 PF seed 128→64・GBDT booster 削減=lb7295 を劣化)か (b) exp169 arm を落とす=実質 ① に回帰。
+- 元々 ② の est 6.91 は **負重み外挿+public ρ<full で楽観・不確実**だったので、**実路線は ①(~7.02, robust)**。
 
 - **new-cell smoke(3井 sample, synthetic lb7295)= 両者 PASS**: ① 後処理 14151点 de-shrink+proj / ② exp169 deploy(FORCE_HIDDEN→selector 全井)+ affine blend, lb7295_df は exp169 上書き前に捕捉・NaN0。公開NB本体は koolbox 必要でローカル不可(=Kaggle検証済 7.244)。
 - ⚠ **② の est 6.91 は楽観・不確実**(負重み外挿 + public ρ<full で de-shrink 利得が縮む)。① の ~7.02 は CV backing あり robust。**まず ① を出し、② は攻めのヘッジ**。

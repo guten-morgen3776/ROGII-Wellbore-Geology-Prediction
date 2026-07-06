@@ -1,0 +1,46 @@
+=== oracle ladder(全773 pooled RMSE)===
+  flat(persistence)                   : 15.9099  (Δbase +5.268)
+  base dist_k4(現行UK)                  : 10.6414  (Δbase +0.000)
+  A: K-prefix oracle(exp029 grid)     :  9.5841  (Δbase -1.057)
+  A: K-prefix oracle(K=1..30)         :  9.1909  (Δbase -1.450)
+  B: 井 greedy 部分集合 oracle             :  6.7529  (Δbase -3.888)
+  B: 最良単一井 oracle                     :  7.5961  (Δbase -3.045)
+  C: 使用部分 oracle(dist4)               :  8.3110  (Δbase -2.330)
+  C: 使用部分 oracle(greedy set)          :  6.4922  (Δbase -4.149)
+  C: per-neighbor 部分 oracle(d4)       :  8.3935  (Δbase -2.248)
+  D: 地層部分集合 oracle(dist4)             : 10.5183  (Δbase -0.123)
+  D: 最良単一地層(dist4)                    : 10.5296  (Δbase -0.112)
+  D: 地層部分集合 oracle(greedy)            :  6.7442  (Δbase -3.897)
+  F: 地層別×別セット oracle                  :  6.1712  (Δbase -4.470)
+  Joint(全config×63 form)              :  6.1797  (Δbase -4.462)
+  Joint+F                             :  6.1534  (Δbase -4.488)
+  Joint+F+flat                        :  6.1521  (Δbase -4.489)
+
+=== oracle は何を選んだか ===
+[A] bestK 分布: {1: 149, 2: 116, 3: 81, 4: 47, 5: 35, 6: 28, 8: 25, 10: 36, 12: 35, 16: 45, 20: 75, 30: 101}
+[B] greedy サイズ分布: {1: 327, 2: 126, 3: 121, 4: 90, 5: 54, 6: 35, 7: 14, 8: 6}
+[B] 選ばれた井の距離rank: median=6, top4内率=37.29%, top8内率=59.13%, rank>=16(group枠)率=0.47%
+[C] 部分variant勝者(dist4): {'md_q2': 86, 'nf0.25': 85, 'md_q4': 83, 'md_h1': 72, 'md_q1': 71, 'nf0.5': 70, 'near_half': 69, 'md_q3': 53, 'md_h2': 38, 'rad2000': 34, 'rad4000': 7, 'rad8000': 3}
+[C] 改善井数: parts(d4) 671/773, per-neighbor 768/773
+[D] form部分集合で改善した井: 759/773
+[D] oF4_mask に含まれる form 頻度: {'ANCC': 93, 'ASTNU': 114, 'ASTNL': 269, 'EGFDU': 353, 'EGFDL': 120, 'BUDA': 101}
+[D] 最良単一form: {'EGFDU': 297, 'ASTNL': 220, 'EGFDL': 78, 'ASTNU': 65, 'BUDA': 59, 'ANCC': 54}
+[Joint] 勝者config種別: {'greedy': 236, 'part_gr_md': 116, 'part_gr': 81, 'part_d4_md': 59, 'prefix': 57, 'part_gr_near': 26, 'part_d4': 20, 'part_d4_near': 4, 'pnb_95c8427f_md': 2, 'pnb_53134831_md': 2, 'pnb_75d20a82_md': 2, 'pnb_70e1788b_md': 2}
+
+=== per-well 利得構造 ===
+  SSE削減の集中度: top5%井(39井)が全削減の 37.5%
+  SSE削減の集中度: top10%井(78井)が全削減の 53.1%
+  SSE削減の集中度: top25%井(194井)が全削減の 77.4%
+  base RMSE 十分位ごとの base→jointF pooled:
+    D0: base=  2.447 -> joint=  1.762 (Δ-0.686, n=78)
+    D1: base=  3.553 -> joint=  2.524 (Δ-1.029, n=77)
+    D2: base=  4.433 -> joint=  2.855 (Δ-1.578, n=77)
+    D3: base=  5.192 -> joint=  3.371 (Δ-1.821, n=77)
+    D4: base=  6.276 -> joint=  4.186 (Δ-2.090, n=78)
+    D5: base=  7.531 -> joint=  4.697 (Δ-2.834, n=77)
+    D6: base=  8.971 -> joint=  5.007 (Δ-3.964, n=77)
+    D7: base= 10.635 -> joint=  5.660 (Δ-4.975, n=77)
+    D8: base= 13.326 -> joint=  6.407 (Δ-6.919, n=77)
+    D9: base= 24.031 -> joint= 14.309 (Δ-9.723, n=78)
+  jointF が base を >0.5ft 改善する井: 699/773
+  jointF が flat も下回れない井: 6/773 (flatが最良)
