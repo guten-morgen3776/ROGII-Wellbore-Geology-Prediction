@@ -1,0 +1,12 @@
+{
+  "backbone": "u2net",
+  "pooled": 13.1584,
+  "corr": 0.4114,
+  "blend_best_w": 0.65,
+  "blend_best": 9.8169,
+  "blend_delta": -0.9079,
+  "pf_pool": 10.7248,
+  "flat": 15.9099,
+  "time_s": 0,
+  "note": "from exp204 (same framework, whole-well inference)"
+}

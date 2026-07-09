@@ -1,0 +1,19 @@
+{
+  "cfg": "ir025",
+  "params": {
+    "mom": 0.998,
+    "vn": 0.002,
+    "pn": 0.005,
+    "revert_kappa": 0.0,
+    "revert_target": null,
+    "motion_dist": "dmd",
+    "noise_scale": "const",
+    "ir_shrink": 0.25
+  },
+  "wells": 773,
+  "seeds": 128,
+  "npart": 500,
+  "pooled_pf": 11.149547300411337,
+  "pooled_persist": 15.909852870734554,
+  "time_s": 1279.8898432254791
+}
