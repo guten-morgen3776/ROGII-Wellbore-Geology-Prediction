@@ -33,6 +33,13 @@ exp178 balanced NB の **HGB Part を exp202 の NB に差し替え**（weights=
 - ★**アタッチ**: コンペデータ + **exp202_train_aug50.parquet(594MB, ★exp170版でない)** + exp176 U2Net 重み(`sca-u2net-r31-pf160`)。Accelerator=**GPU 推奨**、出力 `submission.csv`。
 - 生成元 [build_submission_nb.py](build_submission_nb.py)。各 arm NB は検証済み verbatim(exp178 と同一 assembly パターン=smoke PASS 実績)。
 
+## ★LB 実測（2026-07-09 提出, balanced drop-in）: public LB = **7.773**（team 最良更新）
+- **exp178 balanced 8.014 → 7.773（−0.241）/ exp152 8.160 から −0.387** ＝ **team public LB 最良を更新**。
+- **推定 pubLB 7.487 に対し実測 7.773（+0.286 楽観）** ＝ anchored-corr の ~0.2–0.3 楽観どおりで、予告「actual ≈ 7.7」を的中。
+- CV+proj 8.009 → LB 7.773（gap **−0.236 favorable**）。HGB arm を exp202(exp195, favorable)に差替えたことで exp178 の public-unfavorable を解消。
+- exp195「本線採用」の連鎖成果: exp195 feature → exp202 単一HGB 8.139 → exp209 blend **7.773**。
+- ★次手: 再最適(HGB重み0.55, 推定pubLB 7.40→actual~7.7)は僅差だが HGB 依存増で private リスク。private 安全枠(exp152 or private_safe)を最終2枠の一方に残す運用は据え置き。
+
 ## ⚠ 較正の留保
 - 推定 LB は anchored-corr で **~0.2 楽観**（exp178 balanced 推定7.81→実測8.014, +0.20）。→ **exp209 balanced の予測 actual public LB ≈ 7.7**（推定7.49 + 0.2）。それでも exp178(8.014)/exp152(8.160)を明確に更新見込み。
 - private(保守): HGB の favorable(−0.215)を「favorable draw → CV回帰」と仮定した保守値。genuine 転移なら更に良い（楽観 privLB+proj ~7.91）。単一52井 public はノイズ ±1.6。

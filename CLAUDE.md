@@ -79,10 +79,21 @@ EXP/
   明示パス付きの一覧で記載する**。これが無いと何を attach すればよいか分からず実行できないため。
   - 各ファイルにつき:データセット名 / Kaggle 上の絶対パス(`/kaggle/input/...`) / 必須か任意(推奨)か、を書く。
   - モデル/コードのアタッチ要否、Accelerator(CPU/GPU)、出力ファイル名(`submission.csv`)も併記すると親切。
-  - パスは各ファインダの**先頭候補にハードコード**しつつ、`/kaggle/input/**` の glob フォールバックも残す
-    (= attach 名が変わっても拾える)。ローカル実行では存在しないパスは素通りし EXP/ ローカルへフォールバックすること。
-- 実例: [EXP/exp124/submission_exp124_joint_gate_nb.ipynb](EXP/exp124/submission_exp124_joint_gate_nb.ipynb)
-  の cell0(アタッチ必須表)+ `EXP/exp124/patch_paths.py`(明示パスをファインダ先頭へ注入)。
+- **★パスは冒頭の「パス設定」コードセル1つに集約する。自動探索(glob フォールバック)は使わない**
+  (2026-07-10 ユーザ指示で確立。旧ルール「各ファインダ先頭にハードコード+glob フォールバック」は**廃止**)。
+  - **理由**: アタッチ先が変わるたびに記載箇所を複数探して書き換えるのが非常に面倒。**1セルに集約=「ここだけ直せば全て済む」**。
+    自動探索は不要(むしろ探す手間が増えるだけ)。
+  - 提出NB の**先頭コードセル**で必要な全パス(コンペデータ + 各アームの外部データ/重み)を明示変数(例 `COMP_DIR / MODEL_DIR / ...`)
+    として定義し、**以降の全セルはその変数を参照**する。各パスに存在チェック(`os.path.exists`→`OK`/`⚠ MISSING` を print)を付け、
+    書き換え漏れを即座に検知できるようにする。デフォルト値はコンペ標準パス(`/kaggle/input/competitions/rogii-wellbore-geology-prediction` 等)。
+  - **複数アームNBを合体する場合(exp209/exp213 型)**: 各アームNB内の自動探索行(`_find_comp`/`find_input_dir`/`glob(...)` 等)を
+    config 変数参照に**パッチ置換**する。`build_submission_nb.py` に置換関数として実装し、重み変更で再生成しても集約が維持されるようにする。
+    未使用になった旧探索関数の残骸(dead code)は残ってもよいが、config セルに「他セルの `/kaggle/input...` は名残・編集不要」と注記する。
+  - ★**型を必ず合わせる**: 元の finder が `Path` を返す場合(下流で `dataset_path / "train"` 等の `/` 演算子を使う)は、置換も `Path(COMP_DIR)` に
+    する(文字列にすると `TypeError: unsupported operand type(s) for /: 'str' and 'str'`)。`os.path.join` しか使わないアームは文字列でよい。
+    → 生成後に「文字列変数を `/` 演算子で使っていないか」を自動スキャンして担保する(exp213 build_submission_nb の検証で実害を検出・修正した)。
+- 実例: [EXP/exp213/build_submission_nb.py](EXP/exp213/build_submission_nb.py)(`CONFIG_CELL` + `patch_hgb/pf/cnn/warp`)→
+  生成NB 冒頭の「🗂️ パス設定」セル1つに 4パスを集約。旧例 [EXP/exp124/](EXP/exp124/)(cell0 アタッチ表 + patch_paths.py)は attach 表の書き方のみ参考。
 
 ## ローカルに存在する/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/input/testについて
 これはあくまで提出確認用のsampleです　従ってコレはtestの一部でもなければtestの分布推定などに使うことはできません　public test, private testとも関係ありません　testデータの与えられ方を示しているだけです
