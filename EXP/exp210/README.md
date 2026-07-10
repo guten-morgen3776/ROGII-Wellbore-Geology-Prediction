@@ -73,21 +73,26 @@ undertraining を発見した手法の踏襲）。
   - fold3: best_raw@**ep31**(8.316) だが patience7 は **ep11 で停止** → ep4(8.564)を選び **−0.248 損**。
   - fold0/2/4 は best が早い(ep4/8/5)ので早期終了と一致(差ゼロ)。
   → **exp176 の patience=7 早期終了は、fold1/3 で「val が早く下がり→7ep 以上プラトー→もっと後で新たな最小」を
-  取りこぼしていた**。best-over-50(early-stop OFF)で回収＝**−0.068 の free lever**。留保: best-over-50 は val 選択
-  楽観を early-stop より多く拾う可能性（LB 転移が縮むかは要実測）。fold4 のみ full50 で過学習方向だが best@ep5 選択なので害なし。
+  取りこぼしていた**。best-over-50(early-stop OFF)で honest CV −0.068 回収。
+  - ★★**だが LB で REFUTED(2026-07-10 実測)**: raw(best-over-50) **LB=9.285**（honest CV 最良 9.1905 なのに
+    **LB は最悪**、exp176 9.107 を **+0.178 悪**、ema 9.139 より +0.146 悪）。**LB−CV=+0.094** は3版で唯一の
+    unfavorable（exp176 −0.152 / ema −0.118 と真逆）。**CV 順位(raw最良)と LB 順位(raw最悪)が完全反転**。
+  - → **−0.068 CV 利得は再現性はあるが「val fold への選択過学習」で public に anti-transfer**。fold1@ep29/
+    fold3@ep31 の遅い val 最小は val fold に overfit しただけ。**exp176 の patience=7 早期終了は「取りこぼし」でなく
+    良い正則化**で、「free lever」仮説は **LB で反証**。★教訓: **checkpoint 選択の −0.05〜0.07 honest CV 改善は
+    val 選択楽観で LB に転移しない（むしろ悪化）＝honest CV は checkpoint 選択規則の ranker として不適**
+    （[[exp145]] の checkpoint 版）。提出して確かめた判断は正しかった（CV だけなら raw 採用の誤りに陥っていた）。
 
 ### 提出物（deployable）
 どちらも exp176 NB と **重みパス以外 bit 同一**（PFエンジン/5段モデル/refined31 keep_idx 不変, 検証済:
 5fold strict-load OK・r31_pf160 参照残無し・bare fold{f}.pt 無し）。生成器 `make_submission_ema_nb.py`（`EXP210_ARM=raw|ema`）。
-| ARM | NB | 重み dataset(zip) | honest CV |
-|---|---|---|---|
-| **raw**（★推奨, full50 best-over-50） | `submission_exp210_r31_raw_nb.ipynb` | `sca-u2net-r31-raw.zip`（`r31_ema0.999/fold*_raw.pt` + `norm.pkl`） | **9.1905** |
-| ema（decay0.999） | `submission_exp210_r31_ema_nb.ipynb` | `sca-u2net-r31-ema.zip`（`fold*_ema.pt` + `norm.pkl`） | 9.2567 |
+| ARM | NB | 重み dataset(zip) | honest CV | 実測 LB |
+|---|---|---|---|---|
+| raw（full50 best-over-50） | `submission_exp210_r31_raw_nb.ipynb` | `sca-u2net-r31-raw.zip`（`r31_ema0.999/fold*_raw.pt` + `norm.pkl`） | **9.1905**(CV最良) | **9.285**(LB最悪) |
+| ema（decay0.999） | `submission_exp210_r31_ema_nb.ipynb` | `sca-u2net-r31-ema.zip`（`fold*_ema.pt` + `norm.pkl`） | 9.2567 | 9.139 |
 
-- **Kaggle 提出手順(raw)**: `sca-u2net-r31-raw.zip` を dataset `sca-u2net-r31-raw` としてアップロード → NB に
-  コンペデータ + 当 dataset を attach → Accelerator CPU → Run → `submission.csv`。
-- ★**raw を提出推奨**: honest CV 9.1905 は我々の U2Net standalone 最良、利得は再現性ある実効果。通常の
-  U2Net LB−CV≈−0.13 で転移すれば **LB≈9.06 で exp176(9.107)更新の芽**（best-over-50 の選択楽観で縮む可能性は要実測）。
+- 両版とも提出済（2026-07-09 ema / 2026-07-10 raw）。★**どちらも exp176(LB9.107)を更新できず**。raw は honest CV 最良
+  なのに LB 最悪(9.285)＝**val 選択過学習が anti-transfer**（上記「副次発見」参照）。→ **standalone 土台は exp176 のまま確定**。
 - ★**提出推奨度**: EMA は中立(9.2567≈exp176 9.2589)ゆえ **LB 改善は期待薄**（提出は EMA が LB でも
   raw に負ける exp207 の再確認になる程度）。**submission は任意**。
 
@@ -102,6 +107,11 @@ undertraining を発見した手法の踏襲）。
 - **EMA の導入自体は成功（val 損失は明確に安定化）**が、**honest CV は改善しない（Δ+0.066, 95%CI 0またぎ＝中立〜僅か悪）**。
   = **ユーザの「損失を安定させて学習」は達成、ただし精度レバーにはならない**（[[exp207-ema-nonlever-and-undertraining]] 再現）。
 - **exp176 の 50ep は undertraining ではない**（ep15〜21 収束）。よって exp207 のような「EMA→epoch 数が真レバー」の
-  発見は今回は無い。強いて言えば副次的に「early stop を緩める」で raw が −0.068 だが run-noise 内で非頑健。
+  発見は今回は無い。
+- ★★**副次発見と、その LB 反証（最重要教訓）**: 「exp176 の patience=7 早期終了が −0.068 取りこぼし＝best-over-50 で
+  回収する free lever」は honest CV では再現性ある実効果だったが、**LB で REFUTED**（raw LB 9.285 = CV 最良なのに
+  LB 最悪, LB−CV=+0.094 unfavorable）。**checkpoint 選択の小さな honest CV 改善(−0.05〜0.07)は val fold への選択
+  過学習で LB に anti-transfer する**。→ honest CV は arm/特徴の比較には有効だが **checkpoint 選択規則の ranker と
+  しては不適**。early-stopping(patience7)は「取りこぼし」でなく良い正則化だった。
 - **採否**: standalone 土台は **exp176(=raw 系, LB9.107)のまま**。EMA は deploy 価値なし（中立）。EMA アセットは
   `submission_exp210_r31_ema_nb.ipynb` に保全（LB 確認したくなった時用）。

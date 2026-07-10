@@ -10,7 +10,7 @@
 
 | arm | exp209 | **exp213** | honest CV | public LB | 備考 |
 |---|---|---|---|---|---|
-| pf | exp169C(9.778) | **exp211 winner** | **9.571** | 未提出(推定~8.45) | selector_decorr⊕UK救済([[exp211]]) |
+| pf | exp169C(9.778) | **exp211 winner** | **9.571** | 8.271(実測) | selector_decorr⊕UK救済([[exp211]]) |
 | hgb | exp202 | exp202(据置) | 8.354 | **8.139** | exp195特徴, favorable([[exp202]]) |
 | cnn | exp176 | exp176(据置) | 9.259 | 9.107 | refined31 U2Net |
 | **warp** | — | **exp207_raw(新設)** | 11.309 | 9.422 | 純GR WARP, ρ0.46-0.51 で強脱相関([[exp207]]) |
@@ -31,6 +31,16 @@
 - **LB モデル較正**: exp152(stack⊕cnn)model 8.188 vs 実測 8.160(+0.028)。
 
 ## 結果(★exp211 pf 確定, [finalize213.py](finalize213.py)/[riskcheck213.py](riskcheck213.py))
+
+### ★提出 public LB(2026-07-10)= team 最良更新
+| variant | honest CV+proj | **public LB** | LB−CV | vs exp209(7.773) |
+|---|---|---|---|---|
+| **safe(本命)** | 7.640 | **7.348** | −0.292 | **−0.425** |
+| **private(積極)** | 7.5717 | **7.353** | −0.219 | −0.420 |
+
+- **★★★team public LB 最良更新**(exp209 7.773 → **7.348**, −0.425)。予測 actual pubLB ~7.3-7.5 を的中(anchored-corr est ~7.07 + ~0.28楽観)。
+- ★**safe(honest CV 7.640)が public LB で private(honest CV 7.572)に実質タイ〜僅か良(7.348 vs 7.353, 52井ノイズ内)**=warp集中の懸念は public では顕在化せず。
+- **public では safe/private を分離不能**(差0.005)。honest CV(=private期待)は private 7.572<safe 7.640 だが warp依存(reshape-only p95+0.04)ゆえ model-risk で safe が上 → **2枠=safe(本命)+private(積極)で確定運用**。
 
 ### アーム(honest 773 CV / public LB)と残差相関
 | arm | CV | LB | LB−CV | ρ(vs warp) |
@@ -71,7 +81,7 @@
 
 ### 推奨(2枠)と CV/LB 比率方針
 - **本命(private-safe 枠)= safe**(warp0.165): 全軸頑健・易harm 最小・warp 抜きでも exp209 に勝つ。honest CV 7.640。
-- **積極枠 = private**(warp0.23): best honest CV 7.572 だが利得77%が warp 依存。public LB は favorable draw で更に低く出る見込み。
+- **積極枠 = private**(warp0.23): best honest CV 7.572 だが利得77%が warp 依存。★実測 public LB 7.353 = safe 7.348 と実質タイ(52井で分離不能, private 148井が決める)。
 - **hgb を最大重み**(CV・LB 双方最良・genuine favorable, exp195空間特徴が転移)。**pf/warp は LB−CV 大 favorable**
   (public 52井は tail手法に易しい draw [[exp135]]/[[exp175]])で public では映えるが private は CV 回帰
   → **判断軸=honest 773 CV(=private 期待, [[exp185]]以降本線)**。public 最適(warp/pf厚)は追わない。
@@ -84,7 +94,7 @@
 - ★アタッチ: コンペデータ + exp202_train_aug50.parquet(594MB)+ exp176 U2Net重み(sca-u2net-r31-pf160)+ **exp207 WARP bundle**(deploy_warp.py+warp_raw_bundle.pt)。
 - 🗂️ **パスは冒頭「パス設定」セル1つに集約**(自動探索なし)。`COMP_DIR / HGB_PARQUET / CNN_WEIGHTS_DIR / WARP_DEPLOY_DIR` の
   4行を実アタッチ先へ書き換えるだけで全アーム(HGB/PF/CNN/WARP+blend)に反映。実行時に各パスの存在を ⚠ 表示。
-  exp211 PF は自己完結。Accelerator=GPU 推奨、出力 submission.csv。~3h(≤9h)。
+  exp211 PF は自己完結。Accelerator=GPU 推奨、出力 submission.csv。★**実測 推論時間 ~5-6h**(上限9h内, PF exp211 が主因)。逼迫時は各 arm `N_SEEDS`→64。
 
 ## 再現
 ```bash

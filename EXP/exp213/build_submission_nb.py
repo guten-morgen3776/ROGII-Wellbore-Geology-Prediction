@@ -171,7 +171,7 @@ def cell0(name, v):
 
 - **Accelerator**: **GPU 推奨**(U2Net×2)・**Internet**: Off 可・**出力**: `submission.csv`
 - 構成: **Part1**=exp202 HGB→`hgb_df` / **Part2**=exp211 PF→`pf_df` / **Part3**=exp176 CNN→`cnn_df` / **Part4**=exp207 WARP→`warp_df` / **Part5**=delta ブレンド+projection。
-- **コスト**: PF(exp211, 3 arm)+U2Net(exp176)+WARP(exp207 5-fold, 軽量数分)。~3h, ≤9h。逼迫時は各 arm N_SEEDS→64。
+- **コスト**: PF(exp211, 3 arm)+U2Net(exp176)+WARP(exp207 5-fold, 軽量数分)。★**実測 推論時間 ~5-6h**(上限9h内, PF exp211 が主因)。逼迫時は各 arm N_SEEDS→64。
 """)
 
 

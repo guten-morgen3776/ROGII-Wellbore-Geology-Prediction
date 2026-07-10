@@ -108,9 +108,14 @@ exp201 との rescue 井重複**の実測(それ無しに新軸扱いは不可)�
 - [submission_exp212_blend_base_C.ipynb](submission_exp212_blend_base_C.ipynb) — **base ⊕ C_segment_pf**(`W_BASE=0.485` 凸ブレンド)
 
 `build_subs.py` で生成(エンジンはインライン, `@njit` は `cache=True` 外し済)。CPU/numba prange、出力 `submission.csv`。
-可視井(train重複 3 井)は物理モデル共通、隠し井のみエンジン差。**ローカル(venv)で両ノート end-to-end 実行検証済**
-(numba compile OK・submission 形式 OK・NaN 無)。honest CV では C 単体 10.68 / blend 10.29 だが、
-★利得はほぼ発散尾 rescue で **LB 転移は要実測**(このノートはその clean A/B 用)。
+可視井(train重複 3 井)は物理モデル共通、隠し井のみエンジン差。ローカル(venv)で両ノート end-to-end 実行検証済。
+
+**★LB 実測(blend版, 2026-07-10 提出)= 8.562**:
+- **clean A/B vs exp160 base PF LB 8.929(同engine・同seeds)= −0.367 で LB 転移確認**(honest CV −0.431 → LB −0.367)。
+- **exp201(base⊕stiff-PF decorr, LB8.604)を −0.042 上回り pure-PF系 blend LB 最良**(但し±1.6井ノイズ内=実質タイ)。
+- ★敵対検証は「exp201と逆プロファイルで転移五分」と警告したが**実測は良転移=賭け奏功**。但し機序は exp201/203 の
+  stiffening 再パラメータ化ゆえ exp201 と実質タイ。team最良 exp209 7.773(HGB/WARP系)未満で、本命 blend への
+  上積みは冗長公算=要 stack 増分実測。**C 単体版は未提出**。
 
 ## 最終結論(ユーザ問いへの回答)
 

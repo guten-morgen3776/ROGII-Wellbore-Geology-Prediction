@@ -1,0 +1,30 @@
+{
+  "status": "stopped_after_2folds_direction_decisive",
+  "note": "fold2 で MPS OOM crash(traceback無=SIGKILL)。fold0/1 で方向確定ゆえ打ち止め(ユーザ判断)。",
+  "folds": {
+    "0": {
+      "base": 9.3834,
+      "pbn": 9.7168,
+      "exp207_raw": 9.383371,
+      "mean_shift_med": 0.051,
+      "mean_shift_max": 0.271,
+      "var_shift_med": 0.075,
+      "var_shift_max": 0.588,
+      "delta": 0.33339999999999925,
+      "parity_diff": 2.899999999961267e-05
+    },
+    "1": {
+      "base": 10.8668,
+      "pbn": 11.6193,
+      "exp207_raw": 10.866821,
+      "mean_shift_med": 0.327,
+      "mean_shift_max": 1.439,
+      "var_shift_med": 0.118,
+      "var_shift_max": 0.67,
+      "delta": 0.7525000000000013,
+      "parity_diff": -2.1000000000270802e-05
+    }
+  },
+  "verdict": "Precise BN は両fold悪化(+0.33/+0.75)。BN統計は取り直すと実際にシフトするのに精度が下がる=元のcrop-based running統計は学習済み重みに整合的で、汚染は非律速。→ BN→GN の eval-stat改善見込み薄。",
+  "caveat": "Precise BN は eval時statのみ修正で学習時重み(padded batch-stat最適化済)は不変=GNの下界。但し重みがBN統計に強く結合(取り直すと+0.3〜0.75悪化)=BNは正常機能、GNは非レバーの公算。"
+}
