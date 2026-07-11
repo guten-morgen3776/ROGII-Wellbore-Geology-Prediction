@@ -1,0 +1,22 @@
+==========================================================================
+ exp220 Stage1 probe armC_nobilinear fold0 | 773 wells | mps | epochs=100 (aux_lambda=n/a)
+==========================================================================
+  armC ep001 loss=147.6959 val_tvt=14.8914 best=14.8914 flat=14.2705 (68s)
+  armC ep002 loss=83.5675 val_tvt=14.0052 best=14.0052 flat=14.2705 (8s)
+  armC ep003 loss=84.6731 val_tvt=13.9746 best=13.9746 flat=14.2705 (8s)
+  armC ep005 loss=81.0521 val_tvt=14.2906 best=13.9746 flat=14.2705 (8s)
+  armC ep007 loss=80.7530 val_tvt=13.9717 best=13.9717 flat=14.2705 (9s)
+  armC ep008 loss=74.2062 val_tvt=13.1981 best=13.1981 flat=14.2705 (9s)
+  armC ep010 loss=75.5721 val_tvt=21.1754 best=13.1981 flat=14.2705 (8s)
+  armC ep015 loss=69.5131 val_tvt=12.6474 best=12.6474 flat=14.2705 (8s)
+  armC ep020 loss=70.2426 val_tvt=15.5439 best=12.6474 flat=14.2705 (8s)
+  armC ep025 loss=66.8520 val_tvt=15.9564 best=12.6474 flat=14.2705 (8s)
+  armC early stop ep27
+
+--------------------------------------------------------------------------
+  armC_nobilinear fold0: standalone CV=12.6474  (flat=14.2705, WARP対照=11.309)
+  rho_resid(arm, WARP) = 0.6578634430442869   rho_resid(arm, PF) = 0.48516933370378157
+  PF×arm 凸ブレンド: pf_only=10.4941 → blend=9.414 (w_arm=0.35, Δ=-1.0801)
+--------------------------------------------------------------------------
+  → rho(arm,WARP)≤0.80: 脱相関の芽あり。Stage2(full 5-fold + exp213 blend)へ。
+[save] probe_armC_nobilinear_fold0.json  (342s)

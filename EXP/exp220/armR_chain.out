@@ -1,0 +1,4 @@
+### armR chained launcher: wait for control(train_segn.py) then run armR ###
+[control finished after waiting 1470s; control result:]
+[ema] standalone OOF = 11.4567 | PF corr=0.4024 | PF×arm blend w_pf=0.55=9.2745 (Δ=-1.4503)|[raw] standalone OOF = 11.3089 | PF corr=0.3778 | PF×arm blend w_pf=0.55=9.1293 (Δ=-1.5956)|
+=== launching armR full 5-fold ===

@@ -1,0 +1,24 @@
+==========================================================================
+ exp220 Stage0 固定cost-map decode  (wmax=80.0 step=1.0 wells=773)
+==========================================================================
+  [100/773] elapsed 1s
+  [200/773] elapsed 2s
+  [300/773] elapsed 3s
+  [400/773] elapsed 4s
+  [500/773] elapsed 4s
+  [600/773] elapsed 5s
+  [700/773] elapsed 6s
+[prep] used 773 wells, skipped 0, 7s
+
+--------------------------------------------------------------------------
+  flat-persistence pooled : 15.9099   (target 15.9099; 集計検算)
+  cost-map MODE decode    : 41.6425
+  cost-map MEAN decode    : 15.9287   (SEGN: mean<mode を期待)
+  cost-map SOFT decode    : 15.5997
+  PF arm (exp201 base, common 773) : 10.7248   (true一致率 1.00)
+--------------------------------------------------------------------------
+  mean vs mode gap        : +25.7137  (mean が改善(SEGN方向を再現))
+  rho(mean-decode, PF arm) = 1.000
+  rho(mode-decode, PF arm) = 0.998
+==========================================================================
+[save] plots/stage0_decode.png, stage0_decode.npz

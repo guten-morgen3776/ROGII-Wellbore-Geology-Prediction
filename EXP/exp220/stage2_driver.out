@@ -1,0 +1,6 @@
+### exp220 Stage2 full 5-fold (EMA recipe, epochs=100) ###
+=== [1/2] armC bilinear (the arm) ===
+  [1/2] exit=0 :: [ema] standalone OOF = 13.2579 | PF corr=0.4154 | PF×arm blend w_pf=0.7=9.8572 (Δ=-0.8676)|[raw] standalone OOF = 12.5391 | PF corr=0.4119 | PF×arm blend w_pf=0.65=9.6443 (Δ=-1.0805)|
+=== [2/2] control --no-bilinear (harness validation → expect ~11.31) ===
+  [2/2] exit=0 :: [ema] standalone OOF = 11.4567 | PF corr=0.4024 | PF×arm blend w_pf=0.55=9.2745 (Δ=-1.4503)|[raw] standalone OOF = 11.3089 | PF corr=0.3778 | PF×arm blend w_pf=0.55=9.1293 (Δ=-1.5956)|
+### STAGE2 TRAINING DONE ###

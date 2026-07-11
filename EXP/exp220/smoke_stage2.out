@@ -1,0 +1,5 @@
+[exp220 Stage2] model=WARP_SEGN(bilinear=False, gate=False) harness=exp207/train_ema (bit-identical) → out=segn_control/
+[exp207 EMA decay=0.999] 773 wells | device=mps | typewell=ON epochs=2 batch=8 lmax=2560
+  [EMA] fold0 ep01 loss=147.696 val_ema=14.2711 val_raw=14.8914 bestEMA=14.2711 flat=14.2705 (69s)
+[EMA fold0] bestEMA=14.2711 bestRAW=14.0205 flat=14.2705 Δflat=+0.0006
+[exp207] fold0 done in 88s

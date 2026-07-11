@@ -1,0 +1,36 @@
+==========================================================================
+ exp220 Stage1 probe armR fold0 | 773 wells | mps | epochs=100 (aux_lambda=0.05)
+==========================================================================
+  armR ep001 loss=5.1511 val_tvt=14.4289 best=14.4289 flat=14.2705 (60s)
+  armR ep002 loss=4.9631 val_tvt=14.1980 best=14.1980 flat=14.2705 (8s)
+  armR ep004 loss=4.8951 val_tvt=14.1940 best=14.1940 flat=14.2705 (8s)
+  armR ep005 loss=4.8931 val_tvt=14.0909 best=14.0909 flat=14.2705 (8s)
+  armR ep006 loss=4.9099 val_tvt=13.9309 best=13.9309 flat=14.2705 (8s)
+  armR ep008 loss=4.8755 val_tvt=13.4433 best=13.4433 flat=14.2705 (9s)
+  armR ep010 loss=4.8301 val_tvt=13.4615 best=13.4433 flat=14.2705 (9s)
+  armR ep015 loss=4.7208 val_tvt=13.4317 best=13.4317 flat=14.2705 (9s)
+  armR ep016 loss=4.7608 val_tvt=13.3194 best=13.3194 flat=14.2705 (9s)
+  armR ep017 loss=4.7610 val_tvt=13.2890 best=13.2890 flat=14.2705 (9s)
+  armR ep019 loss=4.6912 val_tvt=13.2653 best=13.2653 flat=14.2705 (9s)
+  armR ep020 loss=4.6655 val_tvt=13.1133 best=13.1133 flat=14.2705 (9s)
+  armR ep022 loss=4.6727 val_tvt=12.7658 best=12.7658 flat=14.2705 (8s)
+  armR ep023 loss=4.6614 val_tvt=12.1295 best=12.1295 flat=14.2705 (9s)
+  armR ep025 loss=4.6888 val_tvt=13.0923 best=12.1295 flat=14.2705 (9s)
+  armR ep027 loss=4.6417 val_tvt=12.0940 best=12.0940 flat=14.2705 (9s)
+  armR ep030 loss=4.5472 val_tvt=12.1533 best=12.0940 flat=14.2705 (8s)
+  armR ep034 loss=4.5594 val_tvt=12.0369 best=12.0369 flat=14.2705 (8s)
+  armR ep035 loss=4.5510 val_tvt=12.3440 best=12.0369 flat=14.2705 (8s)
+  armR ep037 loss=4.5107 val_tvt=12.0029 best=12.0029 flat=14.2705 (9s)
+  armR ep040 loss=4.5096 val_tvt=12.7953 best=12.0029 flat=14.2705 (8s)
+  armR ep042 loss=4.4531 val_tvt=11.7010 best=11.7010 flat=14.2705 (8s)
+  armR ep045 loss=4.5014 val_tvt=12.4573 best=11.7010 flat=14.2705 (8s)
+  armR ep050 loss=4.4726 val_tvt=12.0527 best=11.7010 flat=14.2705 (9s)
+  armR early stop ep54
+
+--------------------------------------------------------------------------
+  armR fold0: standalone CV=11.701  (flat=14.2705, WARP対照=11.309)
+  rho_resid(arm, WARP) = 0.5943548512899167   rho_resid(arm, PF) = 0.5252063805439556
+  PF×arm 凸ブレンド: pf_only=10.4941 → blend=9.2423 (w_arm=0.4, Δ=-1.2518)
+--------------------------------------------------------------------------
+  → rho(arm,WARP)≤0.80: 脱相関の芽あり。Stage2(full 5-fold + exp213 blend)へ。
+[save] probe_armR_fold0.json  (581s)

@@ -1,0 +1,36 @@
+==========================================================================
+ exp220 Stage1 probe armC fold0 | 773 wells | mps | epochs=100 (aux_lambda=n/a)
+==========================================================================
+  armC ep001 loss=146.4120 val_tvt=14.4104 best=14.4104 flat=14.2705 (92s)
+  armC ep004 loss=78.9946 val_tvt=13.5594 best=13.5594 flat=14.2705 (13s)
+  armC ep005 loss=77.8012 val_tvt=16.1959 best=13.5594 flat=14.2705 (12s)
+  armC ep006 loss=76.3956 val_tvt=12.8050 best=12.8050 flat=14.2705 (13s)
+  armC ep007 loss=73.9236 val_tvt=12.7071 best=12.7071 flat=14.2705 (13s)
+  armC ep010 loss=73.3380 val_tvt=13.3578 best=12.7071 flat=14.2705 (13s)
+  armC ep015 loss=69.5837 val_tvt=13.1352 best=12.7071 flat=14.2705 (13s)
+  armC ep016 loss=67.5436 val_tvt=11.9925 best=11.9925 flat=14.2705 (14s)
+  armC ep020 loss=66.1292 val_tvt=14.1412 best=11.9925 flat=14.2705 (15s)
+  armC ep024 loss=66.9220 val_tvt=10.9827 best=10.9827 flat=14.2705 (12s)
+  armC ep025 loss=66.2462 val_tvt=15.0113 best=10.9827 flat=14.2705 (13s)
+  armC ep029 loss=60.5493 val_tvt=10.7719 best=10.7719 flat=14.2705 (13s)
+  armC ep030 loss=61.4169 val_tvt=12.8735 best=10.7719 flat=14.2705 (12s)
+  armC ep035 loss=59.4989 val_tvt=12.6171 best=10.7719 flat=14.2705 (13s)
+  armC ep040 loss=57.4969 val_tvt=10.2042 best=10.2042 flat=14.2705 (13s)
+  armC ep045 loss=53.5954 val_tvt=10.1909 best=10.1909 flat=14.2705 (12s)
+  armC ep050 loss=57.7153 val_tvt=12.0942 best=10.1909 flat=14.2705 (12s)
+  armC ep055 loss=50.6381 val_tvt=12.9124 best=10.1909 flat=14.2705 (13s)
+  armC ep056 loss=50.7369 val_tvt=9.8678 best=9.8678 flat=14.2705 (13s)
+  armC ep060 loss=52.2015 val_tvt=12.4040 best=9.8678 flat=14.2705 (12s)
+  armC ep065 loss=50.6028 val_tvt=9.9811 best=9.8678 flat=14.2705 (12s)
+  armC ep066 loss=49.4693 val_tvt=9.6853 best=9.6853 flat=14.2705 (13s)
+  armC ep070 loss=48.3552 val_tvt=10.3369 best=9.6853 flat=14.2705 (12s)
+  armC ep075 loss=46.6934 val_tvt=9.9704 best=9.6853 flat=14.2705 (12s)
+  armC early stop ep78
+
+--------------------------------------------------------------------------
+  armC fold0: standalone CV=9.6853  (flat=14.2705, WARP対照=11.309)
+  rho_resid(arm, WARP) = 0.8673616798809222   rho_resid(arm, PF) = 0.656508010120961
+  PF×arm 凸ブレンド: pf_only=10.4941 → blend=8.5301 (w_arm=0.55, Δ=-1.964)
+--------------------------------------------------------------------------
+  → rho(arm,WARP)∈(0.80,0.97): 曖昧。Stage2 で確定(fold0 RMSEで采否しない)。
+[save] probe_armC_fold0.json  (1133s)

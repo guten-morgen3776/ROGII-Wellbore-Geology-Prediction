@@ -1,0 +1,20 @@
+{
+  "n_eval": 833881,
+  "standalone_cv": 12.6474,
+  "rho": {
+    "warp": 0.6578634430442869,
+    "pf": 0.48516933370378157
+  },
+  "blend": {
+    "pf_only": 10.4941,
+    "best_w_arm": 0.35,
+    "blend_rmse": 9.414,
+    "delta": -1.0801
+  },
+  "tag": "armC_nobilinear",
+  "fold": 0,
+  "best_val": 12.6474,
+  "flat": 14.2705,
+  "epochs": 100,
+  "time_s": 342
+}
