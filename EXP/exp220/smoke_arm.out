@@ -1,0 +1,6 @@
+[exp220 train_arm C] 773 wells | mps | epochs=4 grace=2 patience=15(raw-keyed) → segn_bilinear_fix/
+  [armC] fold0 ep001 loss=146.412 val_raw=14.4104 val_ema=14.2720 bestRAW=14.4104 flat=14.2705 pat=0 (91s)
+  [armC] fold0 ep002 loss=80.586 val_raw=15.9879 val_ema=14.2738 bestRAW=14.4104 flat=14.2705 pat=0 (16s)
+  [armC] fold0 ep003 loss=76.875 val_raw=13.5959 val_ema=14.2740 bestRAW=13.5959 flat=14.2705 pat=0 (17s)
+  [armC] fold0 ep004 loss=75.046 val_raw=13.3218 val_ema=14.2760 bestRAW=13.3218 flat=14.2705 pat=0 (16s)
+[armC fold0] bestRAW=13.3218 bestEMA=14.2720 flat=14.2705 Δflat=-0.9487

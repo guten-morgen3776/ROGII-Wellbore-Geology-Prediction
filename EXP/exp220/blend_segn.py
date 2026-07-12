@@ -119,8 +119,42 @@ def main():
             bg = S.boot_transfer(sn, sr, n, group=grp)
             line += f"\n  {'':12s} group: P(改善)={bg['p_improve']:.3f} p95={bg['p95']:+.4f}"
         print(line)
+
+    # --- gated rescue(exp213 実 deploy 機構; global affine が潰す per-well 救済の芽を測る)---
+    # 大域冗長(rho高)でも「崩壊井だけ segn に退避」で thin-tail 救済がありうる(exp168/194)。
+    print("\n=== gated-rescue (anchor=5arm full affine; segn を崩壊井 rescue arm に) ===")
+    anchor = w5f                                   # segn=0 の deployed-style アンカー
+    sse_anchor = S.well_sse(G, anchor); cv_anchor = S.pooled(G, n, anchor)
+    folds = S.make_folds(wid, kind='group')
+    oh = lambda a: np.eye(6)[S.IDX[a]]
+    signals = {
+        'dis_anchor_segn': S.well_dis(G, n, anchor, S.IDX['segn']),
+        'dis_pf_warp': S.well_dis(G, n, S.IDX['pf'], S.IDX['warp']),
+        'dis_warp_hgb': S.well_dis(G, n, S.IDX['warp'], S.IDX['hgb']),
+        'dis_anchor_pers': S.well_dis(G, n, anchor, S.IDX['pers']),
+    }
+    rescues = {'segn': oh('segn'), 'segn+pers': (oh('segn') + oh('pers')) / 2,
+               'segn+hgb': (oh('segn') + oh('hgb')) / 2}
+    best = None
+    for sname, sig in signals.items():
+        for rname, rw in rescues.items():
+            for alpha in (0.10, 0.15, 0.25):
+                for tau in (1.0, 1.5, 2.0):
+                    pg, sse_g, g = S.gated_rescue_oof(G, n, sig, anchor, rw, alpha, tau, folds)
+                    if best is None or pg < best['cv']:
+                        best = dict(cv=pg, sig=sname, rescue=rname, alpha=alpha, tau=tau,
+                                    sse=sse_g, nfire=float((g > 0.01).sum()))
+    print(f"  anchor(5arm full) CV={cv_anchor:.4f}")
+    print(f"  best gated CV={best['cv']:.4f}  Δ={best['cv']-cv_anchor:+.4f}  "
+          f"[sig={best['sig']} rescue={best['rescue']} α={best['alpha']} τ={best['tau']} n_fire={best['nfire']:.0f}]")
+    bw = S.boot_transfer(best['sse'], sse_anchor, n, group=None)
+    line = f"  boot well : P(改善)={bw['p_improve']:.3f} mean={bw['mean']:+.4f} p95={bw['p95']:+.4f}"
+    if grp is not None:
+        bg = S.boot_transfer(best['sse'], sse_anchor, n, group=grp)
+        line += f"  || group: P(改善)={bg['p_improve']:.3f} p95={bg['p95']:+.4f}"
+    print(line)
     print("=" * 78)
-    print("  GO 条件(North Star): 6arm が 5arm を上回り well&group とも P(改善)≥0.90 & p95<0")
+    print("  GO 条件(North Star): affine か gated で 5arm を上回り well&group とも P(改善)≥0.90 & p95<0")
 
 
 if __name__ == "__main__":

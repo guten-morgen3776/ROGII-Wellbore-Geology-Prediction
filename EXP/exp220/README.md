@@ -146,22 +146,65 @@ fold0(169井 held-out)。判定は **rho**(exp012鉄則: fold0 絶対RMSEは hea
 **⚠ 方法論 caveat(重要, Stage2 で是正)**: control(純WARP)は 12.65 で **exp207 の 11.31 を再現しなかった**。原因=(a) fold0単独(full5-foldでない)+(b) 本 `train_probe.py` は簡易再実装で **EMA 無し**→val が ep15 以降 12.6→15.5→15.9 と振動し ep27 で早停(undertraining/不安定)。→ **fold0 絶対値は信用しない**(exp012)。**Stage2 は exp207 の `train_ema` recipe(EMA=学習安定化)をそのまま使い、control=11.31 を bit 再現した上で +bilinear の clean A/B を測る**。
 - ★**flag(設計からの技術的修正・要承認)**: README 当初の「EMA は使わない(exp210)」は **checkpoint選択規則**としての EMA を指す(exp210 は EMA=CV中立/LB anti-transfer)。ここで使うのは **学習の安定化**目的の EMA(exp207 が 11.31 を出した正準 recipe)であって checkpoint選択ではない。両者は別物なので Stage2 では exp207 recipe を採る(control を 11.31 に揃える為)。
 
-### Stage 2 armC(bilinear)— 完了 2026-07-11: 🔴 NO-GO
+### Stage 2 armC(bilinear)— ⚠ 初回測定にバグ(2026-07-11 検証WFが摘出) → 再測定中
 
-full 5-fold(exp207 EMA recipe, harness bit同一)→ [blend_segn.py](blend_segn.py) で exp213 6アーム blend:
+**初回の「🔴 NO-GO(standalone 12.54, +1.23 悪化)」は測定バグで無効**。検証ワークフロー(6エージェント, [wnl6vwmmb])が摘出:
+- 原因=**EMA-warmup 早停**: `--patience 15` が EMA warmup 中に発火し、難fold(flat大)の **fold1 を ep16(bestRAW 17.13=persistence)/ fold4 を ep17(14.46)で早停**→2fold が persistence に潰れた。control(純WARP)は速く収束するため誤爆せず fold1/4 を ep96/99 まで学習。
+- **+1.23 悪化は全てこの2つの未収束foldに由来**。両者が収束した3fold では armC は neutral〜やや良(fold0 +0.30 / fold2 −0.39 / fold3 −0.39, net −0.16)。★**最難 fold3(flat18.39)で armC が control に勝った**(12.91<13.30)。
+- よって standalone 12.54 / rho 0.785 / blend uplift / boot P=0.57 は**汚染OOF上の値で全て無効**。加えて blend_segn.py は affine_box しか測っておらず、exp213 が実 deploy する **gated_rescue を未実行**(under-test)。
 
-| 指標 | 値 | 判定 |
+**修正**: [train_arm.py](train_arm.py)(early-stop を raw-val にキー + grace period `--min-epochs 35` で warmup 保護)。
+
+#### armC clean 再測定(2026-07-11, [segn_bilinear_fix/](segn_bilinear_fix/))— 🔴 NO-GO(正しい理由 + thin-tail near-miss)
+
+**バグ修正確認**: fold1 17.13→**11.58**, fold4 14.46→**11.88**(persistence 潰れ解消, Δflat control と整合)。flat==15.9099✓。
+
+| 指標 | clean 値 | 判定 |
 |---|---|---|
-| standalone(full 773) | **12.54** | fold0 の 9.69 は**楽観化**(exp012鉄則) / WARP 11.31 より悪 |
-| **rho(segn, warp)** | **0.785** | ★高い=WARP と冗長 |
-| rho(segn, pf/cnn/hgb) | 0.576 / 0.529 / 0.577 | WARP族(特別低くない) |
-| blend uplift(6arm−5arm) | full **−0.001** / box **+0.025** | ≈ゼロ〜悪化 |
-| boot_transfer P(改善) | well **0.57** / group 0.59, p95>0 | North Star(P≥0.9)に遠く届かず |
+| standalone raw OOF | **11.93**(旧汚染 12.54) | warp 11.31 に +0.62(gap 縮小するも未達) |
+| **rho(segn, warp)** | **0.820**(汚染時 0.785→**上昇**) | ★WARP clone 確定(persistence 2fold が rho を下方汚染していた) |
+| rho(segn, pf/cnn/hgb) | 0.542/0.496/0.521 | — |
+| affine box[0,.9] uplift | Δ **+0.0005** | ≈0 |
+| **affine full(+pers) uplift** | Δ **−0.018**(segn w=+0.084, warp を +0.253→+0.196 で**置換**) | 小さな実利あり |
+| boot(full+pers) P(改善) | well **0.807** / group 0.824, p95 **+0.014** | ★**North Star(P≥0.90 & p95<0)未達の thin-tail near-miss** |
+| gated-rescue best | Δ−0.015(n_fire30), P 0.51, p95 +0.12 | 崩壊井 rescue も未達 |
 
-**🔴 armC NO-GO(bootstrap 判定, 独断でない)**。★**機序=ユーザ指摘の構造的欠陥**: armC は WARP backbone の上に bilinear 入力を1本足しただけ(19ch中18が WARP と同一, decode/loss/target 同一)ゆえ出力が WARP の manifold に引き戻され、**bilinear の照合信号が吸収されて WARP と冗長化**(rho 0.785)。WARP は既に exp213 アームなので冗長アームは無価値。かつ standalone が WARP より悪く swap も不可。**「WARP から脱相関したいなら WARP の上に建ててはいけない」**。
-- 接続: exp093 直交性天井 / exp143(likpf=マッチ信号は既に cnn/hgb が飲む)/ exp029/153(井別 nugget)。SEGN の evidence(GRマッチ+typewell)は我々の PF/likpf/WARP が既に exploit 済 → 同じ span 内に落ちる。
+**🔴 armC NO-GO(訂正後も維持, ただし正しい理由で)**: 旧「+1.23 悪化」はバグ artifact だったが、clean でも **standalone は warp 未満・rho(segn,warp)=0.820 で WARP clone**。affine full+pers に **−0.018 の小利**はあるが(segn が warp を部分置換)、**thin-tail(P 0.807<0.90, p95>0)で North Star 未達**=採用不可。gated_rescue も未達。**ユーザの構造的指摘(WARP の上に建てると脱相関しない)を clean データで実証**。
+- ⚠ 残る注記: clean armC は新 raw-keyed early-stop harness(warmup 保護)由来で、旧 EMA-keyed 版より fold0/2 がやや under-train(10.66/11.65 vs 9.69/10.17)。同 harness の control 未走(pause)ゆえ「11.93 vs 11.31」の完全 apples-to-apples 帰属は保留。真値は最適 harness で ~11.3-11.5 の可能性(それでも rho 0.82 で NO-GO 見通し不変)。
+- 接続: exp093 直交性天井 / exp143(likpf は cnn/hgb が飲む)/ exp029/153。
 
-### Stage 2 armR(分布 cost-map ヘッド)— pivot(実行中)
+**中断点**(2026-07-11): ユーザ指示で armC 再学習完了後に一旦停止。armR clean 再学習 + 最終統合は再開時。
 
-armC の構造的欠陥を受け、SEGN の "cost-map + mean-decode" 本質により忠実な armR([warp_costmap_head.py](warp_costmap_head.py))へピボット。fold0 で **rho(WARP)=0.594**(armC 0.785 より脱相関=出力の decode を分布化して別方向を向く)。[train_segn_R.py](train_segn_R.py)(EMA安定化, full 5-fold)→ oof → exp213 6アーム blend。
-- ⚠ 留保: armR も U2Net backbone を共有するため WARP族に寄る公算(ユーザ指摘は armR にも程度弱く該当)。真の脱相関は **WARP backbone を使わない standalone マッチ/cost-map アーム**。armR が blend でも marginal なら、それが本命の次段(または「SEGN の機構は我々の既存 span 内=新軸なし」という結論)。
+### Stage 2 armR(分布 cost-map ヘッド)clean 再測定(2026-07-11, [segn_armR_fix/](segn_armR_fix/))— 🔴 NO-GO
+
+fixed harness(grace period)で全fold健全学習(persistence 潰れ無し, Δflat −1.9〜−3.2)。flat==15.9099✓。
+
+| 指標 | clean 値 | 判定 |
+|---|---|---|
+| standalone raw OOF | **13.45** | warp 11.31/armC 11.93 より大幅に悪(分布 mean-decode は persistence へ hedge=Δflat 小) |
+| rho(segn, warp) | **0.670** | armC 0.820 より脱相関 ✓ だが… |
+| **rho(segn, pers)** | **0.846** | ★**persistence-hedge**=pers(既存アーム)と高相関 |
+| rho(segn, pf/cnn/hgb) | 0.626/0.533/0.595 | — |
+| affine full(+pers) uplift | Δ **−0.0035**(segn w=+0.035) | ≈0 |
+| boot(full+pers) P(改善) | well **0.705** / group 0.686, p95>0 | North Star 未達 |
+| gated-rescue best | Δ **+0.048**(悪化), P 0.085 | 崩壊井 rescue は害 |
+
+**🔴 armR NO-GO**: 分布 readout は WARP からは脱相関(rho 0.67)するが、**その脱相関の正体は persistence 方向への hedge**(rho(segn,pers)=0.846, Stage0 の「固定cost-map MEAN≈persistence」を学習版で再現)。**pers は既に blend の shrink アームとして存在**するので新軸を足さない。affine uplift ≈0(P 0.70)、gated-rescue は害。設計WFの予測(rho(armR,pers) elevated)が的中。
+
+---
+
+## ★最終結論(2026-07-11)— SEGN の機構は我々の既存 span 内 = 新脱相関軸なし
+
+SEGN(cost-map + mean-decode + bilinear match + 学習 gate)を忠実に再現し、exp213 の判定軸(honest 773 CV blend uplift + rho, boot P≥0.90 & p95<0)で測った結果、**3機構すべてが我々の既存アーム span{PF, likpf/cnn, WARP, pers} 内に落ちる**:
+
+| SEGN 機構 | 我々の再現 | clean 実測 | 帰結 |
+|---|---|---|---|
+| cost-map framing | Stage0 固定 cost-map decode | MEAN 15.93≈persistence, PF(motion)10.72 | **inert**(=我々の PF/persistence) |
+| bilinear match channel | armC(WARP+bilinear) | standalone 11.93, **rho(warp)=0.820** | **WARP clone**(warp が既存アーム) |
+| 分布 mean-decode readout | armR(分布ヘッド) | standalone 13.45, **rho(pers)=0.846** | **persistence-hedge**(pers が既存アーム) |
+
+**根因(ユーザの構造的指摘が正鵠)**: WARP backbone の上に建てた armC は warp に、分布 readout の armR は(自己相似GRで hedge して)persistence に collapse。SEGN の evidence(GRマッチ + typewell + persistence)は我々の PF/likpf/WARP/pers が既に exploit 済で、**同じ物理から新しい脱相関方向は生まれない**(exp093 直交性天井 / exp143 likpf / exp029・153 井別nugget と整合)。SEGN の LB6.1 は**公開成果物 sp45/fleongg ブレンド**(exp175 favorable draw)で、我々に無い機構ではない。
+
+**採否**: 🔴 exp220 全体 NO-GO。**team 最良 exp213(LB 7.348)は不変**。
+- ⚠ 唯一の未閉路: **WARP backbone を使わない standalone MatchNet**(bilinear matcher を主予測器化)は rho(warp) をさらに下げるが、設計WF は「脱相関残差=noise(exp073 GRマッチ天井13.4 / exp143 likpf 既飲 / Stage0 cost-map=persistence+noise)で blend uplift≈0」と予測し **worth_building=False**。閉路化したいなら fold0 rho-only probe(~1h)で KILL(rho(cnn)≥0.6 or standalone≥13.4)可。full 5-fold は非推奨(過投下)。
+- 副産物(再利用可): train_arm.py の **EMA-warmup early-stop バグ発見と修正**(grace period + raw-keyed early-stop)。[[exp207]]/[[exp210]] 系の WARP 学習に適用可。

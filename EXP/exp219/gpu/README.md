@@ -48,6 +48,14 @@ RNG が numba MT→xoroshiro128p ゆえ honest CV は **絶対値が ~+0.09 ず�
    厳密再現** = λ サーチのロジック正当。
 4. ⚠ 小標本(40 井)smoke は λ=0.2/cseg 悪化と出るが **CLAUDE.md 鉄則どおり部分集合は不可信**(773 フルが判断軸)。
 
+## ★GPU 提出実測(Kaggle T4x2, 2026-07-11)= public LB 8.143 / 推論 20分
+
+`submission_exp219_gpu_cseg_anchor_nb.ipynb`(λ=0.40)→ **public LB 8.143 / 推論ちょうど 20 分**。
+- **CPU numba 版(LB 8.098, 3-4h)から +0.045**([[exp186-cap-precision-not-the-shift-rng-is]] の numba↔GPU RNG 実現帯 ±0.09 内)
+  = **GPU 化自体はスコア非影響**、engine 健全(base=exp181 bit 一致)どおり 8.098±RNG に着地。
+- **~10倍高速化を実機で確認**(numba 4 PF ≈6h → GPU ≈20分)= **exp213 統合や更なる PF 級アーム追加の計算余地を確保**(本来の目的達成)。
+- LB 差 +0.045 は base の RNG シフト(+0.09)を GPU cseg の −0.13 が一部相殺した結果と整合。**PF系は CPU 8.098 が最良、GPU 8.143 が僅差2番手**。
+
 ## ★GPU CV 実測(Kaggle T4x2, 773 井, 2026-07-11)
 
 `submission_exp219_gpu_cv_nb.ipynb` 実測(PF precompute 1039s ≈ 17分 / 4 arm batched):

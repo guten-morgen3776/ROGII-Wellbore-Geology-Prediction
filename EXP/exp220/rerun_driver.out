@@ -1,0 +1,3 @@
+### wait for smoke (train_arm.py fold0) to finish, then clean full re-runs ###
+[smoke done; launching clean full 5-fold re-runs (fixed harness)]
+=== [1/2] armC bilinear (clean) ===

@@ -1,0 +1,4 @@
+[exp220 train_arm R] 773 wells | mps | epochs=4 grace=2 patience=15(raw-keyed) → segn_armR_fix/
+  [armR] fold0 ep001 loss=5.151 val_raw=14.4289 val_ema=14.2686 bestRAW=14.4289 flat=14.2705 pat=0 (66s)
+  [armR] fold0 ep002 loss=4.956 val_raw=14.2508 val_ema=14.2637 bestRAW=14.2508 flat=14.2705 pat=0 (14s)
+[armR fold0] bestRAW=14.2508 bestEMA=14.2426 flat=14.2705 Δflat=-0.0197

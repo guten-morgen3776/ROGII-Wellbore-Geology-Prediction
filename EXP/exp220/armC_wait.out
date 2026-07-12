@@ -1,0 +1,16 @@
+### waiter: block until armC (PID 11424) exits, then report ###
+[armC PID 11424 exited]
+[armC fold0] bestRAW=10.6642 bestEMA=10.5551 flat=14.2705 Δflat=-3.6063
+[armC fold1] bestRAW=11.5815 bestEMA=11.6241 flat=17.5858 Δflat=-6.0043
+[armC fold2] bestRAW=11.6482 bestEMA=11.4279 flat=13.5826 Δflat=-1.9344
+[armC fold3] bestRAW=13.7963 bestEMA=14.2770 flat=18.3906 Δflat=-4.5943
+[armC fold4] bestRAW=11.8762 bestEMA=12.2648 flat=16.8140 Δflat=-4.9378
+[ema] standalone OOF = 12.0491 | PF corr=0.4126 | PF×arm blend w_pf=0.6=9.5102 (Δ=-1.2146)
+[raw] standalone OOF = 11.9341 | PF corr=0.3982 | PF×arm blend w_pf=0.6=9.4182 (Δ=-1.3066)
+total 35192
+drwxr-xr-x   6 aokitenju  staff      192 Jul 11 18:08 .
+drwxr-xr-x  41 aokitenju  staff     1312 Jul 11 17:29 ..
+-rw-r--r--   1 aokitenju  staff      158 Jul 11 15:45 fold0.json
+-rw-r--r--   1 aokitenju  staff  8658521 Jul 11 18:08 oof_ema.npz
+-rw-r--r--   1 aokitenju  staff  9348762 Jul 11 18:08 oof_raw.npz
+-rw-r--r--   1 aokitenju  staff      784 Jul 11 18:08 res_armC.json

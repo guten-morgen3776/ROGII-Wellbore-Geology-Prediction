@@ -122,7 +122,8 @@ exp213 統合や更なる PF 級アーム追加で 9h が怪しくなるため�
 numba 4 PF ≈ 6h → GPU ≈ 20 分。詳細 [gpu/README.md](gpu/README.md)。
 
 - `gpu/submission_exp219_gpu_cv_nb.ipynb` … **λ を GPU 実現 773 CV でサーチ**(anchor-only + full rescue-OOF, leak-free UK)。
-- `gpu/submission_exp219_gpu_cseg_anchor_nb.ipynb` … **GPU 提出**(λ=0.35 既定, GPU 例外時 numba 全面フォールバック)。
+- `gpu/submission_exp219_gpu_cseg_anchor_nb.ipynb` … **GPU 提出**(λ=0.40=GPU CV argmin, GPU 例外時 numba 全面フォールバック)。
+  **★実測(2026-07-11): public LB 8.143 / 推論 20分**(CPU 8.098, 3-4h から +0.045=RNG 帯内, **~10倍高速化を実機確認**=exp213 統合の計算余地確保)。
 - ★RNG(xoroshiro)ゆえ CV は numba から ~+0.09 レベルシフト([[exp186-cap-precision-not-the-shift-rng-is]]、GPU 化自体はスコア非影響)。
   判断軸は **λ の argmin/plateau が numba(0.35)と一致するか**(level でなく)。
 - 検証(ローカル): CUDASIM で 4 kernel compile+run PASS / **提出 NB の numba-fallback = exp219 numba NB と bit 一致(max|Δ|=0.0)** /
