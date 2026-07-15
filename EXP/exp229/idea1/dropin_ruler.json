@@ -1,0 +1,68 @@
+{
+  "tag": "ruler",
+  "arm_cv_base": {
+    "pf": 9.358,
+    "hgb": 8.255,
+    "cnn": 9.259,
+    "warp": 11.309,
+    "pers": 15.91,
+    "hmm": 11.044
+  },
+  "arm_cv_new": {
+    "pf": 9.358,
+    "hgb": 8.255,
+    "cnn": 9.259,
+    "warp": 11.926,
+    "pers": 15.91,
+    "hmm": 11.044
+  },
+  "rho_warp_base": {
+    "pf": 0.48,
+    "hgb": 0.525,
+    "cnn": 0.46,
+    "pers": 0.613,
+    "hmm": 0.259
+  },
+  "rho_warp_new": {
+    "pf": 0.559,
+    "hgb": 0.598,
+    "cnn": 0.523,
+    "pers": 0.735,
+    "hmm": 0.252
+  },
+  "dropin": {
+    "safe": {
+      "raw_base": 7.5025,
+      "raw_new": 7.6259,
+      "d_raw": 0.1234,
+      "proj_base": 7.4325,
+      "proj_new": 7.5502,
+      "d_proj": 0.1178,
+      "ref": 7.4325
+    },
+    "private": {
+      "raw_base": 7.4375,
+      "raw_new": 7.5838,
+      "d_raw": 0.1463,
+      "proj_base": 7.3798,
+      "proj_new": 7.519,
+      "d_proj": 0.1392,
+      "ref": 7.3798
+    },
+    "balanced": {
+      "raw_base": 7.4784,
+      "raw_new": 7.6443,
+      "d_raw": 0.1659,
+      "proj_base": 7.4179,
+      "proj_new": 7.5733,
+      "d_proj": 0.1554,
+      "ref": 7.4179
+    }
+  },
+  "bootstrap_safe": {
+    "mean": 0.1224,
+    "lo": 0.0173,
+    "hi": 0.2516,
+    "p_improve": 0.007
+  }
+}

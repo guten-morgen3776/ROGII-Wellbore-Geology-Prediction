@@ -42,19 +42,22 @@ per-point OOF の 2アームだけ差し替える。任意 affine ブレンド `
 
 ## ★★実測 public LB(2026-07-11 提出)= team public LB 最良更新
 
-| variant | 重み(warp) | honest CV+proj | **public LB** | LB−CV | vs exp213 |
+| variant | 重み(warp/pers) | honest CV+proj(=private 期待) | **public LB** | LB−CV | vs exp213 |
 |---|---|---|---|---|---|
-| **balanced(public 特化)** | warp0.30 | 7.5755 | **★7.074** | −0.502 | −0.274(exp213 7.348) |
-| **private(best CV)** | warp0.23 | **7.540** | 7.433 | −0.107 | +0.080(exp213 private 7.353) |
-| safe(本命) | warp0.165 | 7.586 | (実測待ち) | — | — |
+| **balanced(public 特化)** | warp0.30/−0.20 | 7.5755 | **★7.074** | −0.502 | −0.274(exp213 7.348) |
+| **safe(★本命)** | warp0.165/−0.10 | 7.586 | **7.280** | −0.306 | −0.068(exp213 safe 7.348) |
+| **private(best CV)** | warp0.23/−0.15 | **7.540** | 7.433 | −0.107 | +0.080(exp213 private 7.353) |
 
-**★★2軸(exp175)の綺麗な実証**:
-- **balanced が team public LB 最良を更新(7.074, exp213 7.348 → −0.274)**。予測「~7.0-7.1」的中。warp/pf 厚が **public-favorable draw** で映えた(LB−CV −0.502)。
-- **private は public LB 7.433**。honest CV は exp213 private 7.5717 → 7.540(−0.032 genuine)なのに **public は exp213 private 7.353 → 7.433(+0.080 悪化)**=
-  同一重み・良アームでも **public 52井の draw が less-favorable にブレた**(gap −0.219 → −0.107)。
-- **★balanced(7.074)と private(7.433)の public 差 0.359 は honest CV 差 0.036 の ~10倍**=warp 露出が public draw を大きく動かすが **honest CV(private 期待)はほぼ不変**。
-  = public LB は 52井の draw ノイズ([[exp135-simple-pf-per-well-distribution]] 軸1)、判断軸は honest 773 CV(private 期待)という鉄則の再確認。
-- **★private 最終選定は honest CV で**: private(7.540)< balanced(7.5755)< safe(7.586)。**private が private 期待最良**、balanced の public 優位は 52井 draw ゆえ最終選定の根拠にしない。safe の public LB は実測待ち。
+**★★3変種すべて実測 → 2軸(exp175)の綺麗な実証**:
+- **balanced が team public LB 最良(7.074, exp213 7.348 → −0.274)**。warp/pf 厚が **public-favorable draw** で映えた(LB−CV −0.502)。予測「~7.0-7.1」的中。
+- **safe = public 7.280**(exp213 safe 7.348 を −0.068, 最頑健 warp0.165 構成で robust に更新)。予測「~7.31」的中。
+- **private = public 7.433**(best honest CV 7.540 なのに public は最悪)。exp213 private 7.353 → +0.080 悪化=同一重み・良アームでも 52井 draw が less-favorable にブレた。
+- **★public 順位は warp 単調でない**: balanced 7.074(warp0.30)< safe 7.280(warp0.165)< private 7.433(warp0.23)。private は warp が多いのに public 悪い →
+  **safe/private の public 差 0.15 は 52井 draw ノイズ**(warp/pf 露出ほぼ同等ゆえ系統効果でない)。balanced の突出のみ warp0.30 の系統的 favorable draw。
+- **★balanced(7.074)と private(7.433)の public 差 0.359 は honest CV 差 0.036 の ~10倍**=warp 露出が public draw を大きく動かすが **honest CV(private 期待)はほぼ不変**([[exp135-simple-pf-per-well-distribution]] 軸1、判断軸=honest 773 CV の鉄則)。
+- **★最終2枠(private スコア対象)の推奨**: honest CV は private 7.540<balanced 7.5755<safe 7.586 で拮抗(spread 0.046)、差別化は頑健性(warp 依存)。
+  **safe = robust(最低 warp)+ good public(7.280)+ CV 拮抗の全部入り→本命**。もう1枠は balanced(public 上振れ狙い, 但し最 warp 依存で private 平均回帰リスク大)か private(best raw CV)。
+  balanced の public 優位は 52井 draw ゆえ最終選定の主根拠にしない。
 
 ## ★結果 — 最適比率は exp213 から不変、差替の利得は「良アームの drop-in」(SHIP-WITH-CAVEAT)
 

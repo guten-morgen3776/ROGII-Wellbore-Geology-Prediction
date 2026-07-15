@@ -58,9 +58,25 @@ CV 確定ゆえ、指示があれば提出NB作成(HMM は GPU版=[[exp224]] `be
 
 ## 提出NB(3 variant, HMM=GPU版)
 [build_submission_nb.py](build_submission_nb.py) → **safe/private/balanced の3 NB**(exp222同様):
-- [submission_exp226_safe_nb.ipynb](submission_exp226_safe_nb.ipynb)(本命, in-sample proj 7.4325)
-- [submission_exp226_private_nb.ipynb](submission_exp226_private_nb.ipynb)(積極, 7.3798)
-- [submission_exp226_balanced_nb.ipynb](submission_exp226_balanced_nb.ipynb)(public特化, 7.4179)
+- [submission_exp226_safe_nb.ipynb](submission_exp226_safe_nb.ipynb)(本命, CV 7.4325 → **public LB 7.115**)
+- [submission_exp226_private_nb.ipynb](submission_exp226_private_nb.ipynb)(積極, CV 7.3798 → LB 実測待ち)
+- [submission_exp226_balanced_nb.ipynb](submission_exp226_balanced_nb.ipynb)(public特化, CV 7.4179 → **★★★public LB 6.897 = team最良更新**)
+
+## ★★提出実測(2026-07-12)
+| variant | honest CV+proj | public LB | LB−CV |
+|---|---|---|---|
+| **balanced** | 7.4179 | **6.897** ★★★team最良更新(exp222 balanced 7.074→−0.177, 初の7.0割れ) | −0.52 |
+| safe | 7.4325 | **7.115**(exp213 safe 7.348→−0.233) | −0.32 |
+| **private**(best CV) | **7.3798** | **7.160** | −0.22 |
+
+**HMM追加(α0.16制約付き)が public LB に転移**= [[exp225]] のGO判断 + [[exp224]] のHMM favorable-draw体質(単体LB−CV−2.44)が
+blend でも効いた実証。
+
+★**2軸(exp175)の綺麗な反転**: 3variant の順位が honest CV と public LB で**完全反転**—
+**honest CV(=private期待): private7.3798 < balanced7.4179 < safe7.4325 / public LB: balanced6.897 < safe7.115 < private7.160**。
+public は warp/pf/HMM の favorable-draw 露出を報酬化(balanced 最厚→最良 public)、private variant は露出最小ゆえ public 最悪だが
+**private 148井の期待は honest CV で最良**。★**最終 private 選定は honest CV=private variant(または safe)が筋**、
+public 6.897 の balanced は 52井 draw ゆえ選定根拠にしない。
 
 構成(exp222の4モデルアームNBに HMM を6本目追加): **Part1=HMM(exp224 numba.cuda, ★clean GPUで先行, ~8-15分)**
 → Part2=CB(exp218) → Part3=PF(exp219) → Part4=CNN(exp176) → Part5=WARP(exp207) → Part6=5モデルアーム delta ブレンド+projection。

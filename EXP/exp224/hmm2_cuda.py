@@ -32,7 +32,8 @@ def _batch_arrays(S_list):
     T_max, P_max = max(Tw), max(Pw)
     sp = S_list[0]["sp"]; lam = S_list[0]["lam"]
     start_sig = S_list[0]["start_sig"]; r0_sig = S_list[0]["r0_sig"]
-    rates = S_list[0]["rates"].astype(np.float64)
+    # ★rates は井ごと(span=max(rate_span,|ir|+0.04) が ir 依存, 773中27井で 0.11/0.12)。
+    #   A0 の rate 事前は必ず S["rates"] を使う(先頭井の格子を流用すると初期dipが誤セルに載る)。
 
     em = np.zeros((B, T_max, P_max), np.float32)
     LM = np.empty((B, T_max, R, R), np.float32)
@@ -51,7 +52,7 @@ def _batch_arrays(S_list):
         dpos = (pcol - S["start_p"]) * sp
         lp0 = -0.5 * (dpos / start_sig) ** 2
         skip = lp0 < -60.0
-        rterm = -0.5 * ((rates - S["r0"]) / r0_sig) ** 2  # [R]
+        rterm = -0.5 * ((S["rates"].astype(np.float64) - S["r0"]) / r0_sig) ** 2  # [R] ★井ごとの rates
         a0 = lp0[:, None] + rterm[None, :]
         a0[skip, :] = NEG
         A0[b, :Pw[b], :] = a0.astype(np.float32)
@@ -195,9 +196,17 @@ def _readout_kernel(logjoint, grid, mean_out, var_out, ti, Pw):
 def run_batch_cuda(S_list, tpb=128):
     A = _batch_arrays(S_list)
     B, T, P, R = A["B"], A["T_max"], A["P_max"], A["R"]
-    ALPHA = np.empty((T + 1, B, P, R), np.float32)
-    ALPHA[0] = A["A0"]
-    d_alpha = cuda.to_device(ALPHA)
+    # ALPHA[0]=init, ALPHA[s+1]=forward step s(1..T は全て kernel が書く)。
+    # ★ホスト側に (T+1,B,P,R) を確保して丸ごと H2D すると、**未初期化の ~8GB を毎バケット転送**する
+    #   (773井1configで ~940GB の PCIe トラフィック + ホスト RSS 8GB スパイク)。
+    #   device 上で確保し、A0 スライスだけ転送する。数値は完全に同一(t>=1 は必ず上書きされる)。
+    try:
+        d_alpha = cuda.device_array((T + 1, B, P, R), np.float32)
+        d_alpha[0].copy_to_device(np.ascontiguousarray(A["A0"]))
+    except Exception:   # 万一の numba API 差異でも 8h ラン全体を落とさない
+        ALPHA = np.empty((T + 1, B, P, R), np.float32)
+        ALPHA[0] = A["A0"]
+        d_alpha = cuda.to_device(ALPHA)
     d_LM = cuda.to_device(A["LM"]); d_B0 = cuda.to_device(A["B0"]); d_LP = cuda.to_device(A["LP"])
     d_em = cuda.to_device(A["em"]); d_grid = cuda.to_device(A["grid"]); d_Pw = cuda.to_device(A["Pw"])
     d_beta = cuda.to_device(np.zeros((B, P, R), np.float32))

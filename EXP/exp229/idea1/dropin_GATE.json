@@ -1,0 +1,68 @@
+{
+  "tag": "GATE",
+  "arm_cv_base": {
+    "pf": 9.358,
+    "hgb": 8.255,
+    "cnn": 9.259,
+    "warp": 11.309,
+    "pers": 15.91,
+    "hmm": 11.044
+  },
+  "arm_cv_new": {
+    "pf": 9.358,
+    "hgb": 8.255,
+    "cnn": 9.259,
+    "warp": 11.309,
+    "pers": 15.91,
+    "hmm": 11.044
+  },
+  "rho_warp_base": {
+    "pf": 0.48,
+    "hgb": 0.525,
+    "cnn": 0.46,
+    "pers": 0.613,
+    "hmm": 0.259
+  },
+  "rho_warp_new": {
+    "pf": 0.48,
+    "hgb": 0.525,
+    "cnn": 0.46,
+    "pers": 0.613,
+    "hmm": 0.259
+  },
+  "dropin": {
+    "safe": {
+      "raw_base": 7.5025,
+      "raw_new": 7.5025,
+      "d_raw": 0.0,
+      "proj_base": 7.4325,
+      "proj_new": 7.4325,
+      "d_proj": 0.0,
+      "ref": 7.4325
+    },
+    "private": {
+      "raw_base": 7.4375,
+      "raw_new": 7.4375,
+      "d_raw": 0.0,
+      "proj_base": 7.3798,
+      "proj_new": 7.3798,
+      "d_proj": 0.0,
+      "ref": 7.3798
+    },
+    "balanced": {
+      "raw_base": 7.4784,
+      "raw_new": 7.4784,
+      "d_raw": 0.0,
+      "proj_base": 7.4179,
+      "proj_new": 7.4179,
+      "d_proj": 0.0,
+      "ref": 7.4179
+    }
+  },
+  "bootstrap_safe": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p_improve": 0.0
+  }
+}

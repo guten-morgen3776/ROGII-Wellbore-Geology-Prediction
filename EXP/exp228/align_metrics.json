@@ -1,0 +1,26 @@
+{
+  "全773井": {
+    "n_wells": 773,
+    "pooled_raw": 11.31,
+    "pooled_after_offset": 6.61,
+    "pooled_after_offset_lag": 6.32,
+    "median_frac_offset": 0.515,
+    "median_lag": -12.0
+  },
+  "worst77井(SSE上位10%)": {
+    "n_wells": 77,
+    "pooled_raw": 23.88,
+    "pooled_after_offset": 11.52,
+    "pooled_after_offset_lag": 10.9,
+    "median_frac_offset": 0.781,
+    "median_lag": 150.0
+  },
+  "大変位井(max_exc>25)": {
+    "n_wells": 264,
+    "pooled_raw": 14.42,
+    "pooled_after_offset": 8.25,
+    "pooled_after_offset_lag": 7.83,
+    "median_frac_offset": 0.503,
+    "median_lag": 13.0
+  }
+}

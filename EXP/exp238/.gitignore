@@ -1,0 +1,2 @@
+# local pickle caches (wells / fields / theta_loc) — 再実行で瞬時に再生成
+cache/

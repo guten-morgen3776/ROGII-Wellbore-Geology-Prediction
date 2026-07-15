@@ -20,6 +20,11 @@ def _prep(hw, tw, step=0.20, n_rates=41, rate_span=0.10, sig_r=0.002, sig_p=0.02
           df=4.0, emission="gauss", lam=1.0, sigma_mode="std", start_sig=0.75,
           r0_sig=0.01, band_pad=150.0, mom=0.998, rate_center="zero"):
     """run_hmm2(hmm2_cpu) の numpy 前処理を逐語再現し、FB に渡す配列/定数を返す。"""
+    # ★sigma_mode は "std"(a=1,b=0 の無較正 + gs=std)しか実装していない。
+    #   "mad"(affine 較正)を渡しても黙って std で走るため、sweep が「振ったつもりで振れていない」事故になる。
+    if sigma_mode != "std":
+        raise NotImplementedError(f'_prep は sigma_mode="std" のみ実装(渡された値: {sigma_mode!r})。'
+                                  'affine 較正版が要るなら hmm2_cpu.run_hmm2 の mad 分岐を移植すること')
     tw_tvt = tw["TVT"].to_numpy(float)
     tw_gr = tw["GR"].ffill().bfill().to_numpy(float)
     kn = hw[hw["TVT_input"].notna()]
@@ -231,6 +236,7 @@ def _fb_torch_batch(S_list, device):
     LP = np.empty((B, T_max, R, 5), np.float32)
     grid = np.zeros((B, P_max), np.float32)
     start_p = np.zeros(B, np.float32); r0 = np.zeros(B, np.float32)
+    rates_np = np.empty((B, R), np.float64)        # ★rates は井ごと(span=max(rate_span,|ir|+0.04))
     for b, S in enumerate(S_list):
         lm, b0, lpp, tw = _identity_pad_tables(S, T_max, R)
         LM[b] = lm; B0[b] = b0; LP[b] = lpp
@@ -238,8 +244,9 @@ def _fb_torch_batch(S_list, device):
         em[b, :tw, :Pw[b]] = S["em"]
         grid[b, :Pw[b]] = S["grid"]
         start_p[b] = S["start_p"]; r0[b] = S["r0"]
+        rates_np[b] = S["rates"]
     start_sig = S_list[0]["start_sig"]; r0_sig = S_list[0]["r0_sig"]
-    rates = torch.from_numpy(S_list[0]["rates"]).to(dev, f32)
+    rates = torch.from_numpy(rates_np).to(dev, f32)   # [B,R]
 
     em = torch.from_numpy(em).to(dev, f32)         # [B,T,P]
     LM = torch.from_numpy(LM).to(dev, f32)         # [B,T,R,R]
@@ -255,7 +262,7 @@ def _fb_torch_batch(S_list, device):
     dpos = (pcol - torch.from_numpy(start_p).to(dev, f32).view(B, 1)) * sp      # [B,P]
     lp0 = -0.5 * (dpos / start_sig) ** 2
     skip = lp0 < -60.0
-    rate_term = -0.5 * ((rates.view(1, R) - torch.from_numpy(r0).to(dev, f32).view(B, 1)) / r0_sig) ** 2  # [B,R]
+    rate_term = -0.5 * ((rates - torch.from_numpy(r0).to(dev, f32).view(B, 1)) / r0_sig) ** 2  # [B,R] ★per-well rates
     A = lp0[:, :, None] + rate_term[:, None, :]                                 # [B,P,R]
     ppad = torch.arange(P_max, device=dev).view(1, P_max) >= Pw_t.view(B, 1)    # [B,P]
     A = torch.where((skip | ppad)[:, :, None], torch.full_like(A, NEG), A)

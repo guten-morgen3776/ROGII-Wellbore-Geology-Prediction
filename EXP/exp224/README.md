@@ -56,6 +56,72 @@ GPU版HMM**単体**(ブレンドなし)の LB を測る。exp223 CPU版 standalo
   T×2×バケット数 ≈ 数十万で実コスト数秒=無視可、compute律速に寄せた)。
 
 ---
+
+# HMM 改善案カタログ(2026-07-14, 診断付き)
+
+HMM の現在価値 = **blend の脱相関アーム**(exp226 制約付き α0.16 → balanced LB6.897 team最良)。
+したがって改善の判断軸は standalone CV 単独でなく **3点セット**:
+(a) standalone honest 773 CV、(b) exp226 制約付き枠(α 1DOFのみ再fit)での blend proj + bootstrap、
+(c) **ρ(HMM′, pf/warp) の維持**。⚠ [[exp216]]/[[exp229-idea1]] の教訓(WARP): standalone を改善しても
+corr_PF↑ なら本線 net負。sharpening 系はPFに近づく方向なので特に (c) 監視必須。
+評価基盤は本exp の GPU エンジン(**773 CV=32分/config**)= sweep が初めて現実的になった。
+
+## 診断([diagnose_hmm_errors.py](diagnose_hmm_errors.py) → [exp224_hmm_diagnosis.png](exp224_hmm_diagnosis.png), diag_wells.csv)
+
+| 仮説 | 結果 |
+|---|---|
+| H1 帯域切り詰め(band_pad=150/tw±40クランプ) | **完全否定**: 真TVTがグリッド外の井=0、最小マージン~45ft。band_pad は非レバー |
+| H2 GR欠損(eval 31.7%を線形補間でemission使用) | **無相関** ρ=0.03(高欠損井の方がむしろ僅かに良い)。emission masking は非レバー([[exp200]]と整合) |
+| H3 どこで負けてどこで勝つか | **easy(PF<5, 335井): HMM5.35 vs PF3.36 / mid(5-15, 342井): 11.43 vs 8.55 / hard(PF>15, 96井): 20.27 vs 25.02**。HMMはeasy/midで過平滑に負け、hardで大勝(=blend価値の源泉)。easy+midをmin(HMM,PF)化できれば standalone 11.04→**8.73** |
+
+→ 改善ターゲットは明確: **easy/mid井の過平滑を締める(hard井の救済とρを保ったまま)**。
+締まれば blend の α も 0.16 より上げられる(nested安定域 0.09-0.22 はeasy井ノイズとのトレードオフ)。
+
+## Tier 1(高優先: 機序が診断と整合、コスト低)
+
+1. **ハイパラの honest-CV 初チューニング(GPU sweep)** — deploy config は公開NB設定そのままで773 honest CVで未チューニング。
+   第一波ノブ: `lam`(GR信頼度↑=締める方向)、`sig_r`(rate拡散)、`mom`、`start_sig`/`r0_sig`、`rate_span`。
+   ⚠コード事実: **`sig_p=0.02` は不活性**(`spe=max(sig_p, 0.35*step)=0.07ft` でグリッド床が支配。0.07未満へは step 縮小が必要)。
+   先行知見: 格子分解能系(step, n_rates)は飽和公算([[exp181]]類推)、process-noise 系が本命ノブ([[exp203]])。
+   帯別RMSE(easy/mid/hard)をconfig毎にモニタし、hard悪化configは棄却。
+2. **readout sharpening(事後平均→分位数/power posterior)** — 診断H3の直接対策。事後mean は多峰/歪み事後で
+   モード間の谷に落ちる。案: median(50%分位)/power posterior(`post^γ`正規化, γ=1で現行復元の連続ノブ)/trimmed mean。
+   ★**FBパスは共通で readout だけの差** → 1回のGPU実行で全readout変種のOOFを同時出力できる(実質無料)。
+   ⚠PFに近づく方向ゆえρ監視。[[exp121]](二峰平均null)はPF雲の話でHMM事後には未検証。
+3. **断層ジャンプ混合(transition に rank-1 ジャンプ成分)** — TVT断層ステップは188井24%([[data-tvt-contains-fault-steps]])、
+   現行 motion(OU rate+5-tap Gauss)はジャンプ表現力ゼロ。ε~1e-4/step の uniform 混合は rank-1 なので O(P) 追加で
+   banded構造を壊さない。hard井をさらに強くする方向でblend価値と同軸。[[exp150]](断層はPF発散の3-5%)だが
+   HMMは厳密推論ゆえ「ジャンプ後の再定位」を活かせる余地がPFより大きい。
+4. **HMM内部アンサンブル(config 2-3本の決定論的ブレンド)** — PF族で stiff+base −0.18([[exp201]])の前例。
+   HMMは決定論なので多様性軸=ハイパラ(lam弱/強×sig_r小/大)。sweep の副産物(上位configs同士の残差相関→凸ブレンド)で無料。
+
+## Tier 2(中優先)
+
+5. **emission 参照の較正改善: a=1固定 + b=robust offset + MAD σ** — 現行 `sigma_mode="std"` は a=1,b=0 の無較正で、
+   well↔typewell の定常GRオフセットが gs(ノイズσ)に膨らんで入る=emissionが鈍る。`mad` モードは OLS polyfit で
+   a≈0.8 希薄化トラップ([[exp142]])。第三の道 = a=1固定(TLS知見)+bのみ推定+MAD σ(levelは~1API一致まで可, [[exp073]])。
+6. **combined reference を gr_grid に**([[exp131]]②: 自ビルド×typewell距離ブレンドでマッチRMSE 11.66→11.12 のleak-free前例)。
+7. **prefix warm-start** — pre-PS末尾K点を位置ピン留めemissionで流し、PS時点の(p,r)結合事後をデータ駆動で作る
+   (現行は r0=末尾30点median, r0_sig=0.01固定)。⚠[[exp182]]/[[exp131]]①は較正系net負の前例=期待薄め、rate限定なら別機序。
+8. **Student-t emission(df=4, 実装済み未使用)** — GR外れ値へのrobust化。[[exp159]](PFのt8: honest−0.36だがthin-tail)。
+   sweep に df ノブとして混ぜるだけ。
+
+## Tier 3(非推奨: precedent逆風 or 脱相関毀損)
+
+9. GR欠損 emission masking — 今回H2で否定 + [[exp200]]。
+10. UK/exp195ドリフトの motion 注入 — [[exp173]]/[[exp193]] 直撃 + HMMの価値=純坑井内トラッカー(ρ(HMM,uk)=0.226)を毀損。
+11. per-well/per-point α適応(std_eval) — [[exp194]] NO-GO。※別枠で「HMM std_eval を exp211 gate の特徴に足す」は
+    blend側の検討課題として残す(HMM本体でなくgate改善)。
+12. step細分/n_rates増 — 0.2ft≪誤差11ft、飽和公算([[exp181]]類推)。
+
+## 推奨実行順(新exp、番号は all_exps.md 確認後)
+
+1. **sweep NB**(bench NB 流用): 第一波 = `lam × sig_r` 粗グリッド(~8 config)+ t-emission + readout変種同時出力
+   (1 T4セッションで完了)。各configのOOF npz保存。
+2. ローカルで 3点セット評価(exp226 [optimize226.py](../exp226/optimize226.py) 流用: α 1DOF再fit + bootstrap + ρ + 帯別RMSE)。
+3. 勝ちconfigの上に **断層ジャンプ混合**(Tier1-3)を第二波で。内部アンサンブル(Tier1-4)は sweep 副産物で判定。
+
+---
 （以下は設計WF(8エージェント)が生成した詳細 DESIGN DOC。実装はこれに準拠済み。）
 
 # exp224 — GPU port of the exp223 HMM forward–backward smoother (DESIGN DOC)

@@ -1,0 +1,44 @@
+{
+  "gates": [
+    [
+      "⑥ flat persistence = 15.9099",
+      true,
+      "15.9099"
+    ],
+    [
+      "① MODE=off ≡ exp204 原版(全773井, bit一致)",
+      true,
+      "maxΔ=0"
+    ],
+    [
+      "② 推論(s=0)は MODE=both でも bit 恒等",
+      true,
+      "maxΔ=0"
+    ],
+    [
+      "③ z_rel 再アンカー = Z[i]-Z[s-1]",
+      true,
+      "maxΔ=1.53e-05 (40井)"
+    ],
+    [
+      "③ ruler 再アンカー = tgrid-TVT[s-1]",
+      true,
+      "maxΔ=9.16e-05 (40井)"
+    ]
+  ],
+  "contamination": {
+    "n_crop": 757,
+    "p_s0": 0.0008095107006188848,
+    "ruler_off_med": 5.380351562499527,
+    "ruler_off_p90": 19.57603515625053,
+    "ruler_off_max": 94.54046874999949,
+    "ruler_off_gt5_pct": 52.02934955050238,
+    "zrel_off_med": 31.4794921875,
+    "zrel_off_p90": 88.88281250000001
+  },
+  "ood": {
+    "train_p90": 120.46562194824219,
+    "infer_p90": 245.5666046142578,
+    "ratio": 2.0384786128997803
+  }
+}
