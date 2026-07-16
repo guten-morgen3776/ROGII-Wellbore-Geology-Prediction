@@ -71,6 +71,12 @@ def load_arms():
     chk(zc["well"], "cseg")
     arms["cseg"] = zc["cseg"].astype(np.float64)
 
+    # geo (exp233/234 幾何アーム M2 / M3, blend の主要アーム)。drift 空間そのまま
+    zg = np.load(REPO / "EXP/exp234/oof_m3.npz", allow_pickle=True)
+    chk(zg["well"], "geo")
+    arms["geoM2"] = zg["m2_d"].astype(np.float64)
+    arms["geoM3"] = zg["m3_d"].astype(np.float64)
+
     # cnn (exp176 U2Net refined31)
     arms["cnn"] = z178["cnn"].astype(np.float64)
 
@@ -79,6 +85,12 @@ def load_arms():
     w207 = np.repeat(zw["wid"].astype(str), zw["n"])
     chk(w207, "warp")
     arms["warp"] = (zw["pred"].astype(np.float64) - zw["true"].astype(np.float64)) + target
+
+    # hmm (exp223/224, blend の主要アーム): delta = (pred - true) + target
+    zh = np.load(REPO / "EXP/exp223/cv773_hmm.npz", allow_pickle=True)
+    wh = np.repeat(zh["wid"].astype(str), zh["n"])
+    chk(wh, "hmm")
+    arms["hmm"] = (zh["hmm"].astype(np.float64) - zh["true"].astype(np.float64)) + target
 
     # pers (flat)
     arms["pers"] = np.zeros(N, np.float64)
@@ -135,7 +147,8 @@ def main():
     print("\n=== 2-arm convex blend gain ===")
     rows = []
     for pair in [("full249", "cb"), ("full249", "pf"), ("full249", "warp"),
-                 ("full249", "cnn"), ("cb", "pf"), ("cb", "warp")]:
+                 ("full249", "cnn"), ("full249", "hmm"), ("cb", "pf"),
+                 ("cb", "warp"), ("cb", "hmm")]:
         w, best, ra, rb = blend_cv(*pair, target)
         base = min(ra, rb)
         rows.append({"pair": "+".join(pair), "w_first": round(w, 3),

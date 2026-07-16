@@ -1,0 +1,97 @@
+{
+ "nb": "exp245 nb4_engine_gated v1.0 (local port)",
+ "config": {
+  "N_FOLDS": 5,
+  "THIN": 100,
+  "K_NEI": 24,
+  "NUGGET": 25.0,
+  "ANCHOR_FT": 1000,
+  "DELTA": 25,
+  "H": 40,
+  "BIN": 0.5,
+  "PADD": 80,
+  "KHW_FT": 12,
+  "SIG_S": 0.5,
+  "P_FAULT_PER_FT": 0.0001,
+  "DT_TW": 0.25,
+  "ESUB": 2,
+  "TAU": 2.0,
+  "DIP_MAX": 0.09,
+  "DIP_STEP": 0.015,
+  "DIP_MIX": 0.05,
+  "DIP_SWITCH": 0.005,
+  "N_EGROUP": 5,
+  "TEMP_GRID": [
+   4.0,
+   10.0
+  ],
+  "SIGP_GRID": [
+   25.0,
+   50.0
+  ],
+  "SIGP0": 30.0,
+  "PS_FRAC": 0.6,
+  "GATE_RULES": [
+   "1.0",
+   "0.9",
+   "0.75",
+   "soft"
+  ],
+  "SUBSET_STEP": 4,
+  "SUBMIT_RULE": "auto"
+ },
+ "tuning": {
+  "grid": {
+   "temp4_sp25": 12.8336,
+   "temp4_sp50": 13.3384,
+   "temp10_sp25": 13.491,
+   "temp10_sp50": 13.4785
+  },
+  "best": {
+   "temp": 4.0,
+   "sigp": 25.0
+  }
+ },
+ "cv_table": {
+  "B0": 15.9099,
+  "B4": 28.7154,
+  "FILTER": 13.9034,
+  "FILTERxB4": 18.5603,
+  "GATED_1.0": 15.3571,
+  "GATED_0.9": 14.8654,
+  "GATED_0.75": 15.0248,
+  "GATED_soft": 14.1107
+ },
+ "cv_failures": 0,
+ "best_rule": "soft",
+ "engine_used_frac": 1.0,
+ "error_analysis": {
+  "perwell": {
+   "p05": 2.3914,
+   "p25": 4.7386,
+   "p50": 7.7639,
+   "p75": 12.0592,
+   "p95": 25.2515,
+   "p99": 53.1736,
+   "mean": 10.0991,
+   "max": 92.7712,
+   "n": 773
+  },
+  "worst12": {
+   "896d15b9": 92.77,
+   "13ce113d": 79.39,
+   "87695469": 69.75,
+   "fb03ae90": 67.25,
+   "f5859199": 63.66,
+   "2b034622": 57.57,
+   "974802e7": 55.17,
+   "86454a6f": 53.54,
+   "389ae58f": 53.03,
+   "1b1eba53": 48.92,
+   "efe96181": 45.64,
+   "33c40295": 41.75
+  }
+ },
+ "gate_validity_corr": 0.137,
+ "runtime_s": 122.5
+}

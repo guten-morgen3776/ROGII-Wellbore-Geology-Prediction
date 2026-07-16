@@ -86,31 +86,40 @@ $VENV EXP/exp242/correlate.py
 ★ **full249(7.877)は我々の最良単体 cb(8.255)より 0.38ft 強い** = full249 は我々の CatBoost より
 良い単一テーブルモデル。
 
-### 誤差相関(full249 vs 我々のアーム、per-well LEVEL Pearson)
+### 誤差相関(full249 vs 我々のアーム、per-well LEVEL Pearson)★hmm + geo 含む全12アーム
 
 | arm | level corr | | arm | level corr |
 |---|---:|---|---|---:|
-| warp | **0.481** | | pf | 0.756 |
-| pers | 0.532 | | cb | 0.784 |
-| uk | 0.580 | | selector_decorr | 0.780 |
-| cseg | 0.690 | | cnn | 0.808 |
+| **hmm** | **0.472** | | geoM3 | 0.578 |
+| warp | 0.481 | | cseg | 0.690 |
+| pers | 0.532 | | pf | 0.756 |
+| geoM2 | 0.553 | | selector_decorr | 0.780 |
+| uk | 0.580 | | cb | 0.784 |
+| | | | cnn | 0.808 |
 
-★ full249 は全アームと **中程度相関(0.48-0.81)に留まり、高相関(0.9+)ではない**。
+★ full249 は全アームと **中程度相関(0.47-0.81)に留まり、高相関(0.9+)ではない**。
 yiyu 自身の §2.9 監査では彼の候補が full249 と ρ0.92-0.98 だったのに対し、**我々の別アーキ手法とは
-明確に脱相関**している(特に warp 0.48 / uk 0.58 / cseg 0.69)。level が律速なので、この level 誤差の
-独立性が blend 価値の源泉。図 [exp242_errcorr_level.png](exp242_errcorr_level.png)。
+明確に脱相関**している(特に **hmm 0.47 / warp 0.48** / geoM2 0.55 / geoM3 0.58 / uk 0.58 / cseg 0.69)。
+level が律速なので、この level 誤差の独立性が blend 価値の源泉。図 [exp242_errcorr_level.png](exp242_errcorr_level.png)。
+
+**hmm は全アーム中で最も独立**(hmm-uk 0.17 / hmm-**geo 0.17-0.18** / hmm-warp 0.22 / hmm-cb 0.40)。
+geoM2-geoM3=0.97(M3=M2+dual field でほぼ同一)、geo は cb と 0.76-0.78(cb が exp195_d 幾何特徴を持つため)。
+2-arm blend でも full249+hmm=7.636(−0.241, full249+cb −0.259 に次ぐ)、**cb+hmm=7.798(−0.457=全ペア最大)**。
 
 ### 2-arm convex blend gain(pooled RMSE)
 
 | pair | w(前者) | blend | 最良単体 | gain |
 |---|---:|---:|---:|---:|
 | **full249 + cb** | 0.61 | **7.618** | 7.877 | **−0.259** |
+| **full249 + hmm** | 0.81 | 7.636 | 7.877 | **−0.241** |
 | full249 + warp | 0.83 | 7.689 | 7.877 | −0.188 |
 | full249 + cnn | 0.86 | 7.833 | 7.877 | −0.044 |
 | full249 + pf | 0.89 | 7.846 | 7.877 | −0.032 |
+| **cb + hmm** | 0.74 | **7.798** | 8.255 | **−0.457** |
 | cb + warp | 0.80 | 8.026 | 8.255 | −0.229 |
 
-full249 は単純 2-arm でも独立信号を運ぶ(full249+cb で −0.26、full249+warp で −0.19)。
+full249 は単純 2-arm でも独立信号を運ぶ(full249+cb で −0.26、full249+**hmm で −0.24**)。
+**cb+hmm=−0.457 が全ペア最大**(hmm が cb から最も独立)= hmm が blend の要である裏付け。
 
 ## 結論
 

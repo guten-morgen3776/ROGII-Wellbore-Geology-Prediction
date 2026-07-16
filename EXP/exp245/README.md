@@ -45,10 +45,44 @@ EXP/exp008/.venv/bin/python EXP/exp245/exp245_gated_engine.py --workers 6 \
 ★ローカルCVの鉄則（CLAUDE.md）: **採否・優劣の判断は必ず 773フルの値で**。小標本は方向確認のみ。
 検算: flat B0(hold-last) の pooled が exp001 の **15.9099** に一致すればハーネスの集計は公式773CVと同一。
 
-## 結果
+## 結果（773フル honest CV, 2026-07-16, ローカル M5 6コア 122秒）
 
-（実行後に追記）
+`artifacts/cv_run.log` / `artifacts/report.json`。tuning best = temp=4, sigp=25。
+
+| 手法 | honest CV (ft) | メモ |
+|---|---|---|
+| **B0 (hold-last)** | **15.9099** | ★exp001 と**完全一致** → 集計は公式773CVと同一・移植は忠実 |
+| **FILTER (エンジン単体)** | **13.9034** | B0 を −2.01。GRレジ天井族(既知 honest ~12.8-13) |
+| GATED_soft (best rule) | 14.1107 | **★raw FILTER より悪い(+0.21)** |
+| GATED_0.9 | 14.8654 | |
+| GATED_0.75 | 15.0248 | |
+| GATED_1.0 | 15.3571 | |
+| FILTERxB4 | 18.5603 | 空間B4に引きずられ悪化 |
+| B4 (空間prior単体) | 28.7154 | 破滅的。ANCC-IDW面は評価ゾーンで大外し |
+
+- **gate_validity_corr = 0.137**（corr(log pseudo比, log real比)）。ほぼ無相関。
+- engine deployed on **100%** of wells（soft は常にエンジン寄り重み）。
+
+### ゲート破綻の機序（worst井が露骨）
+リハーサル(prefix末尾40%)で FILTER を最も自信を持って推す井が、実 eval-zone では
+FILTER が破滅する井と一致する = **pseudo-eval が本番を予言していない**。
+- `896d15b9`: ps_flt=0.58 ≪ ps_b0=5.09（FILTER 9倍良いと判定）→ 実 filter=93.62 ≫ b0=29.78
+- `33c40295`: ps_flt=0.27（絶好調と判定）→ 実 filter=42.07 で破滅
+- `efe96181`: ps_b0=92.04（B0最悪と判定)→ FILTER採用 → 実 45.66 で破滅
+
+原因 = **prefix(ビルド〜浅い横引き) と 評価ゾーン(深い水平) で誤差構造が違う**（既知の
+ビルド汚染 [[exp182]] / 井固有 nugget [[exp029]]）。リハーサルで測れるのは prefix の
+GRトラッキングだけで、評価ゾーンの発散(井固有 level offset)は予言できない。
 
 ## 結論
 
-（実行後に追記）
+- **移植は忠実**（B0=15.9099=exp001 で検算済）。ローカルで 773フル 122秒。
+- **nb4 の中心命題「per-well self-validation gating」は honest CV で REFUTED**:
+  ゲート版(14.11)は raw FILTER(13.90)より悪く、B0床の保護にもならない。
+  `gate_validity_corr=0.137` が示すとおり prefix リハーサルは eval-zone を予言できない。
+- エンジン FILTER 単体は honest 13.90 で B0 を −2.0 上回るが、これは **GRレジ登録天井族**
+  ([[gr-registration-standalone-ceiling]] honest ~12.8-13)であり、team 本命の 8ft台アーム
+  ([[exp226-hmm-into-exp222-constrained-add]] 等)とは別次元。LB 転移も期待薄。
+- **採否: NO-GO**（ゲートは net 負、エンジンは天井族）。学びは「prefix 自己検証は
+  評価ゾーンの井固有 offset を測れない=ゲートの前提が崩れる」こと。
+
