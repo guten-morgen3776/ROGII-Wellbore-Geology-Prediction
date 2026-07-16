@@ -1,0 +1,397 @@
+{
+  "summary": {
+    "configs": {
+      "of1x_n20": {
+        "final_train_total": 10.287798881530762,
+        "final_train_shape": 5.233129501342773,
+        "n_params": 409981,
+        "n_wells": 20,
+        "epochs": 200,
+        "time_s": null,
+        "label": "1x N=20",
+        "cap": "1x"
+      },
+      "of2x_n20": {
+        "final_train_total": 9.43910026550293,
+        "final_train_shape": 4.671596527099609,
+        "n_params": 1603821,
+        "n_wells": 20,
+        "epochs": 200,
+        "time_s": null,
+        "label": "2x N=20",
+        "cap": "2x"
+      },
+      "of3x_n20": {
+        "final_train_total": 15.581948280334473,
+        "final_train_shape": 9.147324562072754,
+        "n_params": 3581533,
+        "n_wells": 20,
+        "epochs": 200,
+        "time_s": null,
+        "label": "3x N=20",
+        "cap": "3x"
+      },
+      "of1x_n8": {
+        "final_train_total": 12.788368225097656,
+        "final_train_shape": 7.3384528160095215,
+        "n_params": 409981,
+        "n_wells": 8,
+        "epochs": 250,
+        "time_s": null,
+        "label": "1x N=8",
+        "cap": "1x"
+      }
+    },
+    "floor": 6.6,
+    "final_train_shape": {
+      "_1x_n20": 5.233129501342773,
+      "_2x_n20": 4.671596527099609,
+      "_3x_n20": 9.147324562072754,
+      "_1x_n8": 7.3384528160095215
+    },
+    "min_train_shape": {
+      "_1x_n20": 5.233129501342773,
+      "_2x_n20": 4.671596527099609,
+      "_3x_n20": 7.819248676300049,
+      "_1x_n8": 4.9922003746032715
+    },
+    "final_train_total": {
+      "_1x_n20": 10.287798881530762,
+      "_2x_n20": 9.43910026550293,
+      "_3x_n20": 15.581948280334473,
+      "_1x_n8": 12.788368225097656
+    },
+    "overfit_offset": {
+      "_1x_n20": 8.857378926578761,
+      "_2x_n20": 8.201999738491116,
+      "_3x_n20": 12.614418954796092,
+      "_1x_n8": 10.473274183744513
+    },
+    "capacity_gain_shape": {
+      "_2x_over_1x": 0.5615329742431641,
+      "_3x_over_1x": -2.5861191749572754,
+      "max_gain": 0.5615329742431641,
+      "sig_threshold": 1.0,
+      "metric": "min_over_traj"
+    },
+    "one_x_below_floor_n20": true,
+    "one_x_below_floor_n8": true,
+    "n8_easier_than_n20": true,
+    "three_x_undertrained": true,
+    "verdict_capacity": "INFO_LIMITED",
+    "total_time_s": 0.0005338191986083984,
+    "note": "\u5358\u4e00 overfit(fold0 cache \u9806\u5148\u982d N \u4e95)\u3002\u6307\u6a19=min over traj(constant-lr overfit \u306e\u672b\u5c3e\u4e0d\u5b89\u5b9a\u3092\u5438\u53ce)\u30023\u00d7 \u306f traj \u304c\u964d\u4e0b\u305b\u305a undertraining=capacity \u30c7\u30fc\u30bf\u3068\u3057\u3066\u7121\u52b9(exp207: lever \u306f epochs)\u3002\u7d76\u5bfe\u5224\u5b9a\u306f C1 \u53ce\u675f\u6383\u5f15(Kaggle)\u306b\u59d4\u306d\u308b\u3002"
+  },
+  "raw": {
+    "of1x_n20": {
+      "tag": "of1x_n20",
+      "mode": "overfit",
+      "n_wells": 20,
+      "config": {
+        "tag": "of1x_n20",
+        "folds": "0",
+        "overfit": 20,
+        "mid_ch": 16,
+        "out_ch": 64,
+        "ctx_ch": 8,
+        "attn_d": 64,
+        "heads": 4,
+        "epochs": 200,
+        "batch": 8,
+        "lmax": 2560,
+        "lr": 0.001,
+        "wd": 0.0001,
+        "patience": 100,
+        "seed": 0
+      },
+      "n_params": 409981,
+      "traj": [
+        {
+          "ep": 1,
+          "train_total": 14.422751426696777,
+          "train_shape": 9.08602523803711
+        },
+        {
+          "ep": 25,
+          "train_total": 13.310715675354004,
+          "train_shape": 8.733094215393066
+        },
+        {
+          "ep": 50,
+          "train_total": 13.426271438598633,
+          "train_shape": 7.885377883911133
+        },
+        {
+          "ep": 75,
+          "train_total": 20.641538619995117,
+          "train_shape": 10.79522705078125
+        },
+        {
+          "ep": 100,
+          "train_total": 10.011120796203613,
+          "train_shape": 6.12678337097168
+        },
+        {
+          "ep": 125,
+          "train_total": 11.096274375915527,
+          "train_shape": 6.097797393798828
+        },
+        {
+          "ep": 150,
+          "train_total": 12.65771770477295,
+          "train_shape": 7.05873441696167
+        },
+        {
+          "ep": 175,
+          "train_total": 12.364155769348145,
+          "train_shape": 6.338683128356934
+        },
+        {
+          "ep": 200,
+          "train_total": 10.287798881530762,
+          "train_shape": 5.233129501342773
+        }
+      ],
+      "final_train_total": 10.287798881530762,
+      "final_train_shape": 5.233129501342773,
+      "label": "1x N=20",
+      "cap": "1x",
+      "epochs": 200
+    },
+    "of2x_n20": {
+      "tag": "of2x_n20",
+      "mode": "overfit",
+      "n_wells": 20,
+      "config": {
+        "tag": "of2x_n20",
+        "folds": "0",
+        "overfit": 20,
+        "mid_ch": 32,
+        "out_ch": 128,
+        "ctx_ch": 16,
+        "attn_d": 128,
+        "heads": 4,
+        "epochs": 200,
+        "batch": 8,
+        "lmax": 2560,
+        "lr": 0.001,
+        "wd": 0.0001,
+        "patience": 100,
+        "seed": 0
+      },
+      "n_params": 1603821,
+      "traj": [
+        {
+          "ep": 1,
+          "train_total": 14.386086463928223,
+          "train_shape": 9.07734489440918
+        },
+        {
+          "ep": 25,
+          "train_total": 16.52950668334961,
+          "train_shape": 9.812265396118164
+        },
+        {
+          "ep": 50,
+          "train_total": 12.6412353515625,
+          "train_shape": 9.529016494750977
+        },
+        {
+          "ep": 75,
+          "train_total": 9.75700855255127,
+          "train_shape": 6.591678619384766
+        },
+        {
+          "ep": 100,
+          "train_total": 10.0620756149292,
+          "train_shape": 6.7055206298828125
+        },
+        {
+          "ep": 125,
+          "train_total": 11.566195487976074,
+          "train_shape": 7.405038833618164
+        },
+        {
+          "ep": 150,
+          "train_total": 12.535703659057617,
+          "train_shape": 7.854594707489014
+        },
+        {
+          "ep": 175,
+          "train_total": 9.60647964477539,
+          "train_shape": 6.523327350616455
+        },
+        {
+          "ep": 200,
+          "train_total": 9.43910026550293,
+          "train_shape": 4.671596527099609
+        }
+      ],
+      "final_train_total": 9.43910026550293,
+      "final_train_shape": 4.671596527099609,
+      "label": "2x N=20",
+      "cap": "2x",
+      "epochs": 200
+    },
+    "of3x_n20": {
+      "tag": "of3x_n20",
+      "mode": "overfit",
+      "n_wells": 20,
+      "config": {
+        "tag": "of3x_n20",
+        "folds": "0",
+        "overfit": 20,
+        "mid_ch": 48,
+        "out_ch": 192,
+        "ctx_ch": 24,
+        "attn_d": 192,
+        "heads": 4,
+        "epochs": 200,
+        "batch": 8,
+        "lmax": 2560,
+        "lr": 0.001,
+        "wd": 0.0001,
+        "patience": 100,
+        "seed": 0
+      },
+      "n_params": 3581533,
+      "traj": [
+        {
+          "ep": 1,
+          "train_total": 14.72270679473877,
+          "train_shape": 9.162491798400879
+        },
+        {
+          "ep": 25,
+          "train_total": 14.859724044799805,
+          "train_shape": 9.365315437316895
+        },
+        {
+          "ep": 50,
+          "train_total": 13.166399955749512,
+          "train_shape": 8.846831321716309
+        },
+        {
+          "ep": 75,
+          "train_total": 12.723028182983398,
+          "train_shape": 8.308101654052734
+        },
+        {
+          "ep": 100,
+          "train_total": 12.402623176574707,
+          "train_shape": 8.499489784240723
+        },
+        {
+          "ep": 125,
+          "train_total": 11.539677619934082,
+          "train_shape": 7.993408679962158
+        },
+        {
+          "ep": 150,
+          "train_total": 12.620280265808105,
+          "train_shape": 8.967435836791992
+        },
+        {
+          "ep": 175,
+          "train_total": 10.870654106140137,
+          "train_shape": 7.819248676300049
+        },
+        {
+          "ep": 200,
+          "train_total": 15.581948280334473,
+          "train_shape": 9.147324562072754
+        }
+      ],
+      "final_train_total": 15.581948280334473,
+      "final_train_shape": 9.147324562072754,
+      "label": "3x N=20",
+      "cap": "3x",
+      "epochs": 200
+    },
+    "of1x_n8": {
+      "tag": "of1x_n8",
+      "mode": "overfit",
+      "n_wells": 8,
+      "config": {
+        "tag": "of1x_n8",
+        "folds": "0",
+        "overfit": 8,
+        "mid_ch": 16,
+        "out_ch": 64,
+        "ctx_ch": 8,
+        "attn_d": 64,
+        "heads": 4,
+        "epochs": 250,
+        "batch": 8,
+        "lmax": 2560,
+        "lr": 0.001,
+        "wd": 0.0001,
+        "patience": 100,
+        "seed": 0
+      },
+      "n_params": 409981,
+      "traj": [
+        {
+          "ep": 1,
+          "train_total": 12.069090843200684,
+          "train_shape": 9.590567588806152
+        },
+        {
+          "ep": 25,
+          "train_total": 11.999065399169922,
+          "train_shape": 9.289978981018066
+        },
+        {
+          "ep": 50,
+          "train_total": 10.4073486328125,
+          "train_shape": 8.484801292419434
+        },
+        {
+          "ep": 75,
+          "train_total": 8.375710487365723,
+          "train_shape": 7.015434265136719
+        },
+        {
+          "ep": 100,
+          "train_total": 30.55463218688965,
+          "train_shape": 24.819461822509766
+        },
+        {
+          "ep": 125,
+          "train_total": 8.218247413635254,
+          "train_shape": 6.66889762878418
+        },
+        {
+          "ep": 150,
+          "train_total": 9.870997428894043,
+          "train_shape": 6.485287189483643
+        },
+        {
+          "ep": 175,
+          "train_total": 38.00032043457031,
+          "train_shape": 33.9589958190918
+        },
+        {
+          "ep": 200,
+          "train_total": 9.28173828125,
+          "train_shape": 4.9922003746032715
+        },
+        {
+          "ep": 225,
+          "train_total": 9.733917236328125,
+          "train_shape": 8.01878833770752
+        },
+        {
+          "ep": 250,
+          "train_total": 12.788368225097656,
+          "train_shape": 7.3384528160095215
+        }
+      ],
+      "final_train_total": 12.788368225097656,
+      "final_train_shape": 7.3384528160095215,
+      "label": "1x N=8",
+      "cap": "1x",
+      "epochs": 250
+    }
+  }
+}

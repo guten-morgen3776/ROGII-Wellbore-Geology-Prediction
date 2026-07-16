@@ -1,0 +1,47 @@
+{
+  "n_steps": 32,
+  "n_wells": 773,
+  "N_tot": 3783989,
+  "completeness_rel_mean": 0.024763166936400696,
+  "completeness_rel_max": 0.14109147229514712,
+  "rmse_flat": 15.909852629557049,
+  "rmse_full_recon": 11.293896143970045,
+  "rmse_full_actual": 11.308881086748002,
+  "beat_flat_sse": 475160495.80321777,
+  "pooled_shapley_pct": {
+    "base": 5.308335857972906,
+    "geom": 34.91553056662553,
+    "gr": 56.1556854968764,
+    "tw": 3.6204480785249786
+  },
+  "pooled_sequential_pct": {
+    "base": -29.369933796395262,
+    "geom": 36.84205932368208,
+    "gr": 81.98535922067343,
+    "tw": 10.542515252039676
+  },
+  "pooled_loo_pct": {
+    "base": 39.98660551234109,
+    "geom": 43.44331478107094,
+    "gr": 87.36416805215771,
+    "tw": 10.542515252039676
+  },
+  "pooled_shapley_sse": {
+    "base": 25223114.981644053,
+    "geom": 165904808.1527019,
+    "gr": 266829633.62865356,
+    "tw": 17202939.04021736
+  },
+  "gr_share_shapley_pct": 56.1556854968764,
+  "geom_share_shapley_pct": 34.91553056662553,
+  "n_beat_flat": 561,
+  "per_well_gr_share_median": 65.285416936516,
+  "per_well_gr_share_q25": 23.637340582872376,
+  "per_well_gr_share_q75": 102.2149570328373,
+  "per_well_gr_share_frac_gt50": 0.6221033868092691,
+  "per_well_geom_share_median": 32.73734909962147,
+  "xval_gr_pooled_r": 0.44028953348016014,
+  "xval_geom_pooled_r": 0.3552027088563341,
+  "xval_gr_perwell_median_r": 0.5580577149383378,
+  "xval_geom_perwell_median_r": 0.5059276721917346
+}

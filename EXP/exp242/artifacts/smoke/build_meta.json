@@ -1,0 +1,8 @@
+{
+  "n_rows": 39287,
+  "n_wells": 8,
+  "n_features": 249,
+  "elapsed_sec": 112.8,
+  "max_wells": 8,
+  "source": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/yiyu_/full249/public_xgb_train19_source.py"
+}

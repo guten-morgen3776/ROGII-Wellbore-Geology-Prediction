@@ -1,0 +1,214 @@
+{
+  "gate": {
+    "honest_oof": 11.308880488004213,
+    "flat_cv": 15.909865997367378,
+    "n_steps": 64
+  },
+  "wells": {
+    "2c0c4a4e": {
+      "label": "当たり(win)",
+      "fold": 2,
+      "n_eval": 4790,
+      "last_tvt": 10963.62,
+      "completeness_rel": 0.0062597961235517415,
+      "full_vs_predict_rmse": 0.03499892179753164,
+      "stage_rmse": {
+        "flat": 8.045949605194686,
+        "base": 11.52814750790953,
+        "geom": 12.068296714158805,
+        "gr": 1.560992221291985,
+        "full": 1.4140629873265247
+      },
+      "stage_reduction": {
+        "base": -3.4821979027148444,
+        "geom": -0.540149206249275,
+        "gr": 10.50730449286682,
+        "tw": 0.1469292339654602,
+        "total": 6.631886617868161
+      },
+      "gr_driven": {
+        "rmse_reduction": 10.50730449286682,
+        "cumsum_std": 7.265859878116665,
+        "corr_with_resid": 0.9848621728789339,
+        "resid_std": 8.018229904569234,
+        "corr_with_dEGFDL": -0.8079779247577035,
+        "dEGFDL_cumsum_std": 46.13600470752997
+      },
+      "geom_driven": {
+        "cumsum_std": 1.6975895657852569,
+        "corr_with_dEGFDL": 0.8158956689022041,
+        "corr_with_negdZ": -0.8085643128832721
+      },
+      "full": {
+        "corr_with_true_delta": 0.9706342518310047,
+        "net_displacement": 12.6602734374992,
+        "pred_displacement": 13.151126315351576,
+        "underwarp_ratio": 1.0387711118780807
+      }
+    },
+    "a959858c": {
+      "label": "大外し(big-miss)",
+      "fold": 4,
+      "n_eval": 4404,
+      "last_tvt": 12133.85,
+      "completeness_rel": 0.010257419764248462,
+      "full_vs_predict_rmse": 0.04100882773837644,
+      "stage_rmse": {
+        "flat": 65.35866207226476,
+        "base": 60.59504387193291,
+        "geom": 54.9869702509336,
+        "gr": 51.786170260595064,
+        "full": 52.5165792771014
+      },
+      "stage_reduction": {
+        "base": 4.763618200331855,
+        "geom": 5.608073620999306,
+        "gr": 3.2007999903385382,
+        "tw": -0.7304090165063357,
+        "total": 12.842082795163364
+      },
+      "gr_driven": {
+        "rmse_reduction": 3.2007999903385382,
+        "cumsum_std": 5.057476563305782,
+        "corr_with_resid": 0.7852553639747604,
+        "resid_std": 12.37010523274684,
+        "corr_with_dEGFDL": -0.19838939983917306,
+        "dEGFDL_cumsum_std": 55.79874155795658
+      },
+      "geom_driven": {
+        "cumsum_std": 2.4748603870184915,
+        "corr_with_dEGFDL": 0.504063419391853,
+        "corr_with_negdZ": -0.3612366668469051
+      },
+      "full": {
+        "corr_with_true_delta": 0.854278093358852,
+        "net_displacement": 89.73984374999964,
+        "pred_displacement": 21.334594190120697,
+        "underwarp_ratio": 0.23773825871098403
+      }
+    },
+    "ed6436d6": {
+      "label": "平坦(flat)",
+      "fold": 4,
+      "n_eval": 2945,
+      "last_tvt": 12230.94,
+      "completeness_rel": 0.0030905228118862315,
+      "full_vs_predict_rmse": 0.013906519909371902,
+      "stage_rmse": {
+        "flat": 1.6175409553758122,
+        "base": 2.563106156894329,
+        "geom": 10.003403505883803,
+        "gr": 12.295286222497287,
+        "full": 12.722704384952163
+      },
+      "stage_reduction": {
+        "base": -0.9455652015185168,
+        "geom": -7.440297348989474,
+        "gr": -2.2918827166134843,
+        "tw": -0.4274181624548756,
+        "total": -11.10516342957635
+      },
+      "gr_driven": {
+        "rmse_reduction": -2.2918827166134843,
+        "cumsum_std": 2.492292378740785,
+        "corr_with_resid": -0.8041471372572008,
+        "resid_std": 4.6296285233596075,
+        "corr_with_dEGFDL": 0.671780141912579,
+        "dEGFDL_cumsum_std": 24.500135991483805
+      },
+      "geom_driven": {
+        "cumsum_std": 3.2898063772525337,
+        "corr_with_dEGFDL": 0.7695741825609189,
+        "corr_with_negdZ": -0.7675810174515378
+      },
+      "full": {
+        "corr_with_true_delta": 0.3484912887157825,
+        "net_displacement": 1.3998437499994907,
+        "pred_displacement": 17.960143446922302,
+        "underwarp_ratio": 12.830105822116817
+      }
+    },
+    "ccedb12b": {
+      "label": "断層(fault)",
+      "fold": 4,
+      "n_eval": 4401,
+      "last_tvt": 12670.12,
+      "completeness_rel": 0.006814019225495242,
+      "full_vs_predict_rmse": 0.04256526868054964,
+      "stage_rmse": {
+        "flat": 10.609054079002751,
+        "base": 10.649348882334447,
+        "geom": 9.466004313952032,
+        "gr": 7.641612124368513,
+        "full": 6.895419280900014
+      },
+      "stage_reduction": {
+        "base": -0.04029480333169566,
+        "geom": 1.1833445683824149,
+        "gr": 1.8243921895835191,
+        "tw": 0.7461928434684992,
+        "total": 3.7136347981027376
+      },
+      "gr_driven": {
+        "rmse_reduction": 1.8243921895835191,
+        "cumsum_std": 5.92027904604811,
+        "corr_with_resid": 0.5911535268223149,
+        "resid_std": 9.227467197696848,
+        "corr_with_dEGFDL": -0.8925411191687788,
+        "dEGFDL_cumsum_std": 39.927768336269864
+      },
+      "geom_driven": {
+        "cumsum_std": 2.7884939503337876,
+        "corr_with_dEGFDL": -0.7322589904001442,
+        "corr_with_negdZ": 0.7315276747289772
+      },
+      "full": {
+        "corr_with_true_delta": 0.6146777076669826,
+        "net_displacement": -16.9198046875008,
+        "pred_displacement": -0.3418253614072455,
+        "underwarp_ratio": 0.020202677733021517
+      }
+    },
+    "efe96181": {
+      "label": "WARP>PF",
+      "fold": 1,
+      "n_eval": 4012,
+      "last_tvt": 10791.62,
+      "completeness_rel": 0.0034077572452157635,
+      "full_vs_predict_rmse": 0.019672856732696926,
+      "stage_rmse": {
+        "flat": 27.5395142981361,
+        "base": 25.167026800263812,
+        "geom": 19.942998965947876,
+        "gr": 9.651103845783451,
+        "full": 7.976164402163475
+      },
+      "stage_reduction": {
+        "base": 2.3724874978722887,
+        "geom": 5.224027834315937,
+        "gr": 10.291895120164424,
+        "tw": 1.6749394436199765,
+        "total": 19.563349895972628
+      },
+      "gr_driven": {
+        "rmse_reduction": 10.291895120164424,
+        "cumsum_std": 2.960287181767498,
+        "corr_with_resid": 0.9051390042535534,
+        "resid_std": 4.07263423607753,
+        "corr_with_dEGFDL": -0.015170567590446214,
+        "dEGFDL_cumsum_std": 50.95848922882498
+      },
+      "geom_driven": {
+        "cumsum_std": 0.9781690621818142,
+        "corr_with_dEGFDL": 0.6050163680603368,
+        "corr_with_negdZ": -0.5345531806726509
+      },
+      "full": {
+        "corr_with_true_delta": 0.9509701732299303,
+        "net_displacement": -26.9803515625008,
+        "pred_displacement": -15.656775459647179,
+        "underwarp_ratio": 0.5803028705307188
+      }
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "n_wells": 773,
+  "honest_oof_expected": 11.3089,
+  "corr_tvt_delta": {
+    "mean": -0.016299331247811064,
+    "median": -0.01078407440208836,
+    "std": 0.4098741100571194,
+    "p10": -0.5889638142322713,
+    "p90": 0.5635271347137595,
+    "frac_abs_gt_0p3": 0.48382923673997413
+  },
+  "corr_gr_hgr": {
+    "mean": -0.247469861501476,
+    "median": -0.2900365992416083,
+    "std": 0.3479912249139595,
+    "p10": -0.6710512380556309,
+    "p90": 0.23122212665488961,
+    "frac_abs_gt_0p3": 0.5575679172056921
+  },
+  "mean_eff_tokens": {
+    "mean": 132.85717197038224,
+    "median": 133.5252227783203,
+    "min": 56.75039291381836,
+    "max": 184.45359802246094,
+    "frac_over_150": 0.35705045278137126,
+    "frac_under_50": 0.0
+  },
+  "eff_frac_of_192": 0.6919644373457409,
+  "mass_near_delta": {
+    "mean": 0.04739485113106832,
+    "median": 0.0432184599339962
+  },
+  "uniform_mass_expected": {
+    "mean": 0.047554033904947314,
+    "median": 0.04407762116436051
+  },
+  "mass_over_uniform_ratio": 0.9805079945861735,
+  "mean_attend_tvt_center": -179.67419238379475,
+  "mean_abs_attend_minus_delta": 185.9538668040069,
+  "good_vs_bad": {
+    "good_corr_gr_hgr": -0.21357409683603595,
+    "bad_corr_gr_hgr": -0.2691566334182659,
+    "good_corr_tvt_delta": -0.021399795430139115,
+    "bad_corr_tvt_delta": -0.03475020081295539,
+    "good_mean_eff": 132.6929782017525,
+    "bad_mean_eff": 134.62424963125912
+  },
+  "reps": {
+    "2c0c4a4e": {
+      "label": "当たり(rmse1.42)",
+      "fold": 2,
+      "rmse": 1.4197211499647158,
+      "bias": 0.5180160490605428,
+      "corr_tvt_delta": 0.026245267060954616,
+      "corr_gr_hgr": -0.5251017049545027,
+      "mean_eff": 101.64154052734375,
+      "mean_pmax": 0.1121228039264679,
+      "mass_near_delta": 0.03605182468891144,
+      "mean_attend_tvt": -162.5658743439497,
+      "mean_abs_attend_minus_delta": 168.9817288990817,
+      "tw_tvt_span": 937.7499847412109
+    },
+    "a959858c": {
+      "label": "大外し(rmse52.5)",
+      "fold": 4,
+      "rmse": 52.49067451275921,
+      "bias": -51.60298565579587,
+      "corr_tvt_delta": -0.4591120625449803,
+      "corr_gr_hgr": 0.21553383934381923,
+      "mean_eff": 165.31399536132812,
+      "mean_pmax": 0.027228333055973053,
+      "mass_near_delta": 0.031054053455591202,
+      "mean_attend_tvt": -406.82379668701054,
+      "mean_abs_attend_minus_delta": 418.8871224288759,
+      "tw_tvt_span": 1369.7399444580078
+    },
+    "ed6436d6": {
+      "label": "平坦(rmse12.7)",
+      "fold": 4,
+      "rmse": 12.710610307014647,
+      "bias": 10.76401508117572,
+      "corr_tvt_delta": -0.616590527724688,
+      "corr_gr_hgr": 0.2606487528693989,
+      "mean_eff": 168.7259063720703,
+      "mean_pmax": 0.018636096268892288,
+      "mass_near_delta": 0.04171748086810112,
+      "mean_attend_tvt": -357.83877022302414,
+      "mean_abs_attend_minus_delta": 369.7960138835931,
+      "tw_tvt_span": 1116.499984741211
+    },
+    "ccedb12b": {
+      "label": "断層(rmse6.88)",
+      "fold": 4,
+      "rmse": 6.876953691318994,
+      "bias": 1.2764026907947057,
+      "corr_tvt_delta": 0.5694394747768152,
+      "corr_gr_hgr": -0.09888758877796519,
+      "mean_eff": 174.7154083251953,
+      "mean_pmax": 0.014469214715063572,
+      "mass_near_delta": 0.0376368910074234,
+      "mean_attend_tvt": -266.01696582634673,
+      "mean_abs_attend_minus_delta": 273.5475131392574,
+      "tw_tvt_span": 1023.4999847412109
+    },
+    "efe96181": {
+      "label": "WARP>PF(rmse7.99)",
+      "fold": 1,
+      "rmse": 7.986032656655217,
+      "bias": 7.804590379252867,
+      "corr_tvt_delta": 0.3030047209848613,
+      "corr_gr_hgr": 0.14351982148845246,
+      "mean_eff": 127.90802001953125,
+      "mean_pmax": 0.038901761174201965,
+      "mass_near_delta": 0.0804564580321312,
+      "mean_attend_tvt": -177.25652480994,
+      "mean_abs_attend_minus_delta": 158.0331237718896,
+      "tw_tvt_span": 993.9300155639648
+    }
+  },
+  "figs": [
+    "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp239/figs/B2_attn_heatmaps.png",
+    "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp239/figs/B2_gr_level_alignment.png",
+    "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp239/figs/B2_distributions.png"
+  ]
+}

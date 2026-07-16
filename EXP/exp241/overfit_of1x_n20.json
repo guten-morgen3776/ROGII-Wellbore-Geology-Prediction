@@ -1,0 +1,72 @@
+{
+  "tag": "of1x_n20",
+  "mode": "overfit",
+  "n_wells": 20,
+  "config": {
+    "tag": "of1x_n20",
+    "folds": "0",
+    "overfit": 20,
+    "mid_ch": 16,
+    "out_ch": 64,
+    "ctx_ch": 8,
+    "attn_d": 64,
+    "heads": 4,
+    "epochs": 200,
+    "batch": 8,
+    "lmax": 2560,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "patience": 100,
+    "seed": 0
+  },
+  "n_params": 409981,
+  "traj": [
+    {
+      "ep": 1,
+      "train_total": 14.422751426696777,
+      "train_shape": 9.08602523803711
+    },
+    {
+      "ep": 25,
+      "train_total": 13.310715675354004,
+      "train_shape": 8.733094215393066
+    },
+    {
+      "ep": 50,
+      "train_total": 13.426271438598633,
+      "train_shape": 7.885377883911133
+    },
+    {
+      "ep": 75,
+      "train_total": 20.641538619995117,
+      "train_shape": 10.79522705078125
+    },
+    {
+      "ep": 100,
+      "train_total": 10.011120796203613,
+      "train_shape": 6.12678337097168
+    },
+    {
+      "ep": 125,
+      "train_total": 11.096274375915527,
+      "train_shape": 6.097797393798828
+    },
+    {
+      "ep": 150,
+      "train_total": 12.65771770477295,
+      "train_shape": 7.05873441696167
+    },
+    {
+      "ep": 175,
+      "train_total": 12.364155769348145,
+      "train_shape": 6.338683128356934
+    },
+    {
+      "ep": 200,
+      "train_total": 10.287798881530762,
+      "train_shape": 5.233129501342773
+    }
+  ],
+  "final_train_total": 10.287798881530762,
+  "final_train_shape": 5.233129501342773
+}

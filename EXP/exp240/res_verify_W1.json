@@ -1,0 +1,89 @@
+{
+  "partA": {
+    "N": 3783989,
+    "rmse": {
+      "flat": 15.909852629557047,
+      "gr": 15.64444537700348,
+      "geom": 14.148740838372415,
+      "all_notw": 11.570462499652791
+    },
+    "sse": {
+      "flat": 957816201.7094233,
+      "gr": 926126279.4115257,
+      "geom": 757504903.8509007,
+      "all_notw": 506583807.0613909
+    },
+    "beat_flat_sse": 451232394.6480324,
+    "seq_geomfirst": {
+      "geom_pct": 44.392047254224344,
+      "gr_pct": 55.60795274577565,
+      "gr_gt_geom": true
+    },
+    "seq_grfirst": {
+      "gr_pct": 7.022971460773812,
+      "geom_pct": 92.9770285392262,
+      "gr_gt_geom": false
+    },
+    "main_interaction": {
+      "main_geom_pct": 44.392047254224344,
+      "main_gr_pct": 7.022971460773812,
+      "interaction_pct": 48.58498128500184
+    },
+    "shapley_sym": {
+      "geom_pct": 68.68453789672527,
+      "gr_pct": 31.31546210327473,
+      "gr_gt_geom": false
+    },
+    "bootstrap": {
+      "gr_share_seq_geomfirst_CI95": [
+        44.49818489464915,
+        68.60016626302945
+      ],
+      "gr_share_shapley_CI95": [
+        25.141303472559624,
+        38.54802502574725
+      ],
+      "P_gr_gt_geom_shapley": 0.0
+    }
+  },
+  "partB": {
+    "hgb_rmse": {
+      "gr": 15.99766721640245,
+      "geom": 14.844942270003656,
+      "all": 14.744310815591145
+    },
+    "hgb_beat_flat_sse": 135197042.85228658,
+    "hgb_geom_pct": 91.6660589368262,
+    "hgb_gr_on_geom_pct": 8.333941063173786,
+    "hgb_gr_on_geom_marginal_ft": 0.10063145441251109,
+    "warp_gr_on_geom_marginal_ft": 2.5782000000000007
+  },
+  "partC": {
+    "n_sample": 60,
+    "completeness_rel_16": {
+      "mean": 0.06666050462373421,
+      "max": 0.1946687594082295,
+      "n_gt_0p05": 37
+    },
+    "completeness_rel_32": {
+      "mean": 0.02337742094260089,
+      "max": 0.14109147229514712,
+      "n_gt_0p05": 2
+    },
+    "ig_shapley_subsample": {
+      "B0_global_mean": {
+        "gr_pct": 7.57952559324003,
+        "geom_pct": 39.499466513718616,
+        "gr_gt_geom": false,
+        "comp_rel_mean": 0.02337742094260089
+      },
+      "B1_per_well_mean": {
+        "gr_pct": -97.6736953912503,
+        "geom_pct": 124.10759498523194,
+        "gr_gt_geom": false,
+        "comp_rel_mean": 0.022220556538010732
+      },
+      "gr_gt_geom_preserved_across_baseline": true
+    }
+  }
+}

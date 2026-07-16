@@ -1,0 +1,101 @@
+{
+  "flat": 15.909865379333496,
+  "warp_target": 11.5705,
+  "hgb_l0_ref": 14.7443,
+  "rungs": {
+    "L0_base15": {
+      "cv": 14.74431037902832,
+      "n_feat": 15,
+      "gap_closed_pct": -0.00032702212866162595,
+      "time_s": 202.37037324905396
+    },
+    "V1_longwin": {
+      "cv": 14.713933944702148,
+      "n_feat": 21,
+      "gap_closed_pct": 0.9567728054021172,
+      "time_s": 97.26748728752136
+    },
+    "V2_interaction": {
+      "cv": 14.76271915435791,
+      "n_feat": 26,
+      "gap_closed_pct": -0.5803501908724336,
+      "time_s": 106.10209107398987
+    },
+    "V3_neighborlag": {
+      "cv": 14.696310997009277,
+      "n_feat": 27,
+      "gap_closed_pct": 1.5120361393510455,
+      "time_s": 116.31228017807007
+    },
+    "V4_all": {
+      "cv": 14.643150329589844,
+      "n_feat": 44,
+      "gap_closed_pct": 3.187020934216304,
+      "time_s": 158.55858898162842
+    },
+    "CUMSUM_dtvt_base15": {
+      "cv": 17.885339194158895,
+      "n_feat": 15,
+      "gap_closed_pct": -98.96777346269118,
+      "time_s": 74.39152216911316,
+      "note": "predict dTVT then per-well cumsum"
+    },
+    "V4_all_causal": {
+      "cv": 14.724218368530273,
+      "n_feat": 44,
+      "gap_closed_pct": 0.6327314723589199,
+      "time_s": 160.70542192459106,
+      "note": "past-only windows/lags (causal); no future MD leak"
+    }
+  },
+  "leak": {
+    "A_target_independent": true,
+    "B_fold_isolation": true,
+    "C_note": "V4_all(bidir) vs V4_all_causal \u5dee = \u672a\u6765MD\u53c2\u7167\u306e\u5bc4\u4e0e"
+  },
+  "v1cols": [
+    "hgr_mean50",
+    "hgr_std50",
+    "hgr_slope50",
+    "hgr_mean100",
+    "hgr_std100",
+    "hgr_slope100"
+  ],
+  "v2cols": [
+    "dzdmd*hgr",
+    "dzdmd*gr_d1",
+    "dzdmd*gr_env",
+    "dzdmd*gr_lstd",
+    "z_rel*gr_d1",
+    "z_rel*gr_env",
+    "frac*gr_d1",
+    "frac*hgr",
+    "dxy*gr_d1",
+    "dydmd*gr_d1",
+    "azimuth*gr_d1"
+  ],
+  "v3cols": [
+    "gr_d1_lag+5",
+    "gr_d1_lag-5",
+    "gr_d1_lag+20",
+    "gr_d1_lag-20",
+    "gr_d1_lag+50",
+    "gr_d1_lag-50",
+    "dzdmd_lag+5",
+    "dzdmd_lag-5",
+    "dzdmd_lag+20",
+    "dzdmd_lag-20",
+    "dzdmd_lag+50",
+    "dzdmd_lag-50"
+  ],
+  "hgb_kw": {
+    "max_iter": 400,
+    "learning_rate": 0.05,
+    "max_depth": null,
+    "max_leaf_nodes": 63,
+    "min_samples_leaf": 200,
+    "l2_regularization": 1.0,
+    "random_state": 0
+  },
+  "total_time_s": 918.8394460678101
+}

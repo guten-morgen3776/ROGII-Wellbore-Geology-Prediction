@@ -1,0 +1,85 @@
+{
+  "gates": {
+    "baseline": 11.308880488004213,
+    "baseline_ok": true,
+    "flat": 15.909865997367378,
+    "flat_ok": true,
+    "baseline_forward_delta": 11.308881092497275,
+    "forward_delta_ok": true
+  },
+  "single_ch": {
+    "dzdmd": {
+      "cv": 45.87065666170331,
+      "delta": 34.561775569206034,
+      "a2_delta": 34.56177577564073,
+      "match": true
+    },
+    "gr_d1": {
+      "cv": 24.33959724087622,
+      "delta": 13.030716148378945,
+      "a2_delta": 13.030716175786452,
+      "match": true
+    },
+    "dydmd": {
+      "cv": 21.141889482883343,
+      "delta": 9.833008390386068,
+      "a2_delta": 9.833008674149642,
+      "match": true
+    },
+    "z_rel": {
+      "cv": 16.678115423845554,
+      "delta": 5.369234331348279,
+      "a2_delta": 5.3692348183364835,
+      "match": true
+    }
+  },
+  "group": {
+    "GR_all7": {
+      "cv": 20.085784735365237,
+      "delta": 8.776903642867962,
+      "a2_delta": 8.776903990687138,
+      "a2_cv": 20.08578447869135,
+      "match": true
+    },
+    "GEOM_all8": {
+      "cv": 16.86666616964178,
+      "delta": 5.557785077144503,
+      "a2_delta": 5.557785671082417,
+      "a2_cv": 16.86666615908663,
+      "match": true
+    },
+    "RULER_tw": {
+      "cv": 12.01595331683478,
+      "delta": 0.7070722243375052,
+      "a2_delta": 0.7070728686390897,
+      "a2_cv": 12.015953356643303,
+      "match": true
+    },
+    "ALLFEAT_zero": {
+      "cv": 17.305262334768127,
+      "delta": 5.996381242270852,
+      "a2_delta": 5.996381740552671,
+      "a2_cv": 17.305262228556884,
+      "match": true
+    }
+  },
+  "exp214_retrain": {
+    "gr_only": 15.64,
+    "geom_only": 14.15,
+    "both": 11.31
+  },
+  "interpretation": {
+    "retrain_geom_better_than_gr": true,
+    "occ_gr_removal_worse_than_geom_removal": true,
+    "occ_gr_group_worse_than_allfeat": true,
+    "occ_dzdmd_single_worse_than_allfeat": true,
+    "occ_both_groups_worse_than_flat": true,
+    "occ_gr_worse_than_retrain_geom_only": true,
+    "occ_geom_worse_than_retrain_gr_only": true,
+    "ruler_near_nonlever": true
+  },
+  "all_single_match": true,
+  "all_group_match": true,
+  "gates_ok": true,
+  "numbers_confirmed": true
+}
