@@ -1,0 +1,28 @@
+{
+  "anchors": {
+    "full249": 7.093,
+    "warp": 9.422
+  },
+  "exp236_div_correction_transfers": false,
+  "exp236_corrected_err_at_anchor": 0.774,
+  "exp236_corrected_err_at_teammate": 0.5594165078455511,
+  "variants": {
+    "single (exp207)": {
+      "rho_perpoint": 0.5046968789285672,
+      "raw_at_035": 6.890411964010127,
+      "offset_calib": 0.129411964010127,
+      "w_best": 0.23,
+      "lb_est_best": 6.68763655468854,
+      "gain_vs_035": -0.07336344531146022
+    },
+    "S=3 ens (deploy代理)": {
+      "rho_perpoint": 0.5674277474133682,
+      "raw_at_035": 7.0274662822614715,
+      "offset_calib": 0.2664662822614714,
+      "w_best": 0.2,
+      "lb_est_best": 6.653404108359701,
+      "gain_vs_035": -0.10759589164029926
+    }
+  },
+  "note": "生 model_rmse はアンカー厳密で teammate 実測を +0.13(single ρ)で再現。exp236 の div 補正は full249 族に転移せず(アンカーを +0.774 外す)。"
+}

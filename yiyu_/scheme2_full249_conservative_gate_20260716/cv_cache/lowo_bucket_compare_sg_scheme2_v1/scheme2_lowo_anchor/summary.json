@@ -1,0 +1,15 @@
+{
+  "rmse": 7.601248121689598,
+  "level_resid": 5.597377206423071,
+  "swing_resid": 5.142795097658964,
+  "n_rows": 3783989,
+  "n_wells": 773,
+  "chosen": {
+    "full249": 463,
+    "sg_prop": 160,
+    "upf_level": 124,
+    "upf_sg_modelb": 26
+  },
+  "applied_frac": 0.40103492884864167,
+  "elapsed_s": 25.787865161895752
+}

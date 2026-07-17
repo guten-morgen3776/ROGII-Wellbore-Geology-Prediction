@@ -1,0 +1,66 @@
+{
+  "recipe": "full249_249 + exp221_level14 (e221) lgb5fold",
+  "n_features": 263,
+  "base_features": 249,
+  "e221_features": [
+    "f221_d",
+    "f221_anchor_d",
+    "sel_dc_d",
+    "cseg_d",
+    "uk_d",
+    "exp195_d",
+    "winner211_d",
+    "combined_d",
+    "stiff_d",
+    "f221_gate",
+    "f221_level",
+    "uk_level",
+    "exp195_level",
+    "anchor_level"
+  ],
+  "cv_rmse": 7.337387561798096,
+  "lgb_params": {
+    "objective": "regression",
+    "metric": "rmse",
+    "learning_rate": 0.02,
+    "n_estimators": 8000,
+    "num_leaves": 127,
+    "min_child_samples": 80,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_alpha": 1.0,
+    "reg_lambda": 10.0,
+    "max_bin": 256,
+    "n_jobs": -1,
+    "verbosity": -1
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "best_iteration": 466,
+      "rmse": 6.702605247497559
+    },
+    {
+      "fold": 2,
+      "best_iteration": 208,
+      "rmse": 7.595165252685547
+    },
+    {
+      "fold": 3,
+      "best_iteration": 561,
+      "rmse": 6.7032012939453125
+    },
+    {
+      "fold": 4,
+      "best_iteration": 429,
+      "rmse": 8.10863971710205
+    },
+    {
+      "fold": 5,
+      "best_iteration": 1566,
+      "rmse": 7.476232528686523
+    }
+  ],
+  "elapsed_sec": 933.0
+}

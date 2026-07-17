@@ -1,0 +1,14 @@
+{
+  "note": "Buckets defined by full249 LOWO per-well RMSE quartiles.",
+  "lb": {
+    "sg_prop_direct_ref54751070": 8.576,
+    "scheme2_ref54670586": 6.858
+  },
+  "protocols": {
+    "full249": "LGB LOWO ne=150",
+    "sg_prop_direct": "submitted OOF-anchor sg_prop (CV7.585); not LGB-retrained",
+    "scheme2_lowo": "gate with LOWO full249 as anchor candidate",
+    "scheme2_cv": "exact LB-winning CV recipe (5fold full249 OOF)",
+    "modelb_v2": "LGB LOWO ne=150 on 329-feat stack"
+  }
+}

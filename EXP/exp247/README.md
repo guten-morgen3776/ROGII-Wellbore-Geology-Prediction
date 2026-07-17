@@ -131,6 +131,17 @@ full249 の井別 level 誤差の**四分位別**に UPF の効果を測ると�
   これは **[[feedback-thin-tail-is-variance-not-zero-expectation]]** そのもの: CV(773平均)では勝つが、
   分散を増やすので favorable な部分集合では負ける。
 
+### ⚠ 解剖1/3 への訂正(exp248 で判明, 2026-07-16)
+
+**下記「解剖1/解剖3」の代理(full249 自身の level 誤差で easy 井を定義)は選択バイアスを持つ**
+([exp248 fair_difficulty.py](../exp248/fair_difficulty.py))。full249 がたまたま当てた井を選ぶので
+full249 が最強に見えるのは半ばトートロジー(full249-best52 での full249 level 誤差 = **0.163ft** = 再現不能)。
+**fair な難易度(独立arm consensus / モデルフリー |真drift|)で測り直すと UPF は易井で full249 と概ね互角**
+(easy52: −0.14 / +0.13)であり、「UPF は良い井を壊す」は**過大主張**だった。
+**実測 LB 7.474(非転移)は事実だが、その機序の説明は要修正**。正しくは
+[[exp236-public-lb-is-predictable-fixed-52-wells]] の **arm 別 favorable gap**(public 52 は特定性格の固定集合で、
+PF族 −1.2〜−2.4 有利 / UK・geo 族 +1.0 不利)で見るべき。以下は当時の記述として残す。
+
 ### 解剖3: ★public 52井は full249-favorable = UPF が害する側 → LB 悪化を定量再現
 
 public LB は固定52井([[exp236-public-lb-is-predictable-fixed-52-wells]])。full249 は **LB 7.093 ≪ CV 7.877

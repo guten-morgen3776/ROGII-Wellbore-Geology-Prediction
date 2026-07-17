@@ -1,0 +1,48 @@
+{
+  "created_utc": "2026-07-10T05:51:22.697811+00:00",
+  "deployment_note": "Route A strong-base deploy: the kernel online-generates rawPFmean_current_hinge_softGR2 base from official test wells, uses it as sg_path base, and then loads the existing 5fold LGB models. It does not retrain LGB and does not read training OOF saved_predictions.npz sidecars.",
+  "lgb_feature_count": 266,
+  "local_cv_level": 4.919157,
+  "local_cv_rmse": 6.770537,
+  "local_cv_swing": 4.652104,
+  "recipe": "public_train19_lgb_5fold_plus_online_sgpath",
+  "selector_feature_count": 212,
+  "selector_models": [
+    "sklearn_extra_trees_joblib",
+    "lightgbm_text"
+  ],
+  "sg_path_columns": [
+    "sg_base_d",
+    "sg_prop_d",
+    "sg_move_d",
+    "sg_abs_move_d",
+    "sg_move_x_frac",
+    "sg_abs_move_x_frac",
+    "sg_abs_move_x_mdsqrt",
+    "sg_prop_minus_ext50",
+    "sg_prop_minus_ext200",
+    "sg_prop_minus_extall",
+    "sg_prop_minus_pf_ancc",
+    "sg_prop_minus_beam_mean",
+    "sg_prop_minus_sc_ens",
+    "sg_prop_minus_cal_proj",
+    "sg_prop_minus_noc_proj",
+    "sg_candidate_disagree_std",
+    "sg_candidate_disagree_range"
+  ],
+  "sg_proposal": {
+    "alpha": 0.64,
+    "clip": 12.0,
+    "entropy_max": 1.01,
+    "geology_beta": 0.4,
+    "jump_sigma": 18.0,
+    "max_candidates": 24,
+    "member_score_weight": 0.05,
+    "move_max": 30.0,
+    "name": "tabseg64_k24_sw0.15_gb0.4_a0.64_c12_e1.01_mv30",
+    "score_weight": 0.15,
+    "segment_len": 64,
+    "temperature": 1.0,
+    "transition_sigma": 2.0
+  }
+}

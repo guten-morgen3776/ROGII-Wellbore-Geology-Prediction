@@ -1,0 +1,112 @@
+{
+  "base_feature_hash": "4483e1ed",
+  "base_features": 249,
+  "elapsed_sec": 151.32758116722107,
+  "final_cv": 7.574492454528809,
+  "final_feature_hash": "17725c71",
+  "final_features": 259,
+  "keep_wells": [
+    "000d7d20"
+  ],
+  "output": "/root/rogii/code/kaggle_kernel_rogii-full249-conservative-gate-v001/submission.csv",
+  "rows": 3836,
+  "semantic_local_cv_rmse": 7.57092,
+  "semantic_params": {
+    "alpha": 0.7,
+    "anchor_mode": "full249_conservative_gate",
+    "candidates": [
+      "sg_prop",
+      "upf_sg_modelb",
+      "upf_level",
+      "full249"
+    ],
+    "cap": 6.0,
+    "gap": 0.05,
+    "margin": 0.75,
+    "posterior_anchor": "full249",
+    "reqwins": 1,
+    "sg_base_source": "full249_upf_base_d",
+    "w_gr": 1.0,
+    "w_support": 0.2,
+    "w_traj": 0.5
+  },
+  "semantic_private_safe": "Online uses only official test horizontal/typewell visible columns, hidden GR, known TVT_input heel calibration, pretrained OOF-trained model assets, and no hidden target.",
+  "semantic_recipe": "full249-centered conservative candidate gate",
+  "sg_asset_root": "/root/rogii/datasets_upload/rogii-public-train19-sgpath-lgb5fold-assets",
+  "upf_config": [
+    {
+      "early_rate_frac": 0.0,
+      "early_rate_noise_scale": 1.0,
+      "init_pos_noise_scale": 1.0,
+      "init_rate_noise_scale": 1.0,
+      "n_particles": 120,
+      "n_seeds": 16,
+      "name": "struct",
+      "obs_power": 1.0,
+      "prior": 0.16666666666666666,
+      "rate_noise_scale": 1.0,
+      "resamp_frac": 0.5,
+      "resample_rate_noise_scale": 1.0,
+      "tau": 3.0
+    },
+    {
+      "early_rate_frac": 0.0,
+      "early_rate_noise_scale": 1.0,
+      "init_pos_noise_scale": 1.0,
+      "init_rate_noise_scale": 1.0,
+      "n_particles": 300,
+      "n_seeds": 32,
+      "name": "softobs",
+      "obs_power": 0.55,
+      "prior": 0.16666666666666666,
+      "rate_noise_scale": 1.0,
+      "resamp_frac": 0.35,
+      "resample_rate_noise_scale": 1.0,
+      "tau": 3.0
+    },
+    {
+      "early_rate_frac": 0.0,
+      "early_rate_noise_scale": 1.0,
+      "init_pos_noise_scale": 1.0,
+      "init_rate_noise_scale": 1.0,
+      "n_particles": 120,
+      "n_seeds": 16,
+      "name": "rate075",
+      "obs_power": 0.6,
+      "prior": 0.3333333333333333,
+      "rate_noise_scale": 0.75,
+      "resamp_frac": 0.35,
+      "resample_rate_noise_scale": 0.75,
+      "tau": 8.0
+    },
+    {
+      "early_rate_frac": 0.25,
+      "early_rate_noise_scale": 0.55,
+      "init_pos_noise_scale": 0.75,
+      "init_rate_noise_scale": 0.5,
+      "n_particles": 120,
+      "n_seeds": 16,
+      "name": "starttight",
+      "obs_power": 0.6,
+      "prior": 0.3333333333333333,
+      "rate_noise_scale": 0.75,
+      "resamp_frac": 0.35,
+      "resample_rate_noise_scale": 0.75,
+      "tau": 8.0
+    }
+  ],
+  "upf_features": [
+    "upf_path_d",
+    "upf_level_d",
+    "upf_level_vs_full249_base",
+    "upf_level_vs_pf_ancc",
+    "upf_mode_std",
+    "upf_mode_range",
+    "upf_entropy",
+    "upf_top_prob",
+    "upf_top2_gap_ft",
+    "upf_neartie_10_25"
+  ],
+  "upf_sg_modelb_asset_root": "/root/rogii/datasets_upload/rogii-upflevel-sgpath-modelb-assets-v001",
+  "wells": 1
+}

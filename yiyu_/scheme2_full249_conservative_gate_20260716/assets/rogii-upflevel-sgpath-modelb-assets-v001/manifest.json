@@ -1,0 +1,12 @@
+{
+  "created_utc": "2026-07-13T14:45:26.305946+00:00",
+  "feature_count": 276,
+  "local_cv_level": 5.408572673797607,
+  "local_cv_rmse": 7.497241497039795,
+  "local_cv_swing": 5.191916465759277,
+  "model_dir": "upf_sg_modelb_folds",
+  "private_safe_policy": "Online inference must generate full249 features, online UPF-level drift, and online sg_path features from official test-visible columns. The exported dataset contains models only, not OOF paths.",
+  "recipe": "full249_upf_level10_gap6_anchor_sgpath_modelb_lgb5fold",
+  "sg_base_column": "full249_upf_base_d",
+  "source_run": "/root/rogii/cv/artifacts/public_train19_lgb5fold_20260709/upflevel_sgpath_v1/run_20260712_075418_full249_upf_base_d/full249_upf_sg_path"
+}

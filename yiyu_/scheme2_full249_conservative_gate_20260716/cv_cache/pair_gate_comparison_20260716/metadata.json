@@ -1,0 +1,14 @@
+{
+  "recipe": "full249_conservative_pair_gate_experiments",
+  "paths": {
+    "xy": "/root/rogii/cv/artifacts/public_train19_lgb5fold_20260709/full_train19_cache/Xy.parquet",
+    "full_oof": "/root/rogii/cv/artifacts/public_train19_lgb5fold_20260709/full_lgb5fold/oof.npy",
+    "sg_sidecar": "/root/rogii/cv/artifacts/public_train19_lgb5fold_20260709/sgpath_member_full249_anchor_v1/full249_anchor_sg_path_features.parquet",
+    "modelb_v2_oof": "/root/rogii/cv/artifacts/public_train19_lgb5fold_20260709/modelb_v2_full249_sgmember_warpsg/run_20260716_043940/modelb_v2_warpsg_rel/oof.npy"
+  },
+  "notes": [
+    "Gate uses trajectory and known-heel typewell-GR affine costs only.",
+    "Targets are used only for CV and hyperparameter sweep.",
+    "Candidate correction is applied as full249 + alpha * clip(candidate-full249, cap)."
+  ]
+}

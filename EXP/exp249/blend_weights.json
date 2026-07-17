@@ -1,0 +1,63 @@
+{
+  "deploy_warp_variant": "S=3 ens",
+  "arms": [
+    "full249",
+    "warp",
+    "hmm"
+  ],
+  "weights_best_3arm": {
+    "full249": 0.66,
+    "warp": 0.15,
+    "hmm": 0.18999999999999997
+  },
+  "rmse_best_3arm": 7.51728115266992,
+  "rmse_2arm_best": 7.739431639774505,
+  "weights_2arm_best": {
+    "full249": 0.84,
+    "warp": 0.16,
+    "hmm": 0.0
+  },
+  "rmse_teammate_035_honest": 7.930591678059593,
+  "rmse_full249_alone": 7.8769892653491995,
+  "rmse_weight_selection_oos": 7.567493482399241,
+  "ladder_avg_S": {
+    "S=1 (seed49)": {
+      "standalone": 11.249782120931497,
+      "rmse_best_3arm": 7.469927163598383,
+      "w_warp_best": 0.16
+    },
+    "S=1 (seed1049)": {
+      "standalone": 12.440510336855873,
+      "rmse_best_3arm": 7.584797090058128,
+      "w_warp_best": 0.08
+    },
+    "S=1 (seed2049)": {
+      "standalone": 11.280532134401891,
+      "rmse_best_3arm": 7.538167341104329,
+      "w_warp_best": 0.13
+    },
+    "S=2 (49+2049)": {
+      "standalone": 10.889485549546425,
+      "rmse_best_3arm": 7.492971579692931,
+      "w_warp_best": 0.16
+    },
+    "S=3 ens": {
+      "standalone": 10.894081470138337,
+      "rmse_best_3arm": 7.51728115266992,
+      "w_warp_best": 0.15
+    },
+    "exp207 単一(参考)": {
+      "standalone": 11.30889973339391,
+      "rmse_best_3arm": 7.469874608436966,
+      "w_warp_best": 0.16
+    }
+  },
+  "bootstrap": {
+    "B": 2000,
+    "delta_vs_2arm_best_mean": -0.22321730219328645,
+    "P_3arm_better_than_2arm": 0.9885,
+    "P_3arm_better_than_full249": 0.9995,
+    "P_best_warp_weight_ge_035": 0.0
+  },
+  "note": "探索は deploy 整合(WARP=平均後, exp229 idea5 の honest multiseed OOF)で実施。teammate 報告 CV 7.363 は単一/平均どちらでも再現せず(§5)。"
+}
