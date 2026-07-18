@@ -67,21 +67,33 @@ def main():
     print(f"[2a'] GeomGate: 恒等でない(設計どおり)。geom=0 で gate=sigmoid(bias)≈0.5 → "
           f"出力/入力 の median 比 = {(og/y1).median():.4f}(SAM も同性質なので base と公平)")
 
-    # ---- 2b) film_e6 は SAM を残して「追加」なので、初期状態で base と bit 一致するはず ----
+    # ---- 2b) e6 系は SAM を残して「追加」なので、初期状態で base と(ほぼ)一致するはず ----
     #      (film_e1 は SAM を「置換」するので base とは一致しない = 比較対象にならない)
-    torch.manual_seed(123)
-    b = GeomWARP(in_ch=15, tw_T=192)
-    torch.manual_seed(123)
-    f = GeomWARP(in_ch=15, tw_T=192, **ARMS["film_e6"])
-    missing, unexpected = f.load_state_dict(b.state_dict(), strict=False)
-    assert not unexpected and all("e6_film" in k for k in missing), \
-        f"想定外の差分 missing={missing} unexpected={unexpected}"
-    b.eval(); f.eval()
-    with torch.no_grad():
-        fb, _ = b(x, tw); ff, _ = f(x, tw)
-    d = (fb - ff).abs().max().item()
-    assert d == 0.0, f"film_e6 が恒等初期化になっていない: max|Δ|={d:.3e}"
-    print(f"[2b] film_e6: 初期状態で base と **bit 一致**(max|Δ|=0)= 追加が恒等  OK")
+    #      ★gate_e6 は identity_init(bias=+4 → sigmoid=0.9820)なので厳密な恒等ではなく ~1.8% 減衰。
+    #        既定の Gate(sigmoid(0)=0.5 = 50% 減衰)とは桁が違い、film_e6 との A/B が成立する。
+    for arm, tol in (("film_e6", 0.0), ("gate_e6", None)):
+        torch.manual_seed(123)
+        b = GeomWARP(in_ch=15, tw_T=192)
+        torch.manual_seed(123)
+        f = GeomWARP(in_ch=15, tw_T=192, **ARMS[arm])
+        missing, unexpected = f.load_state_dict(b.state_dict(), strict=False)
+        assert not unexpected and all("e6_film" in k for k in missing), \
+            f"{arm}: 想定外の差分 missing={missing} unexpected={unexpected}"
+        b.eval(); f.eval()
+        with torch.no_grad():
+            fb, _ = b(x, tw); ff, _ = f(x, tw)
+        d = (fb - ff).abs().max().item()
+        if tol == 0.0:
+            assert d == 0.0, f"{arm} が恒等初期化になっていない: max|Δ|={d:.3e}"
+            print(f"[2b] {arm}: 初期状態で base と **bit 一致**(max|Δ|=0)= 追加が恒等  OK")
+        else:
+            import torch.nn.functional as _F
+            g = f.unet.e6_film
+            with torch.no_grad():
+                ratio = torch.sigmoid(g.conv(torch.randn(1, 8, 32))).mean().item()
+            assert 0.97 < ratio < 0.995, f"gate_e6 の初期ゲート値が恒等近傍でない: {ratio:.4f}"
+            print(f"[2b] {arm}: 初期ゲート値 = {ratio:.4f}(≒恒等。既定 Gate の 0.5 とは桁違い)/ "
+                  f"base との初期差 max|Δ|={d:.3e}  OK")
 
     # ---- 3) 幾何chに実際に反応するか(配線が生きているか) ----
     # ⚠persistence 初期化(outconv/side を std=1e-4)のままだと出力が ~0 に潰れて摂動が埋もれる。
@@ -102,7 +114,7 @@ def main():
             o1, _ = m(x, tw); o2, _ = m(x2, tw)
         return (o1 - o2).abs().max().item()
 
-    for arm in ("gate_e1", "film_e1", "film_e6"):
+    for arm in ("gate_e1", "film_e1", "film_e6", "gate_e6"):
         d = wiring_delta(arm)
         assert d > 1e-4, f"{arm}: 幾何chを変えても出力が動かない = 配線が死んでいる (max|Δ|={d:.3e})"
         print(f"[3] {arm}: 幾何chの摂動に反応 (max|Δout|={d:.3f})  OK")

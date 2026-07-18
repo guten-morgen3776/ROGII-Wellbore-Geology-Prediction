@@ -53,7 +53,7 @@ class GeomConfig:
     cam_reduction: int = 16
     geom_ch: int = N_GEOM
     e1_mode: str = "sam"       # "sam"(base) | "gate"(GeomGate) | "film"(GeomFiLM)
-    e6_film: bool = False      # ボトルネック e6 に GeomFiLM を追加するか
+    e6_mode: str = "none"      # "none"(base) | "film"(GeomFiLM) | "gate"(GeomGate, 恒等初期化)
 
 
 class REBNCONV(nn.Module):
@@ -140,12 +140,23 @@ class SAM(nn.Module):
 class GeomGate(nn.Module):
     """提案 §2.1: 幾何 conditioned な乗算ゲート。SAM の max/avg を幾何 8ch に置き換えた形。
 
-    ⚠ 恒等初期化は不可(conv≈0 → sigmoid=0.5 → 信号半減)。SAM と同性質なので base とは公平。
+    ⚠ 既定では恒等初期化不可(conv≈0 → sigmoid=0.5 → 信号半減)。SAM と同性質なので base とは公平。
+
+    ★`identity_init=True`: weight=0 / bias=+4 → sigmoid(4)=0.982 ≒ 恒等から開始。
+      **`film_e6` との clean な A/B に必須**。e6 は既に CAM で sigmoid ゲート済み(`e6c` は post-CAM)
+      なので、既定の Gate を足すと**二重ゲート**で初期にボトルネック出力が半減し、film_e6 が持つ
+      「厳密な恒等写像から開始」という性質が壊れて比較が不公平になる。
+      identity_init にすれば film_e6 との差分は **β(加法シフト)の有無だけ**になる。
     """
-    def __init__(self, channels, geom_ch=N_GEOM, kernel_size=7):
+    IDENT_BIAS = 4.0    # sigmoid(4.0) = 0.9820
+
+    def __init__(self, channels, geom_ch=N_GEOM, kernel_size=7, identity_init=False):
         super().__init__()
         self.conv = nn.Conv1d(geom_ch, channels, kernel_size, padding=kernel_size // 2)
         self.sigmoid = nn.Sigmoid()
+        if identity_init:
+            nn.init.zeros_(self.conv.weight)
+            nn.init.constant_(self.conv.bias, self.IDENT_BIAS)
 
     def forward(self, y1, geom):
         return self.sigmoid(self.conv(geom)) * y1
@@ -225,7 +236,11 @@ class GeomU2Net(nn.Module):
         self.e5 = UCAE(o, m, o, reduction=r, bottom=False)
         self.e6 = UCAE(o, m, o, reduction=r, bottom=True)
         # ★e6 は唯一経路(post-CAM がそのまま全下流へ)= 迂回不能な位置での幾何 conditioning
-        self.e6_film = GeomFiLM(o, g, kernel_size=sk) if cfg.e6_film else None
+        #   gate は identity_init=True(bias=+4)で恒等から開始 → film との差分が β の有無だけになる
+        self.e6_film = {"none": lambda: None,
+                        "film": lambda: GeomFiLM(o, g, kernel_size=sk),
+                        "gate": lambda: GeomGate(o, g, kernel_size=sk, identity_init=True),
+                        }[cfg.e6_mode]()
 
         self.d5 = RSU4F(o * 2, m, o)
         self.d4 = RSU(4, o * 2, m, o)
@@ -303,13 +318,13 @@ class TypewellCrossAttn(nn.Module):
 class GeomWARP(nn.Module):
     """exp204 WARP_U2Net の幾何 conditioned 版。default = exp204/exp207 と構造一致。"""
     def __init__(self, in_ch=15, tw_T=192, ctx_ch=8, mid_ch=16, out_ch=64,
-                 use_typewell=True, e1_mode="sam", e6_film=False):
+                 use_typewell=True, e1_mode="sam", e6_mode="none"):
         super().__init__()
         self.use_typewell = use_typewell
         self.xattn = TypewellCrossAttn(in_ch, tw_in=2, ctx_ch=ctx_ch) if use_typewell else None
         u_in = in_ch + (ctx_ch if use_typewell else 0)
         self.unet = GeomU2Net(GeomConfig(in_ch=u_in, mid_ch=mid_ch, out_ch=out_ch,
-                                         geom_ch=N_GEOM, e1_mode=e1_mode, e6_film=e6_film))
+                                         geom_ch=N_GEOM, e1_mode=e1_mode, e6_mode=e6_mode))
         nn.init.zeros_(self.unet.outconv.bias)
         nn.init.normal_(self.unet.outconv.weight, std=1e-4)
         for i in range(1, 7):
@@ -329,7 +344,15 @@ class GeomWARP(nn.Module):
 
 ARMS = {
     "base":    dict(),                                  # exp204/207 と一致(再現ゲート用)
+    # --- Phase 1 ---
     "gate_e1": dict(e1_mode="gate"),                    # 提案 §5 の初手
     "film_e1": dict(e1_mode="film"),                    # Gate vs FiLM
-    "film_e6": dict(e6_film=True),                      # ★迂回不能な位置(提案 §4.2)
+    "film_e6": dict(e6_mode="film"),                    # ★迂回不能な位置(提案 §4.2)。Phase1 最良 −0.256
+    # --- Phase 2(ユーザ提案「gate_e6 の方がいいのでは?」) ---
+    # ★e1 の「gate(−0.114)> film(+0.176)」は **gate が良い**のではなく **film が悪い**だった
+    #   (no_sam=変調無し が −0.075 で gate_e1 と実質同じ = gate の優位は存在しない)。
+    #   → e1 で有害・e6 で有効なのは FiLM 固有の β(加法シフト)の可能性。
+    #   gate_e6 は **β を外した film_e6** に相当し、この仮説を直接検証する
+    #   (identity_init で恒等から開始 → 差分は β の有無だけ)。
+    "gate_e6": dict(e6_mode="gate"),
 }

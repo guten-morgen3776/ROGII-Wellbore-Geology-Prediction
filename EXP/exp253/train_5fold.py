@@ -41,7 +41,8 @@ from train_ema import EMA                                                  # noq
 
 CACHE = HERE.parent / "exp204" / "gr_features_cache.pkl"
 EXP201 = HERE.parent / "exp201" / "blend_cache.npz"
-RUN_ARMS = ["gate_e1", "film_e1", "film_e6"]     # base は exp207 流用
+# Phase 1 は完了(gate_e1/film_e1/film_e6)。Phase 2 = ユーザ提案の gate_e6。
+RUN_ARMS = ["gate_e6"]     # base は exp207 流用
 
 BASE_REF = dict(raw=11.30889892578125, ema=11.456709861755371,
                 fold_raw={0: 9.383370678485385, 1: 10.866821195972946, 2: 10.561577047172483,
@@ -50,11 +51,18 @@ BASE_REF = dict(raw=11.30889892578125, ema=11.456709861755371,
                           3: 13.405257000641962, 4: 12.788400875238784})
 
 
+def _tag(args):
+    """既定 seed(49)ならアーム名のみ。seed を変えたら接尾辞を付けて成果物を分離する。"""
+    return args.arm if args.seed == 49 else f"{args.arm}_s{args.seed}"
+
+
 def train_fold(fold, wells, args):
     tr = [w for w in wells if w["fold"] != fold]
     va = [w for w in wells if w["fold"] == fold]
     norm = compute_norm(tr)
-    torch.manual_seed(49 + fold * 1000); np.random.seed(49 + fold * 1000)
+    # ★seed 既定 49 = exp207/exp251/exp252 と同一(base 流用の前提)。
+    #   --seed で上書きすると film_e6 の seed 複製ができる([[exp229-idea5]] seed 間 ρ0.768)
+    torch.manual_seed(args.seed + fold * 1000); np.random.seed(args.seed + fold * 1000)
     dl = DataLoader(WARPDataset(tr, norm, L_max=args.lmax, train=True), batch_size=args.batch,
                     shuffle=True, drop_last=True, collate_fn=collate, num_workers=0)
     model = GeomWARP(in_ch=tr[0]["features"].shape[1], tw_T=tr[0]["tw_tokens"].shape[0],
@@ -101,8 +109,8 @@ def train_fold(fold, wells, args):
     oof["ema_best"] = {w["wid"]: predict_well(model, w, norm, DEVICE) for w in va}
     model.load_state_dict(best_raw_state); model.eval()
     oof["raw_best"] = {w["wid"]: predict_well(model, w, norm, DEVICE) for w in va}
-    torch.save(best_state, HERE / f"warp_{args.arm}_ema_fold{fold}.pt")
-    torch.save(best_raw_state, HERE / f"warp_{args.arm}_raw_fold{fold}.pt")
+    torch.save(best_state, HERE / f"warp_{_tag(args)}_ema_fold{fold}.pt")
+    torch.save(best_raw_state, HERE / f"warp_{_tag(args)}_raw_fold{fold}.pt")
 
     tag = ""
     if args.arm == "base":
@@ -116,7 +124,7 @@ def train_fold(fold, wells, args):
 def run_arm(arm, wells, args):
     args.arm = arm
     npar = sum(p.numel() for p in GeomWARP(in_ch=15, tw_T=192, **ARMS[arm]).parameters())
-    print(f"\n=== [exp253] arm={arm} {ARMS[arm]} | params={npar:,} ===", flush=True)
+    print(f"\n=== [exp253] arm={arm} {ARMS[arm]} | params={npar:,} | seed={args.seed} ===", flush=True)
     folds = list(range(5)) if args.fold < 0 else [args.fold]
     oof = {k: {} for k in ("ema_best", "raw_best")}
     info = {}; t0 = time.time()
@@ -125,8 +133,20 @@ def run_arm(arm, wells, args):
         for k in oof:
             oof[k].update(o[k])
         info[f] = rec
-        json.dump(dict(arm=arm, info=info), open(HERE / f"res_{arm}.json", "w"), indent=2)
+        json.dump(dict(arm=arm, seed=args.seed, info=info),
+                  open(HERE / f"res_{_tag(args)}.json", "w"), indent=2)
     if len(folds) < 5:
+        # ★単一fold実行は pooled 成果物(res_{arm}.json)を「壊さないよう」上書き禁止にする。
+        #   本セッションで smoke(film_e6 fold0 1ep)が Phase1 の pooled json と 100ep 重みを2度クロバーした。
+        #   → 単一fold の json は res_{arm}_f{fold}.json に退避(pooled は触らない)。
+        #   ⚠ .pt(fold重み)は同名に書く=意図的な fold 再生成を許すが、**smoke(<10ep)なら警告**。
+        import shutil
+        pooled = HERE / f"res_{_tag(args)}.json"; part = HERE / f"res_{_tag(args)}_f{folds[0]}.json"
+        if pooled.exists():
+            shutil.move(str(pooled), str(part))
+        if args.epochs < 10:
+            print(f"⚠⚠ [exp253] epochs={args.epochs}<10 の単一fold実行 = smoke。"
+                  f"warp_{_tag(args)}_*_fold{folds[0]}.pt を smoke 重みで上書きした可能性 → 本走で再生成せよ")
         print(f"[exp253] {arm} fold{folds[0]} only ({(time.time()-t0)/60:.0f}min)")
         return None
 
@@ -137,7 +157,8 @@ def run_arm(arm, wells, args):
     pf = d["base"] if list(d["wid"]) == wid_order else None
     pf_true = d["true"] if pf is not None else None
 
-    out = dict(arm=arm, kwargs=ARMS[arm], params=npar, info=info, time_s=time.time() - t0)
+    out = dict(arm=arm, seed=args.seed, kwargs=ARMS[arm], params=npar, info=info,
+               time_s=time.time() - t0)
     for k in ("raw_best", "ema_best"):
         pred = np.concatenate([oof[k][w] for w in wid_order])
         cv = float(np.sqrt(np.mean((pred - true) ** 2)))
@@ -154,9 +175,9 @@ def run_arm(arm, wells, args):
             line += f" | PF corr={corr:.4f} | PF×arm w_pf={bw}={sweep[bw]:.4f} (Δ={sweep[bw]-pf_pool:+.4f})"
         print(line, flush=True)
         out[k] = rec
-        np.savez_compressed(HERE / f"oof_{arm}_{k}.npz", wid=np.array(wid_order),
+        np.savez_compressed(HERE / f"oof_{_tag(args)}_{k}.npz", wid=np.array(wid_order),
                             pred=pred, true=true, n=n)
-    json.dump(out, open(HERE / f"res_{arm}.json", "w"), indent=2)
+    json.dump(out, open(HERE / f"res_{_tag(args)}.json", "w"), indent=2)
     return out
 
 
@@ -170,6 +191,7 @@ def main():
     ap.add_argument("--lmax", type=int, default=2560)
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--decay", type=float, default=0.999)
+    ap.add_argument("--seed", type=int, default=49, help="49=exp207 と同一(既定)")
     args = ap.parse_args()
 
     wells = joblib.load(CACHE)
