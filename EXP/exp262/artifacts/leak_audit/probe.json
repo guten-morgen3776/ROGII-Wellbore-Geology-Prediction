@@ -1,0 +1,179 @@
+{
+  "n_wells": 250,
+  "n_rows": 1213719,
+  "runs": {
+    "control": {
+      "rmse_model": 7.480098821957556,
+      "rmse_const_mean": 16.064635686490522,
+      "rmse_persistence": 16.088226139146368,
+      "gain_vs_persistence": 8.608127317188812,
+      "gain_vs_const_mean": 8.584536864532966,
+      "boot_gain_vs_const_ci95": [
+        7.155023210626915,
+        10.05029816759805
+      ],
+      "boot_P_model_better_than_const": 1.0,
+      "boot_gain_vs_pers_ci95": [
+        7.094035631008006,
+        10.189950264896023
+      ],
+      "boot_P_model_better_than_pers": 1.0,
+      "best_iters": [
+        569,
+        239,
+        309,
+        799,
+        62
+      ],
+      "level_resid": 5.5676984786987305,
+      "swing_resid": 4.995258808135986
+    },
+    "shuffle_full": {
+      "rmse_model": 16.006351246064053,
+      "rmse_const_mean": 16.15574679989815,
+      "rmse_persistence": 16.16513178567002,
+      "gain_vs_persistence": 0.15878053960596716,
+      "gain_vs_const_mean": 0.14939555383409697,
+      "boot_gain_vs_const_ci95": [
+        -0.02100707149938373,
+        0.31462744500338213
+      ],
+      "boot_P_model_better_than_const": 0.9551,
+      "boot_gain_vs_pers_ci95": [
+        -0.10140243606682099,
+        0.4035854520957467
+      ],
+      "boot_P_model_better_than_pers": 0.8791,
+      "best_iters": [
+        1,
+        5,
+        20,
+        13,
+        2
+      ],
+      "level_resid": 13.302985191345215,
+      "swing_resid": 8.90134048461914
+    },
+    "shuffle_level": {
+      "rmse_model": 15.543721929934653,
+      "rmse_const_mean": 16.104677762748842,
+      "rmse_persistence": 16.114091072044605,
+      "gain_vs_persistence": 0.5703691421099517,
+      "gain_vs_const_mean": 0.560955832814189,
+      "boot_gain_vs_const_ci95": [
+        0.09872367131276,
+        1.0238593910275686
+      ],
+      "boot_P_model_better_than_const": 0.9915,
+      "boot_gain_vs_pers_ci95": [
+        0.09390528076944614,
+        1.0578918934523998
+      ],
+      "boot_P_model_better_than_pers": 0.9887,
+      "best_iters": [
+        1,
+        19,
+        62,
+        502,
+        3
+      ],
+      "level_resid": 13.575958251953125,
+      "swing_resid": 7.569720268249512
+    },
+    "shuffle_full_seed777": {
+      "rmse_model": 15.801214917593573,
+      "rmse_const_mean": 15.732110673162127,
+      "rmse_persistence": 15.799709411261627,
+      "gain_vs_persistence": -0.0015055063319451278,
+      "gain_vs_const_mean": -0.06910424443144514,
+      "boot_gain_vs_const_ci95": [
+        -0.1491088260391152,
+        0.006433787391704908
+      ],
+      "boot_P_model_better_than_const": 0.0375,
+      "boot_gain_vs_pers_ci95": [
+        -0.2211891173081056,
+        0.2068899489605639
+      ],
+      "boot_P_model_better_than_pers": 0.4955,
+      "best_iters": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "level_resid": 13.15304946899414,
+      "swing_resid": 8.756464958190918
+    },
+    "pc_broken_folds": {
+      "rmse_model": 0.44887844071702604,
+      "rmse_const_mean": 16.15574679989815,
+      "rmse_persistence": 16.16513178567002,
+      "gain_vs_persistence": 15.716253344952994,
+      "gain_vs_const_mean": 15.706868359181124,
+      "boot_gain_vs_const_ci95": [
+        13.634619594663262,
+        17.96381305133551
+      ],
+      "boot_P_model_better_than_const": 1.0,
+      "boot_gain_vs_pers_ci95": [
+        13.647778956544748,
+        18.075041504393482
+      ],
+      "boot_P_model_better_than_pers": 1.0,
+      "best_iters": [
+        800,
+        800,
+        800,
+        800,
+        800
+      ],
+      "level_resid": 0.012661082670092583,
+      "swing_resid": 0.44869983196258545
+    },
+    "pc_level_leak": {
+      "rmse_model": 6.868705073094955,
+      "rmse_const_mean": 16.064635686490522,
+      "rmse_persistence": 16.088226139146368,
+      "gain_vs_persistence": 9.219521066051414,
+      "gain_vs_const_mean": 9.195930613395568,
+      "boot_gain_vs_const_ci95": [
+        7.817539980206099,
+        10.616617438592742
+      ],
+      "boot_P_model_better_than_const": 1.0,
+      "boot_gain_vs_pers_ci95": [
+        7.727813708524528,
+        10.753319793234176
+      ],
+      "boot_P_model_better_than_pers": 1.0,
+      "best_iters": [
+        796,
+        73,
+        489,
+        64,
+        57
+      ],
+      "level_resid": 4.840642929077148,
+      "swing_resid": 4.873118877410889
+    }
+  },
+  "position_structure_survives_shuffle": {
+    "note": "target = TVT - last_tvt なので評価ゾーン先頭では必ず ~0。ドナー系列も同じ性質を持つため shuffle 後も位置依存の分散構造が残り、GBDT はこれを relpos 系特徴から学べる（リークではない）。",
+    "rms_target_by_relpos_quintile_original": [
+      8.91404428095129,
+      14.665950691012732,
+      16.733290855550727,
+      18.515162855305835,
+      19.410962744405968
+    ],
+    "rms_target_by_relpos_quintile_shuffled": [
+      8.576133471397801,
+      14.329015634291613,
+      16.835089858978915,
+      18.911188484628905,
+      19.662831154248543
+    ]
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "mode": "shuffle_level",
+  "n_wells": 250,
+  "n_rows": 1213719,
+  "n_features": 368,
+  "rms_target_original": 16.088226139146368,
+  "rms_target_used": 16.114091072044605,
+  "corr_shuffled_vs_original": 0.32933237446025504,
+  "shuffle_seed": 20260721,
+  "pooled": {
+    "fold": 0,
+    "n_val": 1213719,
+    "n_features": 368,
+    "rmse": 15.543721929934653,
+    "level_resid": 13.575958251953125,
+    "swing_resid": 7.569720268249512
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "n_train": 971087,
+      "n_val": 242632,
+      "n_features": 368,
+      "best_iteration": 1,
+      "rmse": 15.003528403073156,
+      "elapsed_s": 25.7,
+      "level_resid": 11.28607177734375,
+      "swing_resid": 9.885870933532715
+    },
+    {
+      "fold": 2,
+      "n_train": 971974,
+      "n_val": 241745,
+      "n_features": 368,
+      "best_iteration": 19,
+      "rmse": 15.253716029842261,
+      "elapsed_s": 28.9,
+      "level_resid": 12.843826293945312,
+      "swing_resid": 8.228728294372559
+    },
+    {
+      "fold": 3,
+      "n_train": 970458,
+      "n_val": 243261,
+      "n_features": 368,
+      "best_iteration": 62,
+      "rmse": 12.975744042978095,
+      "elapsed_s": 34.9,
+      "level_resid": 11.391618728637695,
+      "swing_resid": 6.212967872619629
+    },
+    {
+      "fold": 4,
+      "n_train": 970574,
+      "n_val": 243145,
+      "n_features": 368,
+      "best_iteration": 502,
+      "rmse": 19.041174111699927,
+      "elapsed_s": 84.5,
+      "level_resid": 18.243690490722656,
+      "swing_resid": 5.452896595001221
+    },
+    {
+      "fold": 5,
+      "n_train": 970783,
+      "n_val": 242936,
+      "n_features": 368,
+      "best_iteration": 3,
+      "rmse": 14.80702448063026,
+      "elapsed_s": 26.6,
+      "level_resid": 12.898518562316895,
+      "swing_resid": 7.271602630615234
+    },
+    {
+      "fold": 0,
+      "n_val": 1213719,
+      "n_features": 368,
+      "rmse": 15.543721929934653,
+      "level_resid": 13.575958251953125,
+      "swing_resid": 7.569720268249512
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "m_az_kn_std",
+      "gain": 375853827.8773155,
+      "split": 445,
+      "gain_pct": 6.105697950507238
+    },
+    {
+      "feature": "hmm_sg_prop_minus_beam_mean",
+      "gain": 193626736.00314522,
+      "split": 587,
+      "gain_pct": 3.1454418646062234
+    },
+    {
+      "feature": "slp_200",
+      "gain": 181464550.14867973,
+      "split": 514,
+      "gain_pct": 2.9478686919058585
+    },
+    {
+      "feature": "tdbc-20",
+      "gain": 151531167.3198719,
+      "split": 233,
+      "gain_pct": 2.4616046694751557
+    },
+    {
+      "feature": "slp_z",
+      "gain": 135751160.64658546,
+      "split": 421,
+      "gain_pct": 2.2052604546291517
+    },
+    {
+      "feature": "m_az_kn_c",
+      "gain": 135430602.3519516,
+      "split": 350,
+      "gain_pct": 2.2000530256304427
+    },
+    {
+      "feature": "m_tort_eval",
+      "gain": 122477381.51797152,
+      "split": 486,
+      "gain_pct": 1.9896295896229863
+    },
+    {
+      "feature": "slp_50",
+      "gain": 113893422.75317287,
+      "split": 434,
+      "gain_pct": 1.850184263940212
+    },
+    {
+      "feature": "blend_tri_sg_d",
+      "gain": 112231160.35227871,
+      "split": 459,
+      "gain_pct": 1.8231810212390158
+    },
+    {
+      "feature": "eff",
+      "gain": 108881593.31774521,
+      "split": 315,
+      "gain_pct": 1.7687677279293799
+    },
+    {
+      "feature": "srf_slope_y",
+      "gain": 103907249.43905067,
+      "split": 389,
+      "gain_pct": 1.6879601400519528
+    },
+    {
+      "feature": "last_tvt",
+      "gain": 97894876.2397728,
+      "split": 528,
+      "gain_pct": 1.5902898970007149
+    },
+    {
+      "feature": "tw_gr_mean",
+      "gain": 95979368.0512619,
+      "split": 374,
+      "gain_pct": 1.5591727084734015
+    },
+    {
+      "feature": "gr_na_frac",
+      "gain": 94729813.24135399,
+      "split": 456,
+      "gain_pct": 1.5388738484485103
+    },
+    {
+      "feature": "slp_all",
+      "gain": 93673186.64656448,
+      "split": 400,
+      "gain_pct": 1.5217090829047
+    }
+  ],
+  "elapsed_s": 228.6,
+  "cmd_args": {
+    "mode": "shuffle_level",
+    "wells": 250,
+    "n_estimators": 800,
+    "learning_rate": 0.05,
+    "early_stopping": 100,
+    "shuffle_seed": 20260721,
+    "n_jobs": 5,
+    "tag": null
+  }
+}

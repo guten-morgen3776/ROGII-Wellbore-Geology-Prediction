@@ -1,0 +1,8 @@
+{
+ "persistence": 15.90985287073455,
+ "persistence_gate_ok": true,
+ "n_wells": 773,
+ "n_points": 3783989,
+ "oof_pooled_argmin": 8.083024485895935,
+ "oof_pooled_viterbi": 8.194611662823778
+}

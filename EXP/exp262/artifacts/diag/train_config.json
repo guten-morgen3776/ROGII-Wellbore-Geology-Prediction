@@ -1,0 +1,209 @@
+{
+  "_meta": {
+    "exp": "exp262",
+    "task": "H4 = 学習設定が yiyu と違うことで v2repro が外れているか / 留保2(early stopping)の下調べ",
+    "date": "2026-07-20",
+    "sources": [
+      "yiyu_/rogii_memberpath_modelb_v2_assets_pack_20260718/assets/rogii-modelb-v2-warpsg-assets-v001/local_training_metadata.json",
+      "yiyu_/rogii_memberpath_modelb_v2_assets_pack_20260718/assets/rogii-modelb-v2-warpsg-assets-v001/manifest.json",
+      "yiyu_/rogii_memberpath_modelb_v2_assets_pack_20260718/assets/rogii-modelb-v2-warpsg-assets-v001/final_summary.csv",
+      "yiyu_/.../final_lgb_modelb_v2_warpsg_rel_folds/fold{1..5}.txt (LightGBM model dump = 実効パラメータの一次情報)",
+      "EXP/exp262/artifacts/modelb/{v2repro,v3base,v4,ablation}_full773.log + summary.csv"
+    ],
+    "note": "yiyu の fold{N}.txt は loss 曲線ではなく LightGBM の model dump。末尾の parameters ブロックに実際に使われた値が入っており、metadata の args より信頼できる一次情報として使った。"
+  },
+
+  "H4_verdict": {
+    "hypothesis": "学習設定(ハイパラ/fold分割)が yiyu と違うことで v2repro の +1.378 が生じている",
+    "verdict": "REFUTED",
+    "confidence": "決定的",
+    "grounds": [
+      "LightGBM model dump 由来の実効パラメータが 15/15 項目で完全一致(下記 hyperparameters)",
+      "per-fold seed も一致: yiyu fold1..5 の [seed] = 43,44,45,46,47 = 我々の 42+fold と同一",
+      "fold 分割が完全一致: n_val = 757738/756650/756255/757101/756245 が yiyu と bit 一致(5/5)",
+      "唯一の差は num_threads(96 vs 6)。deterministic=0 のため histogram 加算順で 1e-6 級の差は出るが、5 fold 全てで同符号 +1.07〜+1.64 の系統差は説明できない"
+    ],
+    "conclusion": "+1.378 は学習設定ではなく入力特徴の値そのものの差。FINDINGS.md §6.5 の『配線バグではない / yiyu の sg_prop・raw_warp が leaky』を追認する。"
+  },
+
+  "hyperparameters": {
+    "_legend": "yiyu 列は model dump の実効値。ours 列は EXP/exp262/train_modelb.py の既定値(v2repro/v3base/v4/ablation 全て同一)。",
+    "objective":          {"yiyu": "regression", "ours": "regression", "match": true},
+    "metric":             {"yiyu": "rmse", "ours": "rmse", "match": true},
+    "num_iterations":     {"yiyu": 4000, "ours": 4000, "match": true},
+    "learning_rate":      {"yiyu": 0.02, "ours": 0.02, "match": true},
+    "num_leaves":         {"yiyu": 127, "ours": 127, "match": true},
+    "min_data_in_leaf":   {"yiyu": 80, "ours": 80, "match": true, "alias": "min_child_samples"},
+    "bagging_fraction":   {"yiyu": 0.8, "ours": 0.8, "match": true, "alias": "subsample"},
+    "bagging_freq":       {"yiyu": 1, "ours": 1, "match": true},
+    "feature_fraction":   {"yiyu": 0.6, "ours": 0.6, "match": true, "alias": "colsample_bytree"},
+    "lambda_l1":          {"yiyu": 1.0, "ours": 1.0, "match": true, "alias": "reg_alpha"},
+    "lambda_l2":          {"yiyu": 10.0, "ours": 10.0, "match": true, "alias": "reg_lambda"},
+    "max_bin":            {"yiyu": 256, "ours": 256, "match": true},
+    "max_depth":          {"yiyu": -1, "ours": -1, "match": true},
+    "boosting":           {"yiyu": "gbdt", "ours": "gbdt", "match": true},
+    "tree_learner":       {"yiyu": "serial", "ours": "serial", "match": true},
+    "device_type":        {"yiyu": "cpu", "ours": "cpu", "match": true,
+                           "note": "metadata に [num_gpu: 1] があるが device_type=cpu なので GPU は未使用"},
+    "deterministic":      {"yiyu": 0, "ours": 0, "match": true},
+    "feature_pre_filter": {"yiyu": 1, "ours": 1, "match": true},
+    "use_missing":        {"yiyu": 1, "ours": 1, "match": true},
+    "early_stopping":     {"yiyu": 200, "ours": 200, "match": true, "source_yiyu": "local_training_metadata.json"},
+    "n_splits":           {"yiyu": 5, "ours": 5, "match": true},
+    "seed_base":          {"yiyu": 42, "ours": 42, "match": true},
+    "seed_per_fold":      {"yiyu": "42+fold (43,44,45,46,47 を dump で確認)", "ours": "42+fold", "match": true},
+    "num_threads":        {"yiyu": 96, "ours": 6, "match": false,
+                           "impact": "唯一の差。deterministic=0 なので厳密 bit 再現はしないが、系統的な +1.38 は説明不能"}
+  },
+
+  "fold_split": {
+    "method_ours": "GroupKFold(n_splits=5, groups=well.astype(str))、shuffle 無し",
+    "method_yiyu": "不明記だが n_val が完全一致するため同一(GroupKFold by well)と確定",
+    "n_val": {
+      "yiyu":    [757738, 756650, 756255, 757101, 756245],
+      "ours":    [757738, 756650, 756255, 757101, 756245],
+      "match": true
+    },
+    "n_train": {
+      "yiyu": [3026251, 3027339, 3027734, 3026888, 3027744],
+      "ours": [3026251, 3027339, 3027734, 3026888, 3027744],
+      "match": true
+    },
+    "n_rows_total": 3783989
+  },
+
+  "per_fold_results": {
+    "_note": "best_iter は 4000 cap + patience 200。yiyu と我々で同一 split・同一 seed。",
+    "columns": ["fold", "yiyu_rmse", "yiyu_best_iter", "v2repro_rmse", "v2repro_best_iter", "v3base_rmse", "v3base_best_iter", "v4_rmse", "v4_best_iter", "ablation_rmse", "ablation_best_iter"],
+    "rows": [
+      [1, 5.8288,  789, 6.9033, 1448, 6.9624, 2959, 6.7484,  721, 7.0820, 295],
+      [2, 6.2205, 3925, 7.8563,  178, 7.3886,  177, 7.0866, 3995, 7.3560, 197],
+      [3, 6.0434, 1689, 7.2902, 1520, 7.2773, 2298, 7.0220,  503, 7.3651, 424],
+      [4, 6.5437, 1083, 8.1086, 2510, 7.8833,  529, 7.2738, 1582, 7.9253, 453],
+      [5, 7.3303,  135, 8.6792,  129, 8.3695,  106, 7.9002,  132, 8.5195, 100]
+    ],
+    "pooled": {"yiyu": 6.41454, "v2repro": 7.79208, "v3base": 7.59217, "v4": 7.21634, "ablation": 7.66663},
+    "v2repro_minus_yiyu_per_fold": [1.0745, 1.6359, 1.2468, 1.5649, 1.3489],
+    "observation": "gap は 5 fold 全てで同符号・同程度(1.07〜1.64)。特定 fold の事故ではなく一様な入力品質差の署名。"
+  },
+
+  "reservation2_early_stopping": {
+    "concern": "v3base の best_iter が fold2=177 / fold5=106 と極端に短く undertrained の疑い。v4 との −0.376 の一部が学習量の差ではないか。",
+    "verdict": "REFUTED — −0.376 は学習量の差では説明できない",
+    "confidence": "決定的(ログのみで確定)",
+
+    "decisive_evidence_matched_iteration": {
+      "logic": "v4 の valid RMSE を iteration 300 という『v3base の best_iter(fold2=177/fold5=106)より多いが、v3base の長い fold の best_iter よりはるかに少ない』点で固定し、v3base の *全 iteration にわたる大域最良* と比べる。v4@300 が v3base_best を上回れば、学習量では説明できないことが確定する。",
+      "table": {
+        "columns": ["fold", "v3base_best_rmse", "v3base_best_iter", "v4_at_iter300", "v4_best_rmse", "v4_best_iter", "v4@300_minus_v3base_best"],
+        "rows": [
+          [1, 6.9624, 2959, 6.76042, 6.7484,  721, -0.2020],
+          [2, 7.3886,  177, 7.15646, 7.0866, 3995, -0.2321],
+          [3, 7.2773, 2298, 7.03324, 7.0220,  503, -0.2441],
+          [4, 7.8833,  529, 7.31894, 7.2738, 1582, -0.5644],
+          [5, 8.3695,  106, 7.99358, 7.9002,  132, -0.3759]
+        ]
+      },
+      "conclusion": "★5/5 fold で『v4 の 300 本目時点』が『v3base が何本使っても到達できた最良』を 0.20〜0.56 上回る。したがって v3base をどれだけ長く回しても v4 には届かない。−0.376 は学習量ではなく hmm_sg 特徴の実力。"
+    },
+
+    "was_es_too_early_per_fold": {
+      "fold1": {"status": "無害", "reason": "曲線がほぼ平坦。v3base は [300]=7.00499 → best(2959)=6.96238 で 2659 iter かけて −0.043 しか動かない。best_iter の 721〜2959 のばらつきは平坦部の雑音。"},
+      "fold2": {"status": "★検証済み — premature ではない", "reason": "best_iter が二峰: {v2repro 178, v3base 177, ablation 197} vs {v4 3995, yiyu 3925}。同一 split・同一 seed で 20 倍差のため premature stop を疑い、es_probe.py で ES を完全に切って 4000 本の完全曲線を取得した。結果: 大域最小は iteration 177(7.388641)のままで premature_stop_cost = 0.0。曲線は 177 で底 → 400 で 7.425 → 4000 でも 7.4133 までしか戻らず二度と底を割らない。二峰性は ES の不安定性ではなく特徴集合の実力差。"},
+      "fold3": {"status": "無害", "reason": "v3base [300]=7.32079 → best(2298)=7.27727、2000 iter で −0.044 の平坦部。"},
+      "fold4": {"status": "無害", "reason": "v2repro [250]=8.16609 → best(2510)=8.10858、−0.058 の平坦部。"},
+      "fold5": {"status": "★premature ではない(実在の急速過学習)", "reason": "yiyu 135 / v2repro 129 / v3base 106 / v4 132 / ablation 100 と、独立な5走行すべてが 100〜135 に集中。fold5 は本当に ~130 本で過学習に入る。v3base は [300]=8.51919 が best(106)=8.36951 より +0.150 と明確に悪化。"}
+    },
+
+    "truncation_note": "★v4 fold2 の best_iter=3995 と yiyu fold2 の 3925 は 4000 cap にほぼ張り付いており、early stopping ではなく n_estimators による打切り。ただし v4 fold2 は [3000]=7.09028 → [3900]=7.08704 と 900 iter で −0.003 しか動かず、cap を上げても得られるものはほぼ無い。"
+  },
+
+  "recommendation_fixed_n_estimators": {
+    "question": "全 fold・全変種で同一の固定 n_estimators で再走すべきか。推奨値は。",
+    "recommendation": "★再走は不要。現行設定(early stopping patience=200 / cap 4000)を維持せよ。固定 n_estimators は推奨しない。",
+    "grounds": [
+      "★es_probe 実測: 唯一 premature stop が疑われた v3base fold2 は、ES を完全に切って 4000 本回しても大域最小が iteration 177 のまま。premature_stop_cost = 0.0。patience=200 は十分と実証された。",
+      "fold5 も premature ではない: 独立 5 走行(yiyu 135 / v2repro 129 / v3base 106 / v4 132 / ablation 100)がすべて 100〜135 に集中し、実在の急速過学習である。",
+      "best_iter の必要量が fold 間で 30 倍開く(fold5 ≈ 130 vs fold2 ≈ 3950)。この 2 つを同時に満たす固定値は存在しない。",
+      "大きい固定値(4000-5000)の害: fold5 は best(106) から [300] で既に +0.150 悪化しており、以後さらに悪化する。",
+      "小さい固定値(300)の害: 長い fold で +0.04〜+0.06(fold1 +0.043, fold3 +0.044, fold4 +0.058)。",
+      "固定化の動機(=学習量の交絡を消して A/B を公平にする)は既に別手段で達成済み。matched-iteration 表が 5/5 で v4 優位を示し、さらに fold2 は完全曲線で v3base の天井 7.3886 < v4 の 7.0866 が確定している。"
+    ],
+    "if_fixed_value_is_mandated": {
+      "least_bad_value": 1200,
+      "rationale": "1200 は伸びる fold の膝を越えており(1200→4000 の追加利得は v4 fold2 で 7.11598→7.08657 = −0.029 のみ)、かつ過学習の暴走を抑えられる上限。",
+      "expected_cost": "pooled で +0.10〜+0.20 程度の悪化を見込む。支配項は fold5(~130 本で頭打ちなので 1200 本は大幅な過学習)。",
+      "caveat": "この悪化は全変種に等しく効くので A/B の *差* はほぼ保たれるが、絶対値は他 exp と比較不能になる。固定するなら FINDINGS の 7.2163 等とは別系列として扱うこと。"
+    },
+    "runtime_budget": {
+      "measured_per_run": {"v2repro": "2282s", "v3base": "2348s", "v4": "実測 (fold 合計 2471s + 前処理)"},
+      "es500_estimate": "1 本あたり +8〜12 分 → 4 変種で +35〜50 分。RAM 16GB 制約下では逐次実行(同時 1 本)。"
+    }
+  },
+
+  "leak_budget_yiyu_modelb_v2": {
+    "question": "yiyu の modelb_v2 OOF 6.4145 のうち、leaky な warp_sg はどれだけを説明するか",
+    "verdict": "★warp leak は少数派。全体の 11〜29% 程度で、主因は sg_prop/memb 側(候補生成器)。",
+    "identity": {
+      "shared_starting_point": "full249 アンカー = 7.8770。exp242 で我々の移植は yiyu と誤差相関 0.99999234 / RMSE 差 7.4e-06 = bit 一致。★したがって base 249 列は leak 経路ではない。",
+      "yiyu_sidecar_gain": "7.8770 → 6.4145 = -1.4625",
+      "ours_sidecar_gain": "7.8770 → 7.7921 = -0.0849",
+      "gap_to_explain": 1.3776
+    },
+    "channel_warp": {
+      "raw_anchor_quality": {"yiyu_raw_warp": 9.2560, "ours_honest_warp": 11.3089, "delta": 2.0529},
+      "our_measured_block_value": {
+        "value": 0.0745,
+        "source": "v3base(329, warp_sg あり) 7.5922 vs ablation(296, warp_sg 削除) 7.6666",
+        "note": "honest WARP では warp_sg ブロック全体の限界価値はわずか 0.0745(P=0.956, CI が 0 を跨ぐ)"
+      },
+      "empirical_leaky_vs_honest_downstream": {
+        "PairGate": {"leaky": 6.9571, "honest_e207": 7.1045, "delta": 0.1474},
+        "Scheme2":  {"leaky": 7.1017, "honest_e207": 7.4766, "delta": 0.3749},
+        "source": "FINDINGS.md §2。同一ゲート・同一挑戦者で WARP 実体だけを差し替えた比較 = WARP leak の下流価値の実測レンジ"
+      },
+      "estimated_contribution": {"low": 0.15, "high": 0.40, "pct_of_gap": "11〜29%"}
+    },
+    "channel_sg_prop_memb": {
+      "proposal_quality": {
+        "anchor": 7.8770,
+        "yiyu_sg_prop": 7.4536,
+        "ours_sg_prop": 8.4110,
+        "yiyu_delta_vs_anchor": -0.4234,
+        "ours_delta_vs_anchor": 0.5340,
+        "sign_flip_swing": 0.9574
+      },
+      "estimated_contribution": {"low": 0.98, "high": 1.23, "pct_of_gap": "71〜89%"},
+      "note": "sg_prop の符号反転幅 0.957 が残差(1.3776 − warp channel 0.15〜0.40 = 0.98〜1.23)とほぼ一致する。"
+    },
+    "closure": "warp channel(0.15〜0.40) + sg_prop/memb channel(≈0.96) = 1.11〜1.36 ≈ 実測 gap 1.3776。予算はほぼ閉じる。",
+    "implication": "★『yiyu の warp が leaky だから再現できない』は正しいが *主因ではない*。追うべきは候補生成器(sg_prop/memb)側 = ROGII_SURFACE_PRIOR_EXCLUDE_SELF / _build_train_space_surface_prior の自井混入。warp を honest 化しても最大 0.40 しか埋まらない。"
+  },
+
+  "es_probe": {
+    "status": "DONE",
+    "command": "es_probe.py --features v3base --fold 2 --n-estimators 4000 (early stopping 完全無効)",
+    "elapsed_s": 1134.3,
+    "purpose": "fold2 の best_iter が {177} と {3995} に二分する件で、177 が premature stop か真の最小かを完全曲線で確定する",
+    "output": "EXP/exp262/artifacts/diag/es_probe/v3base_fold2/{val_curve.csv,result.json}",
+    "harness_gate": "★probe が本走行を再現: global_best_iter=177 / rmse=7.388641 は v3base_full773 の fold2(best_iter=177, rmse=7.388641)と完全一致 = 同一 split・同一 seed で忠実",
+    "result": {
+      "global_best_iter": 177,
+      "global_best_rmse": 7.388641,
+      "simulated_es200_stop_iter": 377,
+      "simulated_es200_best_iter": 177,
+      "premature_stop_cost": 0.0,
+      "val_curve_samples": {
+        "100": 7.623372, "200": 7.399929, "400": 7.42505, "800": 7.428525,
+        "1200": 7.420467, "1600": 7.416901, "2000": 7.415312, "2500": 7.414135,
+        "3000": 7.41435, "3500": 7.414133, "4000": 7.413319
+      }
+    },
+    "verdict": "★premature stop ではない。ES を切って 4000 本まで回しても大域最小は iteration 177 のまま(7.388641)で、premature_stop_cost = 0.0(厳密にゼロ)。曲線は 177 で底を打った後 400 で 7.425 まで上がり、3823 iter かけても 7.4133 までしか戻らず、二度と 7.3886 を下回らない。",
+    "implications": [
+      "patience=200 は本データで十分。500 等へ引き上げる必要はない(唯一疑わしかった fold2 が実測でシロ)。",
+      "fold2 の best_iter 二峰性 {177 vs 3995} は ES の不安定性ではなく特徴集合の実力差。v3base は fold2 で 177 本で情報を使い切るが、v4 は hmm_sg のおかげで 4000 本まで学び続けられる。",
+      "★v3base fold2 の真の天井は 7.3886。v4 fold2 は 7.0866。差 −0.302 は学習量では 1mm も説明できない。"
+    ]
+  }
+}

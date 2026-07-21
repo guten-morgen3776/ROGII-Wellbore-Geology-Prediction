@@ -1,0 +1,198 @@
+{
+  "anchor": "full249",
+  "n_wells": 30,
+  "n_rows": 143091,
+  "env": {
+    "ROGII_SURFACE_PRIOR_EXCLUDE_SELF": "1",
+    "ROGII_SGPATH_CAND_WORKERS": "4"
+  },
+  "code_facts": {
+    "VP_DIVERSE_TOPK": 60,
+    "keep_hardcoded_in_generate_sg_proposal": 24,
+    "inner_gate": "entropy <= 1.01 and move <= 30.0"
+  },
+  "keep_sweep": {
+    "4": {
+      "sg_prop_rmse": 9.109409567158693,
+      "sg_prop_rmse_no_inner_gate": 9.109409567158693,
+      "applied_frac": 1.0,
+      "n_applied": 30,
+      "n_wells": 30,
+      "move_mae_mean": 3.931336899553915,
+      "move_mae_max": 6.647724644906607,
+      "entropy_mean": 0.9999995699329798,
+      "entropy_max": 0.9999999945313273,
+      "n_fail_entropy": 0,
+      "n_fail_move": 0
+    },
+    "8": {
+      "sg_prop_rmse": 9.112272335001505,
+      "sg_prop_rmse_no_inner_gate": 9.112272335001505,
+      "applied_frac": 1.0,
+      "n_applied": 30,
+      "n_wells": 30,
+      "move_mae_mean": 3.7986541416340054,
+      "move_mae_max": 6.637692394183853,
+      "entropy_mean": 0.9999989134468454,
+      "entropy_max": 0.99999995248427,
+      "n_fail_entropy": 0,
+      "n_fail_move": 0
+    },
+    "16": {
+      "sg_prop_rmse": 9.08910787323226,
+      "sg_prop_rmse_no_inner_gate": 9.08910787323226,
+      "applied_frac": 1.0,
+      "n_applied": 30,
+      "n_wells": 30,
+      "move_mae_mean": 3.739443902742388,
+      "move_mae_max": 6.631117558435401,
+      "entropy_mean": 0.9999989134468454,
+      "entropy_max": 0.99999995248427,
+      "n_fail_entropy": 0,
+      "n_fail_move": 0
+    },
+    "24": {
+      "sg_prop_rmse": 8.330531952035681,
+      "sg_prop_rmse_no_inner_gate": 8.330531952035681,
+      "applied_frac": 1.0,
+      "n_applied": 30,
+      "n_wells": 30,
+      "move_mae_mean": 3.884647396141765,
+      "move_mae_max": 6.453512367882927,
+      "entropy_mean": 0.9999989134468454,
+      "entropy_max": 0.99999995248427,
+      "n_fail_entropy": 0,
+      "n_fail_move": 0
+    },
+    "40": {
+      "sg_prop_rmse": 8.234672252731595,
+      "sg_prop_rmse_no_inner_gate": 8.234672252731595,
+      "applied_frac": 1.0,
+      "n_applied": 30,
+      "n_wells": 30,
+      "move_mae_mean": 3.4692505145547496,
+      "move_mae_max": 6.452303462488462,
+      "entropy_mean": 0.9999989134468454,
+      "entropy_max": 0.99999995248427,
+      "n_fail_entropy": 0,
+      "n_fail_move": 0
+    },
+    "60": {
+      "sg_prop_rmse": 8.318940051515348,
+      "sg_prop_rmse_no_inner_gate": 8.318940051515348,
+      "applied_frac": 1.0,
+      "n_applied": 30,
+      "n_wells": 30,
+      "move_mae_mean": 3.2703698239567256,
+      "move_mae_max": 6.476586889633606,
+      "entropy_mean": 0.9999989134468454,
+      "entropy_max": 0.99999995248427,
+      "n_fail_entropy": 0,
+      "n_fail_move": 0
+    }
+  },
+  "oracle": {
+    "anchor_pooled": 6.58016502471818,
+    "oracle_pool_raw_pooled": 3.7804966082478937,
+    "oracle_pool_ramped_pooled": 4.024739568506998,
+    "oracle_top24_raw_pooled": 3.8873501574604163,
+    "oracle_top24_ramped_pooled": 4.249756837437441,
+    "median_pool_raw_pooled": 20.05030753693509,
+    "worst_pool_raw_pooled": 101.75047757917713,
+    "vp_top1_raw_pooled": 26.47292623675929,
+    "vp_top1_ramped_pooled": 9.044756783697729,
+    "rand_pool_raw_pooled": 38.60842853102482,
+    "rand_pool_ramped_pooled": 8.806498255225714,
+    "spearman_vp_vs_err_mean": 0.5099064554968974,
+    "spearman_vp_vs_err_median": 0.5459016393442624,
+    "spearman_positive_frac": 1.0,
+    "anchor_family_rank_median": 4.5,
+    "anchor_family_rank_mean": 6.6,
+    "best_in_top24_frac": 0.8333333333333334,
+    "rank_of_best_raw_median": 11.5,
+    "rank_of_best_raw_mean": 14.066666666666666,
+    "n_pool_mean": 60.0
+  },
+  "aggregation_sweep": [
+    {
+      "label": "現行",
+      "score_weight": 0.15,
+      "geology_beta": 0.4,
+      "temperature": 1.0,
+      "alpha": 0.64,
+      "sg_prop_rmse": 8.330531952035681
+    },
+    {
+      "label": "selector無効(score_weight=0)",
+      "score_weight": 0.0,
+      "geology_beta": 0.4,
+      "temperature": 1.0,
+      "alpha": 0.64,
+      "sg_prop_rmse": 8.346429386472689
+    },
+    {
+      "label": "score_weight=0.50",
+      "score_weight": 0.5,
+      "geology_beta": 0.4,
+      "temperature": 1.0,
+      "alpha": 0.64,
+      "sg_prop_rmse": 9.156320990127998
+    },
+    {
+      "label": "score_weight=1.50",
+      "score_weight": 1.5,
+      "geology_beta": 0.4,
+      "temperature": 1.0,
+      "alpha": 0.64,
+      "sg_prop_rmse": 9.322863715845982
+    },
+    {
+      "label": "score_weight=5.00",
+      "score_weight": 5.0,
+      "geology_beta": 0.4,
+      "temperature": 1.0,
+      "alpha": 0.64,
+      "sg_prop_rmse": 9.065428419816685
+    },
+    {
+      "label": "temperature=0.20(鋭く)",
+      "score_weight": 0.15,
+      "geology_beta": 0.4,
+      "temperature": 0.2,
+      "alpha": 0.64,
+      "sg_prop_rmse": 9.27545370710583
+    },
+    {
+      "label": "temperature=0.05(ほぼargmax)",
+      "score_weight": 0.15,
+      "geology_beta": 0.4,
+      "temperature": 0.05,
+      "alpha": 0.64,
+      "sg_prop_rmse": 9.04546422996341
+    },
+    {
+      "label": "geology_beta=0",
+      "score_weight": 0.15,
+      "geology_beta": 0.0,
+      "temperature": 1.0,
+      "alpha": 0.64,
+      "sg_prop_rmse": 8.346906232678728
+    },
+    {
+      "label": "alpha=0.30(控えめ)",
+      "score_weight": 0.15,
+      "geology_beta": 0.4,
+      "temperature": 1.0,
+      "alpha": 0.3,
+      "sg_prop_rmse": 7.022948424390957
+    },
+    {
+      "label": "alpha=1.00(全振り)",
+      "score_weight": 0.15,
+      "geology_beta": 0.4,
+      "temperature": 1.0,
+      "alpha": 1.0,
+      "sg_prop_rmse": 10.295576578228854
+    }
+  ]
+}

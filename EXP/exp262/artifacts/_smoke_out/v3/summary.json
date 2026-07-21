@@ -1,0 +1,255 @@
+{
+  "feature_set": "v3",
+  "n_features": 329,
+  "dropped_cols": [],
+  "meta": {
+    "feature_set": "v3",
+    "anchor_label": "exp249",
+    "anchor_path": "artifacts/_smoke_fixture/anchors/exp249_oof.npy",
+    "n_base": 249,
+    "n_sg": 17,
+    "n_member": 29,
+    "n_warp_sg": 17,
+    "n_hmm_sg": 0,
+    "n_cross_warp": 17,
+    "n_cross_hmm": 0,
+    "gates": {
+      "sg_base_d_vs_public_lgb_base_d_maxabs": 0.0,
+      "memb_base_d_vs_public_lgb_base_d_maxabs": 0.0,
+      "warp_sg_base_d_vs_warp_base_d_maxabs": 0.0
+    }
+  },
+  "rmse": 1.5618739469826004,
+  "level_resid": 0.5735030174255371,
+  "swing_resid": 1.4527713060379028,
+  "folds": [
+    {
+      "fold": 1,
+      "n_train": 12800,
+      "n_val": 3200,
+      "n_features": 329,
+      "best_iteration": 111,
+      "rmse": 1.5064774403062868,
+      "elapsed_s": 2.0,
+      "level_resid": 0.5111414194107056,
+      "swing_resid": 1.4171127080917358
+    },
+    {
+      "fold": 2,
+      "n_train": 12800,
+      "n_val": 3200,
+      "n_features": 329,
+      "best_iteration": 77,
+      "rmse": 1.510229809098215,
+      "elapsed_s": 1.5,
+      "level_resid": 0.3845020532608032,
+      "swing_resid": 1.460463047027588
+    },
+    {
+      "fold": 3,
+      "n_train": 12800,
+      "n_val": 3200,
+      "n_features": 329,
+      "best_iteration": 198,
+      "rmse": 1.8461871536870214,
+      "elapsed_s": 2.4,
+      "level_resid": 0.9828961491584778,
+      "swing_resid": 1.5627930164337158
+    },
+    {
+      "fold": 4,
+      "n_train": 12800,
+      "n_val": 3200,
+      "n_features": 329,
+      "best_iteration": 69,
+      "rmse": 1.4823453348279922,
+      "elapsed_s": 1.6,
+      "level_resid": 0.39067739248275757,
+      "swing_resid": 1.4299366474151611
+    },
+    {
+      "fold": 5,
+      "n_train": 12800,
+      "n_val": 3200,
+      "n_features": 329,
+      "best_iteration": 55,
+      "rmse": 1.4287155345796183,
+      "elapsed_s": 1.5,
+      "level_resid": 0.3416248559951782,
+      "swing_resid": 1.3872709274291992
+    },
+    {
+      "fold": 0,
+      "n_val": 16000,
+      "n_features": 329,
+      "rmse": 1.5618739469826004,
+      "level_resid": 0.5735030174255371,
+      "swing_resid": 1.4527713060379028
+    }
+  ],
+  "repro_gate": {
+    "status": "SKIPPED",
+    "reason": "gate only meaningful for --features v2 on the full 773-well set"
+  },
+  "top_features": [
+    {
+      "feature": "f000",
+      "importance": 2089
+    },
+    {
+      "feature": "sg_base_d",
+      "importance": 1483
+    },
+    {
+      "feature": "src_stack_warp_sg_mean",
+      "importance": 871
+    },
+    {
+      "feature": "blend035_exp249sg_warpsg_d",
+      "importance": 711
+    },
+    {
+      "feature": "memb_base_d",
+      "importance": 597
+    },
+    {
+      "feature": "sg_prop_minus_exp249_base",
+      "importance": 450
+    },
+    {
+      "feature": "warp_sg_base_d",
+      "importance": 398
+    },
+    {
+      "feature": "src_stack_warp_sg_std",
+      "importance": 338
+    },
+    {
+      "feature": "src_stack_warp_sg_range",
+      "importance": 256
+    },
+    {
+      "feature": "warp_sg_minus_warp_base",
+      "importance": 255
+    },
+    {
+      "feature": "memb_prop_best_d",
+      "importance": 241
+    },
+    {
+      "feature": "blend035_minus_exp249_base",
+      "importance": 220
+    },
+    {
+      "feature": "warp_sg_minus_memb_mean",
+      "importance": 199
+    },
+    {
+      "feature": "warp_sg_prop_d",
+      "importance": 196
+    },
+    {
+      "feature": "f013",
+      "importance": 174
+    },
+    {
+      "feature": "f165",
+      "importance": 170
+    },
+    {
+      "feature": "f175",
+      "importance": 170
+    },
+    {
+      "feature": "warp_sg_minus_memb_best",
+      "importance": 169
+    },
+    {
+      "feature": "f115",
+      "importance": 162
+    },
+    {
+      "feature": "f198",
+      "importance": 160
+    },
+    {
+      "feature": "memb_best_minus_ext200",
+      "importance": 160
+    },
+    {
+      "feature": "warp_sg_minus_sg_prop",
+      "importance": 158
+    },
+    {
+      "feature": "f011",
+      "importance": 157
+    },
+    {
+      "feature": "sg_prop_d",
+      "importance": 154
+    },
+    {
+      "feature": "pf_ancc_d",
+      "importance": 151
+    },
+    {
+      "feature": "memb_best_minus_pf_ancc",
+      "importance": 150
+    },
+    {
+      "feature": "f238",
+      "importance": 149
+    },
+    {
+      "feature": "f038",
+      "importance": 149
+    },
+    {
+      "feature": "memb_abs_best_sg_gap_x_frac",
+      "importance": 146
+    },
+    {
+      "feature": "blend035_minus_memb_best",
+      "importance": 146
+    }
+  ],
+  "args": {
+    "features": "v3",
+    "anchor_label": "None",
+    "xy": "artifacts/_smoke_fixture/full249/Xy.parquet",
+    "features_json": "artifacts/_smoke_fixture/full249/features.json",
+    "full_oof": "artifacts/_smoke_fixture/anchors/full249_oof.npy",
+    "exp249_oof": "artifacts/_smoke_fixture/anchors/exp249_oof.npy",
+    "warp_oof": "artifacts/_smoke_fixture/anchors/warp_oof.npy",
+    "hmm_oof": "artifacts/_smoke_fixture/anchors/hmm_oof.npy",
+    "sg_sidecar": "artifacts/_smoke_fixture/sidecars/anchor_sg_path_features.parquet",
+    "member_sidecar": "artifacts/_smoke_fixture/sidecars/anchor_member_path_features.parquet",
+    "warp_sg_sidecar": "artifacts/_smoke_fixture/sidecars/warp_anchor_sg_path_features.parquet",
+    "hmm_sg_sidecar": "artifacts/_smoke_fixture/sidecars/hmm_anchor_sg_path_features.parquet",
+    "out_root": "artifacts/_smoke_out",
+    "tag": "v3",
+    "drop_cols": "",
+    "expect_cols": "0",
+    "n_splits": "5",
+    "seed": "42",
+    "n_estimators": "200",
+    "learning_rate": "0.06",
+    "num_leaves": "127",
+    "min_child_samples": "80",
+    "subsample": "0.8",
+    "colsample_bytree": "0.6",
+    "reg_alpha": "1.0",
+    "reg_lambda": "10.0",
+    "max_bin": "256",
+    "early_stopping": "50",
+    "log_period": "50",
+    "n_jobs": "4",
+    "wells": "40",
+    "smoke": "True",
+    "smoke_wells": "40",
+    "repro_tol": "0.05",
+    "anchor_tol": "0.001",
+    "allow_anchor_mismatch": "True"
+  },
+  "elapsed_s": 10.1
+}

@@ -1,0 +1,29 @@
+{
+  "alias_of": "keep60 ModelB-v2 warpsg_rel",
+  "best_iterations": {
+    "1": 962,
+    "2": 3978,
+    "3": 1041,
+    "4": 411,
+    "5": 487
+  },
+  "created_utc": "2026-07-19T14:36:59.641701+00:00",
+  "feature_count": 329,
+  "inference_private_safe": true,
+  "keep": 60,
+  "local_cv_level": 4.08806037902832,
+  "local_cv_rmse": 5.854847431182861,
+  "local_cv_swing": 4.191298007965088,
+  "model_fold_dir": "final_lgb_modelb_v2_warpsg_rel_folds",
+  "model_sha256": {
+    "fold1.txt": "644106a75e04782bc602550590adcd726ddc3433fe9b2e520665ef91f13d663a",
+    "fold2.txt": "ed9e3ee16202bc5d2a68bcbbede2b5fa572d5ff69655be9e9e09148a591caf51",
+    "fold3.txt": "08be39b25cc6854c3775f8e9c5058d09aaf400e03c85b9c5a1a731ff74d7744a",
+    "fold4.txt": "b5cde015cf2a7c000118206d7d813bbe429838e745d02fa79a7771cc8a7ff530",
+    "fold5.txt": "430c1052770475962c81885f2ffacedb2888f84db15deb931fd1a58d02f49810"
+  },
+  "pairgate_full249_warp_cv": 6.495738653794648,
+  "recipe": "modelb_f2_full249_warp_keep60_v001",
+  "scheme2_full249_warp_cv": 7.082733592445279,
+  "source_run": "/root/rogii/cv/artifacts/keep60_full_scheme2_20260718/modelb_v2_keep60/run_20260718_160203/modelb_v2_warpsg_rel"
+}

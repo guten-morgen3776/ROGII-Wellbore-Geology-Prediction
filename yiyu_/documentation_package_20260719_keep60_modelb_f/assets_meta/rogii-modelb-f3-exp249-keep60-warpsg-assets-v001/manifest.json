@@ -1,0 +1,34 @@
+{
+  "anchor_policy": {
+    "sidecars": "Rebuild sg+member with exp249 base; online decode KEEP=60 after vp_score",
+    "test": "0.60 full249 5fold mean + 0.20 deployed WARP + 0.20 deployed HMM-exp224",
+    "train": "0.60 full249 OOF + 0.20 WARP replay + 0.20 HMM-exp224"
+  },
+  "best_iterations": {
+    "1": 362,
+    "2": 372,
+    "3": 1321,
+    "4": 599,
+    "5": 736
+  },
+  "created_utc": "2026-07-19T04:07:48.051494+00:00",
+  "evaluation_strict_oof": false,
+  "feature_count": 329,
+  "inference_private_safe": true,
+  "keep": 60,
+  "local_replay_cv_level": 3.878450870513916,
+  "local_replay_cv_rmse": 5.675661563873291,
+  "local_replay_cv_swing": 4.143760681152344,
+  "model_fold_dir": "final_lgb_modelb_v3_exp249_sgmember_warpsg_rel_folds",
+  "model_sha256": {
+    "fold1.txt": "81b81fc729e921627626cba9ff009b72bc129568212b5d2c1c7b14724d9a4655",
+    "fold2.txt": "cfc3c45f78693fb43d51e88d9b2fc523696d40aaa92bc585555acff12f217934",
+    "fold3.txt": "874c8f68f65f796003600dedd5f025551fc3671ee0f79e2a827359060ad49b28",
+    "fold4.txt": "1ffd3a94c5e109d84726f43cd2f9808f21004a3c46c7b1f34903dabf1ec19009",
+    "fold5.txt": "807c47e8bd307375d6c146e4495cf4fb7aabcc74d2c7830f699127ec59dcb1d1"
+  },
+  "pairgate_p01_keep60_cv_rmse": 6.408144986775287,
+  "promotion_status": "quarantined",
+  "recipe": "modelb_v3_exp249_sgmember_warpsg_rel_keep60_v001",
+  "source_run_dir": "/root/rogii/cv/artifacts/keep60_p01_modelb_v3_pairgate_20260719/run_20260719_033014"
+}

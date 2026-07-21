@@ -1,0 +1,151 @@
+{
+  "checks": [
+    {
+      "name": "rows",
+      "ok": true,
+      "detail": "3783989"
+    },
+    {
+      "name": "wells",
+      "ok": true,
+      "detail": "773"
+    },
+    {
+      "name": "well_order_sorted",
+      "ok": true,
+      "detail": "ascending"
+    },
+    {
+      "name": "traj_gr_loaded",
+      "ok": true,
+      "detail": "10822 rows"
+    },
+    {
+      "name": "arm_order_identity",
+      "ok": true,
+      "detail": "exp223/exp207/exp229/exp242/caches == targets order"
+    },
+    {
+      "name": "target_bitmatch_exp242",
+      "ok": true,
+      "detail": "max|diff|=0.000e+00"
+    },
+    {
+      "name": "target_via_last_tvt",
+      "ok": true,
+      "detail": "max|diff|=4.706e-04 (float32 rounding)"
+    },
+    {
+      "name": "rmse[persistence]",
+      "ok": true,
+      "detail": "got 15.909853 expect 15.9099"
+    },
+    {
+      "name": "rmse[hmm]",
+      "ok": true,
+      "detail": "got 11.044430 expect 11.0444"
+    },
+    {
+      "name": "rmse[warp_e207]",
+      "ok": true,
+      "detail": "got 11.308900 expect 11.3089"
+    },
+    {
+      "name": "rmse[pf]",
+      "ok": true,
+      "detail": "got 10.724829 expect 10.7248"
+    },
+    {
+      "name": "rmse[full249_ours]",
+      "ok": true,
+      "detail": "got 7.876978 expect 7.8770"
+    },
+    {
+      "name": "rmse[full249_yiyu]",
+      "ok": true,
+      "detail": "got 7.876971 expect 7.8770"
+    },
+    {
+      "name": "rmse[warp_e229_ens]",
+      "ok": true,
+      "detail": "got 10.894072 expect 10.8941"
+    },
+    {
+      "name": "rmse[raw_warp_yiyu]",
+      "ok": true,
+      "detail": "got 9.256014 expect 9.2560"
+    },
+    {
+      "name": "full249_max_abs_diff",
+      "ok": true,
+      "detail": "0.7928"
+    },
+    {
+      "name": "full249_err_corr",
+      "ok": true,
+      "detail": "0.999992"
+    },
+    {
+      "name": "full249_rmse_diff",
+      "ok": true,
+      "detail": "7.434e-06"
+    },
+    {
+      "name": "corr[hmmxwarp_e207]",
+      "ok": true,
+      "detail": "got 0.258602 expect 0.2586"
+    },
+    {
+      "name": "identity_warp35",
+      "ok": true,
+      "detail": "max|diff|=3.815e-06"
+    },
+    {
+      "name": "blend[exp249_leaky_rawwarp]",
+      "ok": true,
+      "detail": "got 7.238464 expect 7.2385"
+    },
+    {
+      "name": "blend[exp249_honest_e207]",
+      "ok": true,
+      "detail": "got 7.483105 expect 7.4831"
+    },
+    {
+      "name": "blend[exp249_honest_e229]",
+      "ok": true,
+      "detail": "got 7.534264 expect 7.5343"
+    },
+    {
+      "name": "honesty_guard",
+      "ok": true,
+      "detail": "mixing honest and leaky arms is forbidden; leaky: ['raw_warp']"
+    }
+  ],
+  "rmse": {
+    "persistence": 15.90985287041859,
+    "hmm": 11.044430093548653,
+    "warp_e207": 11.308900161496755,
+    "pf": 10.724829343840776,
+    "full249_ours": 7.876978088716138,
+    "full249_yiyu": 7.876970654859188,
+    "warp_e229_ens": 10.89407188084605,
+    "raw_warp_yiyu": 9.256014255707568
+  },
+  "corr": {
+    "hmmxwarp_e207": 0.25860243029148555
+  },
+  "blend": {
+    "exp249_leaky_rawwarp": 7.238463809953512,
+    "exp249_honest_e207": 7.483105288053109,
+    "exp249_honest_e229": 7.534264052282532
+  },
+  "full249_ours_vs_yiyu": {
+    "max_abs_diff": 0.7928409576416016,
+    "err_corr": 0.9999923410386562,
+    "rmse_diff": 7.433856949567996e-06,
+    "note": "LightGBM nondeterminism; not bit-identical by design"
+  },
+  "n_fail": 0,
+  "fails": [],
+  "ok": true
+}

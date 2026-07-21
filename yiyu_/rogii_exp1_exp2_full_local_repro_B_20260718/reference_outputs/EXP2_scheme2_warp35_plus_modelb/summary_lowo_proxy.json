@@ -1,0 +1,22 @@
+{
+  "experiment": "EXP2_scheme2_warp35_modelb",
+  "protocol": "lowo_proxy",
+  "params": "a0.70_c6.0_m0.75_g0.05_w1",
+  "rmse": 7.182615799152263,
+  "level": 5.3742457122165055,
+  "swing": 4.765233755331864,
+  "mean_per_well_rmse": 5.637987841216665,
+  "applied_wells": 195,
+  "applied_frac": 0.2522639068564036,
+  "good_bucket_delta": -0.3766831767484232,
+  "very_bad_bucket_delta": -0.19592605249689887,
+  "choice_counts": "{\"full249\": 578, \"modelb_v2\": 51, \"sg_prop\": 71, \"upf_level\": 34, \"upf_sg_modelb\": 39}",
+  "p_alpha": 0.7,
+  "p_cap": 6.0,
+  "p_margin": 0.75,
+  "p_gap": 0.05,
+  "p_req_wins": 1,
+  "p_w_traj": 0.5,
+  "p_w_gr": 1.0,
+  "p_w_support": 0.2
+}

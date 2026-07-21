@@ -1,0 +1,25 @@
+{
+  "features": "v3base",
+  "fold": 2,
+  "n_estimators": 4000,
+  "elapsed_s": 1134.3,
+  "global_best_iter": 177,
+  "global_best_rmse": 7.388641,
+  "simulated_es200_stop_iter": 377,
+  "simulated_es200_best_iter": 177,
+  "simulated_es200_best_rmse": 7.388641,
+  "premature_stop_cost": 0.0,
+  "rmse_at": {
+    "100": 7.623372,
+    "200": 7.399929,
+    "400": 7.42505,
+    "800": 7.428525,
+    "1200": 7.420467,
+    "1600": 7.416901,
+    "2000": 7.415312,
+    "2500": 7.414135,
+    "3000": 7.41435,
+    "3500": 7.414133,
+    "4000": 7.413319
+  }
+}

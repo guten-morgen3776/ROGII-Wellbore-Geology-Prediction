@@ -1,0 +1,157 @@
+{
+  "keep": 60,
+  "out": "/root/rogii/cv/artifacts/keep60_modelb_f_matrix_20260719",
+  "n_rows": 19,
+  "direct": [
+    {
+      "stage": "direct/full249",
+      "rmse": 7.876970654859187
+    },
+    {
+      "stage": "direct/full249_warp",
+      "rmse": 7.362776064287187
+    },
+    {
+      "stage": "direct/exp249",
+      "rmse": 7.2384629334189245
+    },
+    {
+      "stage": "direct/modelb_f1",
+      "rmse": 6.452281216133794
+    },
+    {
+      "stage": "direct/modelb_f2",
+      "rmse": 5.854846570573098
+    },
+    {
+      "stage": "direct/modelb_f3",
+      "rmse": 5.6756620020416095
+    },
+    {
+      "stage": "direct/sg_prop_keep60",
+      "rmse": 6.791281080306463
+    }
+  ],
+  "gates": [
+    {
+      "step": 4.0,
+      "stage": "step4/PAIR_full249_f1",
+      "gate": "pair",
+      "anchor": "full249",
+      "model": "modelb_f1",
+      "rmse": 7.15882855858269,
+      "applied_wells": 438.0,
+      "choice_counts": "{\"full249\": 335, \"modelb_v2\": 438}"
+    },
+    {
+      "step": 4.0,
+      "stage": "step4/SCHEME2_full249_f1",
+      "gate": "scheme2",
+      "anchor": "full249",
+      "model": "modelb_f1",
+      "rmse": 7.638971377949245,
+      "applied_wells": 134.0,
+      "choice_counts": "{\"full249\": 639, \"modelb_v2\": 37, \"sg_prop\": 53, \"upf_level\": 21, \"upf_sg_modelb\": 23}"
+    },
+    {
+      "step": 5.0,
+      "stage": "step5/PAIR_full249_f2",
+      "gate": "pair",
+      "anchor": "full249",
+      "model": "modelb_f2",
+      "rmse": 6.816002763623281,
+      "applied_wells": 460.0,
+      "choice_counts": "{\"full249\": 313, \"modelb_v2\": 460}"
+    },
+    {
+      "step": 5.0,
+      "stage": "step5/SCHEME2_full249_f2",
+      "gate": "scheme2",
+      "anchor": "full249",
+      "model": "modelb_f2",
+      "rmse": 7.66739729900923,
+      "applied_wells": 135.0,
+      "choice_counts": "{\"full249\": 638, \"modelb_v2\": 55, \"sg_prop\": 43, \"upf_level\": 20, \"upf_sg_modelb\": 17}"
+    },
+    {
+      "step": 6.0,
+      "stage": "step6/PAIR_full249_f3",
+      "gate": "pair",
+      "anchor": "full249",
+      "model": "modelb_f3",
+      "rmse": 6.6108142361974895,
+      "applied_wells": 468.0,
+      "choice_counts": "{\"full249\": 305, \"modelb_v2\": 468}"
+    },
+    {
+      "step": 6.0,
+      "stage": "step6/SCHEME2_full249_f3",
+      "gate": "scheme2",
+      "anchor": "full249",
+      "model": "modelb_f3",
+      "rmse": 7.671284989343972,
+      "applied_wells": 134.0,
+      "choice_counts": "{\"full249\": 639, \"modelb_v2\": 63, \"sg_prop\": 35, \"upf_level\": 20, \"upf_sg_modelb\": 16}"
+    },
+    {
+      "step": 7.0,
+      "stage": "step7/PAIR_full249_warp_f2",
+      "gate": "pair",
+      "anchor": "full249_warp",
+      "model": "modelb_f2",
+      "rmse": 6.495738653794648,
+      "applied_wells": 438.0,
+      "choice_counts": "{\"full249\": 335, \"modelb_v2\": 438}"
+    },
+    {
+      "step": 7.0,
+      "stage": "step7/SCHEME2_full249_warp_f2",
+      "gate": "scheme2",
+      "anchor": "full249_warp",
+      "model": "modelb_f2",
+      "rmse": 7.082733592445279,
+      "applied_wells": 168.0,
+      "choice_counts": "{\"full249\": 605, \"modelb_v2\": 61, \"sg_prop\": 62, \"upf_level\": 24, \"upf_sg_modelb\": 21}"
+    },
+    {
+      "step": 8.0,
+      "stage": "step8/PAIR_full249_warp_f3",
+      "gate": "pair",
+      "anchor": "full249_warp",
+      "model": "modelb_f3",
+      "rmse": 6.408144986775287,
+      "applied_wells": 436.0,
+      "choice_counts": "{\"full249\": 337, \"modelb_v2\": 436}"
+    },
+    {
+      "step": 8.0,
+      "stage": "step8/SCHEME2_full249_warp_f3",
+      "gate": "scheme2",
+      "anchor": "full249_warp",
+      "model": "modelb_f3",
+      "rmse": 7.118002195951914,
+      "applied_wells": 170.0,
+      "choice_counts": "{\"full249\": 603, \"modelb_v2\": 68, \"sg_prop\": 62, \"upf_level\": 23, \"upf_sg_modelb\": 17}"
+    },
+    {
+      "step": 9.0,
+      "stage": "step9/PAIR_exp249_f3",
+      "gate": "pair",
+      "anchor": "exp249",
+      "model": "modelb_f3",
+      "rmse": 6.5066892479470155,
+      "applied_wells": 388.0,
+      "choice_counts": "{\"full249\": 385, \"modelb_v2\": 388}"
+    },
+    {
+      "step": 9.0,
+      "stage": "step9/SCHEME2_exp249_f3",
+      "gate": "scheme2",
+      "anchor": "exp249",
+      "model": "modelb_f3",
+      "rmse": 7.100019464958117,
+      "applied_wells": 110.0,
+      "choice_counts": "{\"full249\": 663, \"modelb_v2\": 40, \"sg_prop\": 40, \"upf_level\": 18, \"upf_sg_modelb\": 12}"
+    }
+  ]
+}

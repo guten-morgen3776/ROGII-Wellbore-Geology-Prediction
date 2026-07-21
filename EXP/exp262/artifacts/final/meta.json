@@ -1,0 +1,57 @@
+{
+  "generated": "2026-07-20 23:18:56",
+  "n_rows_matrix": 150,
+  "persistence": 15.90985287041859,
+  "repro_gate": {
+    "EXP1": 6.9571191792834135,
+    "EXP2": 7.10173859007076,
+    "status": "PASSED"
+  },
+  "variants_found": {
+    "v2repro": 7.792076357208849,
+    "v3base": 7.592169978611414,
+    "v4": 7.216336503576031,
+    "ablation_no_warpsg": 7.66662918416994
+  },
+  "variants_missing": [],
+  "anchor_rmse": {
+    "warp35_honest/e229": 7.9307721621153,
+    "exp249_honest/e229": 7.534264052282532,
+    "warp35_honest/e207": 7.895540004097639,
+    "exp249_honest/e207": 7.483105288053109,
+    "warp35_leaky/yiyu": 7.362776063608977
+  },
+  "best": {
+    "anchor": "warp35_leaky/yiyu",
+    "challenger": "modelb_v2_yiyu",
+    "wimpl": "leaky",
+    "anchor_honest": false,
+    "challenger_n_features": NaN,
+    "gate": "none_capped",
+    "rmse": 6.396999448997244,
+    "level": 4.554083631964618,
+    "swing": 4.492429657050069,
+    "anchor_rmse": 7.362776063608977,
+    "challenger_rmse": 6.4145420687960755,
+    "applied_wells": 773,
+    "margin": NaN,
+    "good_bucket_delta": -0.9602845156864621,
+    "very_bad_bucket_delta": -1.624752484174035,
+    "elapsed_s": 0.0,
+    "tag": NaN,
+    "params": NaN,
+    "mean_per_well_rmse": NaN,
+    "top_is_challenger": NaN,
+    "choice_counts": NaN,
+    "p_alpha": NaN,
+    "p_cap": NaN,
+    "p_margin": NaN,
+    "p_gap": NaN,
+    "p_req_wins": NaN,
+    "p_w_traj": NaN,
+    "p_w_gr": NaN,
+    "p_w_support": NaN,
+    "raw_winner_challenger": NaN
+  },
+  "elapsed_s": 650.9
+}

@@ -1,0 +1,31 @@
+{
+  "experiment": "exp262 Step1 ⑦b significance",
+  "primary_ab": {
+    "a": "v4",
+    "b": "v3base"
+  },
+  "variants_loaded": [
+    "v2repro"
+  ],
+  "variants_not_run": [
+    "v4",
+    "v3base",
+    "ablation_no_warpsg"
+  ],
+  "n_boot": 1000,
+  "boot_seed": 20260720,
+  "n_rows": 3783989,
+  "n_wells": 773,
+  "level_swing": {
+    "v2repro": {
+      "level_resid": 5.733291501070448,
+      "swing_resid": 5.276914109621881,
+      "rmse": 7.792076357208849,
+      "rmse_from_summary": 7.792076357208849,
+      "recompute_delta": 0.0
+    }
+  },
+  "all_variant_rmse": {
+    "v2repro": 7.792076357208849
+  }
+}

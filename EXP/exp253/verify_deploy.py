@@ -97,6 +97,35 @@ def main():
         assert abs(pooled - stored) < 1e-3, f"{variant}: pooled RMSE 不一致(Δ={pooled-stored:.3e})"
     print(f"[3] ★deploy 経路の honest 予測 = 学習時 OOF と一致(raw/ema 両方)  OK")
 
+    # ---- [3b] ★2-seed アンサンブルの deploy 経路 == 保存済 OOF の予測平均 ----
+    # 各井を「seed49 の hold-out fold」と「seed777 の hold-out fold」の2本で予測して平均し、
+    # 学習時 OOF の予測平均(= compare で使った 2seed-ens)と一致するかを見る。
+    for variant in ("raw", "ema"):
+        m49 = D.load_bundle(HERE / f"warp_film_e6_{variant}_bundle.pt", DEVICE)
+        m777 = D.load_bundle(HERE / f"warp_film_e6_s777_{variant}_bundle.pt", DEVICE)
+        r1 = np.load(HERE / f"oof_film_e6_{variant}_best.npz", allow_pickle=True)
+        r2 = np.load(HERE / f"oof_film_e6_s777_{variant}_best.npz", allow_pickle=True)
+        wid_order = list(r1["wid"]); n = r1["n"]
+        assert list(r2["wid"]) == wid_order
+        ref_ens = (r1["pred"] + r2["pred"]) / 2.0
+        idx = np.concatenate([[0], np.cumsum(n)])
+        errs = []; preds_all = []
+        for i, wid in enumerate(wid_order):
+            w = by[wid]; f = w["fold"]
+            hw = pd.read_csv(TRAIN_DIR / f"{wid}__horizontal_well.csv")
+            tw = pd.read_csv(TRAIN_DIR / f"{wid}__typewell.csv")
+            S = D.build_gr_features_one(hw, tw)
+            p = D.predict_ensemble([m49[f], m777[f]], S, DEVICE)   # ★2seed 平均(自分の fold のみ)
+            preds_all.append(p)
+            errs.append(np.abs(p - ref_ens[idx[i]:idx[i + 1]]).max())
+        mx = float(np.max(errs))
+        pooled = float(np.sqrt(np.mean((np.concatenate(preds_all) - r1["true"]) ** 2)))
+        stored = float(np.sqrt(np.mean((ref_ens - r1["true"]) ** 2)))
+        print(f"[3b/{variant}] 2-seed deploy honest OOF = {pooled:.6f} / 学習OOFの平均 = {stored:.6f} "
+              f"(Δ={pooled-stored:+.2e}) | 井別 max|Δpred|={mx:.2e} ft")
+        assert mx < 0.1 and abs(pooled - stored) < 1e-3, f"{variant}: 2-seed deploy 不一致"
+    print(f"[3b] ★2-seed アンサンブルの deploy 経路 = 学習時 OOF の予測平均と一致  OK")
+
     # ---- [4] 可視井の物理復元 ----
     errs = []
     for wid in pick[:15]:

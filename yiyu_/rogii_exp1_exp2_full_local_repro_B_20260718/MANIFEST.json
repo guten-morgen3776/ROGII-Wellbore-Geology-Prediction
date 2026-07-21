@@ -1,0 +1,239 @@
+{
+  "package": "rogii_exp1_exp2_full_local_repro_B_20260718",
+  "plan": "B_slim_full_local_repro",
+  "created_utc": "2026-07-18T04:44:26.533754+00:00",
+  "verified_reproduce": true,
+  "routes": {
+    "EXP2": {
+      "oof": 7.101739,
+      "lowo_proxy": 7.182616,
+      "public_lb": 6.461,
+      "ref": "54775344"
+    },
+    "EXP1": {
+      "oof": 6.957119,
+      "lowo_proxy": 6.948709,
+      "public_lb": 6.535,
+      "ref": "54786658"
+    }
+  },
+  "n_files": 43,
+  "total_bytes": 363374543,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1369,
+      "sha256": "11a4ff8079f48a59aa6ff863e8593fb235f98879cb67309e08f9dce9f9fabe58"
+    },
+    {
+      "path": "data/expected_metrics.json",
+      "bytes": 275,
+      "sha256": "f3ee4c36728394cc98f5c8a85cf0aec7f26f419b6cc8d24a2779b6dcbebdf4ba"
+    },
+    {
+      "path": "data/lowo_candidates.npz",
+      "bytes": 79536584,
+      "sha256": "06925c172e7ea4e97640c51cd83d26a2103751e12e82b2f5e3cd9a19c58c2e05"
+    },
+    {
+      "path": "data/oof_candidates.npz",
+      "bytes": 99094311,
+      "sha256": "95d6706483a7876999b55a234262e0a62d4cee4be591cb12b9e024ad56c6b3f1"
+    },
+    {
+      "path": "data/targets.parquet",
+      "bytes": 6575898,
+      "sha256": "557bf8fac9791ca914641221d6078e7e3962c721e54cfd7c94cceb5e0b5b953b"
+    },
+    {
+      "path": "data/traj_gr_all_candidates.parquet",
+      "bytes": 223776,
+      "sha256": "56887d6551a3dfe5e319b8c88f40e20864dca6e9596c45af0f5f6c60679840cb"
+    },
+    {
+      "path": "data/well_caches.pkl",
+      "bytes": 116121032,
+      "sha256": "343e2e7e2903d89f27edfa57c8706b8d6c9639620a96685e2342b1cdafc34378"
+    },
+    {
+      "path": "docs/HANDOFF_20260717_WARP35_ANCHOR_MODELB.md",
+      "bytes": 2871,
+      "sha256": "3ff3e46ba081913e860fac7a4983d8b0c20e2d4e27654cdfc034d97a138d3894"
+    },
+    {
+      "path": "docs/REPRO_VERIFICATION.log",
+      "bytes": 1335,
+      "sha256": "fad23932316de97ac5ac1c6f1c1b469e6d8e0363f89bfa3a61dd241eab56a93b"
+    },
+    {
+      "path": "docs/TECHNICAL_DOCUMENTATION.md",
+      "bytes": 14242,
+      "sha256": "f49e847322058d367a35c517a8488ffd73a547faa0953f3442c52cb429b6fd46"
+    },
+    {
+      "path": "kernels/exp2_scheme2_warp35_modelb/kernel-metadata.json",
+      "bytes": 858,
+      "sha256": "2fc4f8e5867e6e932e2370045b5ef0413c19e0266e1babefa84ebd40ab3d947b"
+    },
+    {
+      "path": "kernels/exp2_scheme2_warp35_modelb/rogii-exp2-scheme2-warp35-modelb-v001.py",
+      "bytes": 64889,
+      "sha256": "0c6caaf44334b28f7bd3759150fba88bb2c14d1c244288da5ecc6cb0a769498a"
+    },
+    {
+      "path": "kernels/pairgate_warp35_modelb/kernel-metadata.json",
+      "bytes": 615,
+      "sha256": "89c3013e8078c83a2cd9087911ed3b1b22b457158c62492c2f8d933d7ec7b2bf"
+    },
+    {
+      "path": "kernels/pairgate_warp35_modelb/rogii-modelb-v2-pairgate-warp35-v001.py",
+      "bytes": 28489,
+      "sha256": "0fa78df61c4fb32efada8b74da137035c1f657f1256217b1c2671646ebb08d14"
+    },
+    {
+      "path": "reference_outputs/EXP1_loose_pair_warp35_modelb/bucket_lowo_proxy.csv",
+      "bytes": 650,
+      "sha256": "731430174ab7a2b4dee34533ab91489d7ee840eabf2f17b89be1ade0ebbefcb6"
+    },
+    {
+      "path": "reference_outputs/EXP1_loose_pair_warp35_modelb/bucket_oof.csv",
+      "bytes": 654,
+      "sha256": "225620d4b9daed6e4d8786b0de37dbbaf9f84cb2792cc4551e099cc59f3cc669"
+    },
+    {
+      "path": "reference_outputs/EXP1_loose_pair_warp35_modelb/costs_lowo_proxy.parquet",
+      "bytes": 88605,
+      "sha256": "9ddae05bcf13ecdbd26b425506be99530aa5b011d5adcfb412e6e4fb02f96295"
+    },
+    {
+      "path": "reference_outputs/EXP1_loose_pair_warp35_modelb/costs_oof.parquet",
+      "bytes": 88605,
+      "sha256": "5e6cf8e64ac980f8b572458c3e6b0125f3c2aa8c60af271e043e50bff665b5bd"
+    },
+    {
+      "path": "reference_outputs/EXP1_loose_pair_warp35_modelb/diag_lowo_proxy.csv",
+      "bytes": 58153,
+      "sha256": "bac0a21b880c3404b36f18d0917853ec8e1dadedffc65fee6c8f26a756986ad1"
+    },
+    {
+      "path": "reference_outputs/EXP1_loose_pair_warp35_modelb/diag_oof.csv",
+      "bytes": 57308,
+      "sha256": "f7007ec3c14d45323c40a1cc62019bdd064924ec54e14878f403ed88f2df3930"
+    },
+    {
+      "path": "reference_outputs/EXP1_loose_pair_warp35_modelb/per_well_lowo_proxy.csv",
+      "bytes": 62654,
+      "sha256": "043a6e7ac31a2c99ab67b3d2fb516cf40fbde2e5ee7a95650b3ebebfc9050a40"
+    },
+    {
+      "path": "reference_outputs/EXP1_loose_pair_warp35_modelb/per_well_oof.csv",
+      "bytes": 62326,
+      "sha256": "0e4431af146d31e696aaea3dc52f6bb6ccfe94ba67d72b38917a815ee107bfbf"
+    },
+    {
+      "path": "reference_outputs/EXP1_loose_pair_warp35_modelb/pred_lowo_proxy.npy",
+      "bytes": 15136084,
+      "sha256": "41b2a89c6c840730f8cc38799c3e73efd3dfd76f3e5e51fb1225ab0902ce1290"
+    },
+    {
+      "path": "reference_outputs/EXP1_loose_pair_warp35_modelb/pred_oof.npy",
+      "bytes": 15136084,
+      "sha256": "c3d72fa2caf75bf2e121ef1497b9507b78e68e8740222f276a7bef9b9c800715"
+    },
+    {
+      "path": "reference_outputs/EXP1_loose_pair_warp35_modelb/summary_lowo_proxy.json",
+      "bytes": 609,
+      "sha256": "d47c589f3f2d51e94b602eb31009d2bbf1e76e484e5ba174837a7b1cf9b7d093"
+    },
+    {
+      "path": "reference_outputs/EXP1_loose_pair_warp35_modelb/summary_oof.json",
+      "bytes": 604,
+      "sha256": "430d920393baab248343942283c1b5400de87d248742f1a0519f0f26767cd002"
+    },
+    {
+      "path": "reference_outputs/EXP2_scheme2_warp35_plus_modelb/bucket_lowo_proxy.csv",
+      "bytes": 647,
+      "sha256": "fa17d17489e58944208cabb6685bbfda96a1f031a29574a4bb299b72a1585a7e"
+    },
+    {
+      "path": "reference_outputs/EXP2_scheme2_warp35_plus_modelb/bucket_oof.csv",
+      "bytes": 655,
+      "sha256": "30c9fcac79eb0cc472ebe3e32664d91eee87f5a7be4736312e31e03e2e842079"
+    },
+    {
+      "path": "reference_outputs/EXP2_scheme2_warp35_plus_modelb/costs_lowo_proxy.parquet",
+      "bytes": 218192,
+      "sha256": "34baa31f989db157ab320c680395d345e3cac48885d59084f5a16e73cafe0462"
+    },
+    {
+      "path": "reference_outputs/EXP2_scheme2_warp35_plus_modelb/costs_oof.parquet",
+      "bytes": 218176,
+      "sha256": "1d6caf59bfa9fa501b2bcb568b26a0edd02f93d4ba32c597ad7664a41ebc8d18"
+    },
+    {
+      "path": "reference_outputs/EXP2_scheme2_warp35_plus_modelb/diag_lowo_proxy.csv",
+      "bytes": 58315,
+      "sha256": "d5a9256ba7bb95586f02fec0fcde18457bc0d3af17ba37942badc2535dc0e4c8"
+    },
+    {
+      "path": "reference_outputs/EXP2_scheme2_warp35_plus_modelb/diag_oof.csv",
+      "bytes": 57334,
+      "sha256": "5ed8565fc4ef84a71d6107f4eac982c2c6136e93d3340c407db668bed9ea557f"
+    },
+    {
+      "path": "reference_outputs/EXP2_scheme2_warp35_plus_modelb/per_well_lowo_proxy.csv",
+      "bytes": 59219,
+      "sha256": "cdc0d7182d823ffb3634803788e2594c6b7a7687b13655b44c0203df646374e4"
+    },
+    {
+      "path": "reference_outputs/EXP2_scheme2_warp35_plus_modelb/per_well_oof.csv",
+      "bytes": 59015,
+      "sha256": "eb6f3c7048224899f2fe56df11fde68f5e8c938cf3c0a73f57a7801931da1e7b"
+    },
+    {
+      "path": "reference_outputs/EXP2_scheme2_warp35_plus_modelb/pred_lowo_proxy.npy",
+      "bytes": 15136084,
+      "sha256": "a00dca5916fd4726d4f1e82d67da309977329a62ec59996d09eebcfe836e71e8"
+    },
+    {
+      "path": "reference_outputs/EXP2_scheme2_warp35_plus_modelb/pred_oof.npy",
+      "bytes": 15136084,
+      "sha256": "c259fe078bb82f2f35d9f85330222154925cdeffe8ac026207bcaa7c127c308a"
+    },
+    {
+      "path": "reference_outputs/EXP2_scheme2_warp35_plus_modelb/summary_lowo_proxy.json",
+      "bytes": 673,
+      "sha256": "2cee9123854b8824a1b63a1cf9a482d05e347858d352789906d20cef36a88a89"
+    },
+    {
+      "path": "reference_outputs/EXP2_scheme2_warp35_plus_modelb/summary_oof.json",
+      "bytes": 666,
+      "sha256": "58bbf296090e219546271dd07d8471434a364405c9df005b09ccf81f58829b0f"
+    },
+    {
+      "path": "scripts/reproduce_exp1_exp2.py",
+      "bytes": 11169,
+      "sha256": "8a5922131566bb6184238705d99c6c2bbffa7035c8434f91a07e69e639de843d"
+    },
+    {
+      "path": "scripts/scheme2_candidate_pool_experiments_20260716.py",
+      "bytes": 40614,
+      "sha256": "7f1e30a2c037ef6ab671e653b301797179f7e937d09ecf35f1e0767e3fb50c8b"
+    },
+    {
+      "path": "scripts/warp35_anchor_modelb_experiments_20260717.py",
+      "bytes": 10721,
+      "sha256": "860139bfa7dab4a07c0ac2d1e0bfbad5ff71cedcb0225f6b51406df949c3b212"
+    },
+    {
+      "path": "summaries/summary_all.csv",
+      "bytes": 2648,
+      "sha256": "56ae17231730fc48642f0962e67ca5b96981a825e0945c8399c302f1a316aa61"
+    },
+    {
+      "path": "summaries/summary_all.json",
+      "bytes": 5451,
+      "sha256": "82683ae3881d148fe19946be82b9dcb4fea9a07d0e659f503cb138ff0980ed95"
+    }
+  ]
+}

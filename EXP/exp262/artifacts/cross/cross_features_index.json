@@ -1,0 +1,38 @@
+{
+  "exp": "exp262",
+  "variants": [
+    {
+      "variant": "v4",
+      "n_cols": 38,
+      "n_rows": 3783989,
+      "anchor_label": "exp249",
+      "n_nonfinite": 0,
+      "parquet": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/cross/cross_features_v4.parquet",
+      "meta": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/cross/cross_features_meta_v4.json",
+      "total_s": 2.91,
+      "peak_rss_gb": 1.75
+    },
+    {
+      "variant": "v3base",
+      "n_cols": 17,
+      "n_rows": 3783989,
+      "anchor_label": "exp249",
+      "n_nonfinite": 0,
+      "parquet": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/cross/cross_features_v3base.parquet",
+      "meta": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/cross/cross_features_meta_v3base.json",
+      "total_s": 1.36,
+      "peak_rss_gb": 1.75
+    },
+    {
+      "variant": "ablation",
+      "n_cols": 1,
+      "n_rows": 3783989,
+      "anchor_label": "exp249",
+      "n_nonfinite": 0,
+      "parquet": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/cross/cross_features_ablation.parquet",
+      "meta": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/cross/cross_features_meta_ablation.json",
+      "total_s": 0.17,
+      "peak_rss_gb": 1.75
+    }
+  ]
+}

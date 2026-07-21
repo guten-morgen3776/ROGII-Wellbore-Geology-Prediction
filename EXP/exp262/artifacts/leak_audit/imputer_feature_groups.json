@@ -1,0 +1,32 @@
+{
+  "FormationPlaneKNN": {
+    "n": 28,
+    "gain_pct": 2.044,
+    "best_rank": 69,
+    "best_feature": "frm_rmse_ANCC"
+  },
+  "DenseANCCImputer": {
+    "n": 6,
+    "gain_pct": 8.119,
+    "best_rank": 5,
+    "best_feature": "tvt_dense50_d"
+  },
+  "cross": {
+    "n": 5,
+    "gain_pct": 0.4,
+    "best_rank": 55,
+    "best_feature": "pf_vs_dense"
+  },
+  "SurfaceImputer": {
+    "n": 7,
+    "gain_pct": 2.286,
+    "best_rank": 13,
+    "best_feature": "srf_nbr_d"
+  },
+  "DipField": {
+    "n": 9,
+    "gain_pct": 6.34,
+    "best_rank": 6,
+    "best_feature": "dipint_d"
+  }
+}

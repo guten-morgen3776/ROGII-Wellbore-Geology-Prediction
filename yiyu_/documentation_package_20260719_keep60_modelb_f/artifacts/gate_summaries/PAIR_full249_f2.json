@@ -1,0 +1,22 @@
+{
+  "experiment": "PAIR_full249_f2",
+  "protocol": "oof",
+  "params": "a1.00_c12.0_m0.00_g0.00_w1",
+  "rmse": 6.816002763623281,
+  "level": 4.938690721267544,
+  "swing": 4.697576783128313,
+  "mean_per_well_rmse": 5.038201044825735,
+  "applied_wells": 460,
+  "applied_frac": 0.5950840879689522,
+  "good_bucket_delta": -0.8516377587031033,
+  "very_bad_bucket_delta": -0.10835365483289147,
+  "choice_counts": "{\"full249\": 313, \"modelb_v2\": 460}",
+  "p_alpha": 1.0,
+  "p_cap": 12.0,
+  "p_margin": 0.0,
+  "p_gap": 0.0,
+  "p_req_wins": 1,
+  "p_w_traj": 0.5,
+  "p_w_gr": 1.0,
+  "p_w_support": 0.2
+}

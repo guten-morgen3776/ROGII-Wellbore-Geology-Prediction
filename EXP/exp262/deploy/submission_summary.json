@@ -1,0 +1,19 @@
+{
+  "recipe": "modelb_v4_direct_e229",
+  "warp_variant": "e229",
+  "mode": "direct (no pairgate): tvt = last_tvt + v4_drift",
+  "sidecar_base": "exp249_60_20_20",
+  "exp249_weights": {
+    "full249": 0.6,
+    "warp": 0.2,
+    "hmm": 0.2
+  },
+  "n_final_features": 368,
+  "cv_oof_reference": 7.320381625819936,
+  "rows": 91246,
+  "wells": 20,
+  "drift_mean": 1.0288616551001366,
+  "drift_std": 11.721995394562228,
+  "pred_mean": 11546.516100051167,
+  "pred_std": 679.5531141436842
+}

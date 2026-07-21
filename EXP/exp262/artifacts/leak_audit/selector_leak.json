@@ -1,0 +1,408 @@
+{
+  "training_scale": {
+    "note": "manifest.json / metadata.json / feature_columns.json のいずれにも selector の学習井数は書かれていない。LGB モデルファイルの root internal_count(=bagging後の行数) / bagging_fraction から逆算した推定値。",
+    "sg_selector_lgb": {
+      "file": "lgb_selector.txt",
+      "n_trees": 360,
+      "root_count_mean": 2491.197222222222,
+      "root_count_sd": 19.207854095411523,
+      "bagging_fraction": 0.85,
+      "est_n_train_rows": 2930.8202614379084,
+      "rows_are": "clusters",
+      "measured_clusters_per_well_40well_probe": 4.075,
+      "est_n_train_wells": 719.2196960583824
+    },
+    "member_selector_lgb": {
+      "file": "member_selector_online_common_lgb.txt",
+      "n_trees": 420,
+      "root_count_mean": 34735.607142857145,
+      "root_count_sd": 76.82299039832735,
+      "bagging_fraction": 0.82,
+      "est_n_train_rows": 42360.49651567945,
+      "rows_are": "candidates",
+      "measured_candidates_per_well": 60.0,
+      "est_n_train_wells": 706.0082752613241
+    },
+    "et_joblib": "sklearn 1.3.2 pickle。学習行数のメタデータ無し(推定不能)",
+    "is_oof": false,
+    "is_oof_evidence": "3資産とも単一モデル(fold 分割なし)。final_lgb_member_folds/ には fold1..5 があるが、それは最終 ModelB であって selector ではない"
+  },
+  "selector_gain": {
+    "member_selector_top8": {
+      "mean_level_delta": 0.699524525720487,
+      "cache_selection_rank": 0.045560934911221075,
+      "cluster_rank_by_tab": 0.022311219512134634,
+      "candidate_idx": 0.018985200891072734,
+      "tab_score": 0.016680573156402537,
+      "prefix_known_to_cand_relpos_gap": 0.014443903769681929,
+      "score_rank": 0.013884734635349737,
+      "posterior": 0.013308179687049391
+    },
+    "member_selector_fingerprint_share": 0.05421091491004014,
+    "sg_selector_top8": {
+      "agg_family__anchor_mean": 0.7726336530604639,
+      "rel_cluster_n_pct_asc": 0.06706370431089966,
+      "agg_family__anchor_max": 0.05317623595206857,
+      "cluster_n": 0.04169183755691789,
+      "cluster_delta_abs_mean": 0.009860928749404413,
+      "agg_prefix_w16_f_kink_abs_min": 0.008249593685352063,
+      "cluster_delta_min": 0.00272969048270512,
+      "agg_prefix_w32_f_kink_abs_min": 0.0019847501542748108
+    },
+    "fingerprint_cols": [
+      "prefix_cand_head_boundary_min",
+      "prefix_known_to_cand_relpos_gap",
+      "prefix_w16_f_start_gap",
+      "prefix_w16_tvt_start_gap",
+      "prefix_w32_f_start_gap",
+      "prefix_w32_tvt_start_gap",
+      "prefix_w64_f_start_gap",
+      "prefix_w64_tvt_start_gap",
+      "score"
+    ],
+    "note": "指紋列 = 絶対深度スケール([-12972,-10016] 等)で井を一意に特定できる列。memorization(=学習井の答えの読み出し)はこの経路でしか起こりえない"
+  },
+  "ablation_runs": {
+    "normal_0": {
+      "mode": "normal",
+      "seed": 0,
+      "elapsed_s": 125.50620794296265,
+      "sg_base_max_abs_dev_from_anchor": 3.814309465610677e-06,
+      "sg_prop_rmse": 7.839668258182294,
+      "sg_prop_vs_anchor_max_abs": 7.678152471591602,
+      "sg_prop_moved_rows_frac": 0.9999643736894607,
+      "memb_path_mtw0_d_rmse": 7.843952547223542,
+      "memb_path_mtw0p25_d_rmse": 7.047803117345284,
+      "memb_path_mtw0p5_d_rmse": 7.1094363386388935,
+      "memb_path_mtw1_d_rmse": 7.121864963211897,
+      "memb_path_mtw2_d_rmse": 7.13943287564648,
+      "memb_path_mtw4_d_rmse": 7.143642323185908,
+      "anchor_rmse": 6.921880323857251
+    },
+    "sg_off_0": {
+      "mode": "sg_off",
+      "seed": 0,
+      "elapsed_s": 119.5179500579834,
+      "sg_base_max_abs_dev_from_anchor": 3.814309465610677e-06,
+      "sg_prop_rmse": 7.998372369440189,
+      "sg_prop_vs_anchor_max_abs": 7.678152471591602,
+      "sg_prop_moved_rows_frac": 0.9999643736894607,
+      "memb_path_mtw0_d_rmse": 7.888674698425009,
+      "memb_path_mtw0p25_d_rmse": 6.915034293967356,
+      "memb_path_mtw0p5_d_rmse": 6.926236402491403,
+      "memb_path_mtw1_d_rmse": 6.952466851500659,
+      "memb_path_mtw2_d_rmse": 6.933696344938117,
+      "memb_path_mtw4_d_rmse": 6.928557089699885,
+      "anchor_rmse": 6.921880323857251
+    },
+    "both_off_0": {
+      "mode": "both_off",
+      "seed": 0,
+      "elapsed_s": 117.5659441947937,
+      "sg_base_max_abs_dev_from_anchor": 3.814309465610677e-06,
+      "sg_prop_rmse": 7.998372369440189,
+      "sg_prop_vs_anchor_max_abs": 7.678152471591602,
+      "sg_prop_moved_rows_frac": 0.9999643736894607,
+      "memb_path_mtw0_d_rmse": 7.888674698425009,
+      "memb_path_mtw0p25_d_rmse": 7.888674698425009,
+      "memb_path_mtw0p5_d_rmse": 7.888674698425009,
+      "memb_path_mtw1_d_rmse": 7.888674698425009,
+      "memb_path_mtw2_d_rmse": 7.888674698425009,
+      "memb_path_mtw4_d_rmse": 7.888674698425009,
+      "anchor_rmse": 6.921880323857251
+    },
+    "sg_rand_11": {
+      "mode": "sg_rand",
+      "seed": 11,
+      "elapsed_s": 116.17017698287964,
+      "sg_base_max_abs_dev_from_anchor": 3.814309465610677e-06,
+      "sg_prop_rmse": 8.81921272412881,
+      "sg_prop_vs_anchor_max_abs": 7.678152471591602,
+      "sg_prop_moved_rows_frac": 0.9999643736894607,
+      "memb_path_mtw0_d_rmse": 7.694740379017226,
+      "memb_path_mtw0p25_d_rmse": 7.2075282899293365,
+      "memb_path_mtw0p5_d_rmse": 7.090360375833779,
+      "memb_path_mtw1_d_rmse": 7.068350606780371,
+      "memb_path_mtw2_d_rmse": 6.945606290759166,
+      "memb_path_mtw4_d_rmse": 6.87913905112509,
+      "anchor_rmse": 6.921880323857251
+    },
+    "sg_rand_22": {
+      "mode": "sg_rand",
+      "seed": 22,
+      "elapsed_s": 117.61782908439636,
+      "sg_base_max_abs_dev_from_anchor": 3.814309465610677e-06,
+      "sg_prop_rmse": 8.415962983067246,
+      "sg_prop_vs_anchor_max_abs": 7.678152516579939,
+      "sg_prop_moved_rows_frac": 0.9999643736894607,
+      "memb_path_mtw0_d_rmse": 7.5032962881066085,
+      "memb_path_mtw0p25_d_rmse": 7.03692181268583,
+      "memb_path_mtw0p5_d_rmse": 7.081754792279332,
+      "memb_path_mtw1_d_rmse": 7.088557016240421,
+      "memb_path_mtw2_d_rmse": 7.2137012667379885,
+      "memb_path_mtw4_d_rmse": 7.099163380936606,
+      "anchor_rmse": 6.921880323857251
+    },
+    "sg_rand_33": {
+      "mode": "sg_rand",
+      "seed": 33,
+      "elapsed_s": 118.77042365074158,
+      "sg_base_max_abs_dev_from_anchor": 3.814309465610677e-06,
+      "sg_prop_rmse": 8.237089715690171,
+      "sg_prop_vs_anchor_max_abs": 7.678155953859459,
+      "sg_prop_moved_rows_frac": 0.9999643736894607,
+      "memb_path_mtw0_d_rmse": 7.54870981127896,
+      "memb_path_mtw0p25_d_rmse": 6.9746209990238315,
+      "memb_path_mtw0p5_d_rmse": 7.005461006724577,
+      "memb_path_mtw1_d_rmse": 6.978925385984037,
+      "memb_path_mtw2_d_rmse": 6.932085499435628,
+      "memb_path_mtw4_d_rmse": 6.8318327777049985,
+      "anchor_rmse": 6.921880323857251
+    },
+    "both_rand_11": {
+      "mode": "both_rand",
+      "seed": 11,
+      "elapsed_s": 118.4036910533905,
+      "sg_base_max_abs_dev_from_anchor": 3.814309465610677e-06,
+      "sg_prop_rmse": 8.81921272412881,
+      "sg_prop_vs_anchor_max_abs": 7.678152471591602,
+      "sg_prop_moved_rows_frac": 0.9999643736894607,
+      "memb_path_mtw0_d_rmse": 7.694740379017226,
+      "memb_path_mtw0p25_d_rmse": 7.822688553954289,
+      "memb_path_mtw0p5_d_rmse": 7.942050879670924,
+      "memb_path_mtw1_d_rmse": 8.00673427187577,
+      "memb_path_mtw2_d_rmse": 8.214227114862048,
+      "memb_path_mtw4_d_rmse": 7.792533939441039,
+      "anchor_rmse": 6.921880323857251
+    },
+    "both_rand_22": {
+      "mode": "both_rand",
+      "seed": 22,
+      "elapsed_s": 116.12660717964172,
+      "sg_base_max_abs_dev_from_anchor": 3.814309465610677e-06,
+      "sg_prop_rmse": 8.415962983067246,
+      "sg_prop_vs_anchor_max_abs": 7.678152516579939,
+      "sg_prop_moved_rows_frac": 0.9999643736894607,
+      "memb_path_mtw0_d_rmse": 7.5032962881066085,
+      "memb_path_mtw0p25_d_rmse": 7.596408048731127,
+      "memb_path_mtw0p5_d_rmse": 7.721188641918215,
+      "memb_path_mtw1_d_rmse": 7.935798138817899,
+      "memb_path_mtw2_d_rmse": 8.17959728714899,
+      "memb_path_mtw4_d_rmse": 8.324456232634152,
+      "anchor_rmse": 6.921880323857251
+    },
+    "both_rand_33": {
+      "mode": "both_rand",
+      "seed": 33,
+      "elapsed_s": 115.85543870925903,
+      "sg_base_max_abs_dev_from_anchor": 3.814309465610677e-06,
+      "sg_prop_rmse": 8.237089715690171,
+      "sg_prop_vs_anchor_max_abs": 7.678155953859459,
+      "sg_prop_moved_rows_frac": 0.9999643736894607,
+      "memb_path_mtw0_d_rmse": 7.54870981127896,
+      "memb_path_mtw0p25_d_rmse": 7.739077617379788,
+      "memb_path_mtw0p5_d_rmse": 7.8672411976951535,
+      "memb_path_mtw1_d_rmse": 7.9932012239746975,
+      "memb_path_mtw2_d_rmse": 8.09379977692593,
+      "memb_path_mtw4_d_rmse": 7.958158372343991,
+      "anchor_rmse": 6.921880323857251
+    },
+    "memb_off_0": {
+      "mode": "memb_off",
+      "seed": 0,
+      "elapsed_s": 121.32653307914734,
+      "sg_base_max_abs_dev_from_anchor": 3.814309465610677e-06,
+      "sg_prop_rmse": 7.839668258182294,
+      "sg_prop_vs_anchor_max_abs": 7.678152471591602,
+      "sg_prop_moved_rows_frac": 0.9999643736894607,
+      "memb_path_mtw0_d_rmse": 7.843952547223542,
+      "memb_path_mtw0p25_d_rmse": 7.843952547223542,
+      "memb_path_mtw0p5_d_rmse": 7.843952547223542,
+      "memb_path_mtw1_d_rmse": 7.843952547223542,
+      "memb_path_mtw2_d_rmse": 7.843952547223542,
+      "memb_path_mtw4_d_rmse": 7.843952547223542,
+      "anchor_rmse": 6.921880323857251
+    },
+    "memb_fpblank_0": {
+      "mode": "memb_fpblank",
+      "seed": 0,
+      "elapsed_s": 122.54887008666992,
+      "sg_base_max_abs_dev_from_anchor": 3.814309465610677e-06,
+      "sg_prop_rmse": 7.839668258182294,
+      "sg_prop_vs_anchor_max_abs": 7.678152471591602,
+      "sg_prop_moved_rows_frac": 0.9999643736894607,
+      "memb_path_mtw0_d_rmse": 7.843952547223542,
+      "memb_path_mtw0p25_d_rmse": 7.051034765686108,
+      "memb_path_mtw0p5_d_rmse": 7.090497910318655,
+      "memb_path_mtw1_d_rmse": 7.129071107036165,
+      "memb_path_mtw2_d_rmse": 7.138493964551445,
+      "memb_path_mtw4_d_rmse": 7.143869984070615,
+      "anchor_rmse": 6.921880323857251
+    }
+  },
+  "ablation_config": {
+    "n_wells": 120,
+    "n_rows": 589452,
+    "anchor": "exp249",
+    "anchor_rmse_subset": 6.921880323857251,
+    "surface_prior_exclude_self": 1
+  },
+  "bootstrap_perwell": {
+    "mtw4: normal vs memb_off (=member selector の全寄与)": {
+      "delta": -0.7003102240373575,
+      "ci95": [
+        -1.1886249947612373,
+        -0.21848939984015633
+      ],
+      "p_first_better": 0.9976,
+      "n_wells_first_better": 66
+    },
+    "mtw4: normal vs both_off": {
+      "delta": -0.7450323752389227,
+      "ci95": [
+        -1.2436425618718248,
+        -0.2543913094988595
+      ],
+      "p_first_better": 0.9981,
+      "n_wells_first_better": 67
+    },
+    "mtw4: normal vs sg_off (=sg selector の寄与, 負なら sg は有害)": {
+      "delta": 0.215085233486203,
+      "ci95": [
+        -0.11956584081543635,
+        0.6338125035468951
+      ],
+      "p_first_better": 0.1313,
+      "n_wells_first_better": 64
+    },
+    "sg_prop: normal vs sg_off": {
+      "delta": -0.1587041112580474,
+      "ci95": [
+        -0.5526715084920631,
+        0.11338955339888564
+      ],
+      "p_first_better": 0.8109,
+      "n_wells_first_better": 33
+    },
+    "sg_prop: normal vs sg_rand11": {
+      "delta": -0.9795444659466748,
+      "ci95": [
+        -1.6897593423054127,
+        -0.28809862136222736
+      ],
+      "p_first_better": 0.9972,
+      "n_wells_first_better": 68
+    },
+    "mtw4: normal vs both_rand11": {
+      "delta": -0.6488916162550771,
+      "ci95": [
+        -1.3078844926052398,
+        0.05925208600383356
+      ],
+      "p_first_better": 0.9646,
+      "n_wells_first_better": 82
+    },
+    "sg_prop: normal vs sg_rand22": {
+      "delta": -0.5762947248851278,
+      "ci95": [
+        -1.2932042125226528,
+        0.15502905202264686
+      ],
+      "p_first_better": 0.9461,
+      "n_wells_first_better": 59
+    },
+    "mtw4: normal vs both_rand22": {
+      "delta": -1.1808139094484345,
+      "ci95": [
+        -1.6936377797933826,
+        -0.6807660185430543
+      ],
+      "p_first_better": 1.0,
+      "n_wells_first_better": 74
+    },
+    "sg_prop: normal vs sg_rand33": {
+      "delta": -0.3974214575079875,
+      "ci95": [
+        -1.1012050356365257,
+        0.3581884109094594
+      ],
+      "p_first_better": 0.8638,
+      "n_wells_first_better": 51
+    },
+    "mtw4: normal vs both_rand33": {
+      "delta": -0.8145160491580432,
+      "ci95": [
+        -1.4423871619950226,
+        -0.10865967554936397
+      ],
+      "p_first_better": 0.989,
+      "n_wells_first_better": 76
+    },
+    "mtw4: normal vs memb_fpblank (★指紋列を潰した member selector)": {
+      "delta": -0.0002276608846987216,
+      "ci95": [
+        -0.01984647736357692,
+        0.018468039638436993
+      ],
+      "p_first_better": 0.4812,
+      "n_wells_first_better": 59
+    }
+  },
+  "v4_feature_propagation": {
+    "n_features": 368,
+    "n_selector_dependent": 88,
+    "gain_share_selector_dependent": 0.31146852701311156,
+    "gain_share_memb_selector_dependent": 0.26360733755927,
+    "gain_share_anchor_passthrough_base_d": 0.5200958860530118,
+    "top10_selector_dependent": [
+      {
+        "feature": "memb_prop_mean_d",
+        "gain_pct": 9.559285693512088
+      },
+      {
+        "feature": "memb_best_minus_beam_mean",
+        "gain_pct": 3.67284786672817
+      },
+      {
+        "feature": "memb_path_mtw1_d",
+        "gain_pct": 3.321535934653108
+      },
+      {
+        "feature": "memb_path_mtw0p25_d",
+        "gain_pct": 2.638390249664029
+      },
+      {
+        "feature": "memb_prop_best_d",
+        "gain_pct": 2.5643489763284806
+      },
+      {
+        "feature": "memb_path_mtw2_d",
+        "gain_pct": 1.4715144309443036
+      },
+      {
+        "feature": "memb_path_mtw0p5_d",
+        "gain_pct": 1.1876973056308882
+      },
+      {
+        "feature": "memb_path_mtw4_d",
+        "gain_pct": 1.0736724618231006
+      },
+      {
+        "feature": "hmm_sg_prop_d",
+        "gain_pct": 0.9071564844015156
+      },
+      {
+        "feature": "sg_prop_minus_hmm_base",
+        "gain_pct": 0.4957496818139972
+      }
+    ]
+  },
+  "conclusion": {
+    "selector_total_effect_ft_on_mtw4": 0.7003102240373575,
+    "memorization_component_ft": 0.0002276608846987216,
+    "memorization_component_ft_95ci_upper": 0.01984647736357692,
+    "memorization_share_of_total": 0.0003250857646861617,
+    "verdict": "selector の寄与 0.70ft の大半は汎化する prior (mean_level_delta 70%)。井を一意に特定できる指紋列を全て潰しても効果は 0.0002ft しか動かない= 学習井の答えの読み出し(memorization)は起きていない。sidecar レベルのリーク上限は 95%CI 上端で ~0.02ft。",
+    "caveat": "指紋列テストは『井の同定は絶対深度列でしか出来ない』という仮定に依存する。相対列の組合せで近似的に井を同定する経路は排除しきれていない。また yiyu が selector のハイパラ/特徴を全井 CV で選んだことによる選択バイアスは本テストでは測れない。"
+  }
+}

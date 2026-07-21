@@ -1,0 +1,33 @@
+{
+ "source": "gpu",
+ "engine": "exp219/pf_gpu_engine.py + exp260 with_spread",
+ "pf_tpb": 512,
+ "pf_seeds": 128,
+ "pf_scales": [
+  1.0,
+  5.0,
+  20.0
+ ],
+ "pf_max_buf_gb": 2.0,
+ "pf_variant": "base",
+ "pf_prec": "f32",
+ "pf_rng_seed": 12345,
+ "hmm_tpb": 128,
+ "hmm_cfg": {
+  "step": 0.2,
+  "band_pad": 150.0,
+  "n_rates": 41,
+  "rate_span": 0.1,
+  "sig_r": 0.002,
+  "sig_p": 0.02,
+  "mom": 0.998,
+  "lam": 1.0,
+  "emission": "gauss",
+  "sigma_mode": "std"
+ },
+ "pf_cv": 10.812337806111396,
+ "flat": 15.90985287073455,
+ "n_orig": 773,
+ "n_cut": 769,
+ "gpu": "Tesla T4"
+}

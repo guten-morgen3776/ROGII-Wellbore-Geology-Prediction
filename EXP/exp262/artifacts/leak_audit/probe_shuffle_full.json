@@ -1,0 +1,187 @@
+{
+  "mode": "shuffle_full",
+  "n_wells": 250,
+  "n_rows": 1213719,
+  "n_features": 368,
+  "rms_target_original": 16.088226139146368,
+  "rms_target_used": 15.799709411261627,
+  "corr_shuffled_vs_original": 0.02838260003331977,
+  "shuffle_seed": 777,
+  "pooled": {
+    "fold": 0,
+    "n_val": 1213719,
+    "n_features": 368,
+    "rmse": 15.801214917593573,
+    "level_resid": 13.15304946899414,
+    "swing_resid": 8.756464958190918
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "n_train": 971087,
+      "n_val": 242632,
+      "n_features": 368,
+      "best_iteration": 2,
+      "rmse": 14.989947782012525,
+      "elapsed_s": 25.9,
+      "level_resid": 12.05807113647461,
+      "swing_resid": 8.905137062072754
+    },
+    {
+      "fold": 2,
+      "n_train": 971974,
+      "n_val": 241745,
+      "n_features": 368,
+      "best_iteration": 1,
+      "rmse": 14.156096431993287,
+      "elapsed_s": 25.8,
+      "level_resid": 11.180155754089355,
+      "swing_resid": 8.683270454406738
+    },
+    {
+      "fold": 3,
+      "n_train": 970458,
+      "n_val": 243261,
+      "n_features": 368,
+      "best_iteration": 1,
+      "rmse": 18.015538025707365,
+      "elapsed_s": 25.8,
+      "level_resid": 15.16312313079834,
+      "swing_resid": 9.72827434539795
+    },
+    {
+      "fold": 4,
+      "n_train": 970574,
+      "n_val": 243145,
+      "n_features": 368,
+      "best_iteration": 1,
+      "rmse": 14.40402752542723,
+      "elapsed_s": 25.4,
+      "level_resid": 12.026484489440918,
+      "swing_resid": 7.927147388458252
+    },
+    {
+      "fold": 5,
+      "n_train": 970783,
+      "n_val": 242936,
+      "n_features": 368,
+      "best_iteration": 1,
+      "rmse": 17.05655310263765,
+      "elapsed_s": 25.1,
+      "level_resid": 14.823708534240723,
+      "swing_resid": 8.437041282653809
+    },
+    {
+      "fold": 0,
+      "n_val": 1213719,
+      "n_features": 368,
+      "rmse": 15.801214917593573,
+      "level_resid": 13.15304946899414,
+      "swing_resid": 8.756464958190918
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "tw_gr_mean",
+      "gain": 45554532.0,
+      "split": 16,
+      "gain_pct": 4.794794012101627
+    },
+    {
+      "feature": "dense_bias",
+      "gain": 32242011.0,
+      "split": 8,
+      "gain_pct": 3.3935987155112204
+    },
+    {
+      "feature": "slp_z",
+      "gain": 29334629.0,
+      "split": 6,
+      "gain_pct": 3.0875853027405205
+    },
+    {
+      "feature": "beam_stiff_d",
+      "gain": 27783662.0,
+      "split": 9,
+      "gain_pct": 2.9243399140146034
+    },
+    {
+      "feature": "dip_kn_rmse",
+      "gain": 27284569.0,
+      "split": 15,
+      "gain_pct": 2.871808408962991
+    },
+    {
+      "feature": "m_az_kn_std",
+      "gain": 27276803.0,
+      "split": 10,
+      "gain_pct": 2.870991006859113
+    },
+    {
+      "feature": "loglik",
+      "gain": 25052277.0,
+      "split": 11,
+      "gain_pct": 2.636850879054389
+    },
+    {
+      "feature": "srf_self_rmse",
+      "gain": 23378520.0,
+      "split": 3,
+      "gain_pct": 2.460681358943565
+    },
+    {
+      "feature": "m_incl_kn_mean",
+      "gain": 19962439.0,
+      "split": 11,
+      "gain_pct": 2.1011253717663916
+    },
+    {
+      "feature": "ktvt_range",
+      "gain": 18842371.0,
+      "split": 9,
+      "gain_pct": 1.9832338008564623
+    },
+    {
+      "feature": "mk3_0_w",
+      "gain": 16966289.0,
+      "split": 7,
+      "gain_pct": 1.7857687771830406
+    },
+    {
+      "feature": "eval_len",
+      "gain": 16876337.0,
+      "split": 13,
+      "gain_pct": 1.7763009747045393
+    },
+    {
+      "feature": "m_az_kn_c",
+      "gain": 16187168.0,
+      "split": 6,
+      "gain_pct": 1.7037632216105976
+    },
+    {
+      "feature": "dip_drift",
+      "gain": 15775633.0,
+      "split": 6,
+      "gain_pct": 1.6604475411033268
+    },
+    {
+      "feature": "dense_rmse",
+      "gain": 15027672.0,
+      "split": 4,
+      "gain_pct": 1.5817216983247084
+    }
+  ],
+  "elapsed_s": 154.7,
+  "cmd_args": {
+    "mode": "shuffle_full",
+    "wells": 250,
+    "n_estimators": 800,
+    "learning_rate": 0.05,
+    "early_stopping": 100,
+    "shuffle_seed": 777,
+    "n_jobs": 5,
+    "tag": "probe_shuffle_full_s777"
+  },
+  "_note": "このファイルは seed=777 の run に上書きされている。seed A(20260721) を含む正本は probe.json（probe_runs/*/oof.npy から再計算）。"
+}

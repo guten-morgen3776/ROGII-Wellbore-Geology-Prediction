@@ -1,0 +1,489 @@
+{
+  "meta": {
+    "generation": "e207_raw_warp_single_seed",
+    "protocol": "ES版のみ(early_stopping有効, n_estimators上限5000)。固定1200は作らない。",
+    "n_boot": 10000,
+    "boot_seed": 20260720,
+    "n_wells": 773,
+    "n_rows": 3783989,
+    "xy": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp242/artifacts/full/Xy.parquet"
+  },
+  "oof_status": [
+    {
+      "gen": "e207",
+      "label": "v4",
+      "loaded": true,
+      "path": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/modelb/v4_full773/oof.npy",
+      "n_rows": 3783989,
+      "n_features": 368,
+      "rmse_reported": 7.320381625819936,
+      "mtime": "2026-07-21 09:28:06"
+    },
+    {
+      "gen": "e207",
+      "label": "v3base",
+      "loaded": true,
+      "path": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/modelb/v3base_full773/oof.npy",
+      "n_rows": 3783989,
+      "n_features": 329,
+      "rmse_reported": 7.552869085527257,
+      "mtime": "2026-07-21 08:41:15"
+    },
+    {
+      "gen": "e207",
+      "label": "ablation",
+      "loaded": true,
+      "path": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/modelb/ablation_full773/oof.npy",
+      "n_rows": 3783989,
+      "n_features": 296,
+      "rmse_reported": 7.555238531766747,
+      "mtime": "2026-07-21 09:44:58"
+    },
+    {
+      "gen": "e207",
+      "label": "v2repro",
+      "loaded": true,
+      "path": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/modelb/v2repro_full773/oof.npy",
+      "n_rows": 3783989,
+      "n_features": 329,
+      "rmse_reported": 7.792076357208849,
+      "mtime": "2026-07-20 21:21:03"
+    },
+    {
+      "gen": "e229",
+      "label": "v4",
+      "loaded": true,
+      "path": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/_e229_archive/modelb/v4_full773/oof.npy"
+    },
+    {
+      "gen": "e229",
+      "label": "v3base",
+      "loaded": true,
+      "path": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/_e229_archive/modelb/v3base_full773/oof.npy"
+    },
+    {
+      "gen": "e229",
+      "label": "ablation",
+      "loaded": true,
+      "path": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/_e229_archive/modelb/ablation_full773/oof.npy"
+    }
+  ],
+  "sanity_gate": {
+    "v4": {
+      "recomputed": 7.320381625819936,
+      "reported": 7.320381625819936,
+      "abs_delta": 0.0
+    },
+    "v3base": {
+      "recomputed": 7.552869085527257,
+      "reported": 7.552869085527257,
+      "abs_delta": 0.0
+    },
+    "ablation": {
+      "recomputed": 7.555238531766747,
+      "reported": 7.555238531766747,
+      "abs_delta": 0.0
+    },
+    "v2repro": {
+      "recomputed": 7.792076357208849,
+      "reported": 7.792076357208849,
+      "abs_delta": 0.0
+    }
+  },
+  "e207_standalone": {
+    "v4": {
+      "rmse": 7.320381625819936,
+      "level": 5.289536110401505,
+      "swing": 5.060513302462573,
+      "folds": {
+        "1": 6.799472220625394,
+        "2": 7.134047091273442,
+        "3": 7.1129275785989154,
+        "4": 7.4693830824682115,
+        "5": 8.027488484821744
+      }
+    },
+    "v3base": {
+      "rmse": 7.552869085527257,
+      "level": 5.5357450961470205,
+      "swing": 5.138225146254059,
+      "folds": {
+        "1": 6.839562192903795,
+        "2": 7.360101013140223,
+        "3": 7.382793816425014,
+        "4": 7.862998757106008,
+        "5": 8.243936841202611
+      }
+    },
+    "ablation": {
+      "rmse": 7.555238531766747,
+      "level": 5.520953778164359,
+      "swing": 5.15758651418138,
+      "folds": {
+        "1": 6.907304676212818,
+        "2": 7.309767536329858,
+        "3": 7.303828232906006,
+        "4": 7.8957481767513205,
+        "5": 8.281931494937123
+      }
+    },
+    "v2repro": {
+      "rmse": 7.792076357208849,
+      "level": 5.733291501070448,
+      "swing": 5.276914109621881,
+      "folds": {
+        "1": 6.903251393183622,
+        "2": 7.85631450100884,
+        "3": 7.290218437328865,
+        "4": 8.10858086003588,
+        "5": 8.6792278354012
+      }
+    }
+  },
+  "primary_e207": {
+    "pair": [
+      "v4",
+      "v3base"
+    ],
+    "status": "OK",
+    "rmse": {
+      "v4": 7.320381625819936,
+      "v3base": 7.552869085527257
+    },
+    "delta_rmse": {
+      "point": -0.232487459707321,
+      "boot_mean": -0.2326646656126975,
+      "ci95_lo": -0.3458619426848341,
+      "ci95_hi": -0.12211407825440936,
+      "p_improve": 1.0,
+      "ci_excludes_zero": true
+    },
+    "delta_level": {
+      "point": -0.24620898574551564,
+      "boot_mean": -0.24606745556358983,
+      "ci95_lo": -0.3669241946591576,
+      "ci95_hi": -0.12998109399703298,
+      "p_improve": 1.0,
+      "ci_excludes_zero": true
+    },
+    "delta_swing": {
+      "point": -0.07771184379148632,
+      "boot_mean": -0.0781209378360047,
+      "ci95_lo": -0.13968754105173276,
+      "ci95_hi": -0.016213956075785213,
+      "p_improve": 0.9939,
+      "ci_excludes_zero": true
+    },
+    "folds": {
+      "1": {
+        "v4": 6.799472220625394,
+        "v3base": 6.839562192903795,
+        "delta": -0.04008997227840094
+      },
+      "2": {
+        "v4": 7.134047091273442,
+        "v3base": 7.360101013140223,
+        "delta": -0.22605392186678142
+      },
+      "3": {
+        "v4": 7.1129275785989154,
+        "v3base": 7.382793816425014,
+        "delta": -0.26986623782609875
+      },
+      "4": {
+        "v4": 7.4693830824682115,
+        "v3base": 7.862998757106008,
+        "delta": -0.3936156746377968
+      },
+      "5": {
+        "v4": 8.027488484821744,
+        "v3base": 8.243936841202611,
+        "delta": -0.21644835638086768
+      }
+    },
+    "fold_delta_stats": {
+      "mean": -0.2292148325979891,
+      "sd": 0.1271036591457682,
+      "min": -0.3936156746377968,
+      "max": -0.04008997227840094,
+      "n_negative": 5,
+      "n_folds": 5,
+      "all_same_sign": true,
+      "paired_t": -4.032456269040488,
+      "paired_t_pvalue_2sided": 0.015701622827562663
+    },
+    "fold_rmse_sd": {
+      "v4": 0.4665349244984218,
+      "v3base": 0.5356125748693429
+    },
+    "per_well": {
+      "n_wells_A_better": 456,
+      "n_wells_B_better": 317,
+      "median_delta_well_rmse": -0.12934687608688566
+    }
+  },
+  "secondary_e207": {
+    "pair": [
+      "v3base",
+      "ablation"
+    ],
+    "status": "OK",
+    "rmse": {
+      "v3base": 7.552869085527257,
+      "ablation": 7.555238531766747
+    },
+    "delta_rmse": {
+      "point": -0.002369446239490536,
+      "boot_mean": -0.0025041549839621468,
+      "ci95_lo": -0.06048081057054009,
+      "ci95_hi": 0.05951801671142041,
+      "p_improve": 0.5422,
+      "ci_excludes_zero": false
+    },
+    "delta_level": {
+      "point": 0.014791317982661312,
+      "boot_mean": 0.01453774229197098,
+      "ci95_lo": -0.04241613020493122,
+      "ci95_hi": 0.0765847269472368,
+      "p_improve": 0.3213,
+      "ci_excludes_zero": false
+    },
+    "delta_swing": {
+      "point": -0.01936136792732146,
+      "boot_mean": -0.019323131795256757,
+      "ci95_lo": -0.058264991828922794,
+      "ci95_hi": 0.020654486663332312,
+      "p_improve": 0.8332,
+      "ci_excludes_zero": false
+    },
+    "folds": {
+      "1": {
+        "v3base": 6.839562192903795,
+        "ablation": 6.907304676212818,
+        "delta": -0.067742483309023
+      },
+      "2": {
+        "v3base": 7.360101013140223,
+        "ablation": 7.309767536329858,
+        "delta": 0.050333476810365596
+      },
+      "3": {
+        "v3base": 7.382793816425014,
+        "ablation": 7.303828232906006,
+        "delta": 0.0789655835190084
+      },
+      "4": {
+        "v3base": 7.862998757106008,
+        "ablation": 7.8957481767513205,
+        "delta": -0.032749419645312194
+      },
+      "5": {
+        "v3base": 8.243936841202611,
+        "ablation": 8.281931494937123,
+        "delta": -0.037994653734511274
+      }
+    },
+    "fold_delta_stats": {
+      "mean": -0.0018374992718944937,
+      "sd": 0.06296289084617515,
+      "min": -0.067742483309023,
+      "max": 0.0789655835190084,
+      "n_negative": 3,
+      "n_folds": 5,
+      "all_same_sign": false,
+      "paired_t": -0.06525706214158138,
+      "paired_t_pvalue_2sided": 0.9511005761863994
+    },
+    "fold_rmse_sd": {
+      "v3base": 0.5356125748693429,
+      "ablation": 0.5445425072641583
+    },
+    "per_well": {
+      "n_wells_A_better": 403,
+      "n_wells_B_better": 370,
+      "median_delta_well_rmse": -0.023987295636866968
+    }
+  },
+  "e229_recomputed": {
+    "status": "OK",
+    "standalone": {
+      "v4": 7.216336503576031,
+      "v3base": 7.592169978611414,
+      "ablation": 7.66662918416994
+    },
+    "primary": {
+      "pair": [
+        "v4",
+        "v3base"
+      ],
+      "status": "OK",
+      "rmse": {
+        "v4": 7.216336503576031,
+        "v3base": 7.592169978611414
+      },
+      "delta_rmse": {
+        "point": -0.37583347503538356,
+        "boot_mean": -0.37626435630815125,
+        "ci95_lo": -0.5722327656976949,
+        "ci95_hi": -0.2089064981698362,
+        "p_improve": 1.0,
+        "ci_excludes_zero": true
+      },
+      "delta_level": {
+        "point": -0.35087539135274604,
+        "boot_mean": -0.35186139981659187,
+        "ci95_lo": -0.5606277419163687,
+        "ci95_hi": -0.18085401634454,
+        "p_improve": 1.0,
+        "ci_excludes_zero": true
+      },
+      "delta_swing": {
+        "point": -0.17516257495097598,
+        "boot_mean": -0.17469393351900486,
+        "ci95_lo": -0.2673153922096914,
+        "ci95_hi": -0.0882754834649261,
+        "p_improve": 1.0,
+        "ci_excludes_zero": true
+      },
+      "folds": {
+        "1": {
+          "v4": 6.748442348637273,
+          "v3base": 6.962380198391549,
+          "delta": -0.21393784975427632
+        },
+        "2": {
+          "v4": 7.086565808270793,
+          "v3base": 7.388640519358741,
+          "delta": -0.3020747110879487
+        },
+        "3": {
+          "v4": 7.021959758857343,
+          "v3base": 7.277274920667959,
+          "delta": -0.255315161810616
+        },
+        "4": {
+          "v4": 7.273796540423031,
+          "v3base": 7.88326077259902,
+          "delta": -0.6094642321759896
+        },
+        "5": {
+          "v4": 7.900229520239696,
+          "v3base": 8.369506538447546,
+          "delta": -0.4692770182078494
+        }
+      },
+      "fold_delta_stats": {
+        "mean": -0.37001379460733597,
+        "sd": 0.16531855280643154,
+        "min": -0.6094642321759896,
+        "max": -0.21393784975427632,
+        "n_negative": 5,
+        "n_folds": 5,
+        "all_same_sign": true,
+        "paired_t": -5.004737721866025,
+        "paired_t_pvalue_2sided": 0.007465378591457489
+      },
+      "fold_rmse_sd": {
+        "v4": 0.4312902563535878,
+        "v3base": 0.5533830255571025
+      },
+      "per_well": {
+        "n_wells_A_better": 464,
+        "n_wells_B_better": 309,
+        "median_delta_well_rmse": -0.1719308492713294
+      }
+    },
+    "secondary": {
+      "pair": [
+        "v3base",
+        "ablation"
+      ],
+      "status": "OK",
+      "rmse": {
+        "v3base": 7.592169978611414,
+        "ablation": 7.66662918416994
+      },
+      "delta_rmse": {
+        "point": -0.07445920555852581,
+        "boot_mean": -0.07504794788147598,
+        "ci95_lo": -0.16286667567256938,
+        "ci95_hi": 0.011374521211752728,
+        "p_improve": 0.9555,
+        "ci_excludes_zero": false
+      },
+      "delta_level": {
+        "point": -0.04166823912527029,
+        "boot_mean": -0.04210674505759265,
+        "ci95_lo": -0.13539171595416877,
+        "ci95_hi": 0.05191291396513506,
+        "p_improve": 0.8168,
+        "ci_excludes_zero": false
+      },
+      "delta_swing": {
+        "point": -0.06460706013152162,
+        "boot_mean": -0.06509563019187878,
+        "ci95_lo": -0.1144057964304314,
+        "ci95_hi": -0.013319211308461478,
+        "p_improve": 0.9942,
+        "ci_excludes_zero": true
+      },
+      "folds": {
+        "1": {
+          "v3base": 6.962380198391549,
+          "ablation": 7.081994890607217,
+          "delta": -0.11961469221566823
+        },
+        "2": {
+          "v3base": 7.388640519358741,
+          "ablation": 7.355988564385743,
+          "delta": 0.03265195497299889
+        },
+        "3": {
+          "v3base": 7.277274920667959,
+          "ablation": 7.365053762238871,
+          "delta": -0.08777884157091176
+        },
+        "4": {
+          "v3base": 7.88326077259902,
+          "ablation": 7.925268366415862,
+          "delta": -0.042007593816841826
+        },
+        "5": {
+          "v3base": 8.369506538447546,
+          "ablation": 8.51950219360736,
+          "delta": -0.14999565515981494
+        }
+      },
+      "fold_delta_stats": {
+        "mean": -0.07334896555804757,
+        "sd": 0.07148763974958128,
+        "min": -0.14999565515981494,
+        "max": 0.03265195497299889,
+        "n_negative": 4,
+        "n_folds": 5,
+        "all_same_sign": false,
+        "paired_t": -2.294288546126547,
+        "paired_t_pvalue_2sided": 0.08346198086048817
+      },
+      "fold_rmse_sd": {
+        "v3base": 0.5533830255571025,
+        "ablation": 0.574907093375017
+      },
+      "per_well": {
+        "n_wells_A_better": 419,
+        "n_wells_B_better": 354,
+        "median_delta_well_rmse": -0.0555231424418956
+      }
+    }
+  },
+  "verdict_e207_vs_e229": {
+    "primary_e207": -0.232487459707321,
+    "primary_e229_recomputed": -0.37583347503538356,
+    "primary_e229_findings_es": -0.3758,
+    "secondary_e207": -0.002369446239490536,
+    "secondary_e229_recomputed": -0.07445920555852581,
+    "secondary_e229_findings_es": -0.0745,
+    "primary_conclusion_unchanged": true,
+    "secondary_ci_excludes_zero": false
+  }
+}

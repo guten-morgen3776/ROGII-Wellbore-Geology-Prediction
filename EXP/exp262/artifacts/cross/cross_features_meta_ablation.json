@@ -1,0 +1,92 @@
+{
+  "exp": "exp262",
+  "step": "Step1-7c",
+  "variant": "ablation",
+  "with_hmm": false,
+  "ablation": true,
+  "anchor_label": "exp249",
+  "n_rows": 3783989,
+  "n_cols": 1,
+  "source_frame": "sidecars:/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/anchors/exp249_oof.npy,/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/sidecars/exp249_sg_path_features.parquet,/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/sidecars/exp249_member_path_features.parquet",
+  "reference_impl": [
+    "yiyu_/rogii-modelb-v3-pairgate-warp35-v001.py L828-876 add_cross_features (base_cross 17)",
+    "EXP/exp262/train_modelb.py add_cross_warp / add_cross_hmm (17 + 21)"
+  ],
+  "required_input_columns": [
+    "sg_prop_d",
+    "memb_prop_best_d",
+    "memb_prop_mean_d",
+    "public_lgb_base_d"
+  ],
+  "group_order": [
+    "base_cross"
+  ],
+  "group_counts": {
+    "base_cross": 1
+  },
+  "groups": {
+    "base_cross": [
+      "sg_prop_minus_exp249_base"
+    ]
+  },
+  "columns": [
+    {
+      "name": "sg_prop_minus_exp249_base",
+      "group": "base_cross",
+      "formula": "sg - anchor   [唯一の warp 非依存列]",
+      "index": 0
+    }
+  ],
+  "stack_definitions": {
+    "S9": [
+      "sg",
+      "warp_sg",
+      "memb_best",
+      "memb_mean",
+      "anchor",
+      "warp_base",
+      "pf",
+      "beam",
+      "sc"
+    ],
+    "S11": [
+      "sg",
+      "warp_sg",
+      "hmm_sg",
+      "memb_best",
+      "memb_mean",
+      "anchor",
+      "warp_base",
+      "hmm_base",
+      "pf",
+      "beam",
+      "sc"
+    ]
+  },
+  "column_stats": {
+    "sg_prop_minus_exp249_base": {
+      "mean": -0.49839963698204925,
+      "std": 4.452536492701854,
+      "min": -7.678153991699219,
+      "max": 7.678153991699219,
+      "n_nonfinite": 0
+    }
+  },
+  "timing": {
+    "load_s": 0.1,
+    "compute_s": 0.0,
+    "write_s": 0.06,
+    "total_s": 0.17,
+    "peak_rss_gb": 1.75,
+    "row_alignment_gates": {
+      "sg_base_d vs anchor": 0.0
+    }
+  },
+  "notes": [
+    "base_cross は 17列（README の『11列』は abs/blend/stack のみ数えた部分集合で誤り）",
+    "src_stack_warp_sg_* は v2 資産互換のため定義を変更していない。HMM 込みは src_stack_tri_*",
+    "blend035 の 0.65/0.35 は WARP35 由来のハードコードで、exp249 アンカー下では意味論的に残骸",
+    "hmm_base_d_raw は既定で出さない（trainer が hmm_base_d を base 側で足すため重複になる）",
+    "本 parquet は監査用。train_modelb.py は cross を inline で再計算する（値は一致）"
+  ]
+}

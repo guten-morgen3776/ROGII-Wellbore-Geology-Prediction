@@ -1,0 +1,691 @@
+{
+  "generated": "2026-07-20 23:42:50",
+  "anchor": "full249",
+  "n_wells": 32,
+  "n_rows": 153793,
+  "wells": [
+    "000d7d20",
+    "00bbac68",
+    "00e12e8b",
+    "015fe0d2",
+    "01869cd4",
+    "01982c1d",
+    "028d7b28",
+    "02e7fe5a",
+    "0390d174",
+    "03a935ae",
+    "044af7d1",
+    "0498acab",
+    "052d64df",
+    "05948241",
+    "059c8f24",
+    "05a0ee4d",
+    "060ab2b8",
+    "06df5958",
+    "071d7b45",
+    "0849b4e2",
+    "084d66f9",
+    "08fecf00",
+    "09053135",
+    "09441b8d",
+    "0955cd6c",
+    "09ec2ca9",
+    "0a57a29c",
+    "0bbf5e67",
+    "0be01c24",
+    "0c1b160c",
+    "0d99f8e4",
+    "0dc5e64d"
+  ],
+  "conditions": [
+    {
+      "name": "A_excl_self",
+      "exclude_self": "1",
+      "root": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/pseudo_root",
+      "anchor_rmse": 6.550656863658093,
+      "sg_prop_rmse": 8.329502762622859,
+      "delta": 1.7788458989647662,
+      "elapsed_s": 37.30932116508484,
+      "n_rows": 153793
+    },
+    {
+      "name": "B_incl_self",
+      "exclude_self": "0",
+      "root": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/pseudo_root",
+      "anchor_rmse": 6.550656863658093,
+      "sg_prop_rmse": 7.93408881792458,
+      "delta": 1.383431954266487,
+      "elapsed_s": 32.39937615394592,
+      "n_rows": 153793
+    },
+    {
+      "name": "C_true_tops",
+      "exclude_self": "1",
+      "root": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/pseudo_root_fullcols",
+      "anchor_rmse": 6.550656863658093,
+      "sg_prop_rmse": 7.340483078226654,
+      "delta": 0.7898262145685617,
+      "elapsed_s": 26.415210008621216,
+      "n_rows": 153793
+    }
+  ],
+  "families": {
+    "A_excl_self": {
+      "total": {
+        "piecewise_u": 139,
+        "prefix_u_rate": 148,
+        "level_grid": 76,
+        "anchor": 8,
+        "selfgr": 67,
+        "formation_contact": 42
+      },
+      "n_wells": 8,
+      "per_well": {
+        "000d7d20": {
+          "piecewise_u": 15,
+          "prefix_u_rate": 19,
+          "level_grid": 12,
+          "anchor": 1,
+          "selfgr": 7,
+          "formation_contact": 6
+        },
+        "00bbac68": {
+          "level_grid": 10,
+          "piecewise_u": 19,
+          "formation_contact": 6,
+          "prefix_u_rate": 17,
+          "selfgr": 7,
+          "anchor": 1
+        },
+        "00e12e8b": {
+          "level_grid": 9,
+          "prefix_u_rate": 22,
+          "formation_contact": 2,
+          "piecewise_u": 17,
+          "selfgr": 9,
+          "anchor": 1
+        },
+        "015fe0d2": {
+          "selfgr": 8,
+          "prefix_u_rate": 19,
+          "level_grid": 7,
+          "anchor": 1,
+          "piecewise_u": 19,
+          "formation_contact": 6
+        },
+        "01869cd4": {
+          "level_grid": 11,
+          "piecewise_u": 18,
+          "prefix_u_rate": 19,
+          "anchor": 1,
+          "selfgr": 9,
+          "formation_contact": 2
+        },
+        "01982c1d": {
+          "piecewise_u": 15,
+          "level_grid": 8,
+          "prefix_u_rate": 18,
+          "formation_contact": 8,
+          "selfgr": 10,
+          "anchor": 1
+        },
+        "028d7b28": {
+          "piecewise_u": 17,
+          "level_grid": 11,
+          "formation_contact": 6,
+          "prefix_u_rate": 19,
+          "selfgr": 6,
+          "anchor": 1
+        },
+        "02e7fe5a": {
+          "piecewise_u": 19,
+          "level_grid": 8,
+          "formation_contact": 6,
+          "prefix_u_rate": 15,
+          "anchor": 1,
+          "selfgr": 11
+        }
+      },
+      "tops": [
+        {
+          "well": "000d7d20",
+          "tops_is_none": false,
+          "from_hw": false,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -9348.350221120656,
+            "ASTNU": -9521.811373578435,
+            "ASTNL": -9549.126135354994,
+            "EGFDU": -9622.928720656042,
+            "EGFDL": -9657.90164056121,
+            "BUDA": -9798.448342138561
+          },
+          "mae_vs_true": 17.180918136208707
+        },
+        {
+          "well": "00bbac68",
+          "tops_is_none": false,
+          "from_hw": false,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -9745.285880944948,
+            "ASTNU": -9889.965880944948,
+            "ASTNL": -9922.055880944949,
+            "EGFDU": -10037.823374396718,
+            "EGFDL": -10074.206375522384,
+            "BUDA": -10211.80149794449
+          },
+          "mae_vs_true": 13.20152546597498
+        },
+        {
+          "well": "00e12e8b",
+          "tops_is_none": false,
+          "from_hw": false,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -9052.505616189466,
+            "ASTNU": -9226.555616189466,
+            "ASTNL": -9254.335616189466,
+            "EGFDU": -9327.685616189465,
+            "EGFDL": -9362.655616189466,
+            "BUDA": -9503.045616189465
+          },
+          "mae_vs_true": 8.696397227898945
+        },
+        {
+          "well": "015fe0d2",
+          "tops_is_none": false,
+          "from_hw": false,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -9723.583121477546,
+            "ASTNU": -9882.546548339464,
+            "ASTNL": -9915.883231482025,
+            "EGFDU": -9995.68806827537,
+            "EGFDL": -10031.000959062787,
+            "BUDA": -10174.74296223418
+          },
+          "mae_vs_true": 15.085949121265045
+        },
+        {
+          "well": "01869cd4",
+          "tops_is_none": false,
+          "from_hw": false,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -9133.472952004986,
+            "ASTNU": -9307.522952004985,
+            "ASTNL": -9335.302952004986,
+            "EGFDU": -9408.652952004986,
+            "EGFDL": -9443.622952004987,
+            "BUDA": -9584.012952004985
+          },
+          "mae_vs_true": 14.651142846421394
+        },
+        {
+          "well": "01982c1d",
+          "tops_is_none": false,
+          "from_hw": false,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -8323.315798036288,
+            "ASTNU": -8433.002505536242,
+            "ASTNL": -8528.664889988531,
+            "EGFDU": -8690.313411336532,
+            "EGFDL": -8741.107271809122,
+            "BUDA": -8843.699392006898
+          },
+          "mae_vs_true": 15.260725682308252
+        },
+        {
+          "well": "028d7b28",
+          "tops_is_none": false,
+          "from_hw": false,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -10114.520876780178,
+            "ASTNU": -10283.216345315966,
+            "ASTNL": -10317.402458529814,
+            "EGFDU": -10372.70457892959,
+            "EGFDL": -10407.287915436886,
+            "BUDA": -10555.218751475983
+          },
+          "mae_vs_true": 15.810621906082062
+        },
+        {
+          "well": "02e7fe5a",
+          "tops_is_none": false,
+          "from_hw": false,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -9612.14399656974,
+            "ASTNU": -9788.113624239077,
+            "ASTNL": -9790.762271750094,
+            "EGFDU": -9870.125070862514,
+            "EGFDL": -9906.831011908052,
+            "BUDA": -10050.96885494282
+          },
+          "mae_vs_true": 14.07582122416121
+        }
+      ]
+    },
+    "B_incl_self": {
+      "total": {
+        "piecewise_u": 148,
+        "prefix_u_rate": 151,
+        "level_grid": 75,
+        "anchor": 8,
+        "selfgr": 66,
+        "formation_contact": 32
+      },
+      "n_wells": 8,
+      "per_well": {
+        "000d7d20": {
+          "piecewise_u": 18,
+          "prefix_u_rate": 20,
+          "level_grid": 12,
+          "anchor": 1,
+          "selfgr": 7,
+          "formation_contact": 2
+        },
+        "00bbac68": {
+          "level_grid": 10,
+          "piecewise_u": 19,
+          "prefix_u_rate": 17,
+          "formation_contact": 6,
+          "selfgr": 7,
+          "anchor": 1
+        },
+        "00e12e8b": {
+          "level_grid": 9,
+          "prefix_u_rate": 22,
+          "piecewise_u": 17,
+          "selfgr": 9,
+          "formation_contact": 2,
+          "anchor": 1
+        },
+        "015fe0d2": {
+          "selfgr": 7,
+          "prefix_u_rate": 18,
+          "level_grid": 7,
+          "anchor": 1,
+          "piecewise_u": 21,
+          "formation_contact": 6
+        },
+        "01869cd4": {
+          "level_grid": 11,
+          "piecewise_u": 18,
+          "prefix_u_rate": 19,
+          "formation_contact": 2,
+          "anchor": 1,
+          "selfgr": 9
+        },
+        "01982c1d": {
+          "piecewise_u": 16,
+          "level_grid": 8,
+          "prefix_u_rate": 19,
+          "selfgr": 10,
+          "anchor": 1,
+          "formation_contact": 6
+        },
+        "028d7b28": {
+          "piecewise_u": 20,
+          "formation_contact": 2,
+          "level_grid": 10,
+          "prefix_u_rate": 21,
+          "selfgr": 6,
+          "anchor": 1
+        },
+        "02e7fe5a": {
+          "piecewise_u": 19,
+          "level_grid": 8,
+          "formation_contact": 6,
+          "prefix_u_rate": 15,
+          "anchor": 1,
+          "selfgr": 11
+        }
+      },
+      "tops": [
+        {
+          "well": "000d7d20",
+          "tops_is_none": false,
+          "from_hw": false,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -9330.791700325783,
+            "ASTNU": -9504.841700325784,
+            "ASTNL": -9532.621700325783,
+            "EGFDU": -9605.971700325783,
+            "EGFDL": -9640.941700325782,
+            "BUDA": -9781.331700325783
+          },
+          "mae_vs_true": 0.2602763451383555
+        },
+        {
+          "well": "00bbac68",
+          "tops_is_none": false,
+          "from_hw": false,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -9742.834985526059,
+            "ASTNU": -9887.514985526057,
+            "ASTNL": -9919.604985526057,
+            "EGFDU": -10035.37242220834,
+            "EGFDL": -10071.755428362821,
+            "BUDA": -10209.350598439549
+          },
+          "mae_vs_true": 0.46234355172727726
+        },
+        {
+          "well": "00e12e8b",
+          "tops_is_none": false,
+          "from_hw": false,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -9045.933669231115,
+            "ASTNU": -9219.983669231116,
+            "ASTNL": -9247.763669231115,
+            "EGFDU": -9321.113669231116,
+            "EGFDL": -9356.083669231115,
+            "BUDA": -9496.473669231116
+          },
+          "mae_vs_true": 0.2679392908546253
+        },
+        {
+          "well": "015fe0d2",
+          "tops_is_none": false,
+          "from_hw": false,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -9719.149504645577,
+            "ASTNU": -9863.832989202716,
+            "ASTNL": -9895.92329334112,
+            "EGFDU": -10011.681816933411,
+            "EGFDL": -10048.06463527281,
+            "BUDA": -10185.661109136048
+          },
+          "mae_vs_true": 0.16623844062562562
+        },
+        {
+          "well": "01869cd4",
+          "tops_is_none": false,
+          "from_hw": false,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -9132.97860668824,
+            "ASTNU": -9307.028606688242,
+            "ASTNL": -9334.80860668824,
+            "EGFDU": -9408.158606688241,
+            "EGFDL": -9443.12860668824,
+            "BUDA": -9583.518606688242
+          },
+          "mae_vs_true": 0.2950664369868571
+        },
+        {
+          "well": "01982c1d",
+          "tops_is_none": false,
+          "from_hw": false,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -8313.4130209612,
+            "ASTNU": -8424.791703194607,
+            "ASTNL": -8515.120148947799,
+            "EGFDU": -8675.974851671102,
+            "EGFDL": -8727.736037142568,
+            "BUDA": -8823.150333337988
+          },
+          "mae_vs_true": 0.4264674049182898
+        },
+        {
+          "well": "028d7b28",
+          "tops_is_none": false,
+          "from_hw": false,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -10130.050016212208,
+            "ASTNU": -10298.79001621221,
+            "ASTNL": -10332.98001621221,
+            "EGFDU": -10388.170016212209,
+            "EGFDL": -10422.75001621221,
+            "BUDA": -10570.700016212208
+          },
+          "mae_vs_true": 0.3609202087554325
+        },
+        {
+          "well": "02e7fe5a",
+          "tops_is_none": false,
+          "from_hw": false,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -9598.673454290703,
+            "ASTNU": -9774.251587607274,
+            "ASTNL": -9776.583923515342,
+            "EGFDU": -9856.569671000065,
+            "EGFDL": -9893.422265789606,
+            "BUDA": -10037.354524191776
+          },
+          "mae_vs_true": 0.4215623293479783
+        }
+      ]
+    },
+    "C_true_tops": {
+      "total": {
+        "piecewise_u": 148,
+        "prefix_u_rate": 151,
+        "level_grid": 75,
+        "anchor": 8,
+        "selfgr": 66,
+        "formation_contact": 32
+      },
+      "n_wells": 8,
+      "per_well": {
+        "000d7d20": {
+          "piecewise_u": 18,
+          "prefix_u_rate": 20,
+          "level_grid": 12,
+          "anchor": 1,
+          "selfgr": 7,
+          "formation_contact": 2
+        },
+        "00bbac68": {
+          "level_grid": 10,
+          "piecewise_u": 19,
+          "prefix_u_rate": 17,
+          "formation_contact": 6,
+          "selfgr": 7,
+          "anchor": 1
+        },
+        "00e12e8b": {
+          "level_grid": 9,
+          "prefix_u_rate": 22,
+          "piecewise_u": 17,
+          "selfgr": 9,
+          "formation_contact": 2,
+          "anchor": 1
+        },
+        "015fe0d2": {
+          "selfgr": 7,
+          "prefix_u_rate": 18,
+          "level_grid": 7,
+          "anchor": 1,
+          "piecewise_u": 21,
+          "formation_contact": 6
+        },
+        "01869cd4": {
+          "level_grid": 11,
+          "piecewise_u": 18,
+          "prefix_u_rate": 19,
+          "formation_contact": 2,
+          "anchor": 1,
+          "selfgr": 9
+        },
+        "01982c1d": {
+          "piecewise_u": 16,
+          "level_grid": 8,
+          "prefix_u_rate": 19,
+          "selfgr": 10,
+          "anchor": 1,
+          "formation_contact": 6
+        },
+        "028d7b28": {
+          "piecewise_u": 20,
+          "formation_contact": 2,
+          "level_grid": 10,
+          "prefix_u_rate": 21,
+          "selfgr": 6,
+          "anchor": 1
+        },
+        "02e7fe5a": {
+          "piecewise_u": 19,
+          "level_grid": 8,
+          "formation_contact": 6,
+          "prefix_u_rate": 15,
+          "anchor": 1,
+          "selfgr": 11
+        }
+      },
+      "tops": [
+        {
+          "well": "000d7d20",
+          "tops_is_none": false,
+          "from_hw": true,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -9330.621820765442,
+            "ASTNU": -9504.671820765441,
+            "ASTNL": -9532.45182076544,
+            "EGFDU": -9605.801820765442,
+            "EGFDL": -9640.771820765442,
+            "BUDA": -9781.161820765441
+          },
+          "mae_vs_true": 0.0
+        },
+        {
+          "well": "00bbac68",
+          "tops_is_none": false,
+          "from_hw": true,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -9742.63278079111,
+            "ASTNU": -9887.31278079111,
+            "ASTNL": -9919.40278079111,
+            "EGFDU": -10035.169936499537,
+            "EGFDL": -10071.553192221192,
+            "BUDA": -10209.148125413416
+          },
+          "mae_vs_true": 0.0
+        },
+        {
+          "well": "00e12e8b",
+          "tops_is_none": false,
+          "from_hw": true,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -9045.903027882205,
+            "ASTNU": -9219.953027882204,
+            "ASTNL": -9247.733027882205,
+            "EGFDU": -9321.083027882205,
+            "EGFDL": -9356.053027882206,
+            "BUDA": -9496.443027882207
+          },
+          "mae_vs_true": 0.0
+        },
+        {
+          "well": "015fe0d2",
+          "tops_is_none": false,
+          "from_hw": true,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -9719.146605042017,
+            "ASTNU": -9863.826605042017,
+            "ASTNL": -9895.916605042017,
+            "EGFDU": -10011.683788235292,
+            "EGFDL": -10048.067048739495,
+            "BUDA": -10185.661919327731
+          },
+          "mae_vs_true": 0.0
+        },
+        {
+          "well": "01869cd4",
+          "tops_is_none": false,
+          "from_hw": true,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -9132.891183941605,
+            "ASTNU": -9306.941183941606,
+            "ASTNL": -9334.721183941605,
+            "EGFDU": -9408.071183941605,
+            "EGFDL": -9443.041183941607,
+            "BUDA": -9583.431183941606
+          },
+          "mae_vs_true": 0.0
+        },
+        {
+          "well": "01982c1d",
+          "tops_is_none": false,
+          "from_hw": true,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -8313.082795775908,
+            "ASTNU": -8424.493760515483,
+            "ASTNL": -8514.720954000357,
+            "EGFDU": -8675.560685519957,
+            "EGFDL": -8727.340118131375,
+            "BUDA": -8822.618312153214
+          },
+          "mae_vs_true": 0.0
+        },
+        {
+          "well": "028d7b28",
+          "tops_is_none": false,
+          "from_hw": true,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -10130.345776317485,
+            "ASTNU": -10299.085776317486,
+            "ASTNL": -10333.275776317487,
+            "EGFDU": -10388.465776317486,
+            "EGFDL": -10423.045776317484,
+            "BUDA": -10570.995776317484
+          },
+          "mae_vs_true": 0.0
+        },
+        {
+          "well": "02e7fe5a",
+          "tops_is_none": false,
+          "from_hw": true,
+          "finite_frac": 1.0,
+          "col_mean": {
+            "ANCC": -9598.32205574913,
+            "ASTNU": -9773.899274099882,
+            "ASTNL": -9776.231819105693,
+            "EGFDU": -9856.217909407667,
+            "EGFDL": -9893.071199186992,
+            "BUDA": -10037.003466898954
+          },
+          "mae_vs_true": 0.0
+        }
+      ]
+    }
+  },
+  "summary": {
+    "hypothesis": "H1: surface prior leakage/設定差が sg_prop 劣化の原因か",
+    "verdict": "REFUTED as primary cause",
+    "anchor_rmse": 6.550656863658093,
+    "sg_prop": {
+      "A_excl_self": 8.329502762622859,
+      "B_incl_self": 7.93408881792458,
+      "C_true_tops": 7.340483078226654
+    },
+    "effect_exclude_self_1_to_0": -0.3954139446982792,
+    "effect_formation_cols_A_to_C": -0.9890196843962045,
+    "effect_formation_cols_B_to_C": -0.5936057396979253,
+    "residual_degradation_best_case": 0.7898262145685617,
+    "tops_mae_vs_true_ft": {
+      "A_excl_self": 14.245387701290074,
+      "B_incl_self": 0.3326017510443052,
+      "C_true_tops": 0.0
+    },
+    "note": "32井スモーク。CV採否判断には773フル必須(CLAUDE.md)。方向性と leak 規模のみ確定。"
+  }
+}

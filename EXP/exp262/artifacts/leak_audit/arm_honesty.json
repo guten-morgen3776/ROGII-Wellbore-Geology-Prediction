@@ -1,0 +1,104 @@
+{
+  "audit": "exp262 leak audit - suspicion E: honesty of material arms (full249 / WARP / HMM)",
+  "date": "2026-07-21",
+  "all_numbers_measured": true,
+  "provenance_checks": {
+    "anchors/warp_oof.npy": {
+      "source": "EXP/exp207/oof_raw.npz (raw, 100ep)",
+      "verified": "warp_oof == exp207 pred - last_tvt, maxdiff 0.00094 ft (float32)",
+      "standalone_rmse_drift": 11.3089
+    },
+    "anchors/full249_oof.npy": {
+      "source": "EXP/exp242/artifacts/full/oof_full249.npz (regenerated, float32 predict path)",
+      "verified": "corr 0.999997, meanabs 0.0106 ft, rmse identical",
+      "standalone_rmse_drift": 7.876971
+    },
+    "anchors/hmm_oof.npy": {
+      "source": "exp223/224 HMM smoother, base config",
+      "standalone_rmse_drift": 11.044430,
+      "matches_exp235_cpu_reference_11.0444": true
+    },
+    "anchors/exp249_oof.npy": {
+      "verified": "== 0.60*full249 + 0.20*warp + 0.20*hmm, maxdiff 7.6e-06",
+      "rmse_drift": 7.483105
+    }
+  },
+  "full249": {
+    "verdict": "HONEST w.r.t. the GroupKFold(5, groups=well) split used by v4",
+    "test": "artifacts/leak_audit/full249_infold_test.py - each shipped booster fold{m}.txt applied to 125 wells (25 per gkf fold)",
+    "matrix_rmse": {
+      "model1": {"fold1": 8.4568, "fold2": 0.9341, "fold3": 0.9254, "fold4": 0.9418, "fold5": 0.9319},
+      "model2": {"fold1": 0.5261, "fold2": 6.9070, "fold3": 0.5288, "fold4": 0.5252, "fold5": 0.5367},
+      "model3": {"fold1": 0.5189, "fold2": 0.5384, "fold3": 8.0546, "fold4": 0.5189, "fold5": 0.5281},
+      "model4": {"fold1": 0.9958, "fold2": 1.0317, "fold3": 1.0093, "fold4": 7.3435, "fold5": 1.0358},
+      "model5": {"fold1": 3.2539, "fold2": 3.1387, "fold3": 3.3118, "fold4": 3.4463, "fold5": 8.6734}
+    },
+    "mean_own_fold_rmse": 7.8871,
+    "mean_other_folds_rmse": 1.2589,
+    "ratio": 6.265,
+    "interpretation": "Each shipped fold model is 6.3x worse on its own fold than on the others (in-sample 0.5-3.4 ft = heavy memorisation). Proves model k was trained on the complement of gkf fold k, i.e. the model->fold mapping used in exp242/run_cv.py is correct and the OOF is out-of-sample. Also independently confirms our GroupKFold reproduction equals yiyu's split.",
+    "residual_caveat": "NOT tested here: the 249 features themselves are built with imputers (FormationPlaneKNN / DenseANCC / Surface / DipField) fitted on ALL 773 train wells (suspicion B). That is a feature-level, cross-well leak that this test cannot see (it is present identically in every fold). exp242 README section 'Conclusion 4' already flags it."
+  },
+  "warp": {
+    "verdict": "per-well out-of-sample (honest w.r.t. its own fold) BUT (a) fold partition differs from v4/full249, (b) checkpoint selected on the same val fold it reports = optimistic",
+    "fold_source": "EXP/exp140/recovered_fold.npy (per-well, sizes 169/89/212/149/154) - NOT GroupKFold",
+    "fold_vs_v4_gkf": {
+      "crosstab_near_uniform": true,
+      "adjusted_rand_index": 0.00048,
+      "conclusion": "the two partitions are statistically independent (ARI~0)"
+    },
+    "mismatch_consequence": {
+      "mean_wells_of_the_same_v4_val_fold_present_in_the_WARP_training_set": [121.3, 118.4, 122.1, 120.7, 122.3],
+      "of_n_val": 155,
+      "meaning": "For a v4 fold-k val well w, the WARP model that produced its feature never saw w, but did see ~78% of the OTHER fold-k val wells. So val-set targets enter the feature indirectly (second-order peer leak). No direct self-leak."
+    },
+    "checkpoint_selection_bias": {
+      "mechanism": "train_ema.py keeps best_raw_state = argmin over epochs of pooled_rmse on the SAME held-out fold, then emits the OOF from that checkpoint",
+      "per_fold_best_vs_mean_last20_val_rmse": {
+        "fold0": {"best": 9.3834, "best_ep": 72, "mean_last20": 10.1771, "sd_last20": 0.334},
+        "fold1": {"best": 10.8668, "best_ep": 76, "mean_last20": 11.8993, "sd_last20": 0.226},
+        "fold2": {"best": 10.5616, "best_ep": 65, "mean_last20": 10.8670, "sd_last20": 0.178},
+        "fold3": {"best": 13.3006, "best_ep": 88, "mean_last20": 13.6301, "sd_last20": 0.249},
+        "fold4": {"best": 12.3114, "best_ep": 88, "mean_last20": 12.9654, "sd_last20": 0.483}
+      },
+      "mean_optimism_ft": 0.63,
+      "note": "printed epochs only (log prints every 3 ep + on improvement), so the estimate is a lower bound on the true best-over-100 selection. Bias direction: WARP standalone 11.31 is optimistic by roughly +0.5-0.7 ft."
+    },
+    "training_hygiene_ok": ["compute_norm(tr) uses train folds only", "recovered_fold is per-well so no within-well leakage", "no target column in features"]
+  },
+  "hmm": {
+    "verdict": "HONEST - no training at all, no cross-well information, no CV-selected hyperparameters",
+    "evidence": [
+      "exp223/hmm2.py + exp224/hmm2_gpu.py operate per well, using only TVT_input (legal pre-PS labels), Z/MD geometry and the well's own typewell TVT/GR. Eval-zone TVT is never read.",
+      "deployed config is the public-NB base (step0.20 / band_pad150 / n_rates41 / rate_span0.10 / sig_r0.002 / sig_p0.02 / mom0.998 / lam1.0 / start_sig0.75 / r0_sig0.01), which exp235 explicitly states was 'never tuned on 773 honest CV'",
+      "measured hmm_oof drift RMSE = 11.04443, matching exp235's CPU base reference 11.0444 -> the untuned base config is what is in the anchor, not a sweep winner"
+    ],
+    "residual_caveat": "exp235 ran a 14-config sweep on 773 honest CV. If a sweep winner is ever adopted, that would introduce a mild selection leak. It has NOT been adopted here."
+  },
+  "exp249_anchor": {
+    "weights_used": {"full249": 0.60, "warp": 0.20, "hmm": 0.20},
+    "exp249_cv_optimum": {"full249": 0.66, "warp": 0.15, "hmm": 0.19},
+    "verdict": "weights are round numbers, not the CV argmin -> weight-selection leak negligible (3 DoF over 773 wells, and the used point is off-optimum)",
+    "sensitivity_measured": {
+      "anchor_with_warp_raw": 7.483105,
+      "anchor_with_warp_ema": 7.565806,
+      "anchor_without_warp_renormalised": 7.655543,
+      "interpretation": "swapping WARP for its less-selection-biased EMA variant costs +0.083 ft at the anchor level; dropping WARP entirely costs +0.172. So the WARP epoch-selection optimism (~0.6 ft standalone) propagates to roughly +0.05-0.10 ft of anchor optimism, and less than that into ModelB v4's 7.3204 (WARP also enters as warp_sg features, gain 1.7%)."
+    }
+  },
+  "conclusions": [
+    "full249 OOF is genuinely out-of-sample at the model level (measured 6.3x own-fold/other-fold RMSE ratio). Its fold map equals v4's. No model-level leak.",
+    "HMM OOF is leak-free by construction (per-well unsupervised smoother, untuned public config).",
+    "WARP is the only arm with measurable optimism: (i) best-epoch checkpoint chosen on its own val fold ~ +0.63 ft standalone optimism, (ii) its fold partition is statistically independent of v4's (ARI 0.0005), so ~78% of each v4 val fold leaks indirectly into the WARP model that scores it.",
+    "Propagated size at the ModelB v4 level: bounded by the anchor sensitivity (removing WARP entirely only costs 0.172 ft), so the WARP-induced optimism in 7.3204 is on the order of 0.05-0.10 ft, not 0.9 ft.",
+    "=> Suspicion E does NOT explain the gap to yiyu's 6.4145. Our 7.3204 is at most ~0.1 ft optimistic from arm-level effects, and it is WORSE than yiyu's number, not better.",
+    "Remaining un-audited channel in this task's scope: the 249 features' all-well imputers (suspicion B) - a fold-invariant, feature-level leak that the in/out-of-fold test cannot detect."
+  ],
+  "artifacts": [
+    "EXP/exp262/artifacts/leak_audit/full249_infold_test.py",
+    "EXP/exp262/artifacts/leak_audit/full249_infold_test.json",
+    "EXP/exp262/artifacts/leak_audit/warp_epoch_selection.json",
+    "EXP/exp262/artifacts/leak_audit/warp_fold_mismatch.json",
+    "EXP/exp262/artifacts/leak_audit/arm_honesty.json"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "yiyu0716/rogii-modelb-v3-direct-keep60-v001",
+  "title": "rogii modelb v3 direct keep60 v001",
+  "code_file": "rogii-modelb-v3-direct-keep60-v001.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": [
+    "yiyu0716/rogii-public-train19-lgb5fold-assets",
+    "yiyu0716/rogii-online-common-memberpath-assets-v001",
+    "yiyu0716/rogii-modelb-v3-exp249-keep60-warpsg-assets-v001",
+    "yiyu0716/rogii-warp-arm-v001"
+  ],
+  "competition_sources": [
+    "rogii-wellbore-geology-prediction"
+  ],
+  "kernel_sources": []
+}

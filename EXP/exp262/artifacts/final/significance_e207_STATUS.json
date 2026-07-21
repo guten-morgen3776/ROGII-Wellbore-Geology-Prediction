@@ -1,0 +1,66 @@
+{
+  "status": "BLOCKED",
+  "missing_e207": [
+    "v4",
+    "v3base",
+    "ablation"
+  ],
+  "detail": [
+    {
+      "gen": "e207",
+      "label": "v4",
+      "loaded": false,
+      "reason": "未生成 (探索: ['v4_full773'])",
+      "searched": [
+        "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/modelb/v4_full773"
+      ]
+    },
+    {
+      "gen": "e207",
+      "label": "v3base",
+      "loaded": false,
+      "reason": "未生成 (探索: ['v3base_full773'])",
+      "searched": [
+        "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/modelb/v3base_full773"
+      ]
+    },
+    {
+      "gen": "e207",
+      "label": "ablation",
+      "loaded": false,
+      "reason": "未生成 (探索: ['ablation_full773', 'ablation_no_warpsg_full773'])",
+      "searched": [
+        "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/modelb/ablation_full773",
+        "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/modelb/ablation_no_warpsg_full773"
+      ]
+    },
+    {
+      "gen": "e207",
+      "label": "v2repro",
+      "loaded": true,
+      "path": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/modelb/v2repro_full773/oof.npy",
+      "n_rows": 3783989,
+      "n_features": 329,
+      "rmse_reported": 7.792076357208849,
+      "mtime": "2026-07-20 21:21:03"
+    },
+    {
+      "gen": "e229",
+      "label": "v4",
+      "loaded": true,
+      "path": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/_e229_archive/modelb/v4_full773/oof.npy"
+    },
+    {
+      "gen": "e229",
+      "label": "v3base",
+      "loaded": true,
+      "path": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/_e229_archive/modelb/v3base_full773/oof.npy"
+    },
+    {
+      "gen": "e229",
+      "label": "ablation",
+      "loaded": true,
+      "path": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/_e229_archive/modelb/ablation_full773/oof.npy"
+    }
+  ]
+}

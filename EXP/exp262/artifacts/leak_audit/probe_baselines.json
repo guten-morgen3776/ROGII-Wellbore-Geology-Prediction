@@ -1,0 +1,16 @@
+{
+  "n_rows": 1213719,
+  "n_wells": 250,
+  "control": {
+    "rms_target": 16.088226139146368,
+    "const_mean_oof_rmse": 16.064635686490522
+  },
+  "shuffle_full": {
+    "rms_target": 16.16513178567002,
+    "const_mean_oof_rmse": 16.15574679989815
+  },
+  "shuffle_level": {
+    "rms_target": 16.114091072044605,
+    "const_mean_oof_rmse": 16.104677762748842
+  }
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "ts": "2026-07-20T18:51:11",
+    "stage": "all",
+    "name": "dry-run",
+    "status": "DRY_RUN",
+    "feasibility": {
+      "gate_scheme2": "NO_RUNNER",
+      "gate_pair": "NO_RUNNER",
+      "ablation_7a": "BLOCKED",
+      "step1_hmm_sgpass": "BLOCKED"
+    }
+  },
+  {
+    "ts": "2026-07-20T18:51:11",
+    "stage": 2,
+    "name": "gate_scheme2",
+    "heavy": false,
+    "status": "NO_RUNNER",
+    "blockers": [
+      "runner 不在: gate_lab.py (別エージェントが執筆中 / 未作成)"
+    ],
+    "cmd": null,
+    "returncode": null,
+    "elapsed_sec": 0.0
+  },
+  {
+    "ts": "2026-07-20T18:51:11",
+    "stage": 3,
+    "name": "gate_pair",
+    "heavy": false,
+    "status": "NO_RUNNER",
+    "blockers": [
+      "runner 不在: gate_lab.py (別エージェントが執筆中 / 未作成)"
+    ],
+    "cmd": null,
+    "returncode": null,
+    "elapsed_sec": 0.0
+  },
+  {
+    "ts": "2026-07-20T18:51:11",
+    "stage": 0,
+    "name": "ablation_7a",
+    "heavy": true,
+    "status": "BLOCKED",
+    "blockers": [
+      "prereq欠落: xy (249特徴表 3,783,989行 x 252列 (約3.4GB)) → make_features.py 相当を numba311 で実行 (DATA_DIR=input, is_train=True, 約2.5h)。★pseudo-root は不要かつ有害 (自井リーク) — recon 済",
+      "prereq欠落: sc_sg (sg sidecar 17列 (exp249 アンカー)) → build_sidecars.py 相当を Xy.parquet 生成後に実行 (数時間〜)",
+      "prereq欠落: sc_memb (member sidecar 29列) → build_sidecars.py と同時に生成 (pool 再利用でほぼ無料)",
+      "prereq欠落: sc_warp (warp_sg sidecar 17列 (⑦a: 生WARPアンカー)) → build_sidecars.py を base_source=warp_base_d で もう1本実行",
+      "prereq欠落: modelb_v2_repro (ModelB-v2 (329列) のローカル再現 = 検収点 CV 6.41454) → train_modelb.py --profile modelb_v2_warpsg_rel (6-12h)。★これが再現するまで stage 0/1 の数値は意味を持たない",
+      "runner 不在: ablation_7a.py (別エージェントが執筆中 / 未作成)"
+    ],
+    "cmd": null,
+    "returncode": null,
+    "elapsed_sec": 0.0
+  },
+  {
+    "ts": "2026-07-20T18:51:11",
+    "stage": 1,
+    "name": "step1_hmm_sgpass",
+    "heavy": true,
+    "status": "BLOCKED",
+    "blockers": [
+      "prereq欠落: xy (249特徴表 3,783,989行 x 252列 (約3.4GB)) → make_features.py 相当を numba311 で実行 (DATA_DIR=input, is_train=True, 約2.5h)。★pseudo-root は不要かつ有害 (自井リーク) — recon 済",
+      "prereq欠落: sc_sg (sg sidecar 17列 (exp249 アンカー)) → build_sidecars.py 相当を Xy.parquet 生成後に実行 (数時間〜)",
+      "prereq欠落: sc_memb (member sidecar 29列) → build_sidecars.py と同時に生成 (pool 再利用でほぼ無料)",
+      "prereq欠落: sc_warp (warp_sg sidecar 17列 (⑦a: 生WARPアンカー)) → build_sidecars.py を base_source=warp_base_d で もう1本実行",
+      "prereq欠落: sc_hmm (hmm_sg sidecar 17列 (⑦b: 生HMMアンカー) ← 本 exp の新規物) → build_sidecars.py を base_source=hmm_base_d で実行 (stage 1 の中心コスト)",
+      "prereq欠落: modelb_v2_repro (ModelB-v2 (329列) のローカル再現 = 検収点 CV 6.41454) → train_modelb.py --profile modelb_v2_warpsg_rel (6-12h)。★これが再現するまで stage 0/1 の数値は意味を持たない",
+      "runner 不在: step1_hmm_sgpass.py (別エージェントが執筆中 / 未作成)"
+    ],
+    "cmd": null,
+    "returncode": null,
+    "elapsed_sec": 0.0
+  },
+  {
+    "ts": "2026-07-20T18:57:47",
+    "stage": "all",
+    "name": "dry-run",
+    "status": "DRY_RUN",
+    "feasibility": {
+      "gate_scheme2": "READY",
+      "gate_pair": "READY",
+      "ablation_7a": "BLOCKED",
+      "step1_hmm_sgpass": "BLOCKED"
+    }
+  },
+  {
+    "ts": "2026-07-20T19:00:43",
+    "stage": "all",
+    "name": "dry-run",
+    "status": "DRY_RUN",
+    "feasibility": {
+      "gate_scheme2": "READY",
+      "gate_pair": "READY",
+      "ablation_7a": "BLOCKED",
+      "step1_hmm_sgpass": "BLOCKED"
+    }
+  }
+]

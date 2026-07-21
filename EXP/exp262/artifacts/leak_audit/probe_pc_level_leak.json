@@ -1,0 +1,185 @@
+{
+  "mode": "pc_level_leak",
+  "n_wells": 250,
+  "n_rows": 1213719,
+  "n_features": 368,
+  "rms_target_original": 16.088226139146368,
+  "rms_target_used": 16.088226139146368,
+  "note": "positive control: injected per-well mean target (level leak)",
+  "pooled": {
+    "fold": 0,
+    "n_val": 1213719,
+    "n_features": 369,
+    "rmse": 6.868705073094955,
+    "level_resid": 4.840642929077148,
+    "swing_resid": 4.873118877410889
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "n_train": 971087,
+      "n_val": 242632,
+      "n_features": 369,
+      "best_iteration": 796,
+      "rmse": 8.227267381736368,
+      "elapsed_s": 112.6,
+      "level_resid": 5.943697452545166,
+      "swing_resid": 5.6886186599731445
+    },
+    {
+      "fold": 2,
+      "n_train": 971974,
+      "n_val": 241745,
+      "n_features": 369,
+      "best_iteration": 73,
+      "rmse": 6.653634135723267,
+      "elapsed_s": 38.6,
+      "level_resid": 4.331380367279053,
+      "swing_resid": 5.050741672515869
+    },
+    {
+      "fold": 3,
+      "n_train": 970458,
+      "n_val": 243261,
+      "n_features": 369,
+      "best_iteration": 489,
+      "rmse": 6.5954762759485,
+      "elapsed_s": 88.9,
+      "level_resid": 4.950537204742432,
+      "swing_resid": 4.35803747177124
+    },
+    {
+      "fold": 4,
+      "n_train": 970574,
+      "n_val": 243145,
+      "n_features": 369,
+      "best_iteration": 64,
+      "rmse": 5.440170960545167,
+      "elapsed_s": 37.8,
+      "level_resid": 3.3570706844329834,
+      "swing_resid": 4.280833721160889
+    },
+    {
+      "fold": 5,
+      "n_train": 970783,
+      "n_val": 242936,
+      "n_features": 369,
+      "best_iteration": 57,
+      "rmse": 7.132493159035752,
+      "elapsed_s": 35.8,
+      "level_resid": 5.224364757537842,
+      "swing_resid": 4.855766296386719
+    },
+    {
+      "fold": 0,
+      "n_val": 1213719,
+      "n_features": 369,
+      "rmse": 6.868705073094955,
+      "level_resid": 4.840642929077148,
+      "swing_resid": 4.873118877410889
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "sg_base_d",
+      "gain": 2764546124.9432354,
+      "split": 2462,
+      "gain_pct": 27.444847260144233
+    },
+    {
+      "feature": "memb_base_d",
+      "gain": 1541346432.4145908,
+      "split": 1125,
+      "gain_pct": 15.301613899987021
+    },
+    {
+      "feature": "memb_prop_mean_d",
+      "gain": 1246134131.3670416,
+      "split": 793,
+      "gain_pct": 12.370913471998298
+    },
+    {
+      "feature": "pc_injected_wellmean",
+      "gain": 702532006.1182656,
+      "split": 1751,
+      "gain_pct": 6.97433963185346
+    },
+    {
+      "feature": "memb_prop_best_d",
+      "gain": 546589942.823957,
+      "split": 607,
+      "gain_pct": 5.426235199835013
+    },
+    {
+      "feature": "memb_path_mtw1_d",
+      "gain": 405199623.57313967,
+      "split": 496,
+      "gain_pct": 4.0225922362069815
+    },
+    {
+      "feature": "memb_path_mtw0p25_d",
+      "gain": 314237851.39354515,
+      "split": 701,
+      "gain_pct": 3.1195753100443673
+    },
+    {
+      "feature": "memb_best_minus_beam_mean",
+      "gain": 294363483.44018745,
+      "split": 724,
+      "gain_pct": 2.9222738478077743
+    },
+    {
+      "feature": "memb_path_mtw4_d",
+      "gain": 187485242.49193478,
+      "split": 202,
+      "gain_pct": 1.8612472395727908
+    },
+    {
+      "feature": "memb_path_mtw2_d",
+      "gain": 161677646.82611442,
+      "split": 292,
+      "gain_pct": 1.6050440549670202
+    },
+    {
+      "feature": "hmm_sg_prop_minus_beam_mean",
+      "gain": 117756613.99144435,
+      "split": 649,
+      "gain_pct": 1.169020931033774
+    },
+    {
+      "feature": "memb_path_mtw0p5_d",
+      "gain": 83555388.99859071,
+      "split": 504,
+      "gain_pct": 0.8294905511389662
+    },
+    {
+      "feature": "pmf_fwd_d",
+      "gain": 76432968.4017272,
+      "split": 1255,
+      "gain_pct": 0.7587831957290657
+    },
+    {
+      "feature": "blend_tri_sg_d",
+      "gain": 65652008.53939319,
+      "split": 715,
+      "gain_pct": 0.6517559357857802
+    },
+    {
+      "feature": "hmm_sg_base_d",
+      "gain": 60899162.11728907,
+      "split": 1646,
+      "gain_pct": 0.6045723699452034
+    }
+  ],
+  "elapsed_s": 342.3,
+  "cmd_args": {
+    "mode": "pc_level_leak",
+    "wells": 250,
+    "n_estimators": 800,
+    "learning_rate": 0.05,
+    "early_stopping": 100,
+    "shuffle_seed": 20260721,
+    "n_jobs": 5,
+    "tag": null
+  }
+}

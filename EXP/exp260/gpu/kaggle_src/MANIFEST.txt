@@ -1,0 +1,9 @@
+exp260 Kaggle src bundle
+pf_gpu_features.py	18145	c9916ecf88d8	GPU PF エンジン(exp219 派生 + with_spread)
+pf_common.py	4239	8e2f57489f3e	井ローダ / prep_well / pooled_rmse
+hmm2_cuda.py	10210	c28cee9315d7	GPU HMM(numba.cuda)
+hmm2_gpu.py	16360	448e9991a511	hmm2_cuda が _prep/_identity_pad_tables を借りる
+prep_cuts.py	6261	f303e3cf33ea	prefix-cut(決定的)
+common260.py	5780	aebfede11261	4ft 変換 / 集計ゲート
+cut_info.npz	10864	ce56478dc909	★cut 再生成の照合用チェックサム
+fold_map.json	11597	aef5eebf2176	exp140 recovered fold

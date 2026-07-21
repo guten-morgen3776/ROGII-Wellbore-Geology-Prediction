@@ -1,0 +1,42 @@
+{
+  "generated": "2026-07-21 17:51:54",
+  "n_wells": 100,
+  "n_per_fold": 20,
+  "summary": {
+    "srf_nbr_d": {
+      "pooled_rmse_CV": 124.113738071594,
+      "pooled_rmse_NOFOLD": 124.46651716309223,
+      "pooled_delta_ft": 28.183261698530394,
+      "n_wells_CV_better": 54,
+      "n_wells": 100
+    },
+    "srf_nbrcal_d": {
+      "pooled_rmse_CV": 71.77567198466079,
+      "pooled_rmse_NOFOLD": 78.22904859303597,
+      "pooled_delta_ft": 35.56548136864432,
+      "n_wells_CV_better": 53,
+      "n_wells": 100
+    },
+    "dipint_d": {
+      "pooled_rmse_CV": 36.64795421525405,
+      "pooled_rmse_NOFOLD": 36.46290148149957,
+      "pooled_delta_ft": 14.636845853361969,
+      "n_wells_CV_better": 52,
+      "n_wells": 100
+    },
+    "form_mean_d": {
+      "pooled_rmse_CV": 31.51023091968584,
+      "pooled_rmse_NOFOLD": 34.183643051532655,
+      "pooled_delta_ft": 25.52669577096358,
+      "n_wells_CV_better": 46,
+      "n_wells": 100
+    },
+    "tvt_dense_d": {
+      "pooled_rmse_CV": 17.207966018528364,
+      "pooled_rmse_NOFOLD": 25.756961969798784,
+      "pooled_delta_ft": 18.6132257781991,
+      "n_wells_CV_better": 54,
+      "n_wells": 100
+    }
+  }
+}

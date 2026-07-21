@@ -1,0 +1,256 @@
+{
+  "feature_set": "v4",
+  "n_features": 368,
+  "dropped_cols": [],
+  "meta": {
+    "feature_set": "v4",
+    "anchor_label": "exp249",
+    "anchor_path": "artifacts/_smoke_fixture/anchors/exp249_oof.npy",
+    "n_base": 249,
+    "n_sg": 17,
+    "n_member": 29,
+    "n_warp_sg": 17,
+    "n_hmm_sg": 17,
+    "n_cross_warp": 17,
+    "n_cross_hmm": 21,
+    "gates": {
+      "sg_base_d_vs_public_lgb_base_d_maxabs": 0.0,
+      "memb_base_d_vs_public_lgb_base_d_maxabs": 0.0,
+      "warp_sg_base_d_vs_warp_base_d_maxabs": 0.0,
+      "hmm_sg_base_d_vs_hmm_base_d_maxabs": 0.0
+    }
+  },
+  "rmse": 1.475319844138187,
+  "level_resid": 0.5286665558815002,
+  "swing_resid": 1.377345323562622,
+  "folds": [
+    {
+      "fold": 1,
+      "n_train": 12800,
+      "n_val": 3200,
+      "n_features": 368,
+      "best_iteration": 114,
+      "rmse": 1.4236962033852911,
+      "elapsed_s": 2.3,
+      "level_resid": 0.47239774465560913,
+      "swing_resid": 1.3430380821228027
+    },
+    {
+      "fold": 2,
+      "n_train": 12800,
+      "n_val": 3200,
+      "n_features": 368,
+      "best_iteration": 74,
+      "rmse": 1.4207876704924802,
+      "elapsed_s": 1.9,
+      "level_resid": 0.3571321964263916,
+      "swing_resid": 1.3751705884933472
+    },
+    {
+      "fold": 3,
+      "n_train": 12800,
+      "n_val": 3200,
+      "n_features": 368,
+      "best_iteration": 141,
+      "rmse": 1.7614450043204783,
+      "elapsed_s": 2.6,
+      "level_resid": 0.9290388226509094,
+      "swing_resid": 1.4965211153030396
+    },
+    {
+      "fold": 4,
+      "n_train": 12800,
+      "n_val": 3200,
+      "n_features": 368,
+      "best_iteration": 81,
+      "rmse": 1.3932658577308912,
+      "elapsed_s": 1.8,
+      "level_resid": 0.31646668910980225,
+      "swing_resid": 1.3568488359451294
+    },
+    {
+      "fold": 5,
+      "n_train": 12800,
+      "n_val": 3200,
+      "n_features": 368,
+      "best_iteration": 60,
+      "rmse": 1.3391850039551347,
+      "elapsed_s": 1.5,
+      "level_resid": 0.28891924023628235,
+      "swing_resid": 1.307647466659546
+    },
+    {
+      "fold": 0,
+      "n_val": 16000,
+      "n_features": 368,
+      "rmse": 1.475319844138187,
+      "level_resid": 0.5286665558815002,
+      "swing_resid": 1.377345323562622
+    }
+  ],
+  "repro_gate": {
+    "status": "SKIPPED",
+    "reason": "gate only meaningful for --features v2 on the full 773-well set"
+  },
+  "top_features": [
+    {
+      "feature": "f000",
+      "importance": 1993
+    },
+    {
+      "feature": "sg_base_d",
+      "importance": 1386
+    },
+    {
+      "feature": "src_stack_tri_mean",
+      "importance": 1115
+    },
+    {
+      "feature": "blend_tri_sg_d",
+      "importance": 676
+    },
+    {
+      "feature": "memb_base_d",
+      "importance": 594
+    },
+    {
+      "feature": "hmm_sg_minus_hmm_base",
+      "importance": 314
+    },
+    {
+      "feature": "sg_prop_minus_exp249_base",
+      "importance": 293
+    },
+    {
+      "feature": "blend035_exp249sg_warpsg_d",
+      "importance": 288
+    },
+    {
+      "feature": "src_stack_tri_std",
+      "importance": 266
+    },
+    {
+      "feature": "src_stack_warp_sg_mean",
+      "importance": 264
+    },
+    {
+      "feature": "hmm_sg_base_d",
+      "importance": 256
+    },
+    {
+      "feature": "blend_tri_minus_exp249_base",
+      "importance": 225
+    },
+    {
+      "feature": "warp_sg_minus_warp_base",
+      "importance": 222
+    },
+    {
+      "feature": "memb_prop_best_d",
+      "importance": 203
+    },
+    {
+      "feature": "pf_ancc_d",
+      "importance": 183
+    },
+    {
+      "feature": "src_stack_warp_sg_std",
+      "importance": 177
+    },
+    {
+      "feature": "warp_sg_base_d",
+      "importance": 150
+    },
+    {
+      "feature": "f175",
+      "importance": 146
+    },
+    {
+      "feature": "blend035_minus_exp249_base",
+      "importance": 146
+    },
+    {
+      "feature": "f001",
+      "importance": 136
+    },
+    {
+      "feature": "hmm_sg_prop_minus_noc_proj",
+      "importance": 135
+    },
+    {
+      "feature": "f165",
+      "importance": 135
+    },
+    {
+      "feature": "memb_path_mtw0p25_d",
+      "importance": 132
+    },
+    {
+      "feature": "sg_prop_d",
+      "importance": 129
+    },
+    {
+      "feature": "src_stack_tri_range",
+      "importance": 127
+    },
+    {
+      "feature": "memb_best_minus_ext200",
+      "importance": 126
+    },
+    {
+      "feature": "sg_move_d",
+      "importance": 126
+    },
+    {
+      "feature": "f051",
+      "importance": 125
+    },
+    {
+      "feature": "f085",
+      "importance": 124
+    },
+    {
+      "feature": "f038",
+      "importance": 124
+    }
+  ],
+  "args": {
+    "features": "v4",
+    "anchor_label": "None",
+    "xy": "artifacts/_smoke_fixture/full249/Xy.parquet",
+    "features_json": "artifacts/_smoke_fixture/full249/features.json",
+    "full_oof": "artifacts/_smoke_fixture/anchors/full249_oof.npy",
+    "exp249_oof": "artifacts/_smoke_fixture/anchors/exp249_oof.npy",
+    "warp_oof": "artifacts/_smoke_fixture/anchors/warp_oof.npy",
+    "hmm_oof": "artifacts/_smoke_fixture/anchors/hmm_oof.npy",
+    "sg_sidecar": "artifacts/_smoke_fixture/sidecars/anchor_sg_path_features.parquet",
+    "member_sidecar": "artifacts/_smoke_fixture/sidecars/anchor_member_path_features.parquet",
+    "warp_sg_sidecar": "artifacts/_smoke_fixture/sidecars/warp_anchor_sg_path_features.parquet",
+    "hmm_sg_sidecar": "artifacts/_smoke_fixture/sidecars/hmm_anchor_sg_path_features.parquet",
+    "out_root": "artifacts/_smoke_out",
+    "tag": "v4",
+    "drop_cols": "",
+    "expect_cols": "0",
+    "n_splits": "5",
+    "seed": "42",
+    "n_estimators": "200",
+    "learning_rate": "0.06",
+    "num_leaves": "127",
+    "min_child_samples": "80",
+    "subsample": "0.8",
+    "colsample_bytree": "0.6",
+    "reg_alpha": "1.0",
+    "reg_lambda": "10.0",
+    "max_bin": "256",
+    "early_stopping": "50",
+    "log_period": "50",
+    "n_jobs": "4",
+    "wells": "40",
+    "smoke": "True",
+    "smoke_wells": "40",
+    "repro_tol": "0.05",
+    "anchor_tol": "0.001",
+    "allow_anchor_mismatch": "True"
+  },
+  "elapsed_s": 11.2
+}

@@ -1,0 +1,21 @@
+{
+  "anchor_policy": "Train uses OOF full249 and OOF WARP anchors. Test must use full249 5fold mean plus deployed WARP path before generating sidecars.",
+  "base_asset": "yiyu0716/rogii-public-train19-lgb5fold-assets",
+  "base_feature_count": 249,
+  "created_utc": "2026-07-16T00:00:00+00:00",
+  "cross_source_feature_count": 17,
+  "feature_count": 329,
+  "local_cv_level": 4.556535720825195,
+  "local_cv_rmse": 6.4145426750183105,
+  "local_cv_swing": 4.514901161193848,
+  "member_path_feature_count": 29,
+  "online_member_asset": "yiyu0716/rogii-online-common-memberpath-assets-v001",
+  "recipe": "modelb_v2_full249_sgmember_warpsg_rel_v001",
+  "requires_warp_asset": "exp207-warp deploy_warp.py + warp_raw_bundle.pt or equivalent WARP test path",
+  "requires_warp_sg_sidecar": "WARP-anchor sg_path features generated online with full deploy WARP path",
+  "sg_path_feature_count": 17,
+  "source_run_dir": "/root/rogii/cv/artifacts/public_train19_lgb5fold_20260709/modelb_v2_full249_sgmember_warpsg/run_20260716_043940/modelb_v2_warpsg_rel",
+  "source_training_script": "/root/rogii/cv/public_train19_sgpath_member_warp_modelb_v2.py",
+  "uses_strongbase": false,
+  "warp_sg_path_feature_count": 17
+}

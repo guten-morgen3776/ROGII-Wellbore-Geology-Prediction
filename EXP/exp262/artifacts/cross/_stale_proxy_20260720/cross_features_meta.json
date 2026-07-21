@@ -1,0 +1,354 @@
+{
+  "exp": "exp262",
+  "step": "Step1-7c",
+  "with_hmm": true,
+  "n_rows": 200000,
+  "n_cols": 39,
+  "source_frame": "synthetic:200000",
+  "reference_impl": "yiyu_/rogii-modelb-v3-pairgate-warp35-v001.py L828-876 add_cross_features",
+  "required_input_columns": [
+    "sg_prop_d",
+    "warp_sg_prop_d",
+    "memb_prop_best_d",
+    "memb_prop_mean_d",
+    "public_lgb_base_d",
+    "warp_base_d",
+    "pf_ancc_d",
+    "beam_mean_d",
+    "sc_ens_d",
+    "hmm_sg_prop_d",
+    "hmm_base_d"
+  ],
+  "group_order": [
+    "base_cross",
+    "hmm_symmetric",
+    "dual_origin",
+    "hmm_raw",
+    "tri_stack"
+  ],
+  "group_counts": {
+    "base_cross": 17,
+    "hmm_symmetric": 9,
+    "dual_origin": 4,
+    "hmm_raw": 3,
+    "tri_stack": 6
+  },
+  "groups": {
+    "base_cross": [
+      "warp_sg_minus_sg_prop",
+      "abs_warp_sg_minus_sg_prop",
+      "warp_sg_minus_memb_best",
+      "abs_warp_sg_minus_memb_best",
+      "warp_sg_minus_memb_mean",
+      "abs_warp_sg_minus_memb_mean",
+      "warp_sg_minus_exp249_base",
+      "abs_warp_sg_minus_exp249_base",
+      "warp_sg_minus_warp_base",
+      "sg_prop_minus_exp249_base",
+      "blend035_exp249sg_warpsg_d",
+      "blend035_minus_exp249_base",
+      "blend035_minus_memb_best",
+      "abs_blend035_minus_sg_prop",
+      "src_stack_warp_sg_std",
+      "src_stack_warp_sg_range",
+      "src_stack_warp_sg_mean"
+    ],
+    "hmm_symmetric": [
+      "hmm_sg_minus_sg_prop",
+      "abs_hmm_sg_minus_sg_prop",
+      "hmm_sg_minus_memb_best",
+      "abs_hmm_sg_minus_memb_best",
+      "hmm_sg_minus_memb_mean",
+      "abs_hmm_sg_minus_memb_mean",
+      "hmm_sg_minus_exp249_base",
+      "abs_hmm_sg_minus_exp249_base",
+      "hmm_sg_minus_hmm_base"
+    ],
+    "dual_origin": [
+      "warp_sg_minus_hmm_sg",
+      "abs_warp_sg_minus_hmm_sg",
+      "warp_base_minus_hmm_base",
+      "abs_warp_base_minus_hmm_base"
+    ],
+    "hmm_raw": [
+      "hmm_base_d_raw",
+      "hmm_base_minus_exp249_base",
+      "sg_prop_minus_hmm_base"
+    ],
+    "tri_stack": [
+      "blend_tri_sg_d",
+      "blend_tri_minus_exp249_base",
+      "abs_blend_tri_minus_sg_prop",
+      "src_stack_tri_std",
+      "src_stack_tri_range",
+      "src_stack_tri_mean"
+    ]
+  },
+  "columns": [
+    {
+      "name": "warp_sg_minus_sg_prop",
+      "group": "base_cross",
+      "formula": "warp_sg - sg",
+      "index": 0
+    },
+    {
+      "name": "abs_warp_sg_minus_sg_prop",
+      "group": "base_cross",
+      "formula": "|warp_sg - sg|",
+      "index": 1
+    },
+    {
+      "name": "warp_sg_minus_memb_best",
+      "group": "base_cross",
+      "formula": "warp_sg - memb_best",
+      "index": 2
+    },
+    {
+      "name": "abs_warp_sg_minus_memb_best",
+      "group": "base_cross",
+      "formula": "|warp_sg - memb_best|",
+      "index": 3
+    },
+    {
+      "name": "warp_sg_minus_memb_mean",
+      "group": "base_cross",
+      "formula": "warp_sg - memb_mean",
+      "index": 4
+    },
+    {
+      "name": "abs_warp_sg_minus_memb_mean",
+      "group": "base_cross",
+      "formula": "|warp_sg - memb_mean|",
+      "index": 5
+    },
+    {
+      "name": "warp_sg_minus_exp249_base",
+      "group": "base_cross",
+      "formula": "warp_sg - exp249",
+      "index": 6
+    },
+    {
+      "name": "abs_warp_sg_minus_exp249_base",
+      "group": "base_cross",
+      "formula": "|warp_sg - exp249|",
+      "index": 7
+    },
+    {
+      "name": "warp_sg_minus_warp_base",
+      "group": "base_cross",
+      "formula": "warp_sg - warp_base",
+      "index": 8
+    },
+    {
+      "name": "sg_prop_minus_exp249_base",
+      "group": "base_cross",
+      "formula": "sg - exp249",
+      "index": 9
+    },
+    {
+      "name": "blend035_exp249sg_warpsg_d",
+      "group": "base_cross",
+      "formula": "0.65*sg + 0.35*warp_sg",
+      "index": 10
+    },
+    {
+      "name": "blend035_minus_exp249_base",
+      "group": "base_cross",
+      "formula": "blend035 - exp249",
+      "index": 11
+    },
+    {
+      "name": "blend035_minus_memb_best",
+      "group": "base_cross",
+      "formula": "blend035 - memb_best",
+      "index": 12
+    },
+    {
+      "name": "abs_blend035_minus_sg_prop",
+      "group": "base_cross",
+      "formula": "|blend035 - sg|",
+      "index": 13
+    },
+    {
+      "name": "src_stack_warp_sg_std",
+      "group": "base_cross",
+      "formula": "nanstd(S9, axis=0)",
+      "index": 14
+    },
+    {
+      "name": "src_stack_warp_sg_range",
+      "group": "base_cross",
+      "formula": "nanmax(S9) - nanmin(S9)",
+      "index": 15
+    },
+    {
+      "name": "src_stack_warp_sg_mean",
+      "group": "base_cross",
+      "formula": "nanmean(S9)",
+      "index": 16
+    },
+    {
+      "name": "hmm_sg_minus_sg_prop",
+      "group": "hmm_symmetric",
+      "formula": "hmm_sg - sg",
+      "index": 17
+    },
+    {
+      "name": "abs_hmm_sg_minus_sg_prop",
+      "group": "hmm_symmetric",
+      "formula": "|hmm_sg - sg|",
+      "index": 18
+    },
+    {
+      "name": "hmm_sg_minus_memb_best",
+      "group": "hmm_symmetric",
+      "formula": "hmm_sg - memb_best",
+      "index": 19
+    },
+    {
+      "name": "abs_hmm_sg_minus_memb_best",
+      "group": "hmm_symmetric",
+      "formula": "|hmm_sg - memb_best|",
+      "index": 20
+    },
+    {
+      "name": "hmm_sg_minus_memb_mean",
+      "group": "hmm_symmetric",
+      "formula": "hmm_sg - memb_mean",
+      "index": 21
+    },
+    {
+      "name": "abs_hmm_sg_minus_memb_mean",
+      "group": "hmm_symmetric",
+      "formula": "|hmm_sg - memb_mean|",
+      "index": 22
+    },
+    {
+      "name": "hmm_sg_minus_exp249_base",
+      "group": "hmm_symmetric",
+      "formula": "hmm_sg - exp249",
+      "index": 23
+    },
+    {
+      "name": "abs_hmm_sg_minus_exp249_base",
+      "group": "hmm_symmetric",
+      "formula": "|hmm_sg - exp249|",
+      "index": 24
+    },
+    {
+      "name": "hmm_sg_minus_hmm_base",
+      "group": "hmm_symmetric",
+      "formula": "hmm_sg - hmm_base",
+      "index": 25
+    },
+    {
+      "name": "warp_sg_minus_hmm_sg",
+      "group": "dual_origin",
+      "formula": "warp_sg - hmm_sg",
+      "index": 26
+    },
+    {
+      "name": "abs_warp_sg_minus_hmm_sg",
+      "group": "dual_origin",
+      "formula": "|warp_sg - hmm_sg|",
+      "index": 27
+    },
+    {
+      "name": "warp_base_minus_hmm_base",
+      "group": "dual_origin",
+      "formula": "warp_base - hmm_base",
+      "index": 28
+    },
+    {
+      "name": "abs_warp_base_minus_hmm_base",
+      "group": "dual_origin",
+      "formula": "|warp_base - hmm_base|",
+      "index": 29
+    },
+    {
+      "name": "hmm_base_d_raw",
+      "group": "hmm_raw",
+      "formula": "hmm_base (passthrough copy)",
+      "index": 30
+    },
+    {
+      "name": "hmm_base_minus_exp249_base",
+      "group": "hmm_raw",
+      "formula": "hmm_base - exp249",
+      "index": 31
+    },
+    {
+      "name": "sg_prop_minus_hmm_base",
+      "group": "hmm_raw",
+      "formula": "sg - hmm_base",
+      "index": 32
+    },
+    {
+      "name": "blend_tri_sg_d",
+      "group": "tri_stack",
+      "formula": "(sg + warp_sg + hmm_sg) / 3",
+      "index": 33
+    },
+    {
+      "name": "blend_tri_minus_exp249_base",
+      "group": "tri_stack",
+      "formula": "blend_tri - exp249",
+      "index": 34
+    },
+    {
+      "name": "abs_blend_tri_minus_sg_prop",
+      "group": "tri_stack",
+      "formula": "|blend_tri - sg|",
+      "index": 35
+    },
+    {
+      "name": "src_stack_tri_std",
+      "group": "tri_stack",
+      "formula": "nanstd(S11, axis=0)",
+      "index": 36
+    },
+    {
+      "name": "src_stack_tri_range",
+      "group": "tri_stack",
+      "formula": "nanmax(S11) - nanmin(S11)",
+      "index": 37
+    },
+    {
+      "name": "src_stack_tri_mean",
+      "group": "tri_stack",
+      "formula": "nanmean(S11)",
+      "index": 38
+    }
+  ],
+  "stack_definitions": {
+    "S9": [
+      "sg",
+      "warp_sg",
+      "memb_best",
+      "memb_mean",
+      "exp249",
+      "warp_base",
+      "pf",
+      "beam",
+      "sc"
+    ],
+    "S11": [
+      "sg",
+      "warp_sg",
+      "memb_best",
+      "memb_mean",
+      "exp249",
+      "warp_base",
+      "pf",
+      "beam",
+      "sc",
+      "hmm_sg",
+      "hmm_base"
+    ]
+  },
+  "notes": [
+    "base_cross は 17列（README の『11列』は abs/blend/stack のみ数えた部分集合で誤り）",
+    "src_stack_warp_sg_* は v2 資産互換のため定義を変更していない。HMM 込みは src_stack_tri_*",
+    "blend035 の 0.65/0.35 は WARP35 由来のハードコードで、exp249 アンカー下では意味論的に残骸"
+  ]
+}

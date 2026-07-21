@@ -1,0 +1,182 @@
+{
+  "exp": "exp262",
+  "step": "Step1-7c",
+  "with_hmm": false,
+  "n_rows": 200000,
+  "n_cols": 17,
+  "source_frame": "synthetic:200000",
+  "reference_impl": "yiyu_/rogii-modelb-v3-pairgate-warp35-v001.py L828-876 add_cross_features",
+  "required_input_columns": [
+    "sg_prop_d",
+    "warp_sg_prop_d",
+    "memb_prop_best_d",
+    "memb_prop_mean_d",
+    "public_lgb_base_d",
+    "warp_base_d",
+    "pf_ancc_d",
+    "beam_mean_d",
+    "sc_ens_d"
+  ],
+  "group_order": [
+    "base_cross"
+  ],
+  "group_counts": {
+    "base_cross": 17
+  },
+  "groups": {
+    "base_cross": [
+      "warp_sg_minus_sg_prop",
+      "abs_warp_sg_minus_sg_prop",
+      "warp_sg_minus_memb_best",
+      "abs_warp_sg_minus_memb_best",
+      "warp_sg_minus_memb_mean",
+      "abs_warp_sg_minus_memb_mean",
+      "warp_sg_minus_exp249_base",
+      "abs_warp_sg_minus_exp249_base",
+      "warp_sg_minus_warp_base",
+      "sg_prop_minus_exp249_base",
+      "blend035_exp249sg_warpsg_d",
+      "blend035_minus_exp249_base",
+      "blend035_minus_memb_best",
+      "abs_blend035_minus_sg_prop",
+      "src_stack_warp_sg_std",
+      "src_stack_warp_sg_range",
+      "src_stack_warp_sg_mean"
+    ]
+  },
+  "columns": [
+    {
+      "name": "warp_sg_minus_sg_prop",
+      "group": "base_cross",
+      "formula": "warp_sg - sg",
+      "index": 0
+    },
+    {
+      "name": "abs_warp_sg_minus_sg_prop",
+      "group": "base_cross",
+      "formula": "|warp_sg - sg|",
+      "index": 1
+    },
+    {
+      "name": "warp_sg_minus_memb_best",
+      "group": "base_cross",
+      "formula": "warp_sg - memb_best",
+      "index": 2
+    },
+    {
+      "name": "abs_warp_sg_minus_memb_best",
+      "group": "base_cross",
+      "formula": "|warp_sg - memb_best|",
+      "index": 3
+    },
+    {
+      "name": "warp_sg_minus_memb_mean",
+      "group": "base_cross",
+      "formula": "warp_sg - memb_mean",
+      "index": 4
+    },
+    {
+      "name": "abs_warp_sg_minus_memb_mean",
+      "group": "base_cross",
+      "formula": "|warp_sg - memb_mean|",
+      "index": 5
+    },
+    {
+      "name": "warp_sg_minus_exp249_base",
+      "group": "base_cross",
+      "formula": "warp_sg - exp249",
+      "index": 6
+    },
+    {
+      "name": "abs_warp_sg_minus_exp249_base",
+      "group": "base_cross",
+      "formula": "|warp_sg - exp249|",
+      "index": 7
+    },
+    {
+      "name": "warp_sg_minus_warp_base",
+      "group": "base_cross",
+      "formula": "warp_sg - warp_base",
+      "index": 8
+    },
+    {
+      "name": "sg_prop_minus_exp249_base",
+      "group": "base_cross",
+      "formula": "sg - exp249",
+      "index": 9
+    },
+    {
+      "name": "blend035_exp249sg_warpsg_d",
+      "group": "base_cross",
+      "formula": "0.65*sg + 0.35*warp_sg",
+      "index": 10
+    },
+    {
+      "name": "blend035_minus_exp249_base",
+      "group": "base_cross",
+      "formula": "blend035 - exp249",
+      "index": 11
+    },
+    {
+      "name": "blend035_minus_memb_best",
+      "group": "base_cross",
+      "formula": "blend035 - memb_best",
+      "index": 12
+    },
+    {
+      "name": "abs_blend035_minus_sg_prop",
+      "group": "base_cross",
+      "formula": "|blend035 - sg|",
+      "index": 13
+    },
+    {
+      "name": "src_stack_warp_sg_std",
+      "group": "base_cross",
+      "formula": "nanstd(S9, axis=0)",
+      "index": 14
+    },
+    {
+      "name": "src_stack_warp_sg_range",
+      "group": "base_cross",
+      "formula": "nanmax(S9) - nanmin(S9)",
+      "index": 15
+    },
+    {
+      "name": "src_stack_warp_sg_mean",
+      "group": "base_cross",
+      "formula": "nanmean(S9)",
+      "index": 16
+    }
+  ],
+  "stack_definitions": {
+    "S9": [
+      "sg",
+      "warp_sg",
+      "memb_best",
+      "memb_mean",
+      "exp249",
+      "warp_base",
+      "pf",
+      "beam",
+      "sc"
+    ],
+    "S11": [
+      "sg",
+      "warp_sg",
+      "memb_best",
+      "memb_mean",
+      "exp249",
+      "warp_base",
+      "pf",
+      "beam",
+      "sc",
+      "hmm_sg",
+      "hmm_base"
+    ]
+  },
+  "notes": [
+    "base_cross は 17列（README の『11列』は abs/blend/stack のみ数えた部分集合で誤り）",
+    "src_stack_warp_sg_* は v2 資産互換のため定義を変更していない。HMM 込みは src_stack_tri_*",
+    "blend035 の 0.65/0.35 は WARP35 由来のハードコードで、exp249 アンカー下では意味論的に残骸"
+  ]
+}

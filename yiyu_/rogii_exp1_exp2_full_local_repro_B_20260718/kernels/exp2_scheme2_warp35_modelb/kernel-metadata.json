@@ -1,0 +1,26 @@
+{
+  "id": "yiyu0716/rogii-exp2-scheme2-warp35-modelb-v001",
+  "title": "rogii exp2 scheme2 warp35 modelb v001",
+  "code_file": "rogii-exp2-scheme2-warp35-modelb-v001.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "yiyu0716/rogii-public-train19-lgb5fold-assets",
+    "yiyu0716/rogii-full249-upflevel-lgb5fold-assets-v001",
+    "yiyu0716/rogii-public-train19-sgpath-lgb5fold-assets",
+    "yiyu0716/rogii-upflevel-sgpath-modelb-assets-v001",
+    "yiyu0716/rogii-warp-arm-v001",
+    "yiyu0716/rogii-online-common-memberpath-assets-v001",
+    "yiyu0716/rogii-modelb-v2-warpsg-assets-v001"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "rogii-wellbore-geology-prediction"
+  ],
+  "model_sources": []
+}

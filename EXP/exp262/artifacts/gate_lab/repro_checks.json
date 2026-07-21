@@ -1,0 +1,34 @@
+[
+  {
+    "experiment": "EXP1_loose_pair_warp35",
+    "protocol": "oof",
+    "got": 6.9571191788382425,
+    "want": 6.9571191792834135,
+    "delta": 4.4517101116525737e-10,
+    "status": "OK"
+  },
+  {
+    "experiment": "EXP1_loose_pair_warp35",
+    "protocol": "lowo_proxy",
+    "got": 6.948708963618574,
+    "want": 6.948708963365923,
+    "delta": 2.526512332678976e-10,
+    "status": "OK"
+  },
+  {
+    "experiment": "EXP2_scheme2_warp35_modelb",
+    "protocol": "oof",
+    "got": 7.101738589418057,
+    "want": 7.10173859007076,
+    "delta": 6.527036688908083e-10,
+    "status": "OK"
+  },
+  {
+    "experiment": "EXP2_scheme2_warp35_modelb",
+    "protocol": "lowo_proxy",
+    "got": 7.182615799194084,
+    "want": 7.182615799152263,
+    "delta": 4.18216572484198e-11,
+    "status": "OK"
+  }
+]

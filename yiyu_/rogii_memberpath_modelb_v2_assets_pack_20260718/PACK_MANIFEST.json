@@ -1,0 +1,202 @@
+{
+  "pack_name": "rogii_memberpath_modelb_v2_assets_pack_20260718",
+  "created_utc": "2026-07-18T12:59:08.813167+00:00",
+  "competition": "rogii-wellbore-geology-prediction",
+  "owner": "yiyu0716",
+  "components": {
+    "rogii-online-common-memberpath-assets-v001": {
+      "kaggle_slug": "yiyu0716/rogii-online-common-memberpath-assets-v001",
+      "local_source": "/root/rogii/datasets_upload/rogii-online-common-memberpath-assets-v001",
+      "role": "Online runtime libraries and selectors for sg_path / member_path sidecar features",
+      "n_files": 24,
+      "total_bytes": 97051304,
+      "files": [
+        {
+          "path": "dataset-metadata.json",
+          "bytes": 180,
+          "sha256": "2639071b647ef4e19760b75d8778770d676719ea0789d629f04f612e698016dc"
+        },
+        {
+          "path": "feature_columns.json",
+          "bytes": 5319,
+          "sha256": "29dfb03b25ff6c9ffbdf39f2863340ae6c147221d22f097579663aa7c442c534"
+        },
+        {
+          "path": "feature_importances.csv",
+          "bytes": 23660,
+          "sha256": "a39d38ec09e47d81a7be28023d12e191199cf14c3704aaa24b265a9f6d7487ea"
+        },
+        {
+          "path": "final_feature_groups.json",
+          "bytes": 9374,
+          "sha256": "04fe065936e1f0195ec4da681fd3cdb6ca30924380438e172b80e06bfdf96020"
+        },
+        {
+          "path": "final_lgb_member_folds/fold1.txt",
+          "bytes": 13669839,
+          "sha256": "a5db5e7db152d2131e91c4e3319b3487a0f1c8398d1f6ac6bfefa71d01fe47cd"
+        },
+        {
+          "path": "final_lgb_member_folds/fold2.txt",
+          "bytes": 20007666,
+          "sha256": "759e5dda548f306483b00fd83c3b85be1dd1bf65bf9abd6631071ef4da60db55"
+        },
+        {
+          "path": "final_lgb_member_folds/fold3.txt",
+          "bytes": 35613553,
+          "sha256": "ddca4647d3180bfc142d042ad50e63431a589b474da7801a806885a0b109cdc3"
+        },
+        {
+          "path": "final_lgb_member_folds/fold4.txt",
+          "bytes": 14621047,
+          "sha256": "fb7eeb658d3aa359833ff6487e15ec36b7c273d30cfed79471df0eafafbe28ef"
+        },
+        {
+          "path": "final_lgb_member_folds/fold5.txt",
+          "bytes": 7275748,
+          "sha256": "866145e99cefc8f459fb45525ecb3132e8f59da8a4f7b93f970a2ae45b4a098f"
+        },
+        {
+          "path": "final_summary.csv",
+          "bytes": 553,
+          "sha256": "a00b1e10f12d3448ae90ce71dc1ab9fd9b7d5c2499b37d70ed6ddd55b5f7b9ab"
+        },
+        {
+          "path": "live_v2_candidate_generator.py",
+          "bytes": 45308,
+          "sha256": "2e8e1860c232cb360619b797dc940e2235bab4e5adbed60a9941c38785fabc77"
+        },
+        {
+          "path": "manifest.json",
+          "bytes": 1412,
+          "sha256": "4fa3a87564c7919e0316db0c267bf3d252d85d276af6b60b43e50e937816a877"
+        },
+        {
+          "path": "member_path_online_lib.py",
+          "bytes": 17305,
+          "sha256": "719c16b1c5fb9fc8a5249bcf43e54d97fddf7b55a21c423f0f46e4985cbbd6f5"
+        },
+        {
+          "path": "member_selector_feature_columns.json",
+          "bytes": 4115,
+          "sha256": "1ff96135cd219baacf937931d2d87ce0c4f62c29e07f16e66666ff311aade698"
+        },
+        {
+          "path": "member_selector_online_common_lgb.txt",
+          "bytes": 1261820,
+          "sha256": "fde16c8b3c6fff6ba08726f61e65ec0bd613bfbcea5ec38d8424377911efcf60"
+        },
+        {
+          "path": "metadata.json",
+          "bytes": 545,
+          "sha256": "fbf7bdab6b2c87267331d29f1826f404cc7cba29a495c42a0209251048e02379"
+        },
+        {
+          "path": "public_xgb_train19_source.py",
+          "bytes": 136335,
+          "sha256": "8d377cbfdcb27d67bf03c23fceba7448eeda45d8a4b5d476fc782ef2ebd4ff99"
+        },
+        {
+          "path": "rawpfmean_strong_base_kernel.py",
+          "bytes": 240983,
+          "sha256": "7944613dcb4c5d23d58db6e3483f6abbf4e8af2b1b4b84fc859a3a878a2b479a"
+        },
+        {
+          "path": "selector_feature_columns.json",
+          "bytes": 7590,
+          "sha256": "e31c872ebce642e5bb091aafa60326cc6ec71b001c19766488f8addf60af9d5f"
+        },
+        {
+          "path": "sg_path_online_lib.py",
+          "bytes": 30730,
+          "sha256": "f847e738e152ece7da098305a8f7461ca5e99c90838c23bd2f68c9c4dcab4b8e"
+        },
+        {
+          "path": "sg_selector_lgb/lgb_selector.txt",
+          "bytes": 1101222,
+          "sha256": "31dd446803e6cfb57c7148fa5ca73fabfb03a3248912fd0b1ba278aedda65f70"
+        },
+        {
+          "path": "sg_selector_models/et.joblib",
+          "bytes": 2965050,
+          "sha256": "d18eeb9d5ffe985dbbab548bd1a5c9293e2e7760eb920fd5d79b6b8cebdb1e95"
+        },
+        {
+          "path": "strong_base_online_lib.py",
+          "bytes": 11398,
+          "sha256": "860567b59d3ef474b37249edb612e1be8a37b4af98db449f33ef525fcfea3e4a"
+        },
+        {
+          "path": "summary.csv",
+          "bytes": 552,
+          "sha256": "dd7d2258b7784cc91fb9a8eaf9a5f73dba206911bb02d6870daf5172422d83e3"
+        }
+      ]
+    },
+    "rogii-modelb-v2-warpsg-assets-v001": {
+      "kaggle_slug": "yiyu0716/rogii-modelb-v2-warpsg-assets-v001",
+      "local_source": "/root/rogii/datasets_upload/rogii-modelb-v2-full249-sgmember-warpsg-assets-v001",
+      "note": "Local folder name historically includes full249-sgmember; Kaggle slug is the shorter warpsg name.",
+      "role": "Final ModelB-v2 5-fold LightGBM weights (329 features)",
+      "n_files": 11,
+      "total_bytes": 93568990,
+      "files": [
+        {
+          "path": "dataset-metadata.json",
+          "bytes": 164,
+          "sha256": "20ccb2b3f6edfa30a9c22cedbe19f8f31abb05f89116392b2755edbabca3fea7"
+        },
+        {
+          "path": "feature_columns.json",
+          "bytes": 6337,
+          "sha256": "2368850df76147a0751664086138aa6099080bcc8d149c680860d55425e478d5"
+        },
+        {
+          "path": "feature_importances.csv",
+          "bytes": 32706,
+          "sha256": "41fbf44f80b7e9e76ae2471b75f77d7310d17c78d91d6a588efd55dae26a7037"
+        },
+        {
+          "path": "final_lgb_modelb_v2_warpsg_rel_folds/fold1.txt",
+          "bytes": 9751107,
+          "sha256": "6cce914df5eed17ac50c5d305660541263c110a2dac8faa85b013906934ff0ea"
+        },
+        {
+          "path": "final_lgb_modelb_v2_warpsg_rel_folds/fold2.txt",
+          "bytes": 48000101,
+          "sha256": "efe7f78c53b20cf497a9c0f9ddd97d8c2add28d5425537e0e55e0ef6a5f7bdb4"
+        },
+        {
+          "path": "final_lgb_modelb_v2_warpsg_rel_folds/fold3.txt",
+          "bytes": 20759316,
+          "sha256": "3e02fe91bd1e43045ffdea79522746c1e5da52a51008047e2bb2afebaf448371"
+        },
+        {
+          "path": "final_lgb_modelb_v2_warpsg_rel_folds/fold4.txt",
+          "bytes": 13348738,
+          "sha256": "065ca682bf0417a6f81572129c14b74fb6286c1acfdd1a4cd43e1f5e103b24b2"
+        },
+        {
+          "path": "final_lgb_modelb_v2_warpsg_rel_folds/fold5.txt",
+          "bytes": 1666695,
+          "sha256": "3d69e3b1e70eed64fdfa9167b40e337cf783f6ac7a29091956c7b12f57425de3"
+        },
+        {
+          "path": "final_summary.csv",
+          "bytes": 690,
+          "sha256": "77c94ea0057b11879f0c9c822648a5c694fc256f8f15bb624434b2795951ff10"
+        },
+        {
+          "path": "local_training_metadata.json",
+          "bytes": 1936,
+          "sha256": "4cc8387559492faea4fe26e696b55beca6e059039618a2deedf73d099b8d1447"
+        },
+        {
+          "path": "manifest.json",
+          "bytes": 1200,
+          "sha256": "0f5ea1aeae0707be41856019992b9e14a44e8c1e7e4bb549f8c0de10df1fe272"
+        }
+      ]
+    }
+  }
+}

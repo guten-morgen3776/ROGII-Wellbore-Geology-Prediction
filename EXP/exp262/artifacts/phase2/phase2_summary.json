@@ -1,0 +1,35 @@
+{
+  "full773": {
+    "yiyu_upf_level_base": 7.5745,
+    "yiyu_sg_prop": 7.4536,
+    "yiyu_delta": -0.1209,
+    "our_honest_excludeself1_sg_prop": 8.2973,
+    "our_honest_delta": 0.7228,
+    "our_leaky_excludeself0_sg_prop": 7.4543,
+    "our_leaky_delta": -0.1202,
+    "repro_residual_vs_yiyu": 0.000700000000000145,
+    "our_full249_base_sg_prop": 8.411,
+    "full249_base": 7.877
+  },
+  "smoke60_alpha_sweep_full249": {
+    "anchor": 6.8514,
+    "0.64": 7.8566,
+    "0.45": 7.2779,
+    "0.30": 6.9756,
+    "0.15": 6.8301,
+    "0.64_leak": 7.6119
+  },
+  "smoke60_other": {
+    "upf_level_anchor": 6.7678,
+    "upf_a0.64": 7.548,
+    "upf_a0.30": 6.8111,
+    "exp249_anchor": 6.7239,
+    "exp249_a0.30": 6.6958,
+    "yiyu_sg_prop_on_same60": 7.1469,
+    "yiyu_delta_on_same60": 0.3791
+  },
+  "alpha_is_pure_scalar": {
+    "max_abs_dev_vs_scalar_pred": 2.62e-06,
+    "corr": 1.0
+  }
+}

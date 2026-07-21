@@ -319,8 +319,24 @@ def predict_one(model, fm, fs, tm, ts, S, device):
     return model(x, twt)[0].cpu().numpy()
 
 
+def load_bundles(paths, device):
+    """複数 bundle(= 複数 seed)を1つのモデル列に連結する。
+
+    ★2-seed 版はこれを使う。seed49 の 5-fold + seed777 の 5-fold = 計10モデルの単純平均。
+      honest OOF での 2-seed アンサンブル(各井が自分の hold-out fold を seed ごとに1本ずつ平均)と
+      同じ「予測平均」の操作(deploy は test 井なので全 fold を使う点だけが異なる)。
+    """
+    models = []
+    for p in paths:
+        models.extend(load_bundle(p, device))
+    return models
+
+
 @torch.no_grad()
 def predict_ensemble(models, S, device):
-    """5-fold 平均の予測 TVT(eval ゾーン, len=n_eval)。各 fold は自分の norm。"""
+    """モデル列の単純平均の予測 TVT(eval ゾーン, len=n_eval)。各モデルは自分の norm。
+
+    models が 5 本なら 1-seed 5-fold、10 本なら 2-seed × 5-fold のアンサンブル。
+    """
     preds = [predict_one(m, fm, fs, tm, ts, S, device) for m, fm, fs, tm, ts in models]
     return np.mean(preds, axis=0) + S["last_tvt"]

@@ -1,5 +1,9 @@
 """
-exp253 提出ノート生成: film_e6(e6 ボトルネックに GeomFiLM 追加した WARP)standalone(raw / EMA)。
+exp253 提出ノート生成: film_e6(e6 ボトルネックに GeomFiLM 追加した WARP)standalone。
+
+生成する4本:
+  submission_exp253_film_e6_{raw,ema}.ipynb       … 1-seed(seed49)5-fold  = CV raw 10.9135 / ema 11.2006
+  submission_exp253_film_e6_2seed_{raw,ema}.ipynb … ★2-seed(49+777)10モデル = CV raw 10.5536 / ema 10.9574
 
 exp207 [build_sub_nb.py](../exp207/build_sub_nb.py) と同一構成(可視井=物理 / 隠し井=WARP 5-fold
 アンサンブル)。deploy_geom.py を import。
@@ -22,21 +26,34 @@ def md(*l): return {"cell_type": "markdown", "metadata": {}, "source": _src(l)}
 def code(*l): return {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": _src(l)}
 
 
-def cell0(variant):
-    cv = {"raw": "10.9135", "ema": "11.2006"}[variant]
+CV = {(1, "raw"): "10.9135", (1, "ema"): "11.2006",
+      (2, "raw"): "10.5536", (2, "ema"): "10.9574"}
+DBASE = {(1, "raw"): "−0.395", (1, "ema"): "−0.256",
+         (2, "raw"): "−0.755", (2, "ema"): "−0.499"}
+
+
+def cell0(variant, nseed=1):
+    cv = CV[(nseed, variant)]
+    seedtag = "seed49 のみ(5-fold)" if nseed == 1 else "★**2-seed(49+777)= 10モデル平均**"
     return md(
-        f"# exp253 — film_e6 WARP standalone 提出 ({variant})",
+        f"# exp253 — film_e6 WARP standalone 提出 ({variant}, {'1seed' if nseed==1 else '2seed'})",
         "",
         "**film_e6** = 純GR WARP(dTVT cumsum 積分, 6段, 100ep)の **e6 ボトルネック(唯一の迂回不能な位置)に",
         "幾何 conditioned な GeomFiLM(`y*(1+γ(geom))+β(geom)`)を追加**したモデル。exp207 の WARP に対する",
         "clean な A/B(モデルだけ差し替え、特徴・学習枠・fold は同一)。",
         "",
+        f"- **アンサンブル構成: {seedtag}**",
         f"- **honest 5-fold OOF({variant}) = {cv}**(exp207 base {'11.3089' if variant=='raw' else '11.4567'} から",
-        f"  {'−0.395' if variant=='raw' else '−0.256'}。persist 15.9099✓)。",
-        "- 目的 = **CV 改善が LB に転移するか**の確認。exp207 WARP raw の LB アンカーは **9.422**(CV 11.3089)。",
-        "  CV −0.395 が同率転移すれば LB ≈ 9.03 の見込み。",
-        "- ⚠ 5-fold の 95%CI は 0 を跨ぐ(有意未満)。単体 LB は PF系(exp201 8.604)に届かない。",
-        "  価値は blend アームとしての脱相関(exp213/222 の WARP 枠差替候補)。",
+        f"  **{DBASE[(nseed, variant)]}**。persist 15.9099✓)。",
+        "- **LB アンカー**: exp207 WARP raw = CV 11.3089 → **LB 9.422** / "
+        "film_e6 1seed raw = CV 10.9135 → **LB 9.454(実測=非転移)**。",
+        "" if nseed == 1 else
+        "- ★**2-seed の狙い**: 1seed の CV 改善(−0.395)は LB 非転移(9.454)だった。2-seed は "
+        "seed 間残差corr 0.894 の独立ノイズを消して CV −0.755 まで伸びる。これが LB に乗るかを測る。",
+        "" if nseed == 1 else
+        "  ⚠ ただし base(exp207)は 1seed なので、この利得には **multi-seed 平均そのものの効果**"
+        "([[exp229]] idea5 の実レバー)が交絡している。film_e6 固有の寄与ではない点に注意。",
+        "- ⚠ 単体 LB が PF系(exp201 8.604)を超える期待はしない。価値は blend アームとしての脱相関。",
         "",
         "## アタッチが必要な外部データセット",
         "| 種別 | Kaggle 上の絶対パス | 必須 |",
@@ -50,7 +67,9 @@ def cell0(variant):
     )
 
 
-def cell1(variant):
+def cell1(variant, nseed=1):
+    bundles = ("[f'warp_film_e6_{VARIANT}_bundle.pt']" if nseed == 1
+               else "[f'warp_film_e6_{VARIANT}_bundle.pt', f'warp_film_e6_s777_{VARIANT}_bundle.pt']")
     return code(
         "import os, sys, glob, time, warnings",
         "warnings.filterwarnings('ignore')",
@@ -58,21 +77,27 @@ def cell1(variant):
         "",
         "# ================= 🗂️ パス設定(必要なら書き換え) =================",
         "INPUT_DIR  = '/kaggle/input/competitions/rogii-wellbore-geology-prediction'  # コンペデータ",
-        "DEPLOY_DIR = '/kaggle/input/exp253-film-e6'   # deploy_geom.py と warp_film_e6_*_bundle.pt",
+        "DEPLOY_DIR = '/kaggle/input/exp253-film-e6'   # deploy_geom.py と warp_film_e6*_bundle.pt",
         f"VARIANT    = '{variant}'   # このノートは {variant}",
+        f"BUNDLES    = {bundles}",
         "# =================================================================",
         "",
-        "for _n, _p in [('INPUT_DIR', INPUT_DIR), ('DEPLOY_DIR', DEPLOY_DIR),",
-        "               ('deploy_geom.py', os.path.join(DEPLOY_DIR, 'deploy_geom.py')),",
-        "               (f'bundle', os.path.join(DEPLOY_DIR, f'warp_film_e6_{VARIANT}_bundle.pt'))]:",
+        "_paths = [os.path.join(DEPLOY_DIR, b) for b in BUNDLES]",
+        "for _n, _p in ([('INPUT_DIR', INPUT_DIR), ('DEPLOY_DIR', DEPLOY_DIR),",
+        "                ('deploy_geom.py', os.path.join(DEPLOY_DIR, 'deploy_geom.py'))]",
+        "               + [(os.path.basename(_x), _x) for _x in _paths]):",
         "    print(('OK  ' if os.path.exists(_p) else '⚠ MISSING ') + _n + '  ->  ' + _p)",
         "",
         "TRAIN_DIR = os.path.join(INPUT_DIR, 'train'); TEST_DIR = os.path.join(INPUT_DIR, 'test')",
         "DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')",
         "sys.path.insert(0, DEPLOY_DIR)",
         "import deploy_geom as D",
-        "models = D.load_bundle(os.path.join(DEPLOY_DIR, f'warp_film_e6_{VARIANT}_bundle.pt'), DEVICE)",
-        "print('device =', DEVICE, '| loaded', len(models), 'folds | film_e6', VARIANT)",
+        "# ★D.load_bundles(複数形)に依存しない: 古い deploy_geom.py でも動くようインライン連結",
+        "#   (1seed 提出時にアップ済みのデータセットは load_bundles を持たない版のため)",
+        "models = [m for _p in _paths for m in D.load_bundle(_p, DEVICE)]",
+        "assert len(models) == 5 * len(BUNDLES), f'モデル数が想定外: {len(models)}'",
+        "print('device =', DEVICE, '| loaded', len(models), 'models =',",
+        "      len(BUNDLES), 'seed x 5 fold | film_e6', VARIANT)",
     )
 
 
@@ -129,12 +154,13 @@ CELL2 = code(
 )
 
 
-def build(variant):
-    nb = {"cells": [cell0(variant), cell1(variant), CELL2],
+def build(variant, nseed=1):
+    nb = {"cells": [cell0(variant, nseed), cell1(variant, nseed), CELL2],
           "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                        "language_info": {"name": "python", "version": "3.11"}},
           "nbformat": 4, "nbformat_minor": 5}
-    out = os.path.join(HERE, f"submission_exp253_film_e6_{variant}.ipynb")
+    sfx = "" if nseed == 1 else "_2seed"
+    out = os.path.join(HERE, f"submission_exp253_film_e6{sfx}_{variant}.ipynb")
     with open(out, "w") as f:
         json.dump(nb, f, ensure_ascii=False, indent=1)
     print("wrote", out)
@@ -142,4 +168,5 @@ def build(variant):
 
 if __name__ == "__main__":
     for v in ("raw", "ema"):
-        build(v)
+        build(v, nseed=1)
+        build(v, nseed=2)

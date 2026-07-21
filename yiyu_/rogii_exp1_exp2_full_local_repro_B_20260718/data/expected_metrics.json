@@ -1,0 +1,13 @@
+{
+  "EXP1_loose_pair_warp35": {
+    "oof": 6.9571191792834135,
+    "lowo_proxy": 6.948708963365923
+  },
+  "EXP2_scheme2_warp35_modelb": {
+    "oof": 7.10173859007076,
+    "lowo_proxy": 7.182615799152263
+  },
+  "tolerance_rmse": 1e-05,
+  "n_rows": 3783989,
+  "n_wells": 773
+}

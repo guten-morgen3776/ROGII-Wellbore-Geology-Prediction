@@ -1,0 +1,322 @@
+{
+  "exp": "exp262",
+  "step": "Step1-7c",
+  "variant": "v3base",
+  "with_hmm": false,
+  "ablation": false,
+  "anchor_label": "exp249",
+  "n_rows": 3783989,
+  "n_cols": 17,
+  "source_frame": "sidecars:/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/anchors/exp249_oof.npy,/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/sidecars/exp249_sg_path_features.parquet,/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/sidecars/exp249_member_path_features.parquet",
+  "reference_impl": [
+    "yiyu_/rogii-modelb-v3-pairgate-warp35-v001.py L828-876 add_cross_features (base_cross 17)",
+    "EXP/exp262/train_modelb.py add_cross_warp / add_cross_hmm (17 + 21)"
+  ],
+  "required_input_columns": [
+    "sg_prop_d",
+    "memb_prop_best_d",
+    "memb_prop_mean_d",
+    "public_lgb_base_d",
+    "warp_sg_prop_d",
+    "warp_base_d",
+    "pf_ancc_d",
+    "beam_mean_d",
+    "sc_ens_d"
+  ],
+  "group_order": [
+    "base_cross"
+  ],
+  "group_counts": {
+    "base_cross": 17
+  },
+  "groups": {
+    "base_cross": [
+      "warp_sg_minus_sg_prop",
+      "abs_warp_sg_minus_sg_prop",
+      "warp_sg_minus_memb_best",
+      "abs_warp_sg_minus_memb_best",
+      "warp_sg_minus_memb_mean",
+      "abs_warp_sg_minus_memb_mean",
+      "warp_sg_minus_exp249_base",
+      "abs_warp_sg_minus_exp249_base",
+      "warp_sg_minus_warp_base",
+      "sg_prop_minus_exp249_base",
+      "blend035_exp249sg_warpsg_d",
+      "blend035_minus_exp249_base",
+      "blend035_minus_memb_best",
+      "abs_blend035_minus_sg_prop",
+      "src_stack_warp_sg_std",
+      "src_stack_warp_sg_range",
+      "src_stack_warp_sg_mean"
+    ]
+  },
+  "columns": [
+    {
+      "name": "warp_sg_minus_sg_prop",
+      "group": "base_cross",
+      "formula": "warp_sg - sg",
+      "index": 0
+    },
+    {
+      "name": "abs_warp_sg_minus_sg_prop",
+      "group": "base_cross",
+      "formula": "|warp_sg - sg|",
+      "index": 1
+    },
+    {
+      "name": "warp_sg_minus_memb_best",
+      "group": "base_cross",
+      "formula": "warp_sg - memb_best",
+      "index": 2
+    },
+    {
+      "name": "abs_warp_sg_minus_memb_best",
+      "group": "base_cross",
+      "formula": "|warp_sg - memb_best|",
+      "index": 3
+    },
+    {
+      "name": "warp_sg_minus_memb_mean",
+      "group": "base_cross",
+      "formula": "warp_sg - memb_mean",
+      "index": 4
+    },
+    {
+      "name": "abs_warp_sg_minus_memb_mean",
+      "group": "base_cross",
+      "formula": "|warp_sg - memb_mean|",
+      "index": 5
+    },
+    {
+      "name": "warp_sg_minus_exp249_base",
+      "group": "base_cross",
+      "formula": "warp_sg - anchor",
+      "index": 6
+    },
+    {
+      "name": "abs_warp_sg_minus_exp249_base",
+      "group": "base_cross",
+      "formula": "|warp_sg - anchor|",
+      "index": 7
+    },
+    {
+      "name": "warp_sg_minus_warp_base",
+      "group": "base_cross",
+      "formula": "warp_sg - warp_base",
+      "index": 8
+    },
+    {
+      "name": "sg_prop_minus_exp249_base",
+      "group": "base_cross",
+      "formula": "sg - anchor   [唯一の warp 非依存列]",
+      "index": 9
+    },
+    {
+      "name": "blend035_exp249sg_warpsg_d",
+      "group": "base_cross",
+      "formula": "0.65*sg + 0.35*warp_sg",
+      "index": 10
+    },
+    {
+      "name": "blend035_minus_exp249_base",
+      "group": "base_cross",
+      "formula": "blend035 - anchor",
+      "index": 11
+    },
+    {
+      "name": "blend035_minus_memb_best",
+      "group": "base_cross",
+      "formula": "blend035 - memb_best",
+      "index": 12
+    },
+    {
+      "name": "abs_blend035_minus_sg_prop",
+      "group": "base_cross",
+      "formula": "|blend035 - sg|",
+      "index": 13
+    },
+    {
+      "name": "src_stack_warp_sg_std",
+      "group": "base_cross",
+      "formula": "nanstd(S9, axis=0)",
+      "index": 14
+    },
+    {
+      "name": "src_stack_warp_sg_range",
+      "group": "base_cross",
+      "formula": "nanmax(S9) - nanmin(S9)",
+      "index": 15
+    },
+    {
+      "name": "src_stack_warp_sg_mean",
+      "group": "base_cross",
+      "formula": "nanmean(S9)",
+      "index": 16
+    }
+  ],
+  "stack_definitions": {
+    "S9": [
+      "sg",
+      "warp_sg",
+      "memb_best",
+      "memb_mean",
+      "anchor",
+      "warp_base",
+      "pf",
+      "beam",
+      "sc"
+    ],
+    "S11": [
+      "sg",
+      "warp_sg",
+      "hmm_sg",
+      "memb_best",
+      "memb_mean",
+      "anchor",
+      "warp_base",
+      "hmm_base",
+      "pf",
+      "beam",
+      "sc"
+    ]
+  },
+  "column_stats": {
+    "warp_sg_minus_sg_prop": {
+      "mean": -0.030570408016304545,
+      "std": 7.224123755514745,
+      "min": -49.851287841796875,
+      "max": 44.82955551147461,
+      "n_nonfinite": 0
+    },
+    "abs_warp_sg_minus_sg_prop": {
+      "mean": 4.729715744191808,
+      "std": 5.460649005748572,
+      "min": 0.0,
+      "max": 49.851287841796875,
+      "n_nonfinite": 0
+    },
+    "warp_sg_minus_memb_best": {
+      "mean": -0.7002067097643307,
+      "std": 7.478749329088569,
+      "min": -47.34770202636719,
+      "max": 43.26528549194336,
+      "n_nonfinite": 0
+    },
+    "abs_warp_sg_minus_memb_best": {
+      "mean": 5.014812525341655,
+      "std": 5.592283639034967,
+      "min": 2.384185791015625e-06,
+      "max": 47.34770202636719,
+      "n_nonfinite": 0
+    },
+    "warp_sg_minus_memb_mean": {
+      "mean": -0.587019720247604,
+      "std": 7.289151058066978,
+      "min": -48.518890380859375,
+      "max": 42.42828369140625,
+      "n_nonfinite": 0
+    },
+    "abs_warp_sg_minus_memb_mean": {
+      "mean": 4.863223205620121,
+      "std": 5.461261333391442,
+      "min": 0.0,
+      "max": 48.518890380859375,
+      "n_nonfinite": 0
+    },
+    "warp_sg_minus_exp249_base": {
+      "mean": -0.5289700451654179,
+      "std": 7.3894260389500745,
+      "min": -44.92072296142578,
+      "max": 37.80923843383789,
+      "n_nonfinite": 0
+    },
+    "abs_warp_sg_minus_exp249_base": {
+      "mean": 5.220424121581386,
+      "std": 5.256481568940093,
+      "min": 2.0265579223632812e-06,
+      "max": 44.92072296142578,
+      "n_nonfinite": 0
+    },
+    "warp_sg_minus_warp_base": {
+      "mean": -0.32873942171299103,
+      "std": 4.787527469162311,
+      "min": -7.678152561187744,
+      "max": 7.678152561187744,
+      "n_nonfinite": 0
+    },
+    "sg_prop_minus_exp249_base": {
+      "mean": -0.49839963698204925,
+      "std": 4.452536492701854,
+      "min": -7.678153991699219,
+      "max": 7.678153991699219,
+      "n_nonfinite": 0
+    },
+    "blend035_exp249sg_warpsg_d": {
+      "mean": 0.8645168099320618,
+      "std": 12.099103825050577,
+      "min": -65.79360961914062,
+      "max": 69.6225357055664,
+      "n_nonfinite": 0
+    },
+    "blend035_minus_exp249_base": {
+      "mean": -0.5090993051758577,
+      "std": 4.486068075110283,
+      "min": -20.69663429260254,
+      "max": 18.01556968688965,
+      "n_nonfinite": 0
+    },
+    "blend035_minus_memb_best": {
+      "mean": -0.6803359697576872,
+      "std": 4.359955661773009,
+      "min": -24.978179931640625,
+      "max": 20.257251739501953,
+      "n_nonfinite": 0
+    },
+    "abs_blend035_minus_sg_prop": {
+      "mean": 1.6554006233765632,
+      "std": 1.9112272590159205,
+      "min": 0.0,
+      "max": 17.447952270507812,
+      "n_nonfinite": 0
+    },
+    "src_stack_warp_sg_std": {
+      "mean": 43.639162013673634,
+      "std": 42.444574298012505,
+      "min": 0.04883367195725441,
+      "max": 373.9529724121094,
+      "n_nonfinite": 0
+    },
+    "src_stack_warp_sg_range": {
+      "mean": 143.47005634465964,
+      "std": 137.22808304964903,
+      "min": 0.1428660750389099,
+      "max": 1211.1064453125,
+      "n_nonfinite": 0
+    },
+    "src_stack_warp_sg_mean": {
+      "mean": -13.82746134008362,
+      "std": 17.90089042702417,
+      "min": -160.4502716064453,
+      "max": 46.380943298339844,
+      "n_nonfinite": 0
+    }
+  },
+  "timing": {
+    "load_s": 0.18,
+    "compute_s": 0.23,
+    "write_s": 0.95,
+    "total_s": 1.36,
+    "peak_rss_gb": 1.75,
+    "row_alignment_gates": {
+      "sg_base_d vs anchor": 0.0,
+      "warp_sg_base_d vs warp_oof": 0.0
+    }
+  },
+  "notes": [
+    "base_cross は 17列（README の『11列』は abs/blend/stack のみ数えた部分集合で誤り）",
+    "src_stack_warp_sg_* は v2 資産互換のため定義を変更していない。HMM 込みは src_stack_tri_*",
+    "blend035 の 0.65/0.35 は WARP35 由来のハードコードで、exp249 アンカー下では意味論的に残骸",
+    "hmm_base_d_raw は既定で出さない（trainer が hmm_base_d を base 側で足すため重複になる）",
+    "本 parquet は監査用。train_modelb.py は cross を inline で再計算する（値は一致）"
+  ]
+}

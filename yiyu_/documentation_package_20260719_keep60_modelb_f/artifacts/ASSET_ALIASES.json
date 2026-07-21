@@ -1,0 +1,15 @@
+{
+  "keep": 60,
+  "aliases": {
+    "modelb_f2": "/root/rogii/cv/artifacts/keep60_modelb_f_matrix_20260719/modelb_f2_full249_warp/modelb_f2_warpsg_rel",
+    "modelb_f3": "/root/rogii/cv/artifacts/keep60_modelb_f_matrix_20260719/modelb_f3_exp249/modelb_f3_exp249_warpsg_rel",
+    "modelb_f2_source": "/root/rogii/cv/artifacts/keep60_full_scheme2_20260718/modelb_v2_keep60/run_20260718_160203/modelb_v2_warpsg_rel",
+    "modelb_f3_source": "/root/rogii/cv/artifacts/keep60_p01_modelb_v3_pairgate_20260719/run_20260719_033014/modelb_v3_exp249_sgmember_warpsg_rel",
+    "modelb_f1_out": "/root/rogii/cv/artifacts/keep60_modelb_f_matrix_20260719/modelb_f1_full249_sgmember"
+  },
+  "definitions": {
+    "f1": "full249 + full249-anchor sg/member (no warp sg)",
+    "f2": "full249 + full249-anchor sg/member + warp sg + cross (= keep60 ModelB-v2)",
+    "f3": "exp249-anchor sg/member + warp sg + cross (= keep60 ModelB-v3)"
+  }
+}

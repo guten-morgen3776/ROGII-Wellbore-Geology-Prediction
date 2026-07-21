@@ -1,0 +1,67 @@
+{
+  "anchor_rmse": {
+    "full249": 7.876970654859188,
+    "warp35_leaky": 7.362776064287186,
+    "exp249_leaky": 7.238463809953512,
+    "warp35_e207": 7.895540004097639,
+    "exp249_e207": 7.483105288053109,
+    "warp35_e229": 7.9307721621153,
+    "exp249_e229": 7.534264052282532
+  },
+  "deltas": [
+    {
+      "gate": "PairGate",
+      "warp_impl": "leaky(yiyu raw_warp)",
+      "warp35": 6.957119179283412,
+      "exp249": 6.8531183518084156,
+      "delta": -0.10400082747499617,
+      "applied_warp35": 402,
+      "applied_exp249": 344
+    },
+    {
+      "gate": "PairGate",
+      "warp_impl": "honest(exp207 raw)",
+      "warp35": 7.104451012392184,
+      "exp249": 6.947013579965393,
+      "delta": -0.1574374324267911,
+      "applied_warp35": 423,
+      "applied_exp249": 355
+    },
+    {
+      "gate": "PairGate",
+      "warp_impl": "honest(exp229 ens)",
+      "warp35": 7.156499059258169,
+      "exp249": 7.015024114724697,
+      "delta": -0.14147494453347242,
+      "applied_warp35": 415,
+      "applied_exp249": 362
+    },
+    {
+      "gate": "Scheme2",
+      "warp_impl": "leaky(yiyu raw_warp)",
+      "warp35": 7.1017385900707595,
+      "exp249": 7.090308451957,
+      "delta": -0.01143013811375937,
+      "applied_warp35": 178,
+      "applied_exp249": 115
+    },
+    {
+      "gate": "Scheme2",
+      "warp_impl": "honest(exp207 raw)",
+      "warp35": 7.476649914243918,
+      "exp249": 7.3089656895547455,
+      "delta": -0.16768422468917255,
+      "applied_warp35": 224,
+      "applied_exp249": 133
+    },
+    {
+      "gate": "Scheme2",
+      "warp_impl": "honest(exp229 ens)",
+      "warp35": 7.538667137684802,
+      "exp249": 7.358616957604236,
+      "delta": -0.18005018008056517,
+      "applied_warp35": 211,
+      "applied_exp249": 130
+    }
+  ]
+}

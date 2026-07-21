@@ -1,0 +1,38 @@
+{
+  "anchor": "hmm",
+  "mode": "sg",
+  "prefix": "",
+  "wells": 3,
+  "rows": 14151,
+  "degraded": true,
+  "feature_table": null,
+  "workers": 2,
+  "anchor_rmse": 4.392489767263806,
+  "sg_prop_rmse": 5.659428904646782,
+  "sg_cols": [
+    "sg_base_d",
+    "sg_prop_d",
+    "sg_move_d",
+    "sg_abs_move_d",
+    "sg_move_x_frac",
+    "sg_abs_move_x_frac",
+    "sg_abs_move_x_mdsqrt",
+    "sg_prop_minus_ext50",
+    "sg_prop_minus_ext200",
+    "sg_prop_minus_extall",
+    "sg_prop_minus_pf_ancc",
+    "sg_prop_minus_beam_mean",
+    "sg_prop_minus_sc_ens",
+    "sg_prop_minus_cal_proj",
+    "sg_prop_minus_noc_proj",
+    "sg_candidate_disagree_std",
+    "sg_candidate_disagree_range"
+  ],
+  "member_cols": [],
+  "elapsed_sg_pass_s": 5.76171612739563,
+  "s_per_well": 1.92057204246521,
+  "est_773_hours": 0.412389496896002,
+  "outputs": [
+    "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts/sidecars/hmm_smoke3_sg_path_features.parquet"
+  ]
+}

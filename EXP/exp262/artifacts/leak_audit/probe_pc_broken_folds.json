@@ -1,0 +1,185 @@
+{
+  "mode": "pc_broken_folds",
+  "n_wells": 250,
+  "n_rows": 1213719,
+  "n_features": 368,
+  "rms_target_original": 16.088226139146368,
+  "rms_target_used": 16.16513178567002,
+  "note": "positive control: row-random groups (folds deliberately broken)",
+  "pooled": {
+    "fold": 0,
+    "n_val": 1213719,
+    "n_features": 368,
+    "rmse": 0.44887844071702604,
+    "level_resid": 0.012661082670092583,
+    "swing_resid": 0.44869983196258545
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "n_train": 970972,
+      "n_val": 242747,
+      "n_features": 368,
+      "best_iteration": 800,
+      "rmse": 0.4476791626597098,
+      "elapsed_s": 104.8,
+      "level_resid": 0.012558657675981522,
+      "swing_resid": 0.4475029706954956
+    },
+    {
+      "fold": 2,
+      "n_train": 970975,
+      "n_val": 242744,
+      "n_features": 368,
+      "best_iteration": 800,
+      "rmse": 0.45240016014139134,
+      "elapsed_s": 105.4,
+      "level_resid": 0.012940644286572933,
+      "swing_resid": 0.4522150456905365
+    },
+    {
+      "fold": 3,
+      "n_train": 970975,
+      "n_val": 242744,
+      "n_features": 368,
+      "best_iteration": 800,
+      "rmse": 0.4436069573565012,
+      "elapsed_s": 102.3,
+      "level_resid": 0.011778741143643856,
+      "swing_resid": 0.44345057010650635
+    },
+    {
+      "fold": 4,
+      "n_train": 970983,
+      "n_val": 242736,
+      "n_features": 368,
+      "best_iteration": 800,
+      "rmse": 0.45130255027813704,
+      "elapsed_s": 100.7,
+      "level_resid": 0.012474479153752327,
+      "swing_resid": 0.45113009214401245
+    },
+    {
+      "fold": 5,
+      "n_train": 970971,
+      "n_val": 242748,
+      "n_features": 368,
+      "best_iteration": 800,
+      "rmse": 0.44935029636621976,
+      "elapsed_s": 101.8,
+      "level_resid": 0.013490105979144573,
+      "swing_resid": 0.4491477608680725
+    },
+    {
+      "fold": 0,
+      "n_val": 1213719,
+      "n_features": 368,
+      "rmse": 0.44887844071702604,
+      "level_resid": 0.012661082670092583,
+      "swing_resid": 0.44869983196258545
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "m_az_kn_std",
+      "gain": 818474733.2237864,
+      "split": 1748,
+      "gain_pct": 7.988777719631687
+    },
+    {
+      "feature": "tdbc-20",
+      "gain": 258152098.35979605,
+      "split": 1092,
+      "gain_pct": 2.5197109305132694
+    },
+    {
+      "feature": "dense_bias",
+      "gain": 189555723.24639654,
+      "split": 1768,
+      "gain_pct": 1.8501713944606768
+    },
+    {
+      "feature": "seed_std",
+      "gain": 177784509.9617157,
+      "split": 1647,
+      "gain_pct": 1.7352776749547634
+    },
+    {
+      "feature": "gr_na_frac",
+      "gain": 176706356.41322327,
+      "split": 1652,
+      "gain_pct": 1.7247542846814765
+    },
+    {
+      "feature": "mk3_2_w",
+      "gain": 168929770.3220644,
+      "split": 1410,
+      "gain_pct": 1.648850392749285
+    },
+    {
+      "feature": "srf_bias",
+      "gain": 158457496.51584053,
+      "split": 1614,
+      "gain_pct": 1.5466350594456857
+    },
+    {
+      "feature": "slp_z",
+      "gain": 157054020.9500265,
+      "split": 1395,
+      "gain_pct": 1.532936341727106
+    },
+    {
+      "feature": "loglik",
+      "gain": 151732839.3149414,
+      "split": 1695,
+      "gain_pct": 1.4809985902450964
+    },
+    {
+      "feature": "srf_self_d",
+      "gain": 151241607.3102064,
+      "split": 4179,
+      "gain_pct": 1.4762038872013752
+    },
+    {
+      "feature": "srf_slope_y",
+      "gain": 147299405.77612734,
+      "split": 1676,
+      "gain_pct": 1.4377257638050627
+    },
+    {
+      "feature": "srf_slope_x",
+      "gain": 138768965.32688713,
+      "split": 1833,
+      "gain_pct": 1.3544638256739778
+    },
+    {
+      "feature": "dipcal_d",
+      "gain": 135794482.4339714,
+      "split": 3554,
+      "gain_pct": 1.3254311852053395
+    },
+    {
+      "feature": "srf_self_vs_const",
+      "gain": 129206854.54609251,
+      "split": 4003,
+      "gain_pct": 1.2611321998370009
+    },
+    {
+      "feature": "slp_200",
+      "gain": 127438791.29580593,
+      "split": 1199,
+      "gain_pct": 1.2438748994861943
+    }
+  ],
+  "elapsed_s": 546.6,
+  "cmd_args": {
+    "mode": "pc_broken_folds",
+    "wells": 250,
+    "n_estimators": 800,
+    "learning_rate": 0.05,
+    "early_stopping": 100,
+    "shuffle_seed": 20260721,
+    "n_jobs": 5,
+    "tag": null
+  }
+}

@@ -1,0 +1,77 @@
+==============================================================================
+exp262 run_all — 実行計画
+==============================================================================
+repo      : /Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction
+interp    : /Users/aokitenju/.pyenv/versions/3.13.0/bin/python3
+numba env : /Users/aokitenju/.venvs/numba311/bin/python3  [ok]   ← 249特徴生成専用 (py3.13 に numba は無い)
+artifacts : /Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp262/artifacts
+
+--- 前提 artifacts の実在 ---
+  [OK  ] targets          773井 3,783,989行 の target(drift)
+  [OK  ] oof              9アームの OOF 候補
+  [OK  ] lowo             同 LOWO(-proxy) 版
+  [OK  ] caches           任意アンカーのコスト計算材料
+  [OK  ] costs            前計算済 traj/gr コスト(14キー)
+  [OK  ] expected         EXP1/EXP2 の既知値(1e-5 ゲート)
+  [OK  ] gatelib          ゲート本体 (conservative_candidate_gate 他)
+  [OK  ] hmm              HMM/PF の 773井 OOF(絶対TVT)
+  [OK  ] warp             WARP 単一 OOF(絶対TVT, honest)
+  [OK  ] warp_ens         WARP S=3 multi-seed ens (honest / deploy 整合)
+  [OK  ] f249_oof         full249 OOF(drift)
+  [OK  ] f249_src         249特徴の生成本体
+  [OK  ] f249_cols        249列名(列一致ゲート用)
+  [OK  ] lgb_repro        train_lgb_5fold / lgb_params
+  [OK  ] sg_assets        sg/member selector 資産一式
+  [OK  ] data_in          773井の生データ
+  [MISS] xy               249特徴表 3,783,989行 x 252列 (約3.4GB)
+          → 先に: make_features.py 相当を numba311 で実行 (DATA_DIR=input, is_train=True, 約2.5h)。★pseudo-root は不要かつ有害 (自井リーク) — recon 済
+  [MISS] sc_sg            sg sidecar 17列 (exp249 アンカー)
+          → 先に: build_sidecars.py 相当を Xy.parquet 生成後に実行 (数時間〜)
+  [MISS] sc_memb          member sidecar 29列
+          → 先に: build_sidecars.py と同時に生成 (pool 再利用でほぼ無料)
+  [MISS] sc_warp          warp_sg sidecar 17列 (⑦a: 生WARPアンカー)
+          → 先に: build_sidecars.py を base_source=warp_base_d で もう1本実行
+  [MISS] sc_hmm           hmm_sg sidecar 17列 (⑦b: 生HMMアンカー) ← 本 exp の新規物
+          → 先に: build_sidecars.py を base_source=hmm_base_d で実行 (stage 1 の中心コスト)
+  [MISS] modelb_v2_repro  ModelB-v2 (329列) のローカル再現 = 検収点 CV 6.41454
+          → 先に: train_modelb.py --profile modelb_v2_warpsg_rel (6-12h)。★これが再現するまで stage 0/1 の数値は意味を持たない
+
+--- stage 可否 (安い順) ---
+
+  stage 2 [cheap] gate_scheme2: NO_RUNNER
+    Step 3 Scheme2 側 = アンカー exp249 統一 + margin 緩和
+    | repro pack のみで完結。EXP2 golden 7.10173859007076 の 1e-5 再現ゲート必須。 ★zscore_costs は全井プール正規化なので、候補を足すと既存候補の z も動く = 『HMM を足しただけ』の純粋 A/B にならない。margin 再スイープと併せて見ること。
+    ✗ runner 不在: gate_lab.py (別エージェントが執筆中 / 未作成)
+
+  stage 3 [cheap] gate_pair: NO_RUNNER
+    Step 3 Pair 側 = 救済をアンカー強度と別軸にする
+    | EXP1 golden 6.9571191792834135 の 1e-5 再現ゲート必須。 Pair は margin=gap=0 の実質 argmin なので閾値緩和では発火を戻せない。 ★HMM は新 family (hmm_anchor) に置くこと — warp_anchor に入れると support_cost が HMM×WARP の不一致(相関0.259)を読めなくなる。
+    ✗ runner 不在: gate_lab.py (別エージェントが執筆中 / 未作成)
+
+  stage 0 [HEAVY] ablation_7a: BLOCKED
+    ⑦a(WARP sg pass) 削除アブレーション = 仕組みの有効性判定
+    | profile modelb_v1(295列) vs modelb_v2_warpsg_rel(329列) の同一 GroupKFold 比較。 新規実装は不要だが ModelB 学習 6-12h x 2 本。
+    ✗ prereq欠落: xy (249特徴表 3,783,989行 x 252列 (約3.4GB)) → make_features.py 相当を numba311 で実行 (DATA_DIR=input, is_train=True, 約2.5h)。★pseudo-root は不要かつ有害 (自井リーク) — recon 済
+    ✗ prereq欠落: sc_sg (sg sidecar 17列 (exp249 アンカー)) → build_sidecars.py 相当を Xy.parquet 生成後に実行 (数時間〜)
+    ✗ prereq欠落: sc_memb (member sidecar 29列) → build_sidecars.py と同時に生成 (pool 再利用でほぼ無料)
+    ✗ prereq欠落: sc_warp (warp_sg sidecar 17列 (⑦a: 生WARPアンカー)) → build_sidecars.py を base_source=warp_base_d で もう1本実行
+    ✗ prereq欠落: modelb_v2_repro (ModelB-v2 (329列) のローカル再現 = 検収点 CV 6.41454) → train_modelb.py --profile modelb_v2_warpsg_rel (6-12h)。★これが再現するまで stage 0/1 の数値は意味を持たない
+    ✗ runner 不在: ablation_7a.py (別エージェントが執筆中 / 未作成)
+
+  stage 1 [HEAVY] step1_hmm_sgpass: BLOCKED
+    Step 1 = ⑦b HMM アンカー sg pass 追加 (329→368列)
+    | hmm_sg 17列 + hmm_base_d 1列 + cross 対称/二原点不一致 21列 = +39。 ★最重要特徴は abs(warp_sg - hmm_sg)。 ★分散フロア(fold間 sd 1.57)のため単発 run で判断しないこと。
+    ✗ prereq欠落: xy (249特徴表 3,783,989行 x 252列 (約3.4GB)) → make_features.py 相当を numba311 で実行 (DATA_DIR=input, is_train=True, 約2.5h)。★pseudo-root は不要かつ有害 (自井リーク) — recon 済
+    ✗ prereq欠落: sc_sg (sg sidecar 17列 (exp249 アンカー)) → build_sidecars.py 相当を Xy.parquet 生成後に実行 (数時間〜)
+    ✗ prereq欠落: sc_memb (member sidecar 29列) → build_sidecars.py と同時に生成 (pool 再利用でほぼ無料)
+    ✗ prereq欠落: sc_warp (warp_sg sidecar 17列 (⑦a: 生WARPアンカー)) → build_sidecars.py を base_source=warp_base_d で もう1本実行
+    ✗ prereq欠落: sc_hmm (hmm_sg sidecar 17列 (⑦b: 生HMMアンカー) ← 本 exp の新規物) → build_sidecars.py を base_source=hmm_base_d で実行 (stage 1 の中心コスト)
+    ✗ prereq欠落: modelb_v2_repro (ModelB-v2 (329列) のローカル再現 = 検収点 CV 6.41454) → train_modelb.py --profile modelb_v2_warpsg_rel (6-12h)。★これが再現するまで stage 0/1 の数値は意味を持たない
+    ✗ runner 不在: step1_hmm_sgpass.py (別エージェントが執筆中 / 未作成)
+
+--- 正直な現状評価 ---
+  stage 2 (gate_scheme2): 前提は揃うが runner が未作成 — 実行できない
+  stage 3 (gate_pair): 前提は揃うが runner が未作成 — 実行できない
+  stage 0 (ablation_7a): 前提が揃っていない — 実行できない
+  stage 1 (step1_hmm_sgpass): 前提が揃っていない — 実行できない
+==============================================================================
