@@ -1,0 +1,15 @@
+{
+  "competition": "rogii-wellbore-geology-prediction",
+  "kernel_id": "yiyu0716/rogii-cv609-d-geo5-v001",
+  "kernel_version": 1,
+  "kernel_visible_status": "COMPLETE",
+  "kernel_visible_rows": 14151,
+  "kernel_visible_wells": 3,
+  "kernel_core_runtime_seconds": 464,
+  "submission_reference": 55069756,
+  "submission_message": "D FG2-M2 GSN-ensemble WARP HMM M2 winsor cubic noU geo5 outerCF-CV6.093588 private-safe",
+  "submission_status_at_packaging": "PENDING",
+  "formal_outer_crossfit_cv": 6.093587739803292,
+  "fullfit_deployment_diagnostic_cv": 6.01356961195807,
+  "private_safe": true
+}

@@ -1,0 +1,39 @@
+{
+  "name": "rogii-geosteernet-sdf",
+  "version": "v3.1",
+  "created_at": "2026-07-19T22:43:30.426617+00:00",
+  "checkpoint": "best",
+  "history_tvt_input_mode": "legacy_cross",
+  "weights": [
+    {
+      "file": "fold_0_best.pth",
+      "sha256": "b739b15c2835454519602c0ec137fee017aaacc4b599ddd54ec184e0048fb772",
+      "bytes": 65885597
+    },
+    {
+      "file": "fold_1_best.pth",
+      "sha256": "2eeb8a77556ba1754dc3aa4d95ff678e4e7ff4f35355e211d80552bca3975a50",
+      "bytes": 65885597
+    },
+    {
+      "file": "fold_2_best.pth",
+      "sha256": "1df91d66cf4ffcf7c011ad8f274a70a934bab1f2fe55396d95b01e7e5e5482c3",
+      "bytes": 65885597
+    },
+    {
+      "file": "fold_3_best.pth",
+      "sha256": "dac5dfb7530a4a201a2fa7b40925c459530df5a4317be65382737220bacbf8d9",
+      "bytes": 65885597
+    },
+    {
+      "file": "fold_4_best.pth",
+      "sha256": "a5dd1fab954c6215c2827af70b00e7503838150f6b79da718c6a34cafcc058ae",
+      "bytes": 65885597
+    }
+  ],
+  "layout": {
+    "code": "code/",
+    "weights": "weights/",
+    "imports": "sys.path.insert(0, code/) then from src.infer import run_inference"
+  }
+}

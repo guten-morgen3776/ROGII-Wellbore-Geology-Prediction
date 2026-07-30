@@ -1,0 +1,10 @@
+{
+  "e284_argmin_sg|modelb+sdf": 6.5362201672323845,
+  "e284_argmin_sg|modelb+sdf+hmm": 6.49686119755585,
+  "e284_argmin_sg|modelb+sdf+warp": 6.535273334672277,
+  "e284_argmin_sg|modelb+sdf+warp+hmm": 6.493220738260457,
+  "e284_fused|modelb+sdf": 6.522251021182335,
+  "e284_fused|modelb+sdf+hmm": 6.486175547956048,
+  "e284_fused|modelb+sdf+warp": 6.524208040745395,
+  "e284_fused|modelb+sdf+warp+hmm": 6.478804664415485
+}

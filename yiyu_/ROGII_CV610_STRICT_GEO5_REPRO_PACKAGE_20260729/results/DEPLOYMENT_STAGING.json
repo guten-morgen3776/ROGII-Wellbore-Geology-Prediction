@@ -1,0 +1,14 @@
+{
+  "status": "LOCAL_STAGED_NOT_UPLOADED",
+  "datasets": {
+    "warp": "/root/rogii/OOF/cv609_strict_geo5_rebuild_20260729/deployment_datasets/rogii-warp-geo5-final-v002",
+    "gsn_v31": "/root/rogii/OOF/cv609_strict_geo5_rebuild_20260729/deployment_datasets/rogii-gsn-v31-geo5-local-v002",
+    "d": "/root/rogii/OOF/cv609_strict_geo5_rebuild_20260729/deployment_datasets/rogii-cv610-strict-d-geo5-assets-v002",
+    "gsn_v351_reused": "/root/rogii/OOF/kaggle_datasets/rogii-gsn-v351-infer-v001"
+  },
+  "hashes": {
+    "warp_bundle": "a1831ea7869c6c522eeee3675246bfb65e450b0da71b19f79bbfaa398731b58c",
+    "gsn_v31_manifest": "a89a4ce7613bbb8f09d34c63a8beb73818755e3aa4f27410ed343545b7aa1af6",
+    "d_provenance": "989cfcacede7633e08792d2a2b9bcd7bd9848ce1ebe3e24ec8848ad6d9e62385"
+  }
+}

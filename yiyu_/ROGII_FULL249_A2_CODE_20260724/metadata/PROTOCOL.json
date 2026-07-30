@@ -1,0 +1,11 @@
+{
+  "protocol": "canonical geo_kmeans_5fold + fold-honest full249 features + A2 standard stacked OOF sidecar",
+  "warning": "not outer5 x inner4 nested",
+  "fold_map": "/root/rogii/OOF/geo_kmeans_5fold.csv",
+  "fold_sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da",
+  "sidecar": "/root/rogii/OOF/full249_whs_augmented_fold0_20260724/whs_sidecar.npy",
+  "sidecar_sha256": "eff003e40192fa00e14a34b09cdaf5e7555985d0af91ae034e831a7ea5bb7759",
+  "parallel_folds": 4,
+  "threads_per_fold": 32,
+  "total_thread_cap": 128
+}

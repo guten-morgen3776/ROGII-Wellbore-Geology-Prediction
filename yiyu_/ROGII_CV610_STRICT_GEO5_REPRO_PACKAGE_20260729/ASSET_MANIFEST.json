@@ -1,0 +1,120 @@
+{
+  "package": "ROGII_CV610_STRICT_GEO5_REPRO_PACKAGE_20260729",
+  "scope": "complete strict Geo5 pipeline code plus frozen OOF; large training data/caches/checkpoints referenced by hash",
+  "formal_cv": 6.101265172372747,
+  "fold_csv_sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da",
+  "external_assets": [
+    {
+      "path": "/root/rogii/OOF/full249_geo5fold_20260723_094041",
+      "type": "directory",
+      "included": false
+    },
+    {
+      "path": "/root/rogii/OOF/full249_whs_a2_nested_paths_geo5_20260724",
+      "type": "directory",
+      "included": false
+    },
+    {
+      "path": "/root/rogii/OOF/cv62_m2_bc_ablation_geo5_20260729/m2_nested/m2_nested_by_outer.npy",
+      "type": "file",
+      "bytes": 75679908,
+      "sha256": "538891f24eb6077f3cdcd31181d65127fe4eda5993046d25a2afdcf95cf42d6e"
+    },
+    {
+      "path": "/root/rogii/OOF/warp_exp207/gr_features_cache.pkl",
+      "type": "file",
+      "bytes": 147523185,
+      "sha256": "4f244823000a04e4d11a1552d6ff6d95b71552c615dc341d0f1c732019251379"
+    },
+    {
+      "path": "/root/rogii/OOF/warp_exp207/warp_raw_fold0.pt",
+      "type": "file",
+      "bytes": 1917185,
+      "sha256": "7ddabe93942cc2e4edf0a4931f6be99f4a404e5698f1516c1c970ae6e91487c1"
+    },
+    {
+      "path": "/root/rogii/OOF/warp_exp207/warp_raw_fold1.pt",
+      "type": "file",
+      "bytes": 1917185,
+      "sha256": "ccf00c692c210727654087d9ca9ef1566cf272425631fc0463d7d6ccb04292f1"
+    },
+    {
+      "path": "/root/rogii/OOF/warp_exp207/warp_raw_fold2.pt",
+      "type": "file",
+      "bytes": 1917185,
+      "sha256": "79c5fba8b1b0d1c8284aa025cf3a9004aeec3dbed07c4afb678db77e106d6325"
+    },
+    {
+      "path": "/root/rogii/OOF/warp_exp207/warp_raw_fold3.pt",
+      "type": "file",
+      "bytes": 1917185,
+      "sha256": "5dacbf724ab6c4cfaa7fa7a66f2d119cae9a30ed7afa9ee1d09f6c3f91125cae"
+    },
+    {
+      "path": "/root/rogii/OOF/warp_exp207/warp_raw_fold4.pt",
+      "type": "file",
+      "bytes": 1917185,
+      "sha256": "f510b81dab6bdd951a468ad03908fea3c2e42d9dda85a69d4e765c79a4f24449"
+    },
+    {
+      "path": "/root/rogii/OOF/_teammate_assets/kaggle_infer_v3.51/kaggle_infer_v3.51/weights/fold_0_best.pth",
+      "type": "file",
+      "bytes": 65885597,
+      "sha256": "cee863520fa29a29292f64ba9938e9197f97dd1d00b85774a6b99e569f0517c7"
+    },
+    {
+      "path": "/root/rogii/OOF/_teammate_assets/kaggle_infer_v3.51/kaggle_infer_v3.51/weights/fold_1_best.pth",
+      "type": "file",
+      "bytes": 65885597,
+      "sha256": "19ae9a5e05e608ed11717a07fa9680ba20d50dd9625e301995343a10852131b9"
+    },
+    {
+      "path": "/root/rogii/OOF/_teammate_assets/kaggle_infer_v3.51/kaggle_infer_v3.51/weights/fold_2_best.pth",
+      "type": "file",
+      "bytes": 65885597,
+      "sha256": "b65a6ceaed709280b80c8606c7dd7d9548b25f48a47d7ce60318fb823e02b7ba"
+    },
+    {
+      "path": "/root/rogii/OOF/_teammate_assets/kaggle_infer_v3.51/kaggle_infer_v3.51/weights/fold_3_best.pth",
+      "type": "file",
+      "bytes": 65885597,
+      "sha256": "0f57335f616a0309a51576da74ca3ac3da7d38cbef76c39d7cb30337dd6c0f4c"
+    },
+    {
+      "path": "/root/rogii/OOF/_teammate_assets/kaggle_infer_v3.51/kaggle_infer_v3.51/weights/fold_4_best.pth",
+      "type": "file",
+      "bytes": 65885597,
+      "sha256": "2c8bb6a5666a12c1adbb22708f9e727415746bd56f1bdf6a374b91616452fd70"
+    },
+    {
+      "path": "/root/rogii/teammate_wody/kaggle_infer_v3.1/kaggle_infer_v3.1/weights/fold_0_best.pth",
+      "type": "file",
+      "bytes": 65885597,
+      "sha256": "b739b15c2835454519602c0ec137fee017aaacc4b599ddd54ec184e0048fb772"
+    },
+    {
+      "path": "/root/rogii/teammate_wody/kaggle_infer_v3.1/kaggle_infer_v3.1/weights/fold_1_best.pth",
+      "type": "file",
+      "bytes": 65885597,
+      "sha256": "2eeb8a77556ba1754dc3aa4d95ff678e4e7ff4f35355e211d80552bca3975a50"
+    },
+    {
+      "path": "/root/rogii/teammate_wody/kaggle_infer_v3.1/kaggle_infer_v3.1/weights/fold_2_best.pth",
+      "type": "file",
+      "bytes": 65885597,
+      "sha256": "1df91d66cf4ffcf7c011ad8f274a70a934bab1f2fe55396d95b01e7e5e5482c3"
+    },
+    {
+      "path": "/root/rogii/teammate_wody/kaggle_infer_v3.1/kaggle_infer_v3.1/weights/fold_3_best.pth",
+      "type": "file",
+      "bytes": 65885597,
+      "sha256": "dac5dfb7530a4a201a2fa7b40925c459530df5a4317be65382737220bacbf8d9"
+    },
+    {
+      "path": "/root/rogii/teammate_wody/kaggle_infer_v3.1/kaggle_infer_v3.1/weights/fold_4_best.pth",
+      "type": "file",
+      "bytes": 65885597,
+      "sha256": "a5dd1fab954c6215c2827af70b00e7503838150f6b79da718c6a34cafcc058ae"
+    }
+  ]
+}

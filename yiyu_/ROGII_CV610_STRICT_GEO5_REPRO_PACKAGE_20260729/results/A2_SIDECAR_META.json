@@ -1,0 +1,84 @@
+{
+  "a2_names": [
+    "path_full249_d",
+    "path_warp_d",
+    "path_hmm_d",
+    "path_stride_d",
+    "path_warp_minus_full249",
+    "path_hmm_minus_full249",
+    "path_stride_minus_full249",
+    "path_abs_warp_minus_full249",
+    "path_abs_hmm_minus_full249",
+    "path_abs_stride_minus_full249",
+    "cons_whs_mean",
+    "cons_whs_median",
+    "cons_whs_std",
+    "cons_whs_range",
+    "cons_all_mean",
+    "cons_all_median",
+    "cons_all_std",
+    "cons_all_range",
+    "cons_whs_minus_full249",
+    "cons_all_minus_full249",
+    "cons_warp_minus_hmm",
+    "cons_warp_minus_stride",
+    "cons_hmm_minus_stride",
+    "cons_sign_positive_count",
+    "cons_sign_agree",
+    "phys_full249_rate",
+    "phys_full249_u_rate",
+    "phys_full249_u_rough",
+    "phys_warp_rate",
+    "phys_warp_u_rate",
+    "phys_warp_u_rough",
+    "phys_hmm_rate",
+    "phys_hmm_u_rate",
+    "phys_hmm_u_rough",
+    "phys_stride_rate",
+    "phys_stride_u_rate",
+    "phys_stride_u_rough",
+    "win_disagree_mean101",
+    "win_disagree_max101",
+    "win_whs_minus_full249_mean101",
+    "win_whs_minus_full249_std101",
+    "win_disagree_mean301",
+    "win_disagree_max301",
+    "win_whs_minus_full249_mean301",
+    "win_whs_minus_full249_std301",
+    "win_disagree_mean801",
+    "win_disagree_max801",
+    "win_whs_minus_full249_mean801",
+    "win_whs_minus_full249_std801"
+  ],
+  "warp_mode": "nested_outer5_inner4_real_warp",
+  "stride_mode": "nested_outer5_inner4_stride_u_conditioned_lgb_head",
+  "full249_mode": "nested_outer5_inner4",
+  "hmm_mode": "fold_independent_reuse",
+  "outers": [
+    {
+      "outer": 0,
+      "path": "OOF/cv609_strict_geo5_rebuild_20260729/a2_sidecar_strict_warp_geo5_v2/sidecars/a2_sidecar_outer0.npy",
+      "sha256": "bd15b5549cb005263e5b731f73e16c457a883193cce31669bfe0faea8008a490"
+    },
+    {
+      "outer": 1,
+      "path": "OOF/cv609_strict_geo5_rebuild_20260729/a2_sidecar_strict_warp_geo5_v2/sidecars/a2_sidecar_outer1.npy",
+      "sha256": "c47bb95cc22e037c627cbddb15794dcddf43e01f2ea11ec5fd9f2ce01008000f"
+    },
+    {
+      "outer": 2,
+      "path": "OOF/cv609_strict_geo5_rebuild_20260729/a2_sidecar_strict_warp_geo5_v2/sidecars/a2_sidecar_outer2.npy",
+      "sha256": "d071dcc8803f64051e74243a9e2246f05d6c06f463d457918cea40efddaf630b"
+    },
+    {
+      "outer": 3,
+      "path": "OOF/cv609_strict_geo5_rebuild_20260729/a2_sidecar_strict_warp_geo5_v2/sidecars/a2_sidecar_outer3.npy",
+      "sha256": "8850539c6c00097cc88aee0748b6b3037cb4fcea6c689f0705beda9608af12af"
+    },
+    {
+      "outer": 4,
+      "path": "OOF/cv609_strict_geo5_rebuild_20260729/a2_sidecar_strict_warp_geo5_v2/sidecars/a2_sidecar_outer4.npy",
+      "sha256": "7879b579f92287836447187dde5404d1024edcaa824e7164a057bc84d54b8d72"
+    }
+  ]
+}

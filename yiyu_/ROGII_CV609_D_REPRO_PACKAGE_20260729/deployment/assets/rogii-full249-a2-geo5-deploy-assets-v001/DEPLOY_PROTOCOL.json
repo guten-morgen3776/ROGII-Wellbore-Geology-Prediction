@@ -1,0 +1,21 @@
+{
+  "name": "full249-A2 geo5 deploy assets",
+  "private_safe": true,
+  "validation_status": "QUARANTINED standard stacked OOF; not outer5 x inner4",
+  "fold_map_sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da",
+  "base_features": 249,
+  "a2_features": 49,
+  "total_features": 298,
+  "online_inputs": [
+    "competition train wells",
+    "competition test-visible horizontal well inputs",
+    "competition test typewell files",
+    "train-derived WARP bundle",
+    "train-derived LightGBM models"
+  ],
+  "forbidden_inputs": [
+    "hidden test TVT",
+    "public leaderboard overrides",
+    "training-only OOF arrays as test predictions"
+  ]
+}

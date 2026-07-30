@@ -1,0 +1,95 @@
+{
+  "recipe": "full249_249+FG2_26+nested_UPF10",
+  "fold_map": "/root/rogii/OOF/geo_kmeans_5fold.csv",
+  "fold_sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da",
+  "marker_seed": 20260726,
+  "marker_trees": 450,
+  "marker_row_stride": 2,
+  "rows": [
+    {
+      "fold": 0,
+      "train_wells": 619,
+      "marker_rows": 619709,
+      "marker_model": "/root/rogii/OOF/kaggle_datasets/rogii-fg2-nupf-geo5-deploy-assets-v001/marker_models/marker_fold0.txt",
+      "marker_sha256": "b11253e46b2de6c173260effa622ee89461ed6c463b7bcec9c09c7b49fd99b2f",
+      "surface_model": "/root/rogii/OOF/kaggle_datasets/rogii-fg2-nupf-geo5-deploy-assets-v001/surface_models/surface_fold0.npz",
+      "surface_sha256": "b3d5dbd6ffe927b7e73f16f9d8bf1319bace6ae6c2e39332a25820f6cda63411",
+      "fg2_model": "/root/rogii/OOF/kaggle_datasets/rogii-fg2-nupf-geo5-deploy-assets-v001/fg2_nupf_models/model_fold0.txt",
+      "fg2_model_sha256": "e7e68b6ebc27bc5afbc5628664d8f2d43b077563aa4db8d3e45e47ff6e99040f",
+      "runtime_seconds": 82.560063123703
+    },
+    {
+      "fold": 1,
+      "train_wells": 618,
+      "marker_rows": 622438,
+      "marker_model": "/root/rogii/OOF/kaggle_datasets/rogii-fg2-nupf-geo5-deploy-assets-v001/marker_models/marker_fold1.txt",
+      "marker_sha256": "7493dca71b408f34acae42df69d1597b3082f0f21e97851a11c615d0888b4a3f",
+      "surface_model": "/root/rogii/OOF/kaggle_datasets/rogii-fg2-nupf-geo5-deploy-assets-v001/surface_models/surface_fold1.npz",
+      "surface_sha256": "41202a346903299b6d3a4dab013dd76afbf3d1328ebab6c20d9bfc7f3d264406",
+      "fg2_model": "/root/rogii/OOF/kaggle_datasets/rogii-fg2-nupf-geo5-deploy-assets-v001/fg2_nupf_models/model_fold1.txt",
+      "fg2_model_sha256": "b6960caf24101a88ef3d7f4d892800e2d33a1ff3c71657a8def28fe4b6494b41",
+      "runtime_seconds": 93.43175005912781
+    },
+    {
+      "fold": 2,
+      "train_wells": 618,
+      "marker_rows": 626913,
+      "marker_model": "/root/rogii/OOF/kaggle_datasets/rogii-fg2-nupf-geo5-deploy-assets-v001/marker_models/marker_fold2.txt",
+      "marker_sha256": "b044715ba14eb9027be8e04f95d09bbfbbb8831b7945aa654f0f113fd7214746",
+      "surface_model": "/root/rogii/OOF/kaggle_datasets/rogii-fg2-nupf-geo5-deploy-assets-v001/surface_models/surface_fold2.npz",
+      "surface_sha256": "b947eebdffa0571573d20caafd4923edec3bd15b2314fc6924cf175e53c81154",
+      "fg2_model": "/root/rogii/OOF/kaggle_datasets/rogii-fg2-nupf-geo5-deploy-assets-v001/fg2_nupf_models/model_fold2.txt",
+      "fg2_model_sha256": "4491b3f79235082c1da824d3559cdb1a3d93d6286d3598e20d57a28396f385cb",
+      "runtime_seconds": 90.19462561607361
+    },
+    {
+      "fold": 3,
+      "train_wells": 618,
+      "marker_rows": 634271,
+      "marker_model": "/root/rogii/OOF/kaggle_datasets/rogii-fg2-nupf-geo5-deploy-assets-v001/marker_models/marker_fold3.txt",
+      "marker_sha256": "3e39322a57354c074bac00e63327cc40bf1a374243d128bcddc7b3ca436bc219",
+      "surface_model": "/root/rogii/OOF/kaggle_datasets/rogii-fg2-nupf-geo5-deploy-assets-v001/surface_models/surface_fold3.npz",
+      "surface_sha256": "e4883ffc8a0dc4769b4a5eb0f5dfaa882a41de2f4c09f6099e22006cf7d3b0a8",
+      "fg2_model": "/root/rogii/OOF/kaggle_datasets/rogii-fg2-nupf-geo5-deploy-assets-v001/fg2_nupf_models/model_fold3.txt",
+      "fg2_model_sha256": "89b96bd576125010f186efe3b8a745d14e8a9862c0e4b9d6a3526a1d5a5ea6ee",
+      "runtime_seconds": 93.00115370750427
+    },
+    {
+      "fold": 4,
+      "train_wells": 619,
+      "marker_rows": 631529,
+      "marker_model": "/root/rogii/OOF/kaggle_datasets/rogii-fg2-nupf-geo5-deploy-assets-v001/marker_models/marker_fold4.txt",
+      "marker_sha256": "7dd33dcb82c68ddaac47ec7a9ad999235b98d0a83ef8be65091dc1d24132b6d1",
+      "surface_model": "/root/rogii/OOF/kaggle_datasets/rogii-fg2-nupf-geo5-deploy-assets-v001/surface_models/surface_fold4.npz",
+      "surface_sha256": "1106994142de401f56454eb61427ad2a6cef0e1469a100ccd0afa24e72abbfe1",
+      "fg2_model": "/root/rogii/OOF/kaggle_datasets/rogii-fg2-nupf-geo5-deploy-assets-v001/fg2_nupf_models/model_fold4.txt",
+      "fg2_model_sha256": "80fd3c5047f23bf354ff3f5bf3d51f8ca009a13939257c0f2691caa66826fb60",
+      "runtime_seconds": 84.33627033233643
+    }
+  ],
+  "features": {
+    "base": 249,
+    "fg2": 26,
+    "upf": 10,
+    "total": 285
+  },
+  "source_model_root": "/root/rogii/OOF/full249_fg2_nestedupf_a2_geo5_20260726",
+  "private_safe": true,
+  "runtime_seconds": 458.55172324180603,
+  "online_upf": {
+    "implementation": "original Torch PF family distribution",
+    "families": [
+      "struct_hybrid_revert:s16:p120:pf_scale_3:prior_1_6",
+      "struct_hybrid_softobs055_revert:s32:p300:pf_scale_3:prior_1_6",
+      "struct_hybrid_softobs060_rate075_revert:s16:p120:pf_scale_8:prior_1_3",
+      "struct_hybrid_softobs060_rate075_starttight_revert:s16:p120:pf_scale_8:prior_1_3"
+    ],
+    "seed": 1745,
+    "rate_bank_metadata_max_abs_diff": 9.97465999e-17,
+    "cache_replay_status": "distribution-equivalent; not bitwise due historical Torch/RNG code drift",
+    "local_test_smoke_rows": 14151,
+    "local_test_smoke_wells": 3,
+    "local_test_smoke_seconds": 83.79,
+    "local_test_smoke_finite": true
+  }
+}

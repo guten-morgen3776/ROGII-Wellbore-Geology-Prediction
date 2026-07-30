@@ -1,0 +1,50 @@
+{
+  "strict_geo5_formal_cv": 6.101265172372747,
+  "fold_sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da",
+  "models": [
+    {
+      "fold": 0,
+      "source": "/root/rogii/OOF/cv609_strict_geo5_rebuild_20260729/D_354_strict_v2/c_model/fold_0/FG2_NUPF_A2_M2/model_fold0.txt",
+      "sha256": "b968c471c1f0fbad37a0a472bf46b0989653b0ae216af0ddf793c8d9ceb43909",
+      "bytes": 7261189
+    },
+    {
+      "fold": 1,
+      "source": "/root/rogii/OOF/cv609_strict_geo5_rebuild_20260729/D_354_strict_v2/c_model/fold_1/FG2_NUPF_A2_M2/model_fold1.txt",
+      "sha256": "8b6fb8540efd5fd616d69a68e4b390071fec0c9ac4710cd5a68e48d5d86d6aa3",
+      "bytes": 2309122
+    },
+    {
+      "fold": 2,
+      "source": "/root/rogii/OOF/cv609_strict_geo5_rebuild_20260729/D_354_strict_v2/c_model/fold_2/FG2_NUPF_A2_M2/model_fold2.txt",
+      "sha256": "92ddaf5644669c901583b1117792e21b42ae9cdff2a19df5979f499bc71671e1",
+      "bytes": 1625127
+    },
+    {
+      "fold": 3,
+      "source": "/root/rogii/OOF/cv609_strict_geo5_rebuild_20260729/D_354_strict_v2/c_model/fold_3/FG2_NUPF_A2_M2/model_fold3.txt",
+      "sha256": "b821ce585f1dc03af5b90827c9268b59cb9fe960c28cc4e5473b7d0c810f9b75",
+      "bytes": 9074426
+    },
+    {
+      "fold": 4,
+      "source": "/root/rogii/OOF/cv609_strict_geo5_rebuild_20260729/D_354_strict_v2/c_model/fold_4/FG2_NUPF_A2_M2/model_fold4.txt",
+      "sha256": "2adc73b916424fe738599c907e7243a2fe744a925a21e7dc84e0ff7bc76bee77",
+      "bytes": 1403454
+    }
+  ],
+  "fullfit_weights": {
+    "fg2_nupf_a2_m2": 0.35798565297971185,
+    "gsn_ensemble": 0.43485449930185543,
+    "warp": 0.06620431900277728,
+    "hmm": 0.024765765087449307,
+    "m2": 0.1161897636282062
+  },
+  "fullfit_cubic_coef": [
+    1.0801892081380233,
+    -0.001947516977184056,
+    0.00010013663482112436
+  ],
+  "source_summary": "/root/rogii/OOF/cv609_strict_geo5_rebuild_20260729/D_354_strict_v2/D_m2_feature_and_direct/SUMMARY.json",
+  "source_summary_sha256": "c0e63627df9c90d28c16cf471cae605ee804ea0fbd8da3f699dd14209e8aac26"
+}

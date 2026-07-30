@@ -1,0 +1,14 @@
+sg_base_d
+memb_base_d
+warp_sg_minus_exp249_base
+abs_warp_sg_minus_exp249_base
+sg_prop_minus_exp249_base
+blend035_minus_exp249_base
+hmm_sg_minus_exp249_base
+abs_hmm_sg_minus_exp249_base
+blend_tri_minus_exp249_base
+hmm_base_minus_exp249_base
+sdf_sg_minus_exp249_base
+abs_sdf_sg_minus_exp249_base
+blend_quad_minus_exp249_base
+sdf_base_minus_exp249_base

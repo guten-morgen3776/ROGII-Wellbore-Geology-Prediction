@@ -1,0 +1,23 @@
+{
+  "id": "yiyu0716/rogii-cv609-d-geo5-v001",
+  "title": "ROGII CV609 D Geo5 v001",
+  "code_file": "rogii-cv609-d-geo5-v001.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "yiyu0716/rogii-full249-a2-geo5-deploy-assets-v001",
+    "yiyu0716/rogii-fg2-nupf-geo5-deploy-assets-v001",
+    "yiyu0716/rogii-physical5fold-warp-arm-v001",
+    "yiyu0716/rogii-physical5fold-cnn-sdf-v31",
+    "yiyu0716/rogii-gsn-v351-infer-v001",
+    "yiyu0716/rogii-cv609-d-geo5-deploy-assets-v001"
+  ],
+  "kernel_sources": [],
+  "competition_sources": ["rogii-wellbore-geology-prediction"],
+  "model_sources": []
+}

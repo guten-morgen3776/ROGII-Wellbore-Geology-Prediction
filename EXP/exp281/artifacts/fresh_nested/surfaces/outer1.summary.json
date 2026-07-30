@@ -1,0 +1,32 @@
+{
+  "configuration": {
+    "data_root": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/input/train",
+    "fold_map": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/yiyu_/ROGII_STRIDE_NONPF_U_CENTERED_REPRO_CODE_20260724/OOF/geo_kmeans_5fold.csv",
+    "output": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp281/artifacts/fresh_nested/surfaces/outer1.npz",
+    "neighbors": 96,
+    "samples_per_well": 64,
+    "degree": 2,
+    "ridge": 0.03,
+    "distance_softening": 5000.0,
+    "outer_held_fold": 1
+  },
+  "fold_sha256_note": "Predictions for each well use only wells in other Geo5 folds.",
+  "surface_rmse": {
+    "ANCC": 56.85684847535282,
+    "ASTNU": 57.45539240277348,
+    "ASTNL": 56.94732068874054,
+    "EGFDU": 56.435104046209965,
+    "EGFDL": 56.52064359003413,
+    "BUDA": 56.70369519853966
+  },
+  "surface_rows": {
+    "ANCC": 5046621,
+    "ASTNU": 5092255,
+    "ASTNL": 5092255,
+    "EGFDU": 5092255,
+    "EGFDL": 5086188,
+    "BUDA": 5092255
+  },
+  "hidden_rows": 3783989,
+  "wells": 773
+}

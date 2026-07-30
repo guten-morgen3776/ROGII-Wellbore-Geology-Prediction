@@ -1,0 +1,112 @@
+{
+  "asset": "existing GSN v3.51 canonical Geo5 OOF and inference checkpoints",
+  "source_archive": "/root/rogii/OOF/kaggle_infer_v3.51.rar",
+  "source_archive_sha256": "8ad2de8857c5f0cf32f9291433394e05e419f74a5b3ffadb3f9c35d96742336d",
+  "fold_csv": "/root/rogii/OOF/cv609_strict_geo5_rebuild_20260729/gsn_v351_existing_provenance/geo_kmeans_5fold.csv",
+  "fold_csv_sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da",
+  "checkpoints": [
+    {
+      "fold": 0,
+      "path": "/root/rogii/OOF/_teammate_assets/kaggle_infer_v3.51/kaggle_infer_v3.51/weights/fold_0_best.pth",
+      "sha256": "cee863520fa29a29292f64ba9938e9197f97dd1d00b85774a6b99e569f0517c7",
+      "bytes": 65885597
+    },
+    {
+      "fold": 1,
+      "path": "/root/rogii/OOF/_teammate_assets/kaggle_infer_v3.51/kaggle_infer_v3.51/weights/fold_1_best.pth",
+      "sha256": "19ae9a5e05e608ed11717a07fa9680ba20d50dd9625e301995343a10852131b9",
+      "bytes": 65885597
+    },
+    {
+      "fold": 2,
+      "path": "/root/rogii/OOF/_teammate_assets/kaggle_infer_v3.51/kaggle_infer_v3.51/weights/fold_2_best.pth",
+      "sha256": "b65a6ceaed709280b80c8606c7dd7d9548b25f48a47d7ce60318fb823e02b7ba",
+      "bytes": 65885597
+    },
+    {
+      "fold": 3,
+      "path": "/root/rogii/OOF/_teammate_assets/kaggle_infer_v3.51/kaggle_infer_v3.51/weights/fold_3_best.pth",
+      "sha256": "0f57335f616a0309a51576da74ca3ac3da7d38cbef76c39d7cb30337dd6c0f4c",
+      "bytes": 65885597
+    },
+    {
+      "fold": 4,
+      "path": "/root/rogii/OOF/_teammate_assets/kaggle_infer_v3.51/kaggle_infer_v3.51/weights/fold_4_best.pth",
+      "sha256": "2c8bb6a5666a12c1adbb22708f9e727415746bd56f1bdf6a374b91616452fd70",
+      "bytes": 65885597
+    }
+  ],
+  "fold_oof_membership": [
+    {
+      "fold": 0,
+      "path": "/root/rogii/OOF/gsn_v351_honest_oof_geo5_20260728/fold_0_pred.parquet",
+      "sha256": "c76ca5e933cd61cec74fa0c1e3307cafb9bd5869361ec8a60243065dcd016dd3",
+      "rows": 733914,
+      "wells": 154
+    },
+    {
+      "fold": 1,
+      "path": "/root/rogii/OOF/gsn_v351_honest_oof_geo5_20260728/fold_1_pred.parquet",
+      "sha256": "59dc264a5f0ba019e9f3474537517b04b65276feaef52364f06e53ec6fd63f7c",
+      "rows": 739998,
+      "wells": 155
+    },
+    {
+      "fold": 2,
+      "path": "/root/rogii/OOF/gsn_v351_honest_oof_geo5_20260728/fold_2_pred.parquet",
+      "sha256": "b0fa83c266e59b65c533016a5359a2ba4484ed441aa43ceaba4c419244eb348c",
+      "rows": 774283,
+      "wells": 155
+    },
+    {
+      "fold": 3,
+      "path": "/root/rogii/OOF/gsn_v351_honest_oof_geo5_20260728/fold_3_pred.parquet",
+      "sha256": "938016652779698d7e52658b04bba1bd7ad44986698032138fc10b31b873e49e",
+      "rows": 780194,
+      "wells": 155
+    },
+    {
+      "fold": 4,
+      "path": "/root/rogii/OOF/gsn_v351_honest_oof_geo5_20260728/fold_4_pred.parquet",
+      "sha256": "de314524b6f111db79dab46f644ab760645a87d91ede50f06f4f5250a026bb91",
+      "rows": 755600,
+      "wells": 154
+    }
+  ],
+  "oof_outputs": {
+    "argmin": {
+      "path": "/root/rogii/OOF/gsn_v351_honest_oof_geo5_20260728/gsn_v351_argmin_d.npy",
+      "sha256": "b168138c69ebf494feb98e41865e3ca9215bbf64848f6fd00a2f3862d9044876",
+      "rmse": 8.027986524293741
+    },
+    "viterbi_orig": {
+      "path": "/root/rogii/OOF/gsn_v351_honest_oof_geo5_20260728/gsn_v351_viterbi_orig_d.npy",
+      "sha256": "3bcf94429648f1b23c19f4b27e20f412f92496cba894815e521f2dd0c7a3cfd1",
+      "rmse": 8.36538359590036
+    },
+    "vit005": {
+      "path": "/root/rogii/OOF/gsn_v351_honest_oof_geo5_20260728/gsn_v351_vit005_d.npy",
+      "sha256": "725b0f7aeccb3f1dbcdda0968c9dde7dbf4c3d2af90f683cf70fb223b4af3f69",
+      "rmse": 7.985632864666576
+    },
+    "argsg": {
+      "path": "/root/rogii/OOF/gsn_v351_honest_oof_geo5_20260728/gsn_v351_argsg_d.npy",
+      "sha256": "f5d54205f331a3d3adbeda91a103bc31790c78d742ec3ed9f8de967a13e4af32",
+      "rmse": 8.017583767706613
+    },
+    "dual": {
+      "path": "/root/rogii/OOF/gsn_v351_honest_oof_geo5_20260728/gsn_v351_dual_d.npy",
+      "sha256": "8489a95132e7bf37bc0de8838df6f164e38779ef4a2951a8845a3b0d6281b506",
+      "rmse": 7.865915706279117
+    }
+  },
+  "training_logs": {
+    "available": false,
+    "status": "NOT_SUPPLIED_BY_SOURCE_ARCHIVE",
+    "reason": "The original v3.51 RAR contains code, best checkpoints, README, and manifest only. Other local GeoSteerNet logs have non-matching checkpoint hashes and are not attributed.",
+    "fabricated_or_inferred": false
+  },
+  "strict_geo5_oof_verified": true,
+  "checkpoint_driven_oof_verified": true,
+  "private_safe": true
+}

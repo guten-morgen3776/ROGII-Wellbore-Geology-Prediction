@@ -1,0 +1,440 @@
+{
+ "tag": "main_s4",
+ "preset": "medium_quality",
+ "time_limit": 2400,
+ "stride": 4,
+ "tune_frac": 0.2,
+ "folds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "pooled_rmse": 6.769610222475132,
+ "complete": true,
+ "per_fold": [
+  {
+   "fold": 0,
+   "rmse": 7.539206106147165,
+   "n_val": 733914,
+   "best_model": "WeightedEnsemble_L2",
+   "internal_val_rmse": 5.855792999267578,
+   "n_models": 6,
+   "sec": 201.2,
+   "lgbm_ref": 7.3709,
+   "vs_lgbm": 0.16830610614716512
+  },
+  {
+   "fold": 1,
+   "rmse": 6.30978315796814,
+   "n_val": 739998,
+   "best_model": "WeightedEnsemble_L2",
+   "internal_val_rmse": 7.013194561004639,
+   "n_models": 5,
+   "sec": 224.6,
+   "lgbm_ref": 6.2222,
+   "vs_lgbm": 0.08758315796814031
+  },
+  {
+   "fold": 2,
+   "rmse": 5.687524465371489,
+   "n_val": 774283,
+   "best_model": "WeightedEnsemble_L2",
+   "internal_val_rmse": 6.27744722366333,
+   "n_models": 6,
+   "sec": 416.6,
+   "lgbm_ref": 5.6158,
+   "vs_lgbm": 0.07172446537148858
+  },
+  {
+   "fold": 3,
+   "rmse": 7.187570039978836,
+   "n_val": 780194,
+   "best_model": "WeightedEnsemble_L2",
+   "internal_val_rmse": 6.096542835235596,
+   "n_models": 6,
+   "sec": 683.6,
+   "lgbm_ref": 7.5675,
+   "vs_lgbm": -0.37992996002116364
+  },
+  {
+   "fold": 4,
+   "rmse": 6.9865091372598,
+   "n_val": 755600,
+   "best_model": "WeightedEnsemble_L2",
+   "internal_val_rmse": 6.241610527038574,
+   "n_models": 6,
+   "sec": 241.6,
+   "lgbm_ref": 6.902,
+   "vs_lgbm": 0.0845091372597997
+  }
+ ],
+ "ref": {
+  "geo_v5na(LGBM 411\u7279\u5fb4)": 6.7735,
+  "geo\u7dda\u5f62\u30d6\u30ec\u30f3\u30c9": 6.8073,
+  "exp265 anchor\u5358\u4f53": 6.8087,
+  "persistence": 15.9099
+ },
+ "leaderboards": {
+  "0": [
+   {
+    "model": "WeightedEnsemble_L2",
+    "score_val": -5.855792999267578,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 2.2469661235809326,
+    "fit_time": 145.24559926986694,
+    "pred_time_val_marginal": 0.0006330013275146484,
+    "fit_time_marginal": 0.02572917938232422,
+    "stack_level": 2,
+    "can_infer": true,
+    "fit_order": 6
+   },
+   {
+    "model": "LightGBM",
+    "score_val": -5.934469223022461,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.08579182624816895,
+    "fit_time": 10.80742597579956,
+    "pred_time_val_marginal": 0.08579182624816895,
+    "fit_time_marginal": 10.80742597579956,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 2
+   },
+   {
+    "model": "LightGBMXT",
+    "score_val": -5.938897609710693,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.0844430923461914,
+    "fit_time": 11.264506101608276,
+    "pred_time_val_marginal": 0.0844430923461914,
+    "fit_time_marginal": 11.264506101608276,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 1
+   },
+   {
+    "model": "LightGBMLarge",
+    "score_val": -5.984405994415283,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.18546319007873535,
+    "fit_time": 22.833494901657104,
+    "pred_time_val_marginal": 0.18546319007873535,
+    "fit_time_marginal": 22.833494901657104,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 5
+   },
+   {
+    "model": "CatBoost",
+    "score_val": -6.179807662963867,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.01458883285522461,
+    "fit_time": 15.237552881240845,
+    "pred_time_val_marginal": 0.01458883285522461,
+    "fit_time_marginal": 15.237552881240845,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 3
+   },
+   {
+    "model": "NeuralNetTorch",
+    "score_val": -6.2768168449401855,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 1.8906350135803223,
+    "fit_time": 100.31444311141968,
+    "pred_time_val_marginal": 1.8906350135803223,
+    "fit_time_marginal": 100.31444311141968,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 4
+   }
+  ],
+  "1": [
+   {
+    "model": "WeightedEnsemble_L2",
+    "score_val": -7.013194561004639,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 2.515958786010742,
+    "fit_time": 178.12890815734863,
+    "pred_time_val_marginal": 0.0007879734039306641,
+    "fit_time_marginal": 0.02055191993713379,
+    "stack_level": 2,
+    "can_infer": true,
+    "fit_order": 5
+   },
+   {
+    "model": "LightGBMXT",
+    "score_val": -7.119063377380371,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.07703089714050293,
+    "fit_time": 13.411898136138916,
+    "pred_time_val_marginal": 0.07703089714050293,
+    "fit_time_marginal": 13.411898136138916,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 1
+   },
+   {
+    "model": "LightGBM",
+    "score_val": -7.133326053619385,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.07489991188049316,
+    "fit_time": 12.70458698272705,
+    "pred_time_val_marginal": 0.07489991188049316,
+    "fit_time_marginal": 12.70458698272705,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 2
+   },
+   {
+    "model": "LightGBMLarge",
+    "score_val": -7.229541778564453,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.5572171211242676,
+    "fit_time": 53.860291957855225,
+    "pred_time_val_marginal": 0.5572171211242676,
+    "fit_time_marginal": 53.860291957855225,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 4
+   },
+   {
+    "model": "NeuralNetTorch",
+    "score_val": -7.41977596282959,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 1.8060228824615479,
+    "fit_time": 98.13157916069031,
+    "pred_time_val_marginal": 1.8060228824615479,
+    "fit_time_marginal": 98.13157916069031,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 3
+   }
+  ],
+  "2": [
+   {
+    "model": "WeightedEnsemble_L2",
+    "score_val": -6.27744722366333,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 3.0255658626556396,
+    "fit_time": 292.1259768009186,
+    "pred_time_val_marginal": 0.0005810260772705078,
+    "fit_time_marginal": 0.024599075317382812,
+    "stack_level": 2,
+    "can_infer": true,
+    "fit_order": 6
+   },
+   {
+    "model": "LightGBMLarge",
+    "score_val": -6.421335220336914,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.8026251792907715,
+    "fit_time": 80.48193001747131,
+    "pred_time_val_marginal": 0.8026251792907715,
+    "fit_time_marginal": 80.48193001747131,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 5
+   },
+   {
+    "model": "LightGBM",
+    "score_val": -6.492855072021484,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.6469969749450684,
+    "fit_time": 77.34607410430908,
+    "pred_time_val_marginal": 0.6469969749450684,
+    "fit_time_marginal": 77.34607410430908,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 2
+   },
+   {
+    "model": "CatBoost",
+    "score_val": -6.519314289093018,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.03113698959350586,
+    "fit_time": 52.78570485115051,
+    "pred_time_val_marginal": 0.03113698959350586,
+    "fit_time_marginal": 52.78570485115051,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 3
+   },
+   {
+    "model": "LightGBMXT",
+    "score_val": -6.53378438949585,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.3881368637084961,
+    "fit_time": 54.52809977531433,
+    "pred_time_val_marginal": 0.3881368637084961,
+    "fit_time_marginal": 54.52809977531433,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 1
+   },
+   {
+    "model": "NeuralNetTorch",
+    "score_val": -6.595663070678711,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 1.8030858039855957,
+    "fit_time": 104.30564308166504,
+    "pred_time_val_marginal": 1.8030858039855957,
+    "fit_time_marginal": 104.30564308166504,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 4
+   }
+  ],
+  "3": [
+   {
+    "model": "WeightedEnsemble_L2",
+    "score_val": -6.096542835235596,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 2.3099472522735596,
+    "fit_time": 187.9774739742279,
+    "pred_time_val_marginal": 0.0006251335144042969,
+    "fit_time_marginal": 0.027133941650390625,
+    "stack_level": 2,
+    "can_infer": true,
+    "fit_order": 6
+   },
+   {
+    "model": "LightGBMXT",
+    "score_val": -6.203371524810791,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.13717198371887207,
+    "fit_time": 20.576082944869995,
+    "pred_time_val_marginal": 0.13717198371887207,
+    "fit_time_marginal": 20.576082944869995,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 1
+   },
+   {
+    "model": "CatBoost",
+    "score_val": -6.210398197174072,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.02524399757385254,
+    "fit_time": 36.92168712615967,
+    "pred_time_val_marginal": 0.02524399757385254,
+    "fit_time_marginal": 36.92168712615967,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 3
+   },
+   {
+    "model": "LightGBM",
+    "score_val": -6.287328243255615,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.2644929885864258,
+    "fit_time": 32.19557785987854,
+    "pred_time_val_marginal": 0.2644929885864258,
+    "fit_time_marginal": 32.19557785987854,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 2
+   },
+   {
+    "model": "LightGBMLarge",
+    "score_val": -6.310251712799072,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 6.651779890060425,
+    "fit_time": 448.04013109207153,
+    "pred_time_val_marginal": 6.651779890060425,
+    "fit_time_marginal": 448.04013109207153,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 5
+   },
+   {
+    "model": "NeuralNetTorch",
+    "score_val": -6.505532741546631,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 1.8824131488800049,
+    "fit_time": 98.25699210166931,
+    "pred_time_val_marginal": 1.8824131488800049,
+    "fit_time_marginal": 98.25699210166931,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 4
+   }
+  ],
+  "4": [
+   {
+    "model": "WeightedEnsemble_L2",
+    "score_val": -6.241610527038574,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 2.3214850425720215,
+    "fit_time": 182.7346694469452,
+    "pred_time_val_marginal": 0.0006110668182373047,
+    "fit_time_marginal": 0.025770187377929688,
+    "stack_level": 2,
+    "can_infer": true,
+    "fit_order": 6
+   },
+   {
+    "model": "LightGBMLarge",
+    "score_val": -6.331567287445068,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.25524306297302246,
+    "fit_time": 30.95455813407898,
+    "pred_time_val_marginal": 0.25524306297302246,
+    "fit_time_marginal": 30.95455813407898,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 5
+   },
+   {
+    "model": "LightGBM",
+    "score_val": -6.4349870681762695,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.17507195472717285,
+    "fit_time": 21.775333881378174,
+    "pred_time_val_marginal": 0.17507195472717285,
+    "fit_time_marginal": 21.775333881378174,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 2
+   },
+   {
+    "model": "CatBoost",
+    "score_val": -6.58890962600708,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.039293766021728516,
+    "fit_time": 28.480623245239258,
+    "pred_time_val_marginal": 0.039293766021728516,
+    "fit_time_marginal": 28.480623245239258,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 3
+   },
+   {
+    "model": "LightGBMXT",
+    "score_val": -6.891167163848877,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.12062215805053711,
+    "fit_time": 17.504032135009766,
+    "pred_time_val_marginal": 0.12062215805053711,
+    "fit_time_marginal": 17.504032135009766,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 1
+   },
+   {
+    "model": "NeuralNetTorch",
+    "score_val": -7.002157211303711,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 1.8512651920318604,
+    "fit_time": 101.49838399887085,
+    "pred_time_val_marginal": 1.8512651920318604,
+    "fit_time_marginal": 101.49838399887085,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 4
+   }
+  ]
+ },
+ "total_sec": 1769.0
+}

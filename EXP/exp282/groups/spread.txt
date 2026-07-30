@@ -1,0 +1,17 @@
+hmm_sg_candidate_disagree_range
+hmm_sg_candidate_disagree_std
+hmm_sg_prop_minus_sc_ens
+memb_best_minus_sc_ens
+memb_candidate_disagree_range
+memb_candidate_disagree_std
+sdf_sg_candidate_disagree_range
+sdf_sg_candidate_disagree_std
+sdf_sg_prop_minus_sc_ens
+sg_candidate_disagree_range
+sg_prop_minus_sc_ens
+src_stack_quad_mean
+src_stack_quad_range
+src_stack_quad_std
+src_stack_tri_mean
+src_stack_tri_range
+src_stack_tri_std

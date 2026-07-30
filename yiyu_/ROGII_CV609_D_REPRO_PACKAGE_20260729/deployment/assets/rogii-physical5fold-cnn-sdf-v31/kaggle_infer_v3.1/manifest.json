@@ -1,0 +1,40 @@
+{
+  "name": "rogii-geosteernet-sdf-physical5fold",
+  "version": "v3.1-physical5fold-20260722",
+  "checkpoint": "best",
+  "fold_map": "physical_typewell_groupkfold_5fold_20260722",
+  "protocol": "physical_fold + future_only_unknown_segment + private_safe",
+  "honest_xy_oof_rmse": 8.576826385845019,
+  "weights": [
+    {
+      "file": "fold_0_best.pth",
+      "sha256": "196e0078bf22c92f9f193f5f33bcabd70386d4c9308b617c641c59b343c386d1",
+      "bytes": 65885597
+    },
+    {
+      "file": "fold_1_best.pth",
+      "sha256": "36c554e42f27fc7d5df2533e7d99167b390a8ef94922bef66830e0624d992499",
+      "bytes": 65885597
+    },
+    {
+      "file": "fold_2_best.pth",
+      "sha256": "182344efd81f174d7a8ebb2e1edbce341a4b5f580cd348b25a447d087bdfdeda",
+      "bytes": 65885597
+    },
+    {
+      "file": "fold_3_best.pth",
+      "sha256": "7cae0e59289564b3af7480fec441579218a47005d879f7fa62182eba5ec870b7",
+      "bytes": 65885597
+    },
+    {
+      "file": "fold_4_best.pth",
+      "sha256": "18426809799c72e67aadb75b57eca23f1100cf2993db9a81e35d63a9d5688faa",
+      "bytes": 65885597
+    }
+  ],
+  "layout": {
+    "code": "code/",
+    "weights": "weights/",
+    "imports": "sys.path.insert(0, code/) then from src.infer import run_inference"
+  }
+}

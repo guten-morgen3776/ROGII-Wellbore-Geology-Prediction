@@ -1,0 +1,130 @@
+{
+  "csv": {
+    "pooled_rmse": 10.732683532697825,
+    "level": 8.565876202792023,
+    "swing": 6.4665494072287615,
+    "folds": [
+      {
+        "fold": 0,
+        "n_val_rows": 100152,
+        "rmse": 7.528188234993114,
+        "best_iter": 73,
+        "sec": 6.2
+      },
+      {
+        "fold": 1,
+        "n_val_rows": 87752,
+        "rmse": 7.680535796495821,
+        "best_iter": 186,
+        "sec": 8.3
+      },
+      {
+        "fold": 2,
+        "n_val_rows": 124218,
+        "rmse": 16.37966534539382,
+        "best_iter": 1028,
+        "sec": 24.3
+      },
+      {
+        "fold": 3,
+        "n_val_rows": 78583,
+        "rmse": 7.724071680491757,
+        "best_iter": 782,
+        "sec": 20.3
+      },
+      {
+        "fold": 4,
+        "n_val_rows": 102932,
+        "rmse": 8.812950242754953,
+        "best_iter": 86,
+        "sec": 6.2
+      }
+    ],
+    "audit": {
+      "name": "exp266/csv",
+      "ok": true,
+      "sizes": {
+        "0": 155,
+        "1": 155,
+        "2": 155,
+        "3": 154,
+        "4": 154
+      },
+      "n_group_span": 0,
+      "leak_pct_by_fold": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "leak_pct_mean": 0.0,
+      "flat": null
+    },
+    "sec": 65.4
+  },
+  "well": {
+    "pooled_rmse": 9.940587473889734,
+    "level": 7.7364657007994255,
+    "swing": 6.241985143137444,
+    "folds": [
+      {
+        "fold": 0,
+        "n_val_rows": 98751,
+        "rmse": 7.863300487722857,
+        "best_iter": 83,
+        "sec": 6.1
+      },
+      {
+        "fold": 1,
+        "n_val_rows": 98521,
+        "rmse": 5.780694057697561,
+        "best_iter": 409,
+        "sec": 12.9
+      },
+      {
+        "fold": 2,
+        "n_val_rows": 98809,
+        "rmse": 13.785991497112907,
+        "best_iter": 1421,
+        "sec": 31.9
+      },
+      {
+        "fold": 3,
+        "n_val_rows": 98758,
+        "rmse": 11.81658819985519,
+        "best_iter": 326,
+        "sec": 11.1
+      },
+      {
+        "fold": 4,
+        "n_val_rows": 98798,
+        "rmse": 8.303527821861582,
+        "best_iter": 132,
+        "sec": 7.2
+      }
+    ],
+    "audit": {
+      "name": "exp266/well",
+      "ok": false,
+      "sizes": {
+        "0": 20,
+        "1": 20,
+        "2": 20,
+        "3": 20,
+        "4": 20
+      },
+      "n_group_span": 23,
+      "leak_pct_by_fold": [
+        95.0,
+        95.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "leak_pct_mean": 98.0,
+      "flat": null
+    },
+    "sec": 69.4
+  }
+}

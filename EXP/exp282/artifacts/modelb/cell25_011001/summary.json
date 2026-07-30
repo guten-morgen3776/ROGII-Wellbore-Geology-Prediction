@@ -1,0 +1,411 @@
+{
+  "feature_set": "v5na",
+  "feature_set_canonical": "v5na",
+  "hyperparams_match_yiyu": {
+    "learning_rate": 0.02,
+    "n_estimators": 4000,
+    "num_leaves": 127,
+    "min_child_samples": 80,
+    "subsample": 0.8,
+    "colsample_bytree": 0.6,
+    "reg_alpha": 1.0,
+    "reg_lambda": 10.0,
+    "max_bin": 256,
+    "early_stopping": 200,
+    "identical_to_yiyu_local_training_metadata": true
+  },
+  "n_features": 341,
+  "dropped_cols": [
+    "gr_vs_tw_last",
+    "tdpf0",
+    "hyb_d",
+    "sc8_d",
+    "sc8_sc",
+    "sc15_d",
+    "sc15_sc",
+    "sc25_sc",
+    "sc_cons_d",
+    "sc_trust",
+    "sc_std",
+    "tdsc-30",
+    "tdsc-15",
+    "tdsc-8",
+    "tdsc-4",
+    "tdsc-2",
+    "tdsc0",
+    "tdsc2",
+    "tdsc4",
+    "tdsc8",
+    "tdsc15",
+    "tdsc30",
+    "sc_vs_spatial",
+    "m_updip_proj",
+    "m_slope_tvt",
+    "dip_knn_dist",
+    "dipint_vs_flat",
+    "mk3_gr_minabs",
+    "mk3_gr_best",
+    "mk3_gap02",
+    "mk3_gap_max",
+    "mk3_med_vs_hyb",
+    "mk3_hyb_nearest_abs",
+    "tdpf_gr_sharp",
+    "tdpf_gr_argmin_off",
+    "tdpf_gr_center_abs",
+    "tdpf_gr_center_minus_best",
+    "tdbc_gr_minabs",
+    "tdbc_gr_argmin_off",
+    "tdsc_gr_minabs",
+    "tdsc_gr_margin",
+    "tdsc_gr_sharp",
+    "tdsc_gr_argmin_off",
+    "tdsc_gr_center_abs",
+    "tdsc_gr_center_minus_best",
+    "sg_prop_minus_sc_ens",
+    "sg_candidate_disagree_std",
+    "sg_candidate_disagree_range",
+    "memb_base_d",
+    "memb_best_minus_sc_ens",
+    "memb_path_mtw4_d",
+    "memb_candidate_disagree_std",
+    "memb_candidate_disagree_range",
+    "hmm_sg_prop_minus_sc_ens",
+    "hmm_sg_candidate_disagree_std",
+    "hmm_sg_candidate_disagree_range",
+    "sdf_sg_prop_minus_sc_ens",
+    "sdf_sg_candidate_disagree_std",
+    "sdf_sg_candidate_disagree_range",
+    "sg_prop_minus_exp249_base",
+    "hmm_sg_minus_hmm_base",
+    "src_stack_tri_std",
+    "src_stack_tri_range",
+    "src_stack_tri_mean",
+    "sdf_sg_minus_sdf_base",
+    "src_stack_quad_std",
+    "src_stack_quad_range",
+    "src_stack_quad_mean",
+    "hmm_base_d",
+    "sdf_base_d"
+  ],
+  "meta": {
+    "feature_set": "v5na",
+    "anchor_label": "exp249",
+    "anchor_path": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp276/artifacts/anchors/exp249_oof.npy",
+    "n_base": 249,
+    "n_sg": 17,
+    "n_member": 29,
+    "n_warp_sg": 17,
+    "n_hmm_sg": 17,
+    "n_sdf_sg": 17,
+    "n_cross_warp": 17,
+    "n_cross_hmm": 21,
+    "n_cross_sdf": 25,
+    "gates": {
+      "sg_base_d_vs_public_lgb_base_d_maxabs": 0.0,
+      "memb_base_d_vs_public_lgb_base_d_maxabs": 0.0,
+      "warp_sg_base_d_vs_warp_base_d_maxabs": 0.0,
+      "hmm_sg_base_d_vs_hmm_base_d_maxabs": 0.0,
+      "sdf_sg_base_d_vs_sdf_base_d_maxabs": 0.0
+    }
+  },
+  "rmse": 6.828029206854231,
+  "level_resid": 4.912289142608643,
+  "swing_resid": 4.742509841918945,
+  "folds": [
+    {
+      "fold": 1,
+      "n_train": 3050075,
+      "n_val": 733914,
+      "n_features": 341,
+      "best_iteration": 1192,
+      "rmse": 7.350842331860847,
+      "elapsed_s": 465.6,
+      "level_resid": 5.629058361053467,
+      "swing_resid": 4.727428913116455
+    },
+    {
+      "fold": 2,
+      "n_train": 3043991,
+      "n_val": 739998,
+      "n_features": 341,
+      "best_iteration": 160,
+      "rmse": 6.2273101626401495,
+      "elapsed_s": 173.9,
+      "level_resid": 4.354735851287842,
+      "swing_resid": 4.451478958129883
+    },
+    {
+      "fold": 3,
+      "n_train": 3009706,
+      "n_val": 774283,
+      "n_features": 341,
+      "best_iteration": 225,
+      "rmse": 5.673733473718172,
+      "elapsed_s": 194.6,
+      "level_resid": 3.851606845855713,
+      "swing_resid": 4.166098117828369
+    },
+    {
+      "fold": 4,
+      "n_train": 3003795,
+      "n_val": 780194,
+      "n_features": 341,
+      "best_iteration": 717,
+      "rmse": 7.762728588001125,
+      "elapsed_s": 342.4,
+      "level_resid": 5.784101963043213,
+      "swing_resid": 5.17726993560791
+    },
+    {
+      "fold": 5,
+      "n_train": 3028389,
+      "n_val": 755600,
+      "n_features": 341,
+      "best_iteration": 156,
+      "rmse": 6.914344585463723,
+      "elapsed_s": 172.8,
+      "level_resid": 4.663548469543457,
+      "swing_resid": 5.104848384857178
+    },
+    {
+      "fold": 0,
+      "n_val": 3783989,
+      "n_features": 341,
+      "rmse": 6.828029206854231,
+      "level_resid": 4.912289142608643,
+      "swing_resid": 4.742509841918945
+    }
+  ],
+  "repro_gate": {
+    "status": "SKIPPED",
+    "reason": "gate only meaningful for --features v2 on the full 773-well set with real (non-fixture) inputs"
+  },
+  "top_features": [
+    {
+      "feature": "sg_base_d",
+      "gain": 23862073169.88826,
+      "split": 3116,
+      "gain_pct": 31.641585217439324
+    },
+    {
+      "feature": "sdf_sg_base_d",
+      "gain": 15977109349.138718,
+      "split": 5650,
+      "gain_pct": 21.185965837916612
+    },
+    {
+      "feature": "blend_quad_sg_d",
+      "gain": 5184013095.784233,
+      "split": 1331,
+      "gain_pct": 6.874104817747751
+    },
+    {
+      "feature": "memb_prop_mean_d",
+      "gain": 5021445918.862541,
+      "split": 932,
+      "gain_pct": 6.658537496941052
+    },
+    {
+      "feature": "memb_path_mtw0p25_d",
+      "gain": 2575377659.0089264,
+      "split": 805,
+      "gain_pct": 3.4150021703668223
+    },
+    {
+      "feature": "sdf_sg_prop_d",
+      "gain": 1490239455.5120087,
+      "split": 1538,
+      "gain_pct": 1.9760872573920787
+    },
+    {
+      "feature": "memb_prop_best_d",
+      "gain": 1488418173.381897,
+      "split": 477,
+      "gain_pct": 1.9736722009418433
+    },
+    {
+      "feature": "memb_path_mtw1_d",
+      "gain": 1248726105.930748,
+      "split": 306,
+      "gain_pct": 1.6558357361802503
+    },
+    {
+      "feature": "memb_path_mtw2_d",
+      "gain": 1210594875.620514,
+      "split": 368,
+      "gain_pct": 1.6052729638378367
+    },
+    {
+      "feature": "hmm_sg_base_d",
+      "gain": 1197355489.4802628,
+      "split": 3222,
+      "gain_pct": 1.5877172736092116
+    },
+    {
+      "feature": "memb_path_mtw0p5_d",
+      "gain": 1193551324.2905731,
+      "split": 446,
+      "gain_pct": 1.5826728746513425
+    },
+    {
+      "feature": "blend_tri_sg_d",
+      "gain": 1015048253.328804,
+      "split": 930,
+      "gain_pct": 1.3459742403290387
+    },
+    {
+      "feature": "hmm_sg_prop_d",
+      "gain": 841562249.9651642,
+      "split": 1006,
+      "gain_pct": 1.1159283377630096
+    },
+    {
+      "feature": "hmm_sg_prop_minus_beam_mean",
+      "gain": 487372623.84672546,
+      "split": 1047,
+      "gain_pct": 0.6462658252826645
+    },
+    {
+      "feature": "sdf_base_minus_exp249_base",
+      "gain": 270287015.35500336,
+      "split": 1575,
+      "gain_pct": 0.3584059762382632
+    },
+    {
+      "feature": "sg_prop_minus_hmm_base",
+      "gain": 259429149.34183502,
+      "split": 1666,
+      "gain_pct": 0.3440082292240287
+    },
+    {
+      "feature": "sg_prop_d",
+      "gain": 258855525.23876953,
+      "split": 472,
+      "gain_pct": 0.3432475922160579
+    },
+    {
+      "feature": "pmf_fwd_d",
+      "gain": 227208759.6064453,
+      "split": 1755,
+      "gain_pct": 0.30128334944124596
+    },
+    {
+      "feature": "last_tvt",
+      "gain": 216406721.99568176,
+      "split": 3456,
+      "gain_pct": 0.28695963200271796
+    },
+    {
+      "feature": "dipint_d",
+      "gain": 201117690.5758133,
+      "split": 2822,
+      "gain_pct": 0.26668607123037286
+    },
+    {
+      "feature": "srf_self_d",
+      "gain": 187008954.3932953,
+      "split": 2188,
+      "gain_pct": 0.24797760549685657
+    },
+    {
+      "feature": "memb_best_minus_beam_mean",
+      "gain": 185664278.45848083,
+      "split": 674,
+      "gain_pct": 0.24619453837279115
+    },
+    {
+      "feature": "memb_path_mtw0_d",
+      "gain": 180079528.8232727,
+      "split": 494,
+      "gain_pct": 0.23878904890662467
+    },
+    {
+      "feature": "hmm_base_minus_sdf_base",
+      "gain": 160840237.89163208,
+      "split": 1993,
+      "gain_pct": 0.21327736518985457
+    },
+    {
+      "feature": "srf_bias",
+      "gain": 159167214.36878967,
+      "split": 2163,
+      "gain_pct": 0.21105890261152335
+    },
+    {
+      "feature": "slp_200",
+      "gain": 155860483.15623474,
+      "split": 1531,
+      "gain_pct": 0.20667411103418226
+    },
+    {
+      "feature": "seed_std",
+      "gain": 155006455.95755005,
+      "split": 2019,
+      "gain_pct": 0.20554165392566526
+    },
+    {
+      "feature": "sdf_sg_prop_minus_beam_mean",
+      "gain": 146846401.77870178,
+      "split": 889,
+      "gain_pct": 0.19472125924157008
+    },
+    {
+      "feature": "ktvt_range",
+      "gain": 143396826.8971405,
+      "split": 1554,
+      "gain_pct": 0.1901470541085225
+    },
+    {
+      "feature": "dense_bias",
+      "gain": 126548428.68580627,
+      "split": 1985,
+      "gain_pct": 0.1678057418517979
+    }
+  ],
+  "args": {
+    "features": "v5na",
+    "anchor_label": "None",
+    "xy": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp242/artifacts/full/Xy.parquet",
+    "features_json": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp242/artifacts/full/features.json",
+    "full_oof": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp276/artifacts/anchors/full249_oof.npy",
+    "exp249_oof": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp276/artifacts/anchors/exp249_oof.npy",
+    "exp265_oof": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp276/artifacts/anchors/exp265_oof.npy",
+    "sdf_oof": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp276/artifacts/anchors/sdf_oof.npy",
+    "warp_oof": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp276/artifacts/anchors/warp_oof.npy",
+    "hmm_oof": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp276/artifacts/anchors/hmm_oof.npy",
+    "sg_sidecar": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp276/artifacts/sidecars/exp249_sg_path_features.parquet",
+    "member_sidecar": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp276/artifacts/sidecars/exp249_member_path_features.parquet",
+    "warp_sg_sidecar": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp276/artifacts/sidecars/warp_sg_path_features.parquet",
+    "hmm_sg_sidecar": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp276/artifacts/sidecars/hmm_sg_path_features.parquet",
+    "sdf_sg_sidecar": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp276/artifacts/sidecars/sdf_sg_path_features.parquet",
+    "out_root": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp282/artifacts/modelb",
+    "tag": "cell25_011001",
+    "drop_cols": "@/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp282/drops/cell25_011001.txt",
+    "expect_cols": "341",
+    "n_splits": "5",
+    "foldmap_geo": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp276/foldmap_geo.json",
+    "seed": "42",
+    "n_estimators": "4000",
+    "learning_rate": "0.02",
+    "num_leaves": "127",
+    "min_child_samples": "80",
+    "subsample": "0.8",
+    "colsample_bytree": "0.6",
+    "reg_alpha": "1.0",
+    "reg_lambda": "10.0",
+    "max_bin": "256",
+    "early_stopping": "200",
+    "log_period": "300",
+    "n_jobs": "6",
+    "wells": "0",
+    "smoke": "False",
+    "smoke_wells": "40",
+    "fixture": "None",
+    "repro_tol": "0.05",
+    "anchor_tol": "0.001",
+    "allow_anchor_mismatch": "False",
+    "features_label": "v5na",
+    "fixture_auto": "False"
+  },
+  "elapsed_s": 1420.7
+}

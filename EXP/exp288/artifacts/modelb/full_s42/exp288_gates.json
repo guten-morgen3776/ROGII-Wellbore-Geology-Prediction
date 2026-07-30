@@ -1,0 +1,32 @@
+{
+  "dup": {
+    "cons_all_mean__vs__blend_quad_sg_d": 0.0,
+    "cons_warp_minus_hmm__vs__warp_sg_minus_hmm_sg": 0.0,
+    "cons_warp_minus_sdf__vs__warp_sg_minus_sdf_sg": 0.0,
+    "cons_hmm_minus_sdf__vs__hmm_sg_minus_sdf_sg": 0.0
+  },
+  "leak": {
+    "input": {
+      "sg_prop_d": 0.8509417233699526,
+      "warp_sg_prop_d": 0.745043695235583,
+      "hmm_sg_prop_d": 0.7800738111903919,
+      "sdf_sg_prop_d": 0.8494552067912646
+    },
+    "ref": {
+      "blend_quad_sg_d": 0.8730513469935798
+    },
+    "new": {
+      "cons_whs_mean": 0.868309128107887,
+      "cons_whs_std": 0.09654968546026126,
+      "cons_whs_range": 0.09806025036327329,
+      "cons_all_std": 0.09833401977529221,
+      "cons_all_range": 0.09665912666470912,
+      "cons_whs_minus_sgbase": 0.04938583594282776,
+      "cons_all_minus_sgbase": 0.05087087039802538,
+      "cons_whs_median": 0.8702908073913322,
+      "cons_all_median": 0.8766307761185325,
+      "cons_sign_positive_count": 0.6609057904523473,
+      "cons_sign_agree": 0.020458496905983784
+    }
+  }
+}

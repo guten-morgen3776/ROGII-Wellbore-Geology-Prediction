@@ -1,0 +1,29 @@
+{
+  "outer": 4,
+  "protocol": "complete outer Geo5 fold excluded from structural donor cloud",
+  "fold_csv": "/root/rogii/OOF/geo_kmeans_5fold.csv",
+  "fold_sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da",
+  "allowed_donor_wells": 619,
+  "held_wells": 154,
+  "held_donor_overlap": 0,
+  "sidecar": "/root/rogii/OOF/cv609_strict_geo5_rebuild_20260729/upf10_outer_excluded/upf10_sidecar_outer4.npy",
+  "sidecar_sha256": "4661eb9c6e4f5f922bc5fe1ef2801bfd40eba8e1370276459c9927687553f864",
+  "family_paths": "/root/rogii/OOF/cv609_strict_geo5_rebuild_20260729/upf10_outer_excluded/upf_family_paths_outer4.npy",
+  "family_paths_sha256": "7039d84d7af5c6ddd091e0d0edbddaf885c1acd7dd3c0d838eb832e117a34e61",
+  "rows": 3783989,
+  "features": [
+    "upf_path_d",
+    "upf_level_d",
+    "upf_level_vs_full249_base",
+    "upf_level_vs_pf_ancc",
+    "upf_mode_std",
+    "upf_mode_range",
+    "upf_entropy",
+    "upf_top_prob",
+    "upf_top2_gap_ft",
+    "upf_neartie_10_25"
+  ],
+  "elapsed_s": 2594.7624311447144,
+  "private_safe": true,
+  "strict_geo5_oof": true
+}

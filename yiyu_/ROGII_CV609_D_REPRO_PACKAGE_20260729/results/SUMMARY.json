@@ -1,0 +1,287 @@
+{
+  "variant": "D_m2_feature_and_direct",
+  "protocol": "per-row Winsor 1.25 sigma; held-fold joint weights and odd cubic; no U",
+  "arms": {
+    "fg2_nupf_a2_m2": {
+      "path": "/root/rogii/OOF/cv62_m2_bc_ablation_geo5_20260729/c_model/oof/oof.npy",
+      "sha256": "3127b00e444771b5ca5617fd3cbb7a100842be4a8acd1d30f23b88b1e206f83c"
+    },
+    "gsn_ensemble": {
+      "path": "/root/rogii/OOF/gsn_v31_v351_map_ensemble_oof_geo5_20260728/gsn_v31_v351_map_dual_d.npy",
+      "sha256": "3725f3b1d9eb1bbb1519a90f96770193d430b4e72a8fe30fc6b839b124e1fdd1"
+    },
+    "warp": {
+      "path": "/root/rogii/OOF/OOF_exp265/warp_d.npy",
+      "sha256": "331d854aa576c3a10ce19999986d5056a57ffd579c1708963c333340edb69cd5"
+    },
+    "hmm": {
+      "path": "/root/rogii/OOF/OOF_exp265/hmm_d.npy",
+      "sha256": "b2d446c54b9e571aa3d82662dfadf1a28ded2613826a5149b0738f90d18c7340"
+    },
+    "m2": {
+      "path": "/root/rogii/OOF/cv62_m2_bc_ablation_geo5_20260729/m2_nested/foldout.npy",
+      "sha256": "ae66a21e612730e254456a9818e94c17211d5cfd33ec3de56da17350aa50542b"
+    }
+  },
+  "clip_rates": {
+    "fg2_nupf_a2_m2": 0.07920953258585053,
+    "gsn_ensemble": 0.17674205712543034,
+    "warp": 0.4282782005973062,
+    "hmm": 0.24955490092598048,
+    "m2": 0.3817722514521052
+  },
+  "formal_outer": {
+    "metrics": {
+      "rmse": 6.093587739803292,
+      "level_rmse": 4.385857892379487,
+      "swing_rmse": 4.2303737530546375,
+      "mean_per_well_rmse": 4.710907931279128,
+      "fold_rmse": [
+        6.580027430733319,
+        5.762210932790814,
+        5.198284430624951,
+        6.479082140659102,
+        6.3518962624426925
+      ]
+    },
+    "folds": [
+      {
+        "held_fold": 0,
+        "weight_fg2_nupf_a2_m2": 0.29340021751967194,
+        "weight_gsn_ensemble": 0.441170126160449,
+        "weight_warp": 0.07463440835011424,
+        "weight_hmm": 0.07628806494635895,
+        "weight_m2": 0.11450718302340586,
+        "cubic_coef": [
+          1.0853896148539186,
+          -0.002781427458101948,
+          0.00010666865292384715
+        ],
+        "valid_rmse": 6.580027430733319,
+        "optimizer": [
+          {
+            "success": true,
+            "mse": 34.63773250258766,
+            "iterations": 9,
+            "message": "Optimization terminated successfully"
+          },
+          {
+            "success": true,
+            "mse": 34.637732502587646,
+            "iterations": 9,
+            "message": "Optimization terminated successfully"
+          },
+          {
+            "success": true,
+            "mse": 34.63773250258762,
+            "iterations": 9,
+            "message": "Optimization terminated successfully"
+          }
+        ]
+      },
+      {
+        "held_fold": 1,
+        "weight_fg2_nupf_a2_m2": 0.3699718440427467,
+        "weight_gsn_ensemble": 0.4296059146304278,
+        "weight_warp": 0.06347812385410481,
+        "weight_hmm": 0.027521420517913335,
+        "weight_m2": 0.10942269695480741,
+        "cubic_coef": [
+          1.109112399362592,
+          -0.004297845290586024,
+          0.00014056357161487944
+        ],
+        "valid_rmse": 5.762210932790814,
+        "optimizer": [
+          {
+            "success": true,
+            "mse": 36.94813457663665,
+            "iterations": 9,
+            "message": "Optimization terminated successfully"
+          },
+          {
+            "success": true,
+            "mse": 36.94813457663661,
+            "iterations": 9,
+            "message": "Optimization terminated successfully"
+          },
+          {
+            "success": true,
+            "mse": 36.948134576636654,
+            "iterations": 11,
+            "message": "Optimization terminated successfully"
+          }
+        ]
+      },
+      {
+        "held_fold": 2,
+        "weight_fg2_nupf_a2_m2": 0.40702758036709685,
+        "weight_gsn_ensemble": 0.4344582998158446,
+        "weight_warp": 0.054570482086915874,
+        "weight_hmm": 2.5604470098808226e-18,
+        "weight_m2": 0.1039436377301427,
+        "cubic_coef": [
+          1.0700341889670164,
+          -0.0013050787608973721,
+          8.889419529498403e-05
+        ],
+        "valid_rmse": 5.198284430624951,
+        "optimizer": [
+          {
+            "success": true,
+            "mse": 38.555269427669494,
+            "iterations": 9,
+            "message": "Optimization terminated successfully"
+          },
+          {
+            "success": true,
+            "mse": 38.555269427669494,
+            "iterations": 9,
+            "message": "Optimization terminated successfully"
+          },
+          {
+            "success": true,
+            "mse": 38.55526942766953,
+            "iterations": 11,
+            "message": "Optimization terminated successfully"
+          }
+        ]
+      },
+      {
+        "held_fold": 3,
+        "weight_fg2_nupf_a2_m2": 0.31908786012678864,
+        "weight_gsn_ensemble": 0.44716034309556296,
+        "weight_warp": 0.07977962611241599,
+        "weight_hmm": 2.666694769599401e-16,
+        "weight_m2": 0.15397217066523228,
+        "cubic_coef": [
+          1.079475109688752,
+          -0.0012740169902873855,
+          7.765461602833635e-05
+        ],
+        "valid_rmse": 6.479082140659102,
+        "optimizer": [
+          {
+            "success": true,
+            "mse": 34.92629278758249,
+            "iterations": 9,
+            "message": "Optimization terminated successfully"
+          },
+          {
+            "success": true,
+            "mse": 34.92629278758254,
+            "iterations": 8,
+            "message": "Optimization terminated successfully"
+          },
+          {
+            "success": true,
+            "mse": 34.9262927875827,
+            "iterations": 12,
+            "message": "Optimization terminated successfully"
+          }
+        ]
+      },
+      {
+        "held_fold": 4,
+        "weight_fg2_nupf_a2_m2": 0.3828394037744277,
+        "weight_gsn_ensemble": 0.4195259766015372,
+        "weight_warp": 0.061503026493415144,
+        "weight_hmm": 0.04216814746274359,
+        "weight_m2": 0.09396344566787651,
+        "cubic_coef": [
+          1.0587452507176014,
+          -0.0006441277525431579,
+          7.597929635652143e-05
+        ],
+        "valid_rmse": 6.3518962624426925,
+        "optimizer": [
+          {
+            "success": true,
+            "mse": 35.20469983692976,
+            "iterations": 9,
+            "message": "Optimization terminated successfully"
+          },
+          {
+            "success": true,
+            "mse": 35.20469983692973,
+            "iterations": 9,
+            "message": "Optimization terminated successfully"
+          },
+          {
+            "success": true,
+            "mse": 35.204699836929706,
+            "iterations": 10,
+            "message": "Optimization terminated successfully"
+          }
+        ]
+      }
+    ],
+    "oof": "/root/rogii/OOF/cv62_m2_bc_ablation_geo5_20260729/D_m2_feature_and_direct/joint_weight_cubic_outer_oof.npy"
+  },
+  "fullfit_diagnostic": {
+    "weights": {
+      "fg2_nupf_a2_m2": 0.3662904769734717,
+      "gsn_ensemble": 0.43484296933348904,
+      "warp": 0.06569213900623577,
+      "hmm": 0.020894951902337238,
+      "m2": 0.11227946278446634
+    },
+    "metrics": {
+      "rmse": 6.01356961195807,
+      "level_rmse": 4.295615004583411,
+      "swing_rmse": 4.208409582046809,
+      "mean_per_well_rmse": 4.680593758453096,
+      "fold_rmse": [
+        6.474944187349112,
+        5.721160944068922,
+        5.162118925083077,
+        6.324252085367122,
+        6.302373328297812
+      ]
+    },
+    "optimizer": [
+      {
+        "success": true,
+        "mse": 36.163019477865554,
+        "iterations": 9,
+        "message": "Optimization terminated successfully"
+      },
+      {
+        "success": true,
+        "mse": 36.16301947786553,
+        "iterations": 8,
+        "message": "Optimization terminated successfully"
+      },
+      {
+        "success": true,
+        "mse": 36.16301947786554,
+        "iterations": 10,
+        "message": "Optimization terminated successfully"
+      }
+    ]
+  },
+  "meanweight_diagnostic": {
+    "weights": {
+      "fg2_nupf_a2_m2": 0.35446538116614634,
+      "gsn_ensemble": 0.4343841320607643,
+      "warp": 0.06679313337939322,
+      "hmm": 0.029195526585403232,
+      "m2": 0.11516182680829297
+    },
+    "metrics": {
+      "rmse": 6.031046154187552,
+      "level_rmse": 4.318908035447837,
+      "swing_rmse": 4.209578493778748,
+      "mean_per_well_rmse": 4.686124924225213,
+      "fold_rmse": [
+        6.491086281929359,
+        5.7597935129099005,
+        5.155385738845657,
+        6.351132667344865,
+        6.313142833060542
+      ]
+    }
+  },
+  "private_safe": true,
+  "target_oof": true
+}

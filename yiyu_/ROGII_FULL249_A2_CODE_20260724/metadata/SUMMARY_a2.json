@@ -1,0 +1,149 @@
+{
+  "protocol": "canonical geo_kmeans_5fold; full249 fold-honest features + A2 standard stacked OOF sidecar",
+  "warning": "not fully nested outer5 x inner4; do not treat as end-to-end honest promotion CV",
+  "private_safe_feature_semantics": true,
+  "rows": 3783989,
+  "wells": 773,
+  "features": {
+    "base": 249,
+    "a2": 49,
+    "total": 298
+  },
+  "fold_map": "/root/rogii/OOF/geo_kmeans_5fold.csv",
+  "fold_sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da",
+  "folds": [
+    {
+      "fold": 0,
+      "train_rows": 3050075,
+      "valid_rows": 733914,
+      "train_wells": 619,
+      "valid_wells": 154,
+      "best_iteration": 679,
+      "elapsed_s": 171.95447731018066,
+      "metrics": {
+        "rmse": 8.041693033514507,
+        "level": 6.1787648936528115,
+        "swing": 5.147007988554066,
+        "mean_per_well_rmse": 6.2053263017515645
+      },
+      "model_path": "/root/rogii/OOF/full249_whs_a2_geo5_20260724/models/model_fold0.txt",
+      "model_sha256": "9d16f5703eeecaeeded3d4c68e9e54e3ca6bf690d524e7fb3b617c0f1cd25d2b"
+    },
+    {
+      "fold": 1,
+      "train_rows": 3043991,
+      "valid_rows": 739998,
+      "train_wells": 618,
+      "valid_wells": 155,
+      "best_iteration": 190,
+      "elapsed_s": 123.71435976028442,
+      "metrics": {
+        "rmse": 6.884764010009186,
+        "level": 4.88304014983691,
+        "swing": 4.853441497391155,
+        "mean_per_well_rmse": 5.643485247249008
+      },
+      "model_path": "/root/rogii/OOF/full249_whs_a2_geo5_20260724/models/model_fold1.txt",
+      "model_sha256": "795f3020ddc73ea89cb17c73011d69a0446db4435118d95ac83ea395b6f48867"
+    },
+    {
+      "fold": 2,
+      "train_rows": 3009706,
+      "valid_rows": 774283,
+      "train_wells": 618,
+      "valid_wells": 155,
+      "best_iteration": 156,
+      "elapsed_s": 124.96685695648193,
+      "metrics": {
+        "rmse": 6.465917729198377,
+        "level": 4.5084792661851045,
+        "swing": 4.63483622009893,
+        "mean_per_well_rmse": 5.400330196145135
+      },
+      "model_path": "/root/rogii/OOF/full249_whs_a2_geo5_20260724/models/model_fold2.txt",
+      "model_sha256": "4bb80a6cf351e4c7c89e118ace0b6dd9bc46a825d005dc4d92cd7ea0deca31ce"
+    },
+    {
+      "fold": 3,
+      "train_rows": 3003795,
+      "valid_rows": 780194,
+      "train_wells": 618,
+      "valid_wells": 155,
+      "best_iteration": 474,
+      "elapsed_s": 186.12865090370178,
+      "metrics": {
+        "rmse": 7.610047884074308,
+        "level": 5.44497597430988,
+        "swing": 5.316489954574544,
+        "mean_per_well_rmse": 5.759919052201212
+      },
+      "model_path": "/root/rogii/OOF/full249_whs_a2_geo5_20260724/models/model_fold3.txt",
+      "model_sha256": "c396254b8bfb120d11dc3c29c0e0b612fa7df87246ecea9490bb3f74617d4be8"
+    },
+    {
+      "fold": 4,
+      "train_rows": 3028389,
+      "valid_rows": 755600,
+      "train_wells": 619,
+      "valid_wells": 154,
+      "best_iteration": 134,
+      "elapsed_s": 134.6422483921051,
+      "metrics": {
+        "rmse": 7.409392575494703,
+        "level": 5.071284059210501,
+        "swing": 5.401960415311603,
+        "mean_per_well_rmse": 5.856852205184269
+      },
+      "model_path": "/root/rogii/OOF/full249_whs_a2_geo5_20260724/models/model_fold4.txt",
+      "model_sha256": "01ee0e814457d08c7e7f19138f4c9722725d7894fcee6bad3645e08a55688713"
+    }
+  ],
+  "baseline_full249": {
+    "rmse": 8.148731604085338,
+    "level": 6.0266629554551185,
+    "swing": 5.484629465767416,
+    "mean_per_well_rmse": 6.337767088786184
+  },
+  "a2": {
+    "rmse": 7.298638076039843,
+    "level": 5.241661363362077,
+    "swing": 5.078888059098744,
+    "mean_per_well_rmse": 5.7725153129177205
+  },
+  "delta_a2_vs_full249": -0.8500935280454947,
+  "baseline_full249_gsn_fixed": {
+    "rmse": 7.046076310730328,
+    "level": 5.12997636468972,
+    "swing": 4.830169135171142,
+    "mean_per_well_rmse": 5.266507468245233
+  },
+  "a2_gsn_fixed": {
+    "rmse": 6.705755610960762,
+    "level": 4.819185520786106,
+    "swing": 4.66289708552283,
+    "mean_per_well_rmse": 5.065644817814133
+  },
+  "delta_a2_gsn_vs_baseline_blend": -0.340320699769566,
+  "fixed_blend_weights": {
+    "full249_or_a2": 0.4823746207795315,
+    "gsn": 0.5176253792204685
+  },
+  "residual_corr_gsn": 0.5263524506514369,
+  "well_improvement": {
+    "a2_improved_wells": 468,
+    "a2_improve_fraction": 0.6054333764553687,
+    "a2_mean_well_delta": -0.5652517758684596,
+    "a2_blend_improved_wells": 438,
+    "a2_blend_improve_fraction": 0.5666235446313066,
+    "a2_blend_mean_well_delta": -0.2008626504310993
+  },
+  "artifacts": {
+    "oof": "/root/rogii/OOF/full249_whs_a2_geo5_20260724/oof.npy",
+    "oof_sha256": "12ad50b35442a552255d99aeedcc0f9cdad95818ca8562a7cc8dd827ea34d91f",
+    "sidecar": "/root/rogii/OOF/full249_whs_augmented_fold0_20260724/whs_sidecar.npy",
+    "sidecar_sha256": "eff003e40192fa00e14a34b09cdaf5e7555985d0af91ae034e831a7ea5bb7759",
+    "models": "/root/rogii/OOF/full249_whs_a2_geo5_20260724/models",
+    "truth": "/root/rogii/experiments/repro_1086/truth.npy",
+    "truth_sha256": "fb600d3981e17c8925021718e0fa8889281b667fcda1d2ddedae758cb151087c"
+  }
+}

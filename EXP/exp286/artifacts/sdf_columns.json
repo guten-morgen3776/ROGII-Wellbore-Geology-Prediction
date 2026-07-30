@@ -1,0 +1,125 @@
+{
+  "v6arm_n_features": 431,
+  "named_sdf": [
+    "sdf_sg_base_d",
+    "sdf_sg_prop_d",
+    "sdf_sg_move_d",
+    "sdf_sg_abs_move_d",
+    "sdf_sg_move_x_frac",
+    "sdf_sg_abs_move_x_frac",
+    "sdf_sg_abs_move_x_mdsqrt",
+    "sdf_sg_prop_minus_ext50",
+    "sdf_sg_prop_minus_ext200",
+    "sdf_sg_prop_minus_extall",
+    "sdf_sg_prop_minus_pf_ancc",
+    "sdf_sg_prop_minus_beam_mean",
+    "sdf_sg_prop_minus_sc_ens",
+    "sdf_sg_prop_minus_cal_proj",
+    "sdf_sg_prop_minus_noc_proj",
+    "sdf_sg_candidate_disagree_std",
+    "sdf_sg_candidate_disagree_range",
+    "sdf_sg_minus_sg_prop",
+    "abs_sdf_sg_minus_sg_prop",
+    "sdf_sg_minus_memb_best",
+    "abs_sdf_sg_minus_memb_best",
+    "sdf_sg_minus_memb_mean",
+    "abs_sdf_sg_minus_memb_mean",
+    "sdf_sg_minus_exp249_base",
+    "abs_sdf_sg_minus_exp249_base",
+    "sdf_sg_minus_sdf_base",
+    "warp_sg_minus_sdf_sg",
+    "abs_warp_sg_minus_sdf_sg",
+    "warp_base_minus_sdf_base",
+    "abs_warp_base_minus_sdf_base",
+    "hmm_sg_minus_sdf_sg",
+    "abs_hmm_sg_minus_sdf_sg",
+    "hmm_base_minus_sdf_base",
+    "abs_hmm_base_minus_sdf_base",
+    "sdf_base_minus_exp249_base",
+    "sg_prop_minus_sdf_base",
+    "sdf_base_minus_m2_base",
+    "abs_sdf_base_minus_m2_base",
+    "sdf_base_d"
+  ],
+  "hidden_sdf": [
+    "blend_quad_sg_d",
+    "blend_quad_minus_exp249_base",
+    "abs_blend_quad_minus_sg_prop",
+    "src_stack_quad_std",
+    "src_stack_quad_range",
+    "src_stack_quad_mean",
+    "blend_penta_d",
+    "blend_penta_minus_exp249_base",
+    "src_stack_penta_std",
+    "src_stack_penta_range",
+    "src_stack_penta_mean"
+  ],
+  "n_named": 39,
+  "n_hidden": 11,
+  "n_sdf_dependent": 50,
+  "source_checks": {
+    "quad_uses_sdf_sg": true,
+    "penta_uses_sdf_sg": true,
+    "quad_stack_uses_sdf": true,
+    "penta_stack_uses_sdf": true,
+    "tri_is_sdf_free": true,
+    "tri_stack_is_sdf_free": true
+  },
+  "variants": {
+    "naive": {
+      "drop_patterns": [
+        "*sdf*"
+      ],
+      "expect_cols": 392,
+      "note": "名前ベース除去。penta/quad 経由で SDF が残る = 罠の実演"
+    },
+    "strict": {
+      "drop_patterns": [
+        "*sdf*",
+        "blend_quad_sg_d",
+        "blend_quad_minus_exp249_base",
+        "abs_blend_quad_minus_sg_prop",
+        "src_stack_quad_std",
+        "src_stack_quad_range",
+        "src_stack_quad_mean",
+        "blend_penta_d",
+        "blend_penta_minus_exp249_base",
+        "src_stack_penta_std",
+        "src_stack_penta_range",
+        "src_stack_penta_mean"
+      ],
+      "expect_cols": 381,
+      "note": "SDF 情報ゼロ。ただし最強集約列(src_stack_penta_mean)も消える"
+    },
+    "rebuilt": {
+      "drop_patterns": [
+        "*sdf*",
+        "blend_quad_sg_d",
+        "blend_quad_minus_exp249_base",
+        "abs_blend_quad_minus_sg_prop",
+        "src_stack_quad_std",
+        "src_stack_quad_range",
+        "src_stack_quad_mean",
+        "blend_penta_d",
+        "blend_penta_minus_exp249_base",
+        "src_stack_penta_std",
+        "src_stack_penta_range",
+        "src_stack_penta_mean"
+      ],
+      "add_cols": [
+        "blend_quadm2_sg_d",
+        "blend_quadm2_minus_exp249_base",
+        "src_stack_quadm2_std",
+        "src_stack_quadm2_range",
+        "src_stack_quadm2_mean"
+      ],
+      "expect_cols": 386,
+      "note": "penta 族を SDF 抜きで作り直す。D と同条件"
+    }
+  },
+  "gain_share": {
+    "named": 0.12413700495195672,
+    "hidden": 0.5545254838939104,
+    "total": 0.6786624888458671
+  }
+}

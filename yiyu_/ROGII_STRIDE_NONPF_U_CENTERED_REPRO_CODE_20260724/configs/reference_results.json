@@ -1,0 +1,30 @@
+{
+  "protocol": {
+    "wells": 773,
+    "rows": 3783989,
+    "fold_map_sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da"
+  },
+  "u_beam": {
+    "selected_output": "post",
+    "pooled_rmse": 12.01470467109389,
+    "level": 9.382359879324431,
+    "swing": 7.504961787274367
+  },
+  "pure_nonpf_old_stride_plus_u_projected": {
+    "pooled_rmse": 10.51565079823425,
+    "requires_legacy_old_stride_oof": true
+  },
+  "nested_physical_plus_u_projected": {
+    "pooled_rmse": 9.752183032063975,
+    "level": 7.605115786349318,
+    "swing": 6.10469391264599,
+    "fold_rmse": [
+      11.063674994578019,
+      9.19696929498725,
+      9.09901639379766,
+      10.209789092163714,
+      9.059676025597916
+    ],
+    "requires_reference_nested_physical_oof": true
+  }
+}

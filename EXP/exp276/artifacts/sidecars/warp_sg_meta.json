@@ -1,0 +1,42 @@
+{
+  "anchor": "warp",
+  "mode": "sg",
+  "prefix": "",
+  "wells": 773,
+  "rows": 3783989,
+  "degraded": false,
+  "feature_table": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp242/artifacts/full/Xy.parquet",
+  "workers": 4,
+  "anchor_rmse": 11.05423702518895,
+  "sg_prop_rmse": 10.57213316818572,
+  "sg_alpha": null,
+  "sg_clip": null,
+  "sg_cols": [
+    "sg_base_d",
+    "sg_prop_d",
+    "sg_move_d",
+    "sg_abs_move_d",
+    "sg_move_x_frac",
+    "sg_abs_move_x_frac",
+    "sg_abs_move_x_mdsqrt",
+    "sg_prop_minus_ext50",
+    "sg_prop_minus_ext200",
+    "sg_prop_minus_extall",
+    "sg_prop_minus_pf_ancc",
+    "sg_prop_minus_beam_mean",
+    "sg_prop_minus_sc_ens",
+    "sg_prop_minus_cal_proj",
+    "sg_prop_minus_noc_proj",
+    "sg_candidate_disagree_std",
+    "sg_candidate_disagree_range"
+  ],
+  "member_cols": [],
+  "elapsed_sg_pass_s": 616.2776911258698,
+  "s_per_well": 0.797254451650543,
+  "est_773_hours": 0.1711882475349638,
+  "outputs": [
+    "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp276/artifacts/sidecars/warp_sg_path_features.parquet"
+  ],
+  "peak_rss_gb": 3.900186624,
+  "peak_rss_child_gb": 0.0
+}

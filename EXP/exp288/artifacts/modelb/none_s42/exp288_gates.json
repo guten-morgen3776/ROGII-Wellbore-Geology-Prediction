@@ -1,0 +1,9 @@
+{
+  "dup": {
+    "cons_all_mean__vs__blend_quad_sg_d": 0.0,
+    "cons_warp_minus_hmm__vs__warp_sg_minus_hmm_sg": 0.0,
+    "cons_warp_minus_sdf__vs__warp_sg_minus_sdf_sg": 0.0,
+    "cons_hmm_minus_sdf__vs__hmm_sg_minus_sdf_sg": 0.0
+  },
+  "repro_max_abs_delta_vs_geo_v5na": 0.0
+}

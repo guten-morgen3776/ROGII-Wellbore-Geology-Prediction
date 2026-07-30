@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "fold_sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da",
+  "strict_formal_cv": 6.101265172372747,
+  "fullfit_diagnostic_cv": 6.020895959798718,
+  "kernel": "/root/rogii/OOF/kaggle_kernels/rogii-cv610-strict-d-geo5-v002/rogii-cv610-strict-d-geo5-v002.py",
+  "kernel_sha256": "2fb129a5c3700386a8ec6b6b9e255d0cdbe3fcf53781e90476c8b6374ae30323",
+  "d_summary_sha256": "c0e63627df9c90d28c16cf471cae605ee804ea0fbd8da3f699dd14209e8aac26",
+  "private_safe": true,
+  "kaggle_upload_status": "NOT_UPLOADED"
+}

@@ -1,0 +1,27 @@
+{
+  "row_order_max_abs_dev": 0.00047058105519681703,
+  "persistence": 15.90985287041859,
+  "sources": {
+    "sdf_e264": {
+      "npz": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp264/arm264_canonical.npz",
+      "key": "exp264_argmin",
+      "rmse": 8.083018989169695
+    },
+    "sdf_v351": {
+      "npz": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp284/artifacts/arm284_canonical.npz",
+      "key": "e284_v351_argmin",
+      "rmse": 8.025555606842605
+    },
+    "sdf_avg": {
+      "npz": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp284/artifacts/arm284_canonical.npz",
+      "key": "e284_avg_argmin",
+      "rmse": 7.508142178472431
+    },
+    "sdf_half": {
+      "key": "0.5*sdf_e264 + 0.5*sdf_avg",
+      "rmse": 7.633975705758127
+    }
+  },
+  "avg_vs_arith_mean_max_dev_ft": 59.68749900817875,
+  "avg_vs_arith_mean_rms_dev_ft": 1.6932939820457886
+}

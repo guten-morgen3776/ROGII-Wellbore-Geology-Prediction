@@ -1,0 +1,57 @@
+{
+  "asset": "/root/rogii/OOF/kaggle_datasets/rogii-fg2-nupf-geo5-deploy-assets-v001/upf_struct_cloud.npz",
+  "asset_sha256": "d5660113d3e9c92fa4ba5efd626ca22611774427e70f05d75a9de1f5b15277b7",
+  "source": "exact pf_torch_motion_prior_exact._init_struct_cloud over competition train",
+  "private_safe": true,
+  "build_seconds": 11.72822093963623,
+  "formations": [
+    {
+      "index": 0,
+      "formation": "ANCC",
+      "rows": 45960,
+      "xy_sha256": "1fc4ba9928cb9194939c4b868d5c43e4155f59fdd39728746a874376ba77c246",
+      "surface_sha256": "2ec03db27077e8d53ffc0573a43640f2058dcc42e6ad3c36c01fad4699395774",
+      "well_sha256": "0c4203d2755aed79ccda535e3c9f4c402bba8f9e3b1d300077043003854ef44f"
+    },
+    {
+      "index": 1,
+      "formation": "ASTNU",
+      "rows": 46380,
+      "xy_sha256": "2bb22002fe6e9e602f0f0f5e67c70d8b8262625ca94e02469b08bbdacc235e6f",
+      "surface_sha256": "461683d65fe2b6b884e4403097ebb02db01ef3305dd8ded57b0536cba1edc57e",
+      "well_sha256": "33cc69c872ad02ccd67c4f882707b0e1f55003b5f5968b28bbb95a46e59e776c"
+    },
+    {
+      "index": 2,
+      "formation": "ASTNL",
+      "rows": 46380,
+      "xy_sha256": "2bb22002fe6e9e602f0f0f5e67c70d8b8262625ca94e02469b08bbdacc235e6f",
+      "surface_sha256": "aefb7a7b84ebb8949656775175bc2336f90fa46e1d7820a28165c74a07b46cbd",
+      "well_sha256": "33cc69c872ad02ccd67c4f882707b0e1f55003b5f5968b28bbb95a46e59e776c"
+    },
+    {
+      "index": 3,
+      "formation": "EGFDU",
+      "rows": 46380,
+      "xy_sha256": "2bb22002fe6e9e602f0f0f5e67c70d8b8262625ca94e02469b08bbdacc235e6f",
+      "surface_sha256": "dbafe26ba92948f7658809977056efde7feca816f9795df9f9c6be3875d68ad0",
+      "well_sha256": "33cc69c872ad02ccd67c4f882707b0e1f55003b5f5968b28bbb95a46e59e776c"
+    },
+    {
+      "index": 4,
+      "formation": "EGFDL",
+      "rows": 46320,
+      "xy_sha256": "531295ef51972968e22ee6ded3d2b35dfc05b8b975528e6cfb922810d6795836",
+      "surface_sha256": "a0148e9817857791242d8e882051aab357b87b14ed804bf7cf4479458e9c5b19",
+      "well_sha256": "e2b8ed57085cc1da048b5788422e188f593c2fc5e32841f816c4bf835456843e"
+    },
+    {
+      "index": 5,
+      "formation": "BUDA",
+      "rows": 46380,
+      "xy_sha256": "2bb22002fe6e9e602f0f0f5e67c70d8b8262625ca94e02469b08bbdacc235e6f",
+      "surface_sha256": "82d402bd362e3f901971dc4c2f0b1cbaab76d2cb21322921fd1510e0e40bc3ee",
+      "well_sha256": "33cc69c872ad02ccd67c4f882707b0e1f55003b5f5968b28bbb95a46e59e776c"
+    }
+  ]
+}

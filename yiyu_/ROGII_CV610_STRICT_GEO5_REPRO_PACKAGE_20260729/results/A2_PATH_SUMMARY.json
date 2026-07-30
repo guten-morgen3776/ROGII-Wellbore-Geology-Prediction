@@ -1,0 +1,62 @@
+{
+  "protocol": "A2 outer5xinner4 paths; preserve double-held train rows and replace outer validation rows with strict standalone Geo5 WARP OOF",
+  "fold_csv": "/root/rogii/OOF/geo_kmeans_5fold.csv",
+  "fold_sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da",
+  "old_nested_warp": "/root/rogii/OOF/full249_whs_a2_nested_paths_geo5_20260724/warp_nested_by_outer.npy",
+  "old_nested_warp_sha256": "71397abcf8ee8bc3af81551a59ec24432c972427f1014d86f8e70ffaf431385e",
+  "strict_warp_oof": "OOF/cv609_strict_geo5_rebuild_20260729/warp_final_geo5_checkpoint_replay/oof_final_geo5_checkpoint_replay_d.npy",
+  "strict_warp_oof_sha256": "6f711249981a6860c44d2b2a956e6c683c1218e67a6cd6671f0e1453d229ec58",
+  "corrected_nested_warp": "OOF/cv609_strict_geo5_rebuild_20260729/a2_paths_strict_warp_geo5_v2/warp_nested_by_outer.npy",
+  "corrected_nested_warp_sha256": "ce40cada49e380b6f216b3716cae5a1c982f677fabb78c3bf411a3ec8a5795b2",
+  "copied_unchanged": [
+    {
+      "name": "full249_nested_by_outer.npy",
+      "source": "/root/rogii/OOF/full249_whs_a2_nested_paths_geo5_20260724/full249_nested_by_outer.npy",
+      "sha256": "69e272454d45dfda068b05d2c06c36688bf658e685902c23af79fca5c7427413"
+    },
+    {
+      "name": "stride_nested_by_outer.npy",
+      "source": "/root/rogii/OOF/full249_whs_a2_nested_paths_geo5_20260724/stride_nested_by_outer.npy",
+      "sha256": "28513bf685b091b978b7ed8b519cc1e5213b8e65d77cd85de1a08ded12c148ac"
+    },
+    {
+      "name": "SUMMARY_stride_nested.json",
+      "source": "/root/rogii/OOF/full249_whs_a2_nested_paths_geo5_20260724/SUMMARY_stride_nested.json",
+      "sha256": "aae9c57d9594136ac946785f0b042db95ed87521f006053dc708c39fa2adba9a"
+    }
+  ],
+  "checks": [
+    {
+      "outer": 0,
+      "train_rows_preserved": 3050075,
+      "validation_rows_replaced": 733914,
+      "validation_max_abs_delta_vs_old": 0.0
+    },
+    {
+      "outer": 1,
+      "train_rows_preserved": 3043991,
+      "validation_rows_replaced": 739998,
+      "validation_max_abs_delta_vs_old": 0.0
+    },
+    {
+      "outer": 2,
+      "train_rows_preserved": 3009706,
+      "validation_rows_replaced": 774283,
+      "validation_max_abs_delta_vs_old": 0.0
+    },
+    {
+      "outer": 3,
+      "train_rows_preserved": 3003795,
+      "validation_rows_replaced": 780194,
+      "validation_max_abs_delta_vs_old": 0.0009765625
+    },
+    {
+      "outer": 4,
+      "train_rows_preserved": 3028389,
+      "validation_rows_replaced": 755600,
+      "validation_max_abs_delta_vs_old": 0.0
+    }
+  ],
+  "strict_geo5_oof": true,
+  "deployment_warp_semantics_identical_on_outer_validation": true
+}

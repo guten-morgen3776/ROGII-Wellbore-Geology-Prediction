@@ -1,0 +1,21 @@
+{
+  "recipe": "D_fg2m2_gsne_warp_hmm_m2_winsor_cubic_noU",
+  "formal_outer_crossfit_cv": 6.093587739803292,
+  "fullfit_deployment_diagnostic_cv": 6.01356961195807,
+  "validation_status": "canonical_target_OOF_and_held_fold_joint_weight_cubic",
+  "weight_fg2_m2": 0.3662904769734717,
+  "weight_gsn_ensemble": 0.43484296933348904,
+  "weight_warp": 0.06569213900623577,
+  "weight_hmm": 0.020894951902337238,
+  "weight_m2": 0.11227946278446634,
+  "winsor_kappa": 1.25,
+  "cubic_coefficients": [
+    1.08009625957934,
+    -0.002042191246955748,
+    9.854689227802756e-05
+  ],
+  "u_projection": false,
+  "rows": 14151,
+  "wells": 3,
+  "private_safe": true
+}

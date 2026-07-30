@@ -1,0 +1,20 @@
+{
+  "recipe": "exp269_modelb_v5na_direct_e207",
+  "warp_variant": "e207",
+  "sdf_decode": "argmin",
+  "mode": "direct (no pairgate): tvt = last_tvt + v5na_drift",
+  "sidecar_base": "exp249_60_20_20 (SDF \u306f\u7279\u5fb4\u306e\u307f\u30fb\u30a2\u30f3\u30ab\u30fc\u975e\u6df7\u5165)",
+  "exp249_weights": {
+    "full249": 0.6,
+    "warp": 0.2,
+    "hmm": 0.2
+  },
+  "n_final_features": 411,
+  "cv_oof_reference": 6.601385,
+  "rows": 9850,
+  "wells": 2,
+  "drift_mean": -2.40196344809189,
+  "drift_std": 10.664551001841536,
+  "pred_mean": 12035.697687765423,
+  "pred_std": 233.2009749973348
+}

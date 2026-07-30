@@ -1,0 +1,118 @@
+{
+ "tag": "smoke",
+ "preset": "medium_quality",
+ "time_limit": 600,
+ "stride": 8,
+ "tune_frac": 0.2,
+ "folds": [
+  0
+ ],
+ "pooled_rmse": 7.499756642454701,
+ "complete": false,
+ "per_fold": [
+  {
+   "fold": 0,
+   "rmse": 7.499756642454701,
+   "n_val": 733914,
+   "best_model": "WeightedEnsemble_L2",
+   "internal_val_rmse": 5.853466033935547,
+   "n_models": 7,
+   "sec": 139.7
+  }
+ ],
+ "ref": {
+  "geo_v5na(LGBM 411\u7279\u5fb4)": 6.7735,
+  "geo\u7dda\u5f62\u30d6\u30ec\u30f3\u30c9": 6.8073,
+  "exp265 anchor\u5358\u4f53": 6.8087,
+  "persistence": 15.9099
+ },
+ "leaderboards": {
+  "0": [
+   {
+    "model": "WeightedEnsemble_L2",
+    "score_val": -5.853466033935547,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 1.5777013301849365,
+    "fit_time": 89.36932921409607,
+    "pred_time_val_marginal": 0.00036835670471191406,
+    "fit_time_marginal": 0.016651153564453125,
+    "stack_level": 2,
+    "can_infer": true,
+    "fit_order": 7
+   },
+   {
+    "model": "XGBoost",
+    "score_val": -5.934757709503174,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.37152791023254395,
+    "fit_time": 10.443520069122314,
+    "pred_time_val_marginal": 0.37152791023254395,
+    "fit_time_marginal": 10.443520069122314,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 4
+   },
+   {
+    "model": "LightGBM",
+    "score_val": -5.954486846923828,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.03977608680725098,
+    "fit_time": 6.519291877746582,
+    "pred_time_val_marginal": 0.03977608680725098,
+    "fit_time_marginal": 6.519291877746582,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 2
+   },
+   {
+    "model": "LightGBMXT",
+    "score_val": -5.964095592498779,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.07138514518737793,
+    "fit_time": 9.191087007522583,
+    "pred_time_val_marginal": 0.07138514518737793,
+    "fit_time_marginal": 9.191087007522583,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 1
+   },
+   {
+    "model": "LightGBMLarge",
+    "score_val": -5.978935241699219,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.07793688774108887,
+    "fit_time": 13.471331119537354,
+    "pred_time_val_marginal": 0.07793688774108887,
+    "fit_time_marginal": 13.471331119537354,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 6
+   },
+   {
+    "model": "CatBoost",
+    "score_val": -6.089321136474609,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 0.01026296615600586,
+    "fit_time": 8.170426845550537,
+    "pred_time_val_marginal": 0.01026296615600586,
+    "fit_time_marginal": 8.170426845550537,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 3
+   },
+   {
+    "model": "NeuralNetTorch",
+    "score_val": -6.384104251861572,
+    "eval_metric": "root_mean_squared_error",
+    "pred_time_val": 1.016706943511963,
+    "fit_time": 49.72744798660278,
+    "pred_time_val_marginal": 1.016706943511963,
+    "fit_time_marginal": 49.72744798660278,
+    "stack_level": 1,
+    "can_infer": true,
+    "fit_order": 5
+   }
+  ]
+ },
+ "total_sec": 140.5
+}

@@ -1,0 +1,39 @@
+{
+  "anchor": {
+    "max_abs_diff": 0.0,
+    "md5_equal": true
+  },
+  "sidecar": {
+    "max_abs_diff": 4.656612873077393e-10,
+    "n_cols_over_tol": 0,
+    "per_col": {
+      "sg_base_d": 0.0,
+      "sg_prop_d": 4.656612873077393e-10,
+      "sg_move_d": 0.0,
+      "sg_abs_move_d": 0.0,
+      "sg_move_x_frac": 0.0,
+      "sg_abs_move_x_frac": 0.0,
+      "sg_abs_move_x_mdsqrt": 0.0,
+      "sg_prop_minus_ext50": 0.0,
+      "sg_prop_minus_ext200": 0.0,
+      "sg_prop_minus_extall": 0.0,
+      "sg_prop_minus_pf_ancc": 0.0,
+      "sg_prop_minus_beam_mean": 0.0,
+      "sg_prop_minus_sc_ens": 0.0,
+      "sg_prop_minus_cal_proj": 0.0,
+      "sg_prop_minus_noc_proj": 0.0,
+      "sg_candidate_disagree_std": 0.0,
+      "sg_candidate_disagree_range": 0.0
+    }
+  },
+  "GATE_PASS": true,
+  "exp276_snapshot_md5": {
+    "EXP/exp276/artifacts/anchors/exp249_oof.npy": "765e639836cbf0a22a1e1579b9bd2baa",
+    "EXP/exp276/artifacts/anchors/exp265_oof.npy": "fdd6794082986ab29dd47425199872db",
+    "EXP/exp276/artifacts/anchors/full249_oof.npy": "4978f5e96b707f09883e2578cfb3525b",
+    "EXP/exp276/artifacts/anchors/hmm_oof.npy": "0a7db31b6d5a40573c10bf0e1e6d24ef",
+    "EXP/exp276/artifacts/anchors/sdf_oof.npy": "781f24c118d565a253467a76ad45f8cc",
+    "EXP/exp276/artifacts/anchors/warp_oof.npy": "44325dc239c4372b8807384ef65852a3",
+    "EXP/exp276/foldmap_geo.json": "b30adf74b2424de524315a037aac8e0d"
+  }
+}

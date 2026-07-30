@@ -1,0 +1,16 @@
+{
+  "fold_map": {
+    "sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da",
+    "expected_sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da",
+    "pass": true,
+    "wells": 773
+  },
+  "u_beam": {
+    "rows": 3783989,
+    "finite": true,
+    "selected_key": "post",
+    "rmse": 12.014680694524046,
+    "expected_rmse": 12.01470467109389,
+    "pass": true
+  }
+}

@@ -1,0 +1,61 @@
+{
+ "tag": "grp_smoke",
+ "groups": true,
+ "stride": 8,
+ "time_limit": 900,
+ "stack_levels": 0,
+ "folds": [
+  0
+ ],
+ "pooled_rmse": 7.392387464871875,
+ "complete": false,
+ "per_fold": [
+  {
+   "fold": 0,
+   "rmse": 7.392387464871875,
+   "inner_oof_rmse": 6.859735488891602,
+   "lgbm_ref": 7.3709,
+   "vs_lgbm": 0.021487464871874806,
+   "best_model": "LightGBM_BAG_L1",
+   "n_models": 2,
+   "k_fold": 4,
+   "n_train": 381261,
+   "n_val": 733914,
+   "sec": 47.3,
+   "leaderboard": [
+    {
+     "model": "LightGBM_BAG_L1",
+     "score_val": -6.859735488891602,
+     "eval_metric": "root_mean_squared_error",
+     "pred_time_val": 0.2761561870574951,
+     "fit_time": 33.13496685028076,
+     "pred_time_val_marginal": 0.2761561870574951,
+     "fit_time_marginal": 33.13496685028076,
+     "stack_level": 1,
+     "can_infer": true,
+     "fit_order": 1
+    },
+    {
+     "model": "WeightedEnsemble_L2",
+     "score_val": -6.859735488891602,
+     "eval_metric": "root_mean_squared_error",
+     "pred_time_val": 0.2772562503814697,
+     "fit_time": 33.13671803474426,
+     "pred_time_val_marginal": 0.0011000633239746094,
+     "fit_time_marginal": 0.0017511844635009766,
+     "stack_level": 2,
+     "can_infer": true,
+     "fit_order": 2
+    }
+   ]
+  }
+ ],
+ "ref": {
+  "persistence": 15.9099,
+  "geo_v4(\u5f31anchor)": 7.4242,
+  "exp265 anchor\u5358\u4f53": 6.8087,
+  "geo\u7dda\u5f62\u30d6\u30ec\u30f3\u30c9": 6.8073,
+  "geo_v5na(LGBM 411\u7279\u5fb4)": 6.7735
+ },
+ "total_sec": 48.8
+}

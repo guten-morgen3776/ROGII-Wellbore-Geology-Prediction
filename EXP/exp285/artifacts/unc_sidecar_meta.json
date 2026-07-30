@@ -1,0 +1,20 @@
+{
+  "base": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp285/artifacts/sidecars/sdf_avg_sg_path_features.parquet",
+  "n_rows": 3783989,
+  "n_cols": 21,
+  "conf_cols": [
+    "conf_seg_peak",
+    "conf_seg_ent",
+    "conf_ver_gap",
+    "conf_seg_npeak"
+  ],
+  "sources": {
+    "conf_seg_peak": "sdfmap_seg_peak",
+    "conf_seg_ent": "sdfmap_seg_ent",
+    "conf_ver_gap": "sdf_abs_ver_gap",
+    "conf_seg_npeak": "sdfmap_seg_npeak"
+  },
+  "control": "within-well circular shift (no fixed point)",
+  "seed": 20260729,
+  "note": "sdf_cell_std は 773-OOF 調整済の復号(argmin_sg/vit_best/fused)を含むため不採用"
+}

@@ -1,0 +1,89 @@
+{
+  "protocol": "canonical geo_kmeans_5fold; convex full249-A2+GSN; no intercept",
+  "warning": "A2 input is standard stacked OOF, not fully nested outer5 x inner4.",
+  "rows": 3783989,
+  "wells": 773,
+  "fold_sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da",
+  "inputs": {
+    "full249_a2": {
+      "path": "/root/rogii/OOF/full249_whs_a2_geo5_20260724/oof.npy",
+      "sha256": "12ad50b35442a552255d99aeedcc0f9cdad95818ca8562a7cc8dd827ea34d91f"
+    },
+    "gsn": {
+      "path": "/root/rogii/OOF/OOF_exp265/gsn_d.npy",
+      "sha256": "daf1ec1178b0e8ab8f8618df8700cfde697e763fde08c599c3adf17432a14207"
+    },
+    "truth": {
+      "path": "/root/rogii/experiments/repro_1086/truth.npy",
+      "sha256": "fb600d3981e17c8925021718e0fa8889281b667fcda1d2ddedae758cb151087c"
+    }
+  },
+  "fixed_full_oof_best": {
+    "weight_a2": 0.5977292348723565,
+    "weight_gsn": 0.4022707651276435,
+    "metrics": {
+      "rmse": 6.650054703671189,
+      "level_rmse": 4.784268830819044,
+      "swing_rmse": 4.618874247722344,
+      "mean_per_well_rmse": 5.107466605565258,
+      "fold_rmse": [
+        7.324312128265232,
+        5.936109809241248,
+        5.6251212847227094,
+        7.461231138244296,
+        6.7040745326848254
+      ]
+    },
+    "note": "Weights fitted on all OOF rows; descriptive diagnostic only."
+  },
+  "crossfit": {
+    "fold_weights": [
+      {
+        "held_fold": 0,
+        "weight_a2": 0.6073031641945714,
+        "weight_gsn": 0.3926968358054286,
+        "valid_rmse": 7.327561291314143
+      },
+      {
+        "held_fold": 1,
+        "weight_a2": 0.6160831187474227,
+        "weight_gsn": 0.3839168812525773,
+        "valid_rmse": 5.950782603900254
+      },
+      {
+        "held_fold": 2,
+        "weight_a2": 0.6141639106268442,
+        "weight_gsn": 0.38583608937315583,
+        "valid_rmse": 5.6371686453868035
+      },
+      {
+        "held_fold": 3,
+        "weight_a2": 0.5363710044300131,
+        "weight_gsn": 0.46362899556998693,
+        "valid_rmse": 7.578458550961076
+      },
+      {
+        "held_fold": 4,
+        "weight_a2": 0.6077937291131218,
+        "weight_gsn": 0.3922062708868782,
+        "valid_rmse": 6.707925877270081
+      }
+    ],
+    "mean_weight_a2": 0.5963429854223946,
+    "mean_weight_gsn": 0.4036570145776054,
+    "metrics": {
+      "rmse": 6.683424324864024,
+      "level_rmse": 4.813342425000482,
+      "swing_rmse": 4.63679796905953,
+      "mean_per_well_rmse": 5.118653662308818,
+      "fold_rmse": [
+        7.327561291314143,
+        5.950782603900254,
+        5.6371686453868035,
+        7.578458550961076,
+        6.707925877270081
+      ]
+    },
+    "note": "Held-fold weight fitted only on the other four folds; formal blend CV conditional on the quarantined A2 OOF input."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "n_features": 266,
+  "notes": "metadata repaired after training completed; original process errored only while writing metadata because data_root/cache_dir args were missing",
+  "profile": "all_plus_sg_path",
+  "proposal_key": "tabseg64_k24_sw0.15_gb0.4_a0.64_c12_e1.01_mv30",
+  "recipe": "public_train19_full249_plus_seggate_path_lgb_5fold",
+  "run_dir": "/root/rogii/cv/artifacts/public_train19_lgb5fold_20260709/seggate_transfer_v1/run_20260710_041039",
+  "source_script": "/root/rogii/cv/public_train19_seggate_transfer_experiment.py"
+}

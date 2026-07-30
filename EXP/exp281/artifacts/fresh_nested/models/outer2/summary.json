@@ -1,0 +1,13 @@
+{
+  "fold": 2,
+  "metrics": {
+    "fold": 2,
+    "rmse": 10.502676963806152,
+    "level": 8.3809232711792,
+    "swing": 6.329802989959717,
+    "rows": 774283,
+    "wells": 155
+  },
+  "surface_predictions": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/EXP/exp281/artifacts/fresh_nested/surfaces/outer2.npz",
+  "nested_outer_fold": true
+}

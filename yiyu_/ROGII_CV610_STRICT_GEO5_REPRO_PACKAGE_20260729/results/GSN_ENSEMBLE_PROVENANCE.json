@@ -1,0 +1,82 @@
+{
+  "asset": "existing v3.1 + v3.51 map-average dual-decode GSN ensemble",
+  "fold_csv_sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da",
+  "v31_manifest": "/root/rogii/teammate_wody/kaggle_infer_v3.1/kaggle_infer_v3.1/manifest.json",
+  "v31_manifest_sha256": "a89a4ce7613bbb8f09d34c63a8beb73818755e3aa4f27410ed343545b7aa1af6",
+  "v31_checkpoints": [
+    {
+      "file": "fold_0_best.pth",
+      "path": "/root/rogii/teammate_wody/kaggle_infer_v3.1/kaggle_infer_v3.1/weights/fold_0_best.pth",
+      "sha256": "b739b15c2835454519602c0ec137fee017aaacc4b599ddd54ec184e0048fb772",
+      "bytes": 65885597
+    },
+    {
+      "file": "fold_1_best.pth",
+      "path": "/root/rogii/teammate_wody/kaggle_infer_v3.1/kaggle_infer_v3.1/weights/fold_1_best.pth",
+      "sha256": "2eeb8a77556ba1754dc3aa4d95ff678e4e7ff4f35355e211d80552bca3975a50",
+      "bytes": 65885597
+    },
+    {
+      "file": "fold_2_best.pth",
+      "path": "/root/rogii/teammate_wody/kaggle_infer_v3.1/kaggle_infer_v3.1/weights/fold_2_best.pth",
+      "sha256": "1df91d66cf4ffcf7c011ad8f274a70a934bab1f2fe55396d95b01e7e5e5482c3",
+      "bytes": 65885597
+    },
+    {
+      "file": "fold_3_best.pth",
+      "path": "/root/rogii/teammate_wody/kaggle_infer_v3.1/kaggle_infer_v3.1/weights/fold_3_best.pth",
+      "sha256": "dac5dfb7530a4a201a2fa7b40925c459530df5a4317be65382737220bacbf8d9",
+      "bytes": 65885597
+    },
+    {
+      "file": "fold_4_best.pth",
+      "path": "/root/rogii/teammate_wody/kaggle_infer_v3.1/kaggle_infer_v3.1/weights/fold_4_best.pth",
+      "sha256": "a5dd1fab954c6215c2827af70b00e7503838150f6b79da718c6a34cafcc058ae",
+      "bytes": 65885597
+    }
+  ],
+  "v351_provenance": "/root/rogii/OOF/cv609_strict_geo5_rebuild_20260729/gsn_v351_existing_provenance/PROVENANCE.json",
+  "v351_provenance_sha256": "4c376740d9027d7e7b85b642407f4c6d0b548470b7b122ac423c97d1feeeb8d1",
+  "fold_oof_membership": [
+    {
+      "fold": 0,
+      "path": "/root/rogii/OOF/gsn_v31_v351_map_ensemble_oof_geo5_20260728/fold_0_pred.parquet",
+      "sha256": "899c7ed07c97ae73b3a3716f8c4ae378038e96622ac540ec5276198c0475b8aa",
+      "rows": 733914,
+      "wells": 154
+    },
+    {
+      "fold": 1,
+      "path": "/root/rogii/OOF/gsn_v31_v351_map_ensemble_oof_geo5_20260728/fold_1_pred.parquet",
+      "sha256": "c8e3be2ce06c02040911187808c6109a6a08dcabe6033072874b1c5f881fbc88",
+      "rows": 739998,
+      "wells": 155
+    },
+    {
+      "fold": 2,
+      "path": "/root/rogii/OOF/gsn_v31_v351_map_ensemble_oof_geo5_20260728/fold_2_pred.parquet",
+      "sha256": "613ee8de472f3434d7ee1973c0f74421960bd1127bbf696bec6049d0305e6cbb",
+      "rows": 774283,
+      "wells": 155
+    },
+    {
+      "fold": 3,
+      "path": "/root/rogii/OOF/gsn_v31_v351_map_ensemble_oof_geo5_20260728/fold_3_pred.parquet",
+      "sha256": "60d964bcb2a3ec433ebd03fe567f8bf1250694654d145c8f4d1dfde8b9e5e5a6",
+      "rows": 780194,
+      "wells": 155
+    },
+    {
+      "fold": 4,
+      "path": "/root/rogii/OOF/gsn_v31_v351_map_ensemble_oof_geo5_20260728/fold_4_pred.parquet",
+      "sha256": "9b89efd928807e44226b16b958ab2c1e6b791d38ab8c8b39945f71d98c924ca9",
+      "rows": 755600,
+      "wells": 154
+    }
+  ],
+  "dual_oof": "/root/rogii/OOF/gsn_v31_v351_map_ensemble_oof_geo5_20260728/gsn_v31_v351_map_dual_d.npy",
+  "dual_oof_sha256": "3725f3b1d9eb1bbb1519a90f96770193d430b4e72a8fe30fc6b839b124e1fdd1",
+  "dual_oof_rmse": 7.447391891910711,
+  "strict_geo5_oof_verified": true,
+  "private_safe": true
+}

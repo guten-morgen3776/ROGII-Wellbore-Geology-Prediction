@@ -30,9 +30,16 @@ catboost_info/
 
 # LightGBM のテキストモデルダンプ(再生成可・1ファイル数十MB。合計 1.5GB)
 model_fold*.txt
+marker_fold*.txt
 fold[0-9].txt
 lgb_selector.txt
 member_selector_online_common_lgb.txt
+
+# 特徴量の memmap キャッシュ(再生成可。exp280 の X.f32.memmap は 5.9GB)
+*.memmap
+
+# pip wheel(PyPI から再DL可。exp280 の deploy/wheels312 だけで 2.9GB)
+*.whl
 
 # でかいファイル
 *.npz
@@ -52,3 +59,17 @@ member_selector_online_common_lgb.txt
 
 # Jupyter / エディタの一時物
 .ipynb_checkpoints/
+# exp284: 生 OOF 予測(15セル×773井, 57MB)。run_matrix.py で 3分で再生成可
+EXP/exp284/artifacts/oof_preds.npz
+EXP/exp284/artifacts/arm284_canonical.npz
+
+# exp285: 再生成可能な大容量中間物(合計 ~2.4GB)。README §5 に再生成コマンドあり
+EXP/exp285/artifacts/sidecars/
+EXP/exp285/artifacts/anchors/
+EXP/exp285/artifacts/sdf_sources.npz
+EXP/exp285/artifacts/sdf_map_features.parquet
+EXP/exp285/artifacts/exp284_cells_canonical.npz
+EXP/exp285/artifacts/exp284_disagree.parquet
+EXP/exp285/artifacts/modelb/*/model_fold*.txt
+EXP/exp285/artifacts/modelb/*/oof.npy
+EXP/exp285/artifacts/modelb/*/_X.f32.memmap

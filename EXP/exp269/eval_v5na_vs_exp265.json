@@ -1,0 +1,17 @@
+{
+ "pooled_exp265": 6.794628461977579,
+ "pooled_v5na": 6.601384776373674,
+ "pooled_delta": -0.19324368560390504,
+ "n_wells": 773,
+ "n_v5na_better": 360,
+ "n_v5na_worse": 413,
+ "tail_top10_share": 1.2841182997176572,
+ "tail_top25_share": 1.9196873750920156,
+ "tail_top50_share": 2.4307674980848883,
+ "worsened_wells": 413,
+ "worsened_sse_add": 23438331.715054557,
+ "public52_P_v5na_better": 0.6769,
+ "public52_delta_p5": -0.8617938711704642,
+ "public52_delta_p50": -0.16562251724417365,
+ "public52_delta_p95": 0.4238736343158607
+}

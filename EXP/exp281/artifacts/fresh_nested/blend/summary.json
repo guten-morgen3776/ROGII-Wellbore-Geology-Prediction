@@ -1,0 +1,107 @@
+{
+  "selected_u_beam_key": "post",
+  "private_safe": true,
+  "outerfold_honest_weights": true,
+  "strict_non_pf": true,
+  "residual_correlation": 0.864582535198631,
+  "physical": {
+    "rmse": 10.447663968797128,
+    "level": 8.062481277876344,
+    "swing": 6.644552509296271,
+    "well_mean_rmse": 7.996186245891439,
+    "well_median_rmse": 5.988160881559276,
+    "well_q90_rmse": 16.23630359021055,
+    "well_q95_rmse": 21.370358051669683,
+    "rows": 3783989,
+    "wells": 773
+  },
+  "u_beam": {
+    "rmse": 12.014680694524046,
+    "level": 9.38232368064129,
+    "swing": 7.504968657032906,
+    "well_mean_rmse": 8.281670748674435,
+    "well_median_rmse": 5.301605603178431,
+    "well_q90_rmse": 19.079432304847913,
+    "well_q95_rmse": 26.159368026738164,
+    "rows": 3783989,
+    "wells": 773
+  },
+  "raw": {
+    "rmse": 10.400388395764404,
+    "level": 8.057513956200856,
+    "swing": 6.576058669779283,
+    "well_mean_rmse": 7.971929936854643,
+    "well_median_rmse": 6.0880862894247025,
+    "well_q90_rmse": 15.882965567249807,
+    "well_q95_rmse": 20.63271941505507,
+    "rows": 3783989,
+    "wells": 773
+  },
+  "projected": {
+    "rmse": 10.276915454636264,
+    "level": 8.060294281228586,
+    "swing": 6.375472324599596,
+    "well_mean_rmse": 7.843116675092,
+    "well_median_rmse": 5.950890078788578,
+    "well_q90_rmse": 15.581873720728792,
+    "well_q95_rmse": 20.18012847513827,
+    "rows": 3783989,
+    "wells": 773
+  },
+  "fold_rmse_raw": [
+    11.325276451551984,
+    9.171167126911003,
+    10.374541928230652,
+    11.026529713685141,
+    9.945313311443172
+  ],
+  "fold_rmse_projected": [
+    11.231195980297668,
+    9.045239315713028,
+    10.24973845264152,
+    10.931157136332098,
+    9.758654451367292
+  ],
+  "weights": [
+    {
+      "held_fold": 0,
+      "weight_physical": 0.7929340945806365,
+      "weight_u_beam": 0.10045799415479338,
+      "train_rmse": 10.128632784438798,
+      "valid_rmse_raw": 11.325276451551984,
+      "valid_rmse_projected": 11.231195980297668
+    },
+    {
+      "held_fold": 1,
+      "weight_physical": 0.7674767143650412,
+      "weight_u_beam": 0.13016965383680046,
+      "train_rmse": 10.643718901764949,
+      "valid_rmse_raw": 9.171167126911003,
+      "valid_rmse_projected": 9.045239315713028
+    },
+    {
+      "held_fold": 2,
+      "weight_physical": 0.7967071778479746,
+      "weight_u_beam": 0.1153390163836396,
+      "train_rmse": 10.37373669024453,
+      "valid_rmse_raw": 10.374541928230652,
+      "valid_rmse_projected": 10.24973845264152
+    },
+    {
+      "held_fold": 3,
+      "weight_physical": 0.7648337927629545,
+      "weight_u_beam": 0.09766282257283117,
+      "train_rmse": 10.207760171167038,
+      "valid_rmse_raw": 11.026529713685141,
+      "valid_rmse_projected": 10.931157136332098
+    },
+    {
+      "held_fold": 4,
+      "weight_physical": 0.8129761486442415,
+      "weight_u_beam": 0.09898465173894629,
+      "train_rmse": 10.477209866183221,
+      "valid_rmse_raw": 9.945313311443172,
+      "valid_rmse_projected": 9.758654451367292
+    }
+  ]
+}

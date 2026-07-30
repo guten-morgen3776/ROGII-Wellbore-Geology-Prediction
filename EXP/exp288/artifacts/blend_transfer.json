@@ -1,0 +1,34 @@
+{
+  "none": {
+    "standalone": 6.773527056297426,
+    "blend_p3": 6.493220734106075,
+    "d_standalone": 0.0,
+    "d_blend": 0.0,
+    "transfer": NaN,
+    "resid_corr_with_sdf": 0.7418167856999606
+  },
+  "msign": {
+    "standalone": 6.801251559859363,
+    "blend_p3": 6.518008361291744,
+    "d_standalone": 0.02772450356193712,
+    "d_blend": 0.024787627185669514,
+    "transfer": 0.8940692889340088,
+    "resid_corr_with_sdf": 0.7433026263113601
+  },
+  "msr": {
+    "standalone": 6.797032634127509,
+    "blend_p3": 6.49621770298039,
+    "d_standalone": 0.023505577830083446,
+    "d_blend": 0.002996968874315442,
+    "transfer": 0.1275003276235053,
+    "resid_corr_with_sdf": 0.7410672072593468
+  },
+  "full": {
+    "standalone": 6.814734461775661,
+    "blend_p3": 6.515958221755076,
+    "d_standalone": 0.04120740547823498,
+    "d_blend": 0.02273748764900141,
+    "transfer": 0.5517815884091744,
+    "resid_corr_with_sdf": 0.741292681181597
+  }
+}

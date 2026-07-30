@@ -1,0 +1,51 @@
+{
+  "fold": 1,
+  "definition": "FG2_NUPF_A2 334 + strict nested M2 path/cross 20 = 354",
+  "inputs": {
+    "upf_sidecar": "OOF/cv609_strict_geo5_rebuild_20260729/upf10_outer_excluded/upf10_sidecar_outer1.npy",
+    "upf_sidecar_sha256": "866d3c13617a051cf9576d0f84d754c1e4565b2af3161bb9f2648b379c75f533",
+    "a2_sidecar": "OOF/cv609_strict_geo5_rebuild_20260729/a2_sidecar_strict_warp_geo5_v2/sidecars/a2_sidecar_outer1.npy",
+    "a2_sidecar_sha256": "c47bb95cc22e037c627cbddb15794dcddf43e01f2ea11ec5fd9f2ce01008000f",
+    "m2_nested": "OOF/cv62_m2_bc_ablation_geo5_20260729/m2_nested/m2_nested_by_outer.npy",
+    "m2_nested_sha256": "538891f24eb6077f3cdcd31181d65127fe4eda5993046d25a2afdcf95cf42d6e"
+  },
+  "m2_features": [
+    "m2_path_d",
+    "m2_minus_full249",
+    "abs_m2_minus_full249",
+    "m2_minus_warp",
+    "abs_m2_minus_warp",
+    "m2_minus_hmm",
+    "abs_m2_minus_hmm",
+    "m2_minus_stride",
+    "abs_m2_minus_stride",
+    "m2_minus_upf_path",
+    "abs_m2_minus_upf_path",
+    "m2_minus_cons_whs_mean",
+    "abs_m2_minus_cons_whs_mean",
+    "m2_minus_cons_all_mean",
+    "abs_m2_minus_cons_all_mean",
+    "blend035_full249_m2",
+    "blend035_minus_full249",
+    "blend035_minus_cons_whs_mean",
+    "src_stack_m2_std",
+    "src_stack_m2_range"
+  ],
+  "result": {
+    "variant": "FG2_NUPF_A2_M2",
+    "fold": 1,
+    "rmse": 6.617125988006592,
+    "best_iteration": 186,
+    "n_train": 3043991,
+    "n_val": 739998,
+    "n_features": 354,
+    "threads": 25,
+    "runtime_seconds": 127.61972951889038,
+    "private_safe": true,
+    "target_oof": true,
+    "status": "STRICT_GEO5: complete outer fold excluded from UPF donors; A2 validation WARP from deploy-identical Geo5 checkpoint and training rows retain outer5xinner4 double-held WARP"
+  },
+  "total_runtime_seconds": 174.81739830970764,
+  "private_safe": true,
+  "target_oof": true
+}

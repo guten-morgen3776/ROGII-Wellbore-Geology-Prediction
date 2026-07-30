@@ -1,0 +1,16 @@
+{
+  "status": "trained_not_yet_packaged_for_kaggle",
+  "model_ensemble": "mean of models/model_fold0.txt through model_fold4.txt",
+  "features": 298,
+  "base_features": 249,
+  "a2_sidecar_features": 49,
+  "requirements": [
+    "For each fold k, rebuild the 249 test features with that fold's train-well imputers and fold-honest feature semantics.",
+    "Run full-training inference for WARP, HMM and STRIDE on the test well.",
+    "Build the same raw path, full249-relative, consensus, physical-rate and multiscale disagreement A2 features online.",
+    "Do not use the training-only OOF whs_sidecar.npy as a test asset.",
+    "Average the five fold predictions only after each fold receives its matching 249-feature frame plus the common online A2 sidecar."
+  ],
+  "private_safe": true,
+  "warning": "The current OOF score is standard stacked OOF, not outer5 x inner4 nested. Deployment packaging does not remove that validation limitation."
+}

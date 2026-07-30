@@ -1,0 +1,23 @@
+{
+  "id": "yiyu0716/rogii-cv610-strict-d-geo5-v002",
+  "title": "ROGII CV610 Strict D Geo5 v002",
+  "code_file": "rogii-cv610-strict-d-geo5-v002.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "yiyu0716/rogii-full249-a2-geo5-deploy-assets-v001",
+    "yiyu0716/rogii-fg2-nupf-geo5-deploy-assets-v001",
+    "yiyu0716/rogii-warp-geo5-final-v002",
+    "yiyu0716/rogii-gsn-v31-geo5-local-v002",
+    "yiyu0716/rogii-gsn-v351-infer-v001",
+    "yiyu0716/rogii-cv610-strict-d-geo5-assets-v002"
+  ],
+  "kernel_sources": [],
+  "competition_sources": ["rogii-wellbore-geology-prediction"],
+  "model_sources": []
+}

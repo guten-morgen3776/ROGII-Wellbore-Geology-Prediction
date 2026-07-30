@@ -1,0 +1,56 @@
+{
+  "point": {
+    "sdf_abs_ver_gap": {
+      "raw_r": 0.3108200076179122,
+      "incr_r2": 0.015384795814843089
+    },
+    "sdf_cell_std": {
+      "raw_r": 0.352901847713538,
+      "incr_r2": 0.022920507933117618
+    },
+    "sdfmap_seg_peak": {
+      "raw_r": -0.31034768442606403,
+      "incr_r2": 0.02599541328692523
+    },
+    "sdfmap_seg_ent": {
+      "raw_r": 0.33787028984715445,
+      "incr_r2": 0.025527968851607352
+    },
+    "sdfmap_seg_npeak": {
+      "raw_r": 0.20301793674850357,
+      "incr_r2": 0.007815050973995374
+    },
+    "sdfmap_ver_gap_t": {
+      "raw_r": 0.3093106169534979,
+      "incr_r2": 0.01485464517801971
+    }
+  },
+  "point_all": 0.03261056980706423,
+  "point_base_r2": 0.2136488235269104,
+  "well": {
+    "sdf_abs_ver_gap": {
+      "incr_r2": 0.014600395914145303
+    },
+    "sdf_cell_std": {
+      "incr_r2": 0.018510636688730653
+    },
+    "sdfmap_seg_peak": {
+      "incr_r2": 0.041844476046537404
+    },
+    "sdfmap_seg_ent": {
+      "incr_r2": 0.02855151323697025
+    },
+    "sdfmap_seg_npeak": {
+      "incr_r2": 0.0111683404309455
+    },
+    "sdfmap_ver_gap_t": {
+      "incr_r2": 0.010644555776130105
+    }
+  },
+  "well_base_r2": 0.1646915504833084,
+  "pass_thresholds": {
+    "point": 0.02,
+    "well": 0.05
+  },
+  "verdict_run_ext_a": false
+}
