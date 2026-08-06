@@ -1,0 +1,28 @@
+{
+  "G1_persistence": 15.90985287041859,
+  "G2": {
+    "n_segments": 773,
+    "d_min": 1.0,
+    "d_max": 1.0,
+    "len_min": 407,
+    "len_med": 4840.0,
+    "len_max": 10052,
+    "sum": 3783989
+  },
+  "n_windows_all": 14401,
+  "G10": {
+    "fold_match": true,
+    "well_match": true,
+    "sizes": {
+      "0": 733914,
+      "1": 739998,
+      "2": 774283,
+      "3": 780194,
+      "4": 755600
+    }
+  },
+  "truth_vs_y_maxabs": 0.0,
+  "disk_free_gb": 43.26336512,
+  "scratch_need_gb": 3.186118738,
+  "all_pass": true
+}

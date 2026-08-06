@@ -73,3 +73,9 @@ EXP/exp285/artifacts/exp284_disagree.parquet
 EXP/exp285/artifacts/modelb/*/model_fold*.txt
 EXP/exp285/artifacts/modelb/*/oof.npy
 EXP/exp285/artifacts/modelb/*/_X.f32.memmap
+
+# CatBoost のモデルダンプ(再生成可。exp299 の modelb_cb だけで 26MB)
+*.cbm
+
+# エディタ/スクリプトが作るバックアップ
+*.bak

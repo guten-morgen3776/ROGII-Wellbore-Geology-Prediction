@@ -1,0 +1,89 @@
+{
+  "protocol": "full249-A2 train-derived deploy caches v1",
+  "private_safe": true,
+  "surface_index": {
+    "path": "/root/rogii/OOF/kaggle_datasets/rogii-full249-a2-geo5-deploy-assets-v001/stride_surface_index.npz",
+    "sha256": "8a02cb2d631206103253fab117337655d9d27d3732f1398dd3f58fe98af1c3e2",
+    "bytes": 1334874,
+    "wells": 773,
+    "samples": 49472,
+    "elapsed_s": 5.991319894790649
+  },
+  "imputers": [
+    {
+      "fold": 0,
+      "path": "/root/rogii/OOF/kaggle_datasets/rogii-full249-a2-geo5-deploy-assets-v001/imputers/imputers_fold0.joblib",
+      "sha256": "2c4144b32c64ccc7c06463df9e800944f8582a71bcb06b0c3895bd49011d3add",
+      "bytes": 4124495,
+      "train_wells": 619,
+      "train_well_hash": "955c8c517123d631aca674e5f2cb698553b95494ed18a36a6aba85c85bc163eb",
+      "types": {
+        "FI": "FormationPlaneKNN",
+        "DI": "DenseANCCImputer",
+        "SI": "SurfaceImputer",
+        "DFIELD": "DipField"
+      },
+      "elapsed_s": 16.470510244369507
+    },
+    {
+      "fold": 1,
+      "path": "/root/rogii/OOF/kaggle_datasets/rogii-full249-a2-geo5-deploy-assets-v001/imputers/imputers_fold1.joblib",
+      "sha256": "455295a4133ca7544a8ffba9e3ad34e055f2fe4b86699a5a25f4450a38faf526",
+      "bytes": 4107765,
+      "train_wells": 618,
+      "train_well_hash": "3f6a6f315bed4c84d7f9de5a873b21e9e32353ec788570f744575bb17fbfd9a4",
+      "types": {
+        "FI": "FormationPlaneKNN",
+        "DI": "DenseANCCImputer",
+        "SI": "SurfaceImputer",
+        "DFIELD": "DipField"
+      },
+      "elapsed_s": 16.68425989151001
+    },
+    {
+      "fold": 2,
+      "path": "/root/rogii/OOF/kaggle_datasets/rogii-full249-a2-geo5-deploy-assets-v001/imputers/imputers_fold2.joblib",
+      "sha256": "c0403ef8387a657df44c920eeb5eb79ba32f7812c90dd02bff40c73d49d6535c",
+      "bytes": 4104389,
+      "train_wells": 618,
+      "train_well_hash": "269aba889d610a956ae44e05fffeea375daff53a8179e8d516a6cf525891b571",
+      "types": {
+        "FI": "FormationPlaneKNN",
+        "DI": "DenseANCCImputer",
+        "SI": "SurfaceImputer",
+        "DFIELD": "DipField"
+      },
+      "elapsed_s": 17.36054491996765
+    },
+    {
+      "fold": 3,
+      "path": "/root/rogii/OOF/kaggle_datasets/rogii-full249-a2-geo5-deploy-assets-v001/imputers/imputers_fold3.joblib",
+      "sha256": "0e9f8453c9dd2c6730d859a2bc12f0c22f3c954b23af80775eff818c6ae927d4",
+      "bytes": 4104867,
+      "train_wells": 618,
+      "train_well_hash": "2c30f50335466049760f513c378aa61419182964629435fe0f8f3198a1a2907a",
+      "types": {
+        "FI": "FormationPlaneKNN",
+        "DI": "DenseANCCImputer",
+        "SI": "SurfaceImputer",
+        "DFIELD": "DipField"
+      },
+      "elapsed_s": 19.958691358566284
+    },
+    {
+      "fold": 4,
+      "path": "/root/rogii/OOF/kaggle_datasets/rogii-full249-a2-geo5-deploy-assets-v001/imputers/imputers_fold4.joblib",
+      "sha256": "ca8d3152793b97e5e8aac1c29938506f1eb731841b44895d838dae4603d40f09",
+      "bytes": 4116860,
+      "train_wells": 619,
+      "train_well_hash": "e27217d550757d19af3853fb76d496ddd9542824cb2a9d17acef4eb03e619a5e",
+      "types": {
+        "FI": "FormationPlaneKNN",
+        "DI": "DenseANCCImputer",
+        "SI": "SurfaceImputer",
+        "DFIELD": "DipField"
+      },
+      "elapsed_s": 18.42850637435913
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+---
+description: 2026-08-02 GSN 两条并行路径线（候选选择 vs 直接合成）工作记忆
+alwaysApply: true
+---
+
+# GSN 路径优化：两条并行线（2026-08-02）
+
+协议一律：`geo_kmeans_5fold + future_only_unknown_segment + private_safe`  
+fold：`OOF/geo_kmeans_5fold.csv`  
+canonical frame：`OOF/sg_path_strict_oof_div90_geo5_20260723/shared/canonical_fold_honest_frame.parquet`
+
+## Track A — 选出好候选（本会话主线）
+
+目标：在候选池 / soft / RCR 上做臂内校准与 held-fold 混合，再融合。
+
+- **禁止**跨臂共享同一条 P\* / RCR 当「官方 soft 构造」（会拉高残差相关、伤害 blend）。
+- GSN-ensemble RCR：`OOF/gsn_ensemble_rcr_soft_geo5_20260802/`（dual⊕RCR held ≈ **7.237**）
+- 四臂 base⊕同一 GSN-RCR 再 Winsor+held+cubic：`OOF/arm_dual_rcr_blend_geo5_20260802/`  
+  - 单臂 enhanced：full249 **6.850** / warp **7.206** / hmm **7.098** / gsn-e **7.237**  
+  - 正式融合 CV：**6.733**（vs CV6.09 D **6.094**，更差）
+- Soft-oracle StageA top24 ≈ **4.88** 说明池内有头；selector 质量是瓶颈，不是池空。
+- 官方 blend 参照：CV6.09 D **6.0936**；不要再引用作废 GSN Xy 5.326。
+
+脚本参考：`cv/gsn_ensemble_rcr_soft_geo5_20260802.py`；四臂脚本产物目录见上。
+
+## Track B — 直接合成路径（另一办法，已有 HANDOFF）
+
+文档：`HANDOFF_20260802_GSN_DIRECT_PATH_SYNTHESIS.md`
+
+- 不做候选排序 / teacher / candidate-target loss。
+- 最佳资产 `relative_core`：Ridge(`alpha=100`) 在  
+  `X = [GSN, pf_ancc_d−GSN, beam_mean_d−GSN, cal_proj_d−GSN, noc_proj_d−GSN]`  
+  → OOF **7.365**（相对 GSN direct **8.012**，Δ≈−0.65）  
+  路径：`OOF/gsn_direct_path_synthesis_geo5_20260802/best_oof.npy`
+- 井级连续系数修正弱（最好 **7.906**）；相关约 0.17/0.29/0.27 → 勿再堆同类井级统计。
+- 与 selector 网格融合约 **7.273**（70% direct + 30% selector）属 **direct+selector blend**，不得标成纯 direct CV。
+- **四臂 relative_core + Winsor/held/cubic**（2026-08-02）：`OOF/arm_relative_core_direct_blend_geo5_20260802/`  
+  脚本：`cv/arm_relative_core_direct_blend_geo5_20260802.py`  
+  - full249 8.149→**8.178**（略差）/ warp 10.824→**8.497** / hmm 11.044→**8.925** / gsn-e 7.447→**7.001**  
+  - 正式融合 CV：**6.865**（vs CV6.09 D +0.77；权重大约 84% gsn-e）  
+  - enhanced 残差相关 0.70–0.85（共用同一组 path Δ）
+- **C354 ← TrackB sg_path 重训**（2026-08-02）：`OOF/c354_trackb_relative_core_geo5_20260802/`  
+  脚本：`cv/c354_trackb_relative_core_geo5_20260802.py`  
+  - A2: full249=原OOF；warp/hmm/stride=RC；M2: gsn_d RC（7.365）  
+  - C354 standalone：**7.046**（官方 C354 6.956，Δ=+0.089 更差）  
+  - 融合 c354+warp+hmm+gsne + Winsor/held/cubic 正式 CV：**6.422**（vs CV6.09 D +0.329）
+- **CV6.10 + 仅 C354 TrackB**（2026-08-02）：`OOF/cv610_c354_trackb_relative_core_blend_geo5_20260802/`  
+  - C354 6.971→**6.986**；正式 CV：**6.107**（vs 6.101，Δ=+0.006）
+- **CV6.10 + 仅 gsn-ensemble TrackB**（2026-08-02）：`OOF/cv610_gsne_trackb_relative_core_blend_geo5_20260802/`  
+  - gsn-e 7.447→**7.001**；C354/warp/hmm/m2 不变  
+  - 正式 CV：**6.210**（vs CV6.10 **6.101**，Δ=+0.109 更差）
+- **CV6.10 gsn* 私有 RCR β 扫（冲分成功）**（2026-08-02）：`OOF/cv610_gsne_private_rcr_beta_blend_geo5_20260802/`  
+  - `gsn* = (1-β)·dual + β·RCR`；其余四臂冻结  
+  - **最佳：β=0.25 → formal 6.083**（vs 6.101，**Δ=−0.018**）；7 组击败基线  
+  - held-fold 自适应 β 未超过固定 β=0.25；纯 RCR/TrackB 过猛会伤融合
+- 下一步：test 推理复现四臂 + fold 模型；勿无目的加 path arms / q 交互；优先找机制不同的新 path arm；可对 fold0/3 做 reliability gate。
+
+## 对比时注意
+
+- Track A 的「单臂 6.85」常混入共享 RCR，与 Track B 的 **7.365 纯 GSN-侧连续合成** 不可直接当同构对比。
+- Track B 更 private-safe、可提交；Track A 冲击 soft-oracle 天花板但 selector/多样性是硬伤。
+- 两条线可互补：direct 作稳定基线臂，候选/RCR 作条件增益；融合时禁止再共享同一条 P\*。

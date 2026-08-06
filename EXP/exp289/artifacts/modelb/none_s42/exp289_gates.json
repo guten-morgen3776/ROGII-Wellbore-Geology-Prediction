@@ -1,0 +1,7 @@
+{
+  "variant": "none",
+  "seed": 42,
+  "expect_cols": 411,
+  "upf_outer_mode": "own-fold-out (declared SOFT, README §4-1)",
+  "repro_max_abs_delta_vs_geo_v5na": 0.0
+}

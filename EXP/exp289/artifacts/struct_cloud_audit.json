@@ -1,0 +1,33 @@
+{
+  "config": {
+    "SUBW": 60,
+    "KQ": 60,
+    "N_QUERY": 256,
+    "n_wells_eval": 120,
+    "n_wells_cloud": 773
+  },
+  "ANCC": {
+    "cloud_points": 45960,
+    "rmse_drift": {
+      "with_self": 7.417034996744016,
+      "self_only": 31.529948986302767,
+      "fold_out": 31.73584201102206
+    },
+    "rmse_persistence": 15.394600110382672,
+    "donor_wells_in_top_KQ_median": 5.0,
+    "nearest_point_is_self_frac": 0.9916666666666667,
+    "nearest_donor_is_foldmate_frac": 0.2
+  },
+  "EGFDL": {
+    "cloud_points": 46320,
+    "rmse_drift": {
+      "with_self": 7.265504971845507,
+      "self_only": 34.291381082918726,
+      "fold_out": 31.581996791053008
+    },
+    "rmse_persistence": 15.394600110382672,
+    "donor_wells_in_top_KQ_median": 5.0,
+    "nearest_point_is_self_frac": 0.9916666666666667,
+    "nearest_donor_is_foldmate_frac": 0.2
+  }
+}

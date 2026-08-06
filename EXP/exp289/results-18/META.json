@@ -1,0 +1,88 @@
+{
+  "protocol": "strict: complete outer geo5 fold excluded from structural donor cloud",
+  "fold_sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da",
+  "rows": 3783989,
+  "wells": 773,
+  "families": [
+    "struct_hybrid_revert",
+    "struct_hybrid_softobs055_revert",
+    "struct_hybrid_softobs060_rate075_revert",
+    "struct_hybrid_softobs060_rate075_starttight_revert"
+  ],
+  "priors": [
+    0.16666666666666666,
+    0.16666666666666666,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "row_order": "well_id \u6607\u9806 \u00d7 \u5404\u4e95 ps_idx..end(= \u6211\u3005\u306e canonical \u884c\u9806)",
+  "device": "cuda",
+  "chunk": 128,
+  "outers": [
+    {
+      "outer": 0,
+      "path": "/kaggle/working/upf_family_paths_outer0.npy",
+      "shape": [
+        4,
+        3783989
+      ],
+      "sha256": "a72ed1c2824bcfe904a4d01adbcf56ecfc5e93bebc46c06f0cdc0b334229e4e3",
+      "allowed_donor_wells": 619,
+      "held_wells": 154,
+      "held_donor_overlap": 0,
+      "elapsed_s": 719.2958478927612
+    },
+    {
+      "outer": 1,
+      "path": "/kaggle/working/upf_family_paths_outer1.npy",
+      "shape": [
+        4,
+        3783989
+      ],
+      "sha256": "674692203b650d03ff02d565de6e817283eae36df3dfc2f7a58abb0e802fac4a",
+      "allowed_donor_wells": 618,
+      "held_wells": 155,
+      "held_donor_overlap": 0,
+      "elapsed_s": 713.2256383895874
+    },
+    {
+      "outer": 2,
+      "path": "/kaggle/working/upf_family_paths_outer2.npy",
+      "shape": [
+        4,
+        3783989
+      ],
+      "sha256": "54a543f1bfe4223eb0d009cba53b9aa2f28cc20c1c2991bc526000ab9fcdc136",
+      "allowed_donor_wells": 618,
+      "held_wells": 155,
+      "held_donor_overlap": 0,
+      "elapsed_s": 713.8269782066345
+    },
+    {
+      "outer": 3,
+      "path": "/kaggle/working/upf_family_paths_outer3.npy",
+      "shape": [
+        4,
+        3783989
+      ],
+      "sha256": "56cbde76c447515ab6f179a3cb7af36db378e9bab45b22b24a7e45369b87a9fe",
+      "allowed_donor_wells": 618,
+      "held_wells": 155,
+      "held_donor_overlap": 0,
+      "elapsed_s": 710.8711731433868
+    },
+    {
+      "outer": 4,
+      "path": "/kaggle/working/upf_family_paths_outer4.npy",
+      "shape": [
+        4,
+        3783989
+      ],
+      "sha256": "11458bfe6672151ad4e226e8b99eba47f1652a155541875214045e773cbc49f3",
+      "allowed_donor_wells": 619,
+      "held_wells": 154,
+      "held_donor_overlap": 0,
+      "elapsed_s": 705.7663340568542
+    }
+  ]
+}

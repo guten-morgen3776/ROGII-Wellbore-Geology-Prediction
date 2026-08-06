@@ -1,0 +1,43 @@
+{
+  "fold": 4,
+  "definitions": {
+    "FG2_NUPF": "base249+FG2_26+nested_UPF10=285",
+    "FG2_NUPF_A2": "FG2_NUPF+nested_A2_49=334"
+  },
+  "upf_source": "/root/rogii/OOF/upf10_nested_geo5_20260726/upf10_sidecar_outer4.npy",
+  "upf_status": "outer5xinner4 target-OOF comparator; other UPF9 deterministic",
+  "a2_source": "/root/rogii/OOF/full249_whs_a2_nested_geo5_20260724/sidecars/a2_sidecar_outer4.npy",
+  "a2_status": "nested outer5xinner4",
+  "threads": 25,
+  "total_runtime_seconds": 1188.6608748435974,
+  "results": [
+    {
+      "variant": "FG2_NUPF",
+      "fold": 4,
+      "rmse": 7.646512508392334,
+      "best_iteration": 2954,
+      "n_train": 3028389,
+      "n_val": 755600,
+      "n_features": 285,
+      "threads": 25,
+      "runtime_seconds": 1049.6641056537628,
+      "private_safe": true,
+      "target_oof": true,
+      "status": "PROMOTION-ELIGIBLE OOF under declared nested protocol"
+    },
+    {
+      "variant": "FG2_NUPF_A2",
+      "fold": 4,
+      "rmse": 7.317948818206787,
+      "best_iteration": 119,
+      "n_train": 3028389,
+      "n_val": 755600,
+      "n_features": 334,
+      "threads": 25,
+      "runtime_seconds": 102.30567002296448,
+      "private_safe": true,
+      "target_oof": true,
+      "status": "PROMOTION-ELIGIBLE OOF under declared nested protocol"
+    }
+  ]
+}

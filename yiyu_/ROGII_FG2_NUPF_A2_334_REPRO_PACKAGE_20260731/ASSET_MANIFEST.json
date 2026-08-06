@@ -1,0 +1,251 @@
+{
+  "package": "ROGII_FG2_NUPF_A2_334_REPRO_PACKAGE_20260731",
+  "recipe": "249 full249 + 26 FG2 + 10 nested UPF + 49 nested A2 = 334 LightGBM",
+  "protocol": "geo_kmeans_5fold + future_only_unknown_segment + private_safe",
+  "fold_sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da",
+  "canonical_pooled_rmse": 7.071852,
+  "feature_count": 334,
+  "package_root": "/root/rogii/OOF/ROGII_FG2_NUPF_A2_334_REPRO_PACKAGE_20260731",
+  "includes_code": true,
+  "includes_large_npy_parquet": false,
+  "external_assets": {
+    "fold_map": {
+      "role": "canonical geo5 fold map",
+      "path": "/root/rogii/OOF/geo_kmeans_5fold.csv",
+      "exists": true,
+      "bytes": 8516,
+      "sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da",
+      "is_dir": false
+    },
+    "canonical_frame": {
+      "role": "canonical row order / ids",
+      "path": "/root/rogii/OOF/sg_path_strict_oof_div90_geo5_20260723/shared/canonical_fold_honest_frame.parquet",
+      "exists": true,
+      "bytes": 194067797,
+      "sha256": "d648205e90bca2fa5315adea42a215c7885c5056deb937e9b03847451735493d",
+      "is_dir": false
+    },
+    "legacy_xy": {
+      "role": "official 3.78M-row id index",
+      "path": "/root/rogii/cv/artifacts/public_train19_lgb5fold_20260709/full_train19_cache/Xy.parquet",
+      "exists": true,
+      "bytes": 3064017200,
+      "sha256": "5af38cf53c58af2b9ef7c798471a0023d2baa7c2c7b05a08b4b5a716bf3cbde8",
+      "is_dir": false
+    },
+    "competition_data": {
+      "role": "Kaggle competition train/test CSVs",
+      "path": "/root/rogii/datasets/rogii-wellbore-geology-prediction",
+      "exists": true,
+      "bytes": null,
+      "sha256": null,
+      "is_dir": true
+    },
+    "full249_features_root": {
+      "role": "Stage1 full249 geo5 feature matrices + models",
+      "path": "/root/rogii/OOF/full249_geo5fold_20260723_094041",
+      "exists": true,
+      "bytes": null,
+      "sha256": null,
+      "is_dir": true
+    },
+    "formcoord_marker_oof": {
+      "role": "FG2 validation marker OOF",
+      "path": "/root/rogii/OOF/formcoord_standalone_geo5_20260726_v1/marker_oof.csv",
+      "exists": true,
+      "bytes": 182976,
+      "sha256": "8d2b3340570c80f148608b6a1365e07a4628ce3cb8b131a99532d9a49feed993",
+      "is_dir": false
+    },
+    "full249_nested_by_outer": {
+      "role": "outer5xinner4 nested full249 path stack",
+      "path": "/root/rogii/OOF/full249_whs_a2_nested_paths_geo5_20260724/full249_nested_by_outer.npy",
+      "exists": true,
+      "bytes": 75679908,
+      "sha256": "69e272454d45dfda068b05d2c06c36688bf658e685902c23af79fca5c7427413",
+      "is_dir": false
+    },
+    "warp_nested_by_outer": {
+      "role": "outer5xinner4 nested WARP path stack",
+      "path": "/root/rogii/OOF/full249_whs_a2_nested_paths_geo5_20260724/warp_nested_by_outer.npy",
+      "exists": true,
+      "bytes": 75679908,
+      "sha256": "71397abcf8ee8bc3af81551a59ec24432c972427f1014d86f8e70ffaf431385e",
+      "is_dir": false
+    },
+    "stride_nested_by_outer": {
+      "role": "outer5xinner4 nested STRIDE path stack",
+      "path": "/root/rogii/OOF/full249_whs_a2_nested_paths_geo5_20260724/stride_nested_by_outer.npy",
+      "exists": true,
+      "bytes": 75679908,
+      "sha256": "28513bf685b091b978b7ed8b519cc1e5213b8e65d77cd85de1a08ded12c148ac",
+      "is_dir": false
+    },
+    "hmm_oof": {
+      "role": "fold-independent HMM OOF",
+      "path": "/root/rogii/OOF/hmm_exp224/oof.npy",
+      "exists": true,
+      "bytes": 15136084,
+      "sha256": "b2d446c54b9e571aa3d82662dfadf1a28ded2613826a5149b0738f90d18c7340",
+      "is_dir": false
+    },
+    "warp_gr_cache": {
+      "role": "WARP GR feature cache used by nested WARP training",
+      "path": "/root/rogii/OOF/warp_exp207/gr_features_cache.pkl",
+      "exists": true,
+      "bytes": 147523185,
+      "sha256": "4f244823000a04e4d11a1552d6ff6d95b71552c615dc341d0f1c732019251379",
+      "is_dir": false
+    },
+    "warp_final_ckpts": {
+      "fold0": {
+        "role": "final WARP fold 0",
+        "path": "/root/rogii/OOF/warp_exp207/warp_raw_fold0.pt",
+        "exists": true,
+        "bytes": 1917185,
+        "sha256": "7ddabe93942cc2e4edf0a4931f6be99f4a404e5698f1516c1c970ae6e91487c1",
+        "is_dir": false
+      },
+      "fold1": {
+        "role": "final WARP fold 1",
+        "path": "/root/rogii/OOF/warp_exp207/warp_raw_fold1.pt",
+        "exists": true,
+        "bytes": 1917185,
+        "sha256": "ccf00c692c210727654087d9ca9ef1566cf272425631fc0463d7d6ccb04292f1",
+        "is_dir": false
+      },
+      "fold2": {
+        "role": "final WARP fold 2",
+        "path": "/root/rogii/OOF/warp_exp207/warp_raw_fold2.pt",
+        "exists": true,
+        "bytes": 1917185,
+        "sha256": "79c5fba8b1b0d1c8284aa025cf3a9004aeec3dbed07c4afb678db77e106d6325",
+        "is_dir": false
+      },
+      "fold3": {
+        "role": "final WARP fold 3",
+        "path": "/root/rogii/OOF/warp_exp207/warp_raw_fold3.pt",
+        "exists": true,
+        "bytes": 1917185,
+        "sha256": "5dacbf724ab6c4cfaa7fa7a66f2d119cae9a30ed7afa9ee1d09f6c3f91125cae",
+        "is_dir": false
+      },
+      "fold4": {
+        "role": "final WARP fold 4",
+        "path": "/root/rogii/OOF/warp_exp207/warp_raw_fold4.pt",
+        "exists": true,
+        "bytes": 1917185,
+        "sha256": "f510b81dab6bdd951a468ad03908fea3c2e42d9dda85a69d4e765c79a4f24449",
+        "is_dir": false
+      }
+    },
+    "a2_sidecars": {
+      "outer0": {
+        "role": "49D A2 sidecar outer 0",
+        "path": "/root/rogii/OOF/full249_whs_a2_nested_geo5_20260724/sidecars/a2_sidecar_outer0.npy",
+        "exists": true,
+        "bytes": 741661972,
+        "sha256": "bd15b5549cb005263e5b731f73e16c457a883193cce31669bfe0faea8008a490",
+        "is_dir": false
+      },
+      "outer1": {
+        "role": "49D A2 sidecar outer 1",
+        "path": "/root/rogii/OOF/full249_whs_a2_nested_geo5_20260724/sidecars/a2_sidecar_outer1.npy",
+        "exists": true,
+        "bytes": 741661972,
+        "sha256": "c47bb95cc22e037c627cbddb15794dcddf43e01f2ea11ec5fd9f2ce01008000f",
+        "is_dir": false
+      },
+      "outer2": {
+        "role": "49D A2 sidecar outer 2",
+        "path": "/root/rogii/OOF/full249_whs_a2_nested_geo5_20260724/sidecars/a2_sidecar_outer2.npy",
+        "exists": true,
+        "bytes": 741661972,
+        "sha256": "d071dcc8803f64051e74243a9e2246f05d6c06f463d457918cea40efddaf630b",
+        "is_dir": false
+      },
+      "outer3": {
+        "role": "49D A2 sidecar outer 3",
+        "path": "/root/rogii/OOF/full249_whs_a2_nested_geo5_20260724/sidecars/a2_sidecar_outer3.npy",
+        "exists": true,
+        "bytes": 741661972,
+        "sha256": "7455bb3d891173ceb856574ff3a0f2a5bcf901468d6ed38c74d73c67f3c1a212",
+        "is_dir": false
+      },
+      "outer4": {
+        "role": "49D A2 sidecar outer 4",
+        "path": "/root/rogii/OOF/full249_whs_a2_nested_geo5_20260724/sidecars/a2_sidecar_outer4.npy",
+        "exists": true,
+        "bytes": 741661972,
+        "sha256": "7879b579f92287836447187dde5404d1024edcaa824e7164a057bc84d54b8d72",
+        "is_dir": false
+      }
+    },
+    "upf10_sidecars": {
+      "outer0": {
+        "role": "10D nested UPF sidecar outer 0",
+        "path": "/root/rogii/OOF/upf10_nested_geo5_20260726/upf10_sidecar_outer0.npy",
+        "exists": true,
+        "bytes": 151359688,
+        "sha256": "cf16c84bafe571b009262b15177f2ca2abe1d4c290abb660e50734fb1ab86ca5",
+        "is_dir": false
+      },
+      "outer1": {
+        "role": "10D nested UPF sidecar outer 1",
+        "path": "/root/rogii/OOF/upf10_nested_geo5_20260726/upf10_sidecar_outer1.npy",
+        "exists": true,
+        "bytes": 151359688,
+        "sha256": "f35532323d2a6d693ca618d5695499f0217497e5122eeacc467101d9ed4e52cf",
+        "is_dir": false
+      },
+      "outer2": {
+        "role": "10D nested UPF sidecar outer 2",
+        "path": "/root/rogii/OOF/upf10_nested_geo5_20260726/upf10_sidecar_outer2.npy",
+        "exists": true,
+        "bytes": 151359688,
+        "sha256": "b3f5f23ca4fbe9e04d61258ba1d7ee023089504a352466cd28854eca49a82316",
+        "is_dir": false
+      },
+      "outer3": {
+        "role": "10D nested UPF sidecar outer 3",
+        "path": "/root/rogii/OOF/upf10_nested_geo5_20260726/upf10_sidecar_outer3.npy",
+        "exists": true,
+        "bytes": 151359688,
+        "sha256": "a370135fdca3e7061586b42adcc69d35b455859b87b8edc6ea3ef1dbb8e2337a",
+        "is_dir": false
+      },
+      "outer4": {
+        "role": "10D nested UPF sidecar outer 4",
+        "path": "/root/rogii/OOF/upf10_nested_geo5_20260726/upf10_sidecar_outer4.npy",
+        "exists": true,
+        "bytes": 151359688,
+        "sha256": "528fa9fea7ae87f49523457348eb6b451de6bc30c20143c8abda104e73dde021",
+        "is_dir": false
+      }
+    },
+    "upf_level_cache_parquet": {
+      "role": "legacy UPF9 deterministic columns reused by nested UPF builder",
+      "path": "/root/rogii/cv/artifacts/public_train19_lgb5fold_20260709/upf_level_fold1_v1/upf_level_cached_gap6_features.parquet",
+      "exists": true,
+      "bytes": 17442719,
+      "sha256": "5962becf7ba466dd3730439b61942ecd352f5226b7a7d4b65817953699473f6d",
+      "is_dir": false
+    },
+    "canonical_334_oof": {
+      "role": "canonical FG2-NUPF-A2 334 OOF predictions",
+      "path": "/root/rogii/OOF/full249_fg2_nestedupf_a2_geo5_20260726/FG2_NUPF_A2/oof/oof.npy",
+      "exists": true,
+      "bytes": 15136084,
+      "sha256": "e2e8759b4d63ae174d412a9083a9c92e684bb77a891352dc2b2feb51d389fd42",
+      "is_dir": false
+    },
+    "canonical_334_summary": {
+      "role": "canonical summary (pooled RMSE 7.071852)",
+      "path": "/root/rogii/OOF/full249_fg2_nestedupf_a2_geo5_20260726/SUMMARY.json",
+      "exists": true,
+      "bytes": 5305,
+      "sha256": "7a4853438089c0088d6dc19eb0f623210d0e00fd442bfab611cf60edb7ca9efa",
+      "is_dir": false
+    }
+  }
+}

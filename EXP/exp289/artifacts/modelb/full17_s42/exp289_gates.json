@@ -1,0 +1,41 @@
+{
+  "variant": "full17",
+  "seed": 42,
+  "expect_cols": 428,
+  "upf_outer_mode": "own-fold-out (declared SOFT, README §4-1)",
+  "dup": {
+    "path_full249_d|sg_prop_d": 26.48379898071289,
+    "path_warp_d|warp_sg_prop_d": 7.679088115692139,
+    "path_hmm_d|hmm_sg_prop_d": 7.678621292114258,
+    "path_stride_d|sdf_sg_prop_d": 7.678153991699219,
+    "path_full249_d|sg_base_d": 18.80618667602539,
+    "path_warp_d|warp_base_d": 0.00093841552734375,
+    "path_hmm_d|hmm_base_d": 0.0004730224609375,
+    "path_stride_d|sdf_base_d": 0.0
+  },
+  "leak": {
+    "added": {
+      "upf_path_d": 0.8241025495042111,
+      "upf_level_d": 0.7040273925721304,
+      "upf_level_vs_full249_base": 0.05336718473718709,
+      "upf_level_vs_pf_ancc": 0.26752512044032245,
+      "upf_mode_std": 0.03291735250991141,
+      "upf_mode_range": 0.01918448888106834,
+      "upf_entropy": 0.061853006266983236,
+      "upf_top_prob": -0.060187393922603985,
+      "upf_top2_gap_ft": 0.02691757258143381,
+      "upf_neartie_10_25": 0.100494375364466,
+      "path_full249_d": 0.8649458553176131,
+      "path_warp_d": 0.717295209214009,
+      "path_hmm_d": 0.7769644063766717,
+      "path_stride_d": 0.8604326213082141,
+      "path_warp_minus_full249": -0.2922013219848133,
+      "path_hmm_minus_full249": 0.17252196083767124,
+      "path_stride_minus_full249": 0.07681568661911818
+    },
+    "existing_ref": {
+      "max_abs_rho_existing": 0.8832843426535165,
+      "col": "public_lgb_base_d"
+    }
+  }
+}

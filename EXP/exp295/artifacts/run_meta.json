@@ -1,0 +1,221 @@
+{
+  "device": "mps",
+  "torch": "2.13.0",
+  "n_wells": 773,
+  "n_points": 3783989,
+  "h_ps_mismatch": 0,
+  "versions": [
+    "v31",
+    "v351",
+    "v37",
+    "avg2",
+    "avg2b",
+    "avg2c",
+    "avg3"
+  ],
+  "decodes": [
+    "argmin",
+    "argmin_sg",
+    "vit_e264",
+    "vit_best",
+    "fused"
+  ],
+  "pooled": {
+    "v31_argmin": 8.083024485895935,
+    "v31_argmin_sg": 8.067914157221491,
+    "v31_vit_e264": 8.194611662823778,
+    "v31_vit_best": 7.908582026208807,
+    "v31_fused": 7.924473001380508,
+    "v351_argmin": 8.02556174530586,
+    "v351_argmin_sg": 8.015083805275475,
+    "v351_vit_e264": 8.373153964530482,
+    "v351_vit_best": 7.98651532440472,
+    "v351_fused": 7.867763611325207,
+    "v37_argmin": 8.07309188748366,
+    "v37_argmin_sg": 8.03837051683687,
+    "v37_vit_e264": 8.27694768450309,
+    "v37_vit_best": 7.961525989099375,
+    "v37_fused": 7.915161598970565,
+    "avg2_argmin": 7.508147521813022,
+    "avg2_argmin_sg": 7.490355053803213,
+    "avg2_vit_e264": 8.000047426492214,
+    "avg2_vit_best": 7.485055564692733,
+    "avg2_fused": 7.450775015416733,
+    "avg2b_argmin": 7.408699357504867,
+    "avg2b_argmin_sg": 7.399635387229006,
+    "avg2b_vit_e264": 7.758963956498145,
+    "avg2b_vit_best": 7.3849898483639,
+    "avg2b_fused": 7.350144853288565,
+    "avg2c_argmin": 7.567301441873734,
+    "avg2c_argmin_sg": 7.562032848469823,
+    "avg2c_vit_e264": 7.902826690860194,
+    "avg2c_vit_best": 7.5457381970268695,
+    "avg2c_fused": 7.515074556481607,
+    "avg3_argmin": 7.335600900762114,
+    "avg3_argmin_sg": 7.321917671537692,
+    "avg3_vit_e264": 7.757651743749734,
+    "avg3_vit_best": 7.322968792500092,
+    "avg3_fused": 7.29693172230251
+  },
+  "control_exp284": {
+    "v31_argmin": 8.083024485895935,
+    "v31_argmin_sg": 8.067914157221491,
+    "v31_vit_e264": 8.194611662823778,
+    "v31_vit_best": 7.908582026208807,
+    "v31_fused": 7.924473001380508,
+    "v351_argmin": 8.02556174530586,
+    "v351_argmin_sg": 8.015083805275475,
+    "v351_vit_e264": 8.373153964530482,
+    "v351_vit_best": 7.98651532440472,
+    "v351_fused": 7.867763611325207,
+    "avg2_argmin": 7.508147521813022,
+    "avg2_argmin_sg": 7.490355053803213,
+    "avg2_vit_e264": 8.000047426492214,
+    "avg2_vit_best": 7.485055564692733,
+    "avg2_fused": 7.450775015416733
+  },
+  "control_ok": true,
+  "control_tol": 1e-06,
+  "per_fold_argmin": {
+    "v31": [
+      8.530740752483267,
+      7.51116617332004,
+      7.196372143977904,
+      9.055961158184665,
+      7.969229975756315
+    ],
+    "v351": [
+      8.411479056255418,
+      7.341601229131056,
+      7.567036412765314,
+      8.790420768067403,
+      7.911242097324658
+    ],
+    "v37": [
+      8.426333595938694,
+      7.095029649888999,
+      7.190116754916024,
+      9.634455409263095,
+      7.700992019272473
+    ]
+  },
+  "v37_minus_pairmean_by_fold": [
+    -0.044776308430648726,
+    -0.3313540513365494,
+    -0.19158752345558572,
+    0.7112644461370614,
+    -0.23924401726801392
+  ],
+  "manifest_gate": {
+    "v31": {
+      "manifest_version": "v3.1",
+      "files": {
+        "fold_0_best.pth": {
+          "match": true,
+          "actual": "b739b15c28354545",
+          "manifest": "b739b15c28354545"
+        },
+        "fold_1_best.pth": {
+          "match": true,
+          "actual": "2eeb8a77556ba175",
+          "manifest": "2eeb8a77556ba175"
+        },
+        "fold_2_best.pth": {
+          "match": true,
+          "actual": "1df91d66cf4ffcf7",
+          "manifest": "1df91d66cf4ffcf7"
+        },
+        "fold_3_best.pth": {
+          "match": true,
+          "actual": "dac5dfb7530a4a20",
+          "manifest": "dac5dfb7530a4a20"
+        },
+        "fold_4_best.pth": {
+          "match": true,
+          "actual": "a5dd1fab954c6215",
+          "manifest": "a5dd1fab954c6215"
+        }
+      },
+      "all_match": true
+    },
+    "v351": {
+      "manifest_version": "v3.51",
+      "files": {
+        "fold_0_best.pth": {
+          "match": true,
+          "actual": "cee863520fa29a29",
+          "manifest": "cee863520fa29a29"
+        },
+        "fold_1_best.pth": {
+          "match": true,
+          "actual": "19ae9a5e05e608ed",
+          "manifest": "19ae9a5e05e608ed"
+        },
+        "fold_2_best.pth": {
+          "match": true,
+          "actual": "b65a6ceaed709280",
+          "manifest": "b65a6ceaed709280"
+        },
+        "fold_3_best.pth": {
+          "match": true,
+          "actual": "0f57335f616a0309",
+          "manifest": "0f57335f616a0309"
+        },
+        "fold_4_best.pth": {
+          "match": true,
+          "actual": "2c8bb6a5666a12c1",
+          "manifest": "2c8bb6a5666a12c1"
+        }
+      },
+      "all_match": true
+    },
+    "v37": {
+      "manifest_version": "v3.7",
+      "files": {
+        "fold_0_best.pth": {
+          "match": false,
+          "actual": "180ed7a36f7c826d",
+          "manifest": "7e5e66e2cdefb99f"
+        },
+        "fold_1_best.pth": {
+          "match": true,
+          "actual": "32594303ec2f9e8e",
+          "manifest": "32594303ec2f9e8e"
+        },
+        "fold_2_best.pth": {
+          "match": true,
+          "actual": "9202108c5c303f35",
+          "manifest": "9202108c5c303f35"
+        },
+        "fold_3_best.pth": {
+          "match": true,
+          "actual": "74cb4b75fb289398",
+          "manifest": "74cb4b75fb289398"
+        },
+        "fold_4_best.pth": {
+          "match": true,
+          "actual": "c189839e6c1912fd",
+          "manifest": "c189839e6c1912fd"
+        }
+      },
+      "all_match": false
+    }
+  },
+  "fold_gate": {
+    "csv": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/wody_wody/geo_kmeans_5fold.csv",
+    "n_csv": 773,
+    "n_exp284": 773,
+    "n_common": 773,
+    "n_mismatch": 0,
+    "examples": [],
+    "fold_sizes": {
+      "0": 154,
+      "1": 155,
+      "2": 155,
+      "3": 155,
+      "4": 154
+    },
+    "GATE_PASS": true
+  },
+  "elapsed_min": 6.12468116680781
+}

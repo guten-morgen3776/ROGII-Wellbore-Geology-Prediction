@@ -1,0 +1,178 @@
+{
+  "experiment": "full249+FG2+nested-UPF10 and +nested-A2 geo5",
+  "fold_csv": "/root/rogii/OOF/geo_kmeans_5fold.csv",
+  "fold_sha256": "ac4351cedb0f0a70edabf95308aafc73770c1190ca4d3e68c618f6b4600d64da",
+  "upf_status": "UPF9 deterministic; full249 comparator outer5xinner4 target-OOF",
+  "a2_status": "nested outer5xinner4",
+  "overall_status": "HONEST TARGET-OOF",
+  "known_boundary": "nested full249 inner preprocessing uses outer-train imputer approximation",
+  "references": {
+    "full249": {
+      "rmse": 8.148731604085338,
+      "mean_per_well_rmse": 6.337767088786194,
+      "path": "/root/rogii/OOF/full249_geo5fold_20260723_094041/oof/oof.npy"
+    },
+    "FG2": {
+      "rmse": 8.132102187477578,
+      "mean_per_well_rmse": 6.292698379846187,
+      "path": "/root/rogii/OOF/full249_fg2_geo5_20260726/oof/oof.npy"
+    },
+    "nested_A2": {
+      "rmse": 7.317747951891575,
+      "mean_per_well_rmse": 5.791529122788838,
+      "path": "/root/rogii/OOF/full249_whs_a2_nested_geo5_20260724/oof.npy"
+    },
+    "quarantine_FG2_UPF": {
+      "rmse": 7.713642130323078,
+      "mean_per_well_rmse": 5.99493755151903,
+      "path": "/root/rogii/OOF/full249_fg2_upf_a2_geo5_20260726/FG2_UPF/oof/oof.npy"
+    },
+    "quarantine_FG2_UPF_A2": {
+      "rmse": 7.097562550558477,
+      "mean_per_well_rmse": 5.617822104699198,
+      "path": "/root/rogii/OOF/full249_fg2_upf_a2_geo5_20260726/FG2_UPF_A2/oof/oof.npy"
+    }
+  },
+  "variants": {
+    "FG2_NUPF": {
+      "rmse": 7.70422536163269,
+      "mean_per_well_rmse": 5.978147077286606,
+      "delta_vs_full249": -0.4445062424526478,
+      "wells_improved": 471,
+      "wells_worsened": 302,
+      "oof_path": "/root/rogii/OOF/full249_fg2_nestedupf_a2_geo5_20260726/FG2_NUPF/oof/oof.npy",
+      "oof_sha256": "6dc26f8802432cab2c320391ec04baacc74e2dd36c3e99f6e12627c6de09c8ff",
+      "fold_results": [
+        {
+          "variant": "FG2_NUPF",
+          "fold": 0,
+          "n": 733914,
+          "rmse": 8.005874633789062
+        },
+        {
+          "variant": "FG2_NUPF",
+          "fold": 1,
+          "n": 739998,
+          "rmse": 7.538417816162109
+        },
+        {
+          "variant": "FG2_NUPF",
+          "fold": 2,
+          "n": 774283,
+          "rmse": 6.601043701171875
+        },
+        {
+          "variant": "FG2_NUPF",
+          "fold": 3,
+          "n": 780194,
+          "rmse": 8.591550827026367
+        },
+        {
+          "variant": "FG2_NUPF",
+          "fold": 4,
+          "n": 755600,
+          "rmse": 7.646512508392334
+        }
+      ],
+      "buckets": [
+        {
+          "bucket": "good<=6",
+          "wells": 474,
+          "full249_mean": 3.596286262398873,
+          "variant_mean": 3.5864650591899077,
+          "delta_mean": -0.009821203208965472,
+          "improved": 272,
+          "worsened": 202
+        },
+        {
+          "bucket": "medium6-10",
+          "wells": 187,
+          "full249_mean": 7.6075229496122985,
+          "variant_mean": 7.212458547074406,
+          "delta_mean": -0.39506440253789205,
+          "improved": 119,
+          "worsened": 68
+        },
+        {
+          "bucket": "hard>10",
+          "wells": 112,
+          "full249_mean": 15.820066782831805,
+          "variant_mean": 14.039227717710856,
+          "delta_mean": -1.7808390651209507,
+          "improved": 80,
+          "worsened": 32
+        }
+      ]
+    },
+    "FG2_NUPF_A2": {
+      "rmse": 7.071851699444002,
+      "mean_per_well_rmse": 5.587204514155978,
+      "delta_vs_full249": -1.076879904641336,
+      "wells_improved": 498,
+      "wells_worsened": 275,
+      "oof_path": "/root/rogii/OOF/full249_fg2_nestedupf_a2_geo5_20260726/FG2_NUPF_A2/oof/oof.npy",
+      "oof_sha256": "e2e8759b4d63ae174d412a9083a9c92e684bb77a891352dc2b2feb51d389fd42",
+      "fold_results": [
+        {
+          "variant": "FG2_NUPF_A2",
+          "fold": 0,
+          "n": 733914,
+          "rmse": 7.6743388175964355
+        },
+        {
+          "variant": "FG2_NUPF_A2",
+          "fold": 1,
+          "n": 739998,
+          "rmse": 6.711010456085205
+        },
+        {
+          "variant": "FG2_NUPF_A2",
+          "fold": 2,
+          "n": 774283,
+          "rmse": 6.32899808883667
+        },
+        {
+          "variant": "FG2_NUPF_A2",
+          "fold": 3,
+          "n": 780194,
+          "rmse": 7.267822265625
+        },
+        {
+          "variant": "FG2_NUPF_A2",
+          "fold": 4,
+          "n": 755600,
+          "rmse": 7.317948818206787
+        }
+      ],
+      "buckets": [
+        {
+          "bucket": "good<=6",
+          "wells": 474,
+          "full249_mean": 3.596286262398873,
+          "variant_mean": 3.5945133429561174,
+          "delta_mean": -0.0017729194427553794,
+          "improved": 268,
+          "worsened": 206
+        },
+        {
+          "bucket": "medium6-10",
+          "wells": 187,
+          "full249_mean": 7.6075229496122985,
+          "variant_mean": 6.568541030117929,
+          "delta_mean": -1.0389819194943697,
+          "improved": 137,
+          "worsened": 50
+        },
+        {
+          "bucket": "hard>10",
+          "wells": 112,
+          "full249_mean": 15.820066782831805,
+          "variant_mean": 12.382076716511774,
+          "delta_mean": -3.437990066320032,
+          "improved": 93,
+          "worsened": 19
+        }
+      ]
+    }
+  }
+}

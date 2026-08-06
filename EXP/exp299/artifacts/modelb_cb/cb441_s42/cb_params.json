@@ -1,0 +1,19 @@
+{
+ "params": {
+  "loss_function": "RMSE",
+  "eval_metric": "RMSE",
+  "iterations": 4000,
+  "learning_rate": 0.02,
+  "depth": 7,
+  "l2_leaf_reg": 10.0,
+  "min_data_in_leaf": 80,
+  "subsample": 0.8,
+  "bootstrap_type": "Bernoulli",
+  "rsm": 0.6,
+  "border_count": 254,
+  "boosting_type": "Plain",
+  "allow_writing_files": false,
+  "thread_count": 8
+ },
+ "early_stopping_rounds": 200
+}

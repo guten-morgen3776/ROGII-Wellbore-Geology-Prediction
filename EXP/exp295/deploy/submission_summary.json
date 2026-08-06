@@ -1,0 +1,51 @@
+{
+  "recipe": "exp287_modelb_v5na_as_arm_4arm_blend_e207",
+  "warp_variant": "e207",
+  "sdf_decode": "argmin",
+  "mode": "\u2605exp295 V5xavg2b 5arm (exp289 ModelB421 + TabM, SDF=v3.51+v3.7): winsor(1.25) -> convex -> odd cubic",
+  "blend": {
+    "arms": [
+      "modelb",
+      "warp",
+      "hmm",
+      "sdf_arm",
+      "tabm"
+    ],
+    "kappa": 1.25,
+    "weights": {
+      "modelb": 0.19646292057208586,
+      "warp": 0.055893295076184055,
+      "hmm": 0.040138673406261705,
+      "sdf_arm": 0.3384652336125189,
+      "tabm": 0.36903987733294963
+    },
+    "cubic": [
+      1.1119323967192563,
+      -0.004744418029420637,
+      0.000124885101122433
+    ],
+    "sdf_arm_source": "\u2605exp295 avg2b_argmin (v3.51+v3.7 10model map-avg -> argmin, NO savgol; feat path stays v3.1)",
+    "clip_rate": {
+      "modelb": 0.04566775529886242,
+      "warp": 0.6511189531595906,
+      "hmm": 0.2957061131446858,
+      "sdf_arm": 0.08353242881879754,
+      "tabm": 0.15696030510926506
+    }
+  },
+  "sidecar_base": "exp249_60_20_20 (SDF \u306f\u7279\u5fb4\u306e\u307f\u30fb\u30a2\u30f3\u30ab\u30fc\u975e\u6df7\u5165)",
+  "exp249_weights": {
+    "full249": 0.6,
+    "warp": 0.2,
+    "hmm": 0.2
+  },
+  "n_final_features": 421,
+  "cv_oof_reference": 6.493207,
+  "cv_modelb_standalone": 6.7735,
+  "rows": 91246,
+  "wells": 20,
+  "drift_mean": 1.330325365731335,
+  "drift_std": 12.560433178497222,
+  "pred_mean": 11546.817563761799,
+  "pred_std": 679.4155412860946
+}

@@ -1,0 +1,24 @@
+{
+  "variant": "upf10",
+  "seed": 42,
+  "expect_cols": 421,
+  "upf_outer_mode": "own-fold-out (declared SOFT, README §4-1)",
+  "leak": {
+    "added": {
+      "upf_path_d": 0.8241025495042111,
+      "upf_level_d": 0.7040273925721304,
+      "upf_level_vs_full249_base": 0.05336718473718709,
+      "upf_level_vs_pf_ancc": 0.26752512044032245,
+      "upf_mode_std": 0.03291735250991141,
+      "upf_mode_range": 0.01918448888106834,
+      "upf_entropy": 0.061853006266983236,
+      "upf_top_prob": -0.060187393922603985,
+      "upf_top2_gap_ft": 0.02691757258143381,
+      "upf_neartie_10_25": 0.100494375364466
+    },
+    "existing_ref": {
+      "max_abs_rho_existing": 0.8832843426535165,
+      "col": "public_lgb_base_d"
+    }
+  }
+}

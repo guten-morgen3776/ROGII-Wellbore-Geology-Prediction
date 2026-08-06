@@ -1,0 +1,15 @@
+{
+  "variant": "upf_path",
+  "seed": 42,
+  "expect_cols": 412,
+  "upf_outer_mode": "own-fold-out (declared SOFT, README §4-1)",
+  "leak": {
+    "added": {
+      "upf_path_d": 0.8241025495042111
+    },
+    "existing_ref": {
+      "max_abs_rho_existing": 0.8832843426535165,
+      "col": "public_lgb_base_d"
+    }
+  }
+}

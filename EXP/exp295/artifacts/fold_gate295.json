@@ -1,0 +1,113 @@
+{
+  "G3b_manifest": {
+    "v31": {
+      "manifest_version": "v3.1",
+      "files": {
+        "fold_0_best.pth": {
+          "match": true,
+          "actual": "b739b15c28354545",
+          "manifest": "b739b15c28354545"
+        },
+        "fold_1_best.pth": {
+          "match": true,
+          "actual": "2eeb8a77556ba175",
+          "manifest": "2eeb8a77556ba175"
+        },
+        "fold_2_best.pth": {
+          "match": true,
+          "actual": "1df91d66cf4ffcf7",
+          "manifest": "1df91d66cf4ffcf7"
+        },
+        "fold_3_best.pth": {
+          "match": true,
+          "actual": "dac5dfb7530a4a20",
+          "manifest": "dac5dfb7530a4a20"
+        },
+        "fold_4_best.pth": {
+          "match": true,
+          "actual": "a5dd1fab954c6215",
+          "manifest": "a5dd1fab954c6215"
+        }
+      },
+      "all_match": true
+    },
+    "v351": {
+      "manifest_version": "v3.51",
+      "files": {
+        "fold_0_best.pth": {
+          "match": true,
+          "actual": "cee863520fa29a29",
+          "manifest": "cee863520fa29a29"
+        },
+        "fold_1_best.pth": {
+          "match": true,
+          "actual": "19ae9a5e05e608ed",
+          "manifest": "19ae9a5e05e608ed"
+        },
+        "fold_2_best.pth": {
+          "match": true,
+          "actual": "b65a6ceaed709280",
+          "manifest": "b65a6ceaed709280"
+        },
+        "fold_3_best.pth": {
+          "match": true,
+          "actual": "0f57335f616a0309",
+          "manifest": "0f57335f616a0309"
+        },
+        "fold_4_best.pth": {
+          "match": true,
+          "actual": "2c8bb6a5666a12c1",
+          "manifest": "2c8bb6a5666a12c1"
+        }
+      },
+      "all_match": true
+    },
+    "v37": {
+      "manifest_version": "v3.7",
+      "files": {
+        "fold_0_best.pth": {
+          "match": false,
+          "actual": "180ed7a36f7c826d",
+          "manifest": "7e5e66e2cdefb99f"
+        },
+        "fold_1_best.pth": {
+          "match": true,
+          "actual": "32594303ec2f9e8e",
+          "manifest": "32594303ec2f9e8e"
+        },
+        "fold_2_best.pth": {
+          "match": true,
+          "actual": "9202108c5c303f35",
+          "manifest": "9202108c5c303f35"
+        },
+        "fold_3_best.pth": {
+          "match": true,
+          "actual": "74cb4b75fb289398",
+          "manifest": "74cb4b75fb289398"
+        },
+        "fold_4_best.pth": {
+          "match": true,
+          "actual": "c189839e6c1912fd",
+          "manifest": "c189839e6c1912fd"
+        }
+      },
+      "all_match": false
+    }
+  },
+  "G4_folds": {
+    "csv": "/Users/aokitenju/kaggle/ROGII-Wellbore-Geology-Prediction/wody_wody/geo_kmeans_5fold.csv",
+    "n_csv": 773,
+    "n_exp284": 773,
+    "n_common": 773,
+    "n_mismatch": 0,
+    "examples": [],
+    "fold_sizes": {
+      "0": 154,
+      "1": 155,
+      "2": 155,
+      "3": 155,
+      "4": 154
+    },
+    "GATE_PASS": true
+  }
+}

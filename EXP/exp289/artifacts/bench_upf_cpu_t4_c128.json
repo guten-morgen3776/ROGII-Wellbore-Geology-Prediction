@@ -1,0 +1,41 @@
+{
+  "device": "cpu",
+  "threads": 4,
+  "chunk": 128,
+  "n_wells_bench": 128,
+  "import_s": 1.1106829643249512,
+  "store_s": 1.9866979122161865,
+  "cloud_s": 1.8728628158569336,
+  "families": {
+    "struct_hybrid_revert": {
+      "pack_s": 1.2874259948730469,
+      "pf_s": 71.81864094734192,
+      "seeds": 16,
+      "particles": 120
+    },
+    "struct_hybrid_softobs055_revert": {
+      "pack_s": 1.2683420181274414,
+      "pf_s": 346.79125714302063,
+      "seeds": 32,
+      "particles": 300
+    },
+    "struct_hybrid_softobs060_rate075_revert": {
+      "pack_s": 1.2633538246154785,
+      "pf_s": 70.2085771560669,
+      "seeds": 16,
+      "particles": 120
+    },
+    "struct_hybrid_softobs060_rate075_starttight_revert": {
+      "pack_s": 1.2645211219787598,
+      "pf_s": 70.39691400527954,
+      "seeds": 16,
+      "particles": 120
+    }
+  },
+  "per_well_s_all4families": 4.40858618915081,
+  "extrapolation": {
+    "test_200wells_min": 14.695287297169367,
+    "cv_773wells_1pass_min": 56.797285403559606,
+    "cv_773wells_5outer_h": 4.733107116963301
+  }
+}
